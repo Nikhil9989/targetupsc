@@ -8,7 +8,7 @@ import { markDepth, markLinked } from '@/core/coverage';
 import { addCard, deckPaperOfTopic } from '@/core/deck';
 import { countWords } from '@/core/explain';
 import { today } from '@/core/schedule';
-import { dkey, now } from '@/core/time';
+import { dayNo, dkey, now } from '@/core/time';
 import { lessonFor, type Lesson } from '@/content/lessons';
 import { paperShort, RINGS, topic } from '@/content/syllabus';
 import { load, save, useKV } from '@/data/kv';
@@ -478,6 +478,7 @@ function Close({ L, S, put }: P) {
   const closeTheme = () => {
     markLinked(L.anchor.topics);
     if (S.cps.length === L.depth.cps.length) markDepth(L.depth.id);
+    save('themes-closed', { ...load<Record<string, number>>('themes-closed', {}), [L.anchor.id]: dayNo() });
     const outKey = 'hub-anchor-' + dkey();
     save(outKey, [...new Set([...load<string[]>(outKey, []), 'map', 'cards', 'answer'])]);
     save('aw-hist', [...load<unknown[]>('aw-hist', []), { at: now(), q: L.answerQ, text: S.ans, words: w, rub: S.rub, anchor: L.anchor.id }]);

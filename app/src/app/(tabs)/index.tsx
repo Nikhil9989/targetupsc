@@ -1,3 +1,5 @@
+import { markFull, yesterday } from '@/core/days';
+import { COMMIT_KEY, type Commit } from '@/core/progress';
 import { router, type Href } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
@@ -38,6 +40,10 @@ export default function Today() {
   const t = useMemo(() => todayInfo(tick), [tick]);
   const plan = useMemo(() => dayPlan(t, profile, isoDay(tick)), [t, profile, tick]);
   const [done, setDone] = useKV<number[]>('hub-plan-' + dkey(tick), []);
+  const [days] = useKV<Record<string, string>>('study-days', {});
+  const yest = yesterday(tick, days as never);
+  const [wb, setWb] = useKV<string>('hub-wb', '');
+  const [commit] = useKV<Commit | null>(COMMIT_KEY, null);
   const [deck] = useKV(DECK_KEY, getDeck());
   const [qDone] = useKV<number>('hub-qday-' + dkey(tick), 0);
   const [caState] = useKV<{ read: string[] }>('hub-ca-' + dkey(tick), { read: [] });
@@ -57,7 +63,10 @@ export default function Today() {
   const covRows = coverageByPaper(cov, profile.optionals);
   const todays = new Set(t.anchor.topics);
 
-  const toggleDone = (j: number) => setDone(done.includes(j) ? done.filter((x) => x !== j) : [...done, j]);
+  const toggleDone = (j: number) => {
+    if (!done.includes(j)) markFull();
+    setDone(done.includes(j) ? done.filter((x) => x !== j) : [...done, j]);
+  };
   const kindLabel = t.kind === 'setup' ? 'Setup week · first theme' : t.kind === 'sweep' ? 'Sunday gap sweep' : t.kind === 'reread' ? 'NCERT reread week' : t.anchorNo ? `Theme ${t.anchorNo} of 71` : 'Today’s theme';
 
   return (
@@ -92,6 +101,25 @@ export default function Today() {
         <T v="small" style={{ marginTop: 6, fontStyle: 'italic' }} numberOfLines={2}>
           “{profile.why}”
         </T>
+      ) : null}
+
+      {commit && dayNo(tick) >= commit.week && dayNo(tick) < commit.week + 7 ? (
+        <Pressable onPress={() => router.push('/progress')} accessibilityRole="link">
+          <Box tone="soft" style={{ marginTop: space.md, padding: space.md }}>
+            <T v="label">This week’s focus</T>
+            <T v="h3">{commit.focus}</T>
+            <T v="small">
+              If {commit.ifThen[0]}, then {commit.ifThen[1]}.
+            </T>
+          </Box>
+        </Pressable>
+      ) : null}
+      {(yest === 'light' || yest === 'rest') && wb !== dkey(tick) ? (
+        <Box tone="done" style={{ marginTop: space.md }}>
+          <T v="h3">Welcome back</T>
+          <T v="body">{yest === 'light' ? 'Yesterday counted: a light day is a study day.' : 'Rest is done.'} Today is a fresh start: just begin with the first block.</T>
+          <Button small kind="quiet" label="Thanks" onPress={() => setWb(dkey(tick))} style={{ marginTop: space.sm, alignSelf: 'flex-start' }} />
+        </Box>
       ) : null}
 
       <Section title="Your day" hint="Each arc is a study block. Tap one to see it.">
