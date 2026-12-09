@@ -71,3 +71,30 @@ This is where the day's anchor theme is actually studied. It walks one theme thr
 | Ring pill (Ring 1 · Foundation) opens the four rings | Spiral curriculum (Bruner) | Each theme comes round four times, deeper each time. |
 
 Still no red: missed answers are amber with an explanation. The NCERT list follows the NCERT track (anchors[].ncert_all, with the ncert_daily chapters marked "reread this morning" so the hub and this screen agree).
+
+## Screen: Revision deck
+
+Prototype: `prototype/screens/revision-deck.html`, with a 34-card sample deck and 30 days of sample history. Opened from the hub's Revise counter or the Practice tab. It reads and writes the same `hub-deck` store as the hub and the Learn screen, so a card made anywhere shows up here.
+
+Cards come from four sources, each with its own colour and shape: **Theme** (cards picked when closing an anchor), **NCERT** (fact cards from the morning reread), **Quiz miss** (wrong answers) and **News** (saved stories).
+
+| Element | Principle | Reasoning |
+| --- | --- | --- |
+| One big "due today" number inside a ring that fills as cards are done | Goal-gradient, endowed progress | A single finite target is easy to start, and the ring shows the end getting closer. Cards already done today count towards the ring. |
+| "About N minutes" and a bar of where today's cards came from | Task framing, certainty | A time estimate makes the work look bounded. The source bar shows at a glance whether today is mostly NCERT facts or quiz slips. |
+| "Start all" and "Just 10" (only when more than 12 are due) | Hick's law, foot in the door, Zeigarnik | Two choices, never more. On a heavy day a small start beats skipping, and stopping halfway leaves a pull to finish. |
+| Recall first, then "Show answer" | Testing effect | Retrieving an answer strengthens memory far more than reading it again. |
+| Three ratings, each showing when the card comes back | Metacognition, informed choice, consistency with the hub | Seeing that "Easy" means "in 3 weeks" keeps ratings honest. Three buttons match the hub; four would add a choice without much gain (Hick's law). |
+| SM-2 scheduling with an ease per card (Again lowers it, Easy raises it, floor 1.3) | Spacing effect, forgetting curve | Each card returns just before it would be forgotten, a little later each time. Hard cards come back often; easy ones get out of the way. |
+| A missed card comes back three cards later in the same session | Retrieval practice, hypercorrection | Fixing a miss while the answer is fresh, then testing it again, locks the correction in. |
+| Queue mixed so two cards from the same paper rarely sit together | Interleaving | Switching between GS, PSIR and Statistics feels harder but improves discrimination and long-term recall. |
+| Filters by paper and source, each chip showing its count; empty chips greyed | Autonomy, recognition over recall | The aspirant can clear only PSIR before the PSIR slot, or only quiz misses. Counts show the size of each slice before tapping. |
+| At most 10 new cards a day | Cognitive load, workload smoothing | Every new card creates future reviews. A cap keeps tomorrow's load steady instead of letting it snowball. |
+| Deck health: % remembered (aim 85–90%), cards held 3+ weeks, stubborn, overdue | Feedback, calibrated goals | Retention tells whether intervals are right: much lower means too many new cards, near 100% means the deck is too easy. |
+| Next 14 days as a bar chart, today in saffron | Planning fallacy, predictability | Seeing the coming load stops surprises and shows the effect of adding cards. |
+| How well cards are held: New, Relearning, Under 3 weeks, 3 weeks+ | Visible progress | The green "3 weeks+" share grows over months, a slow but honest sign that knowledge is sticking. |
+| Stubborn cards (missed 4+ times) in amber, with Rewrite | Generation effect, error framing | A card that keeps failing is usually badly written. Rewriting it in your own words, one fact per card, fixes it. Amber, never red. |
+| End screen: tick, cards revised, first-try %, due tomorrow | Peak-end rule | Ending on a clear win makes the habit remembered well, and tomorrow's number sets up the next session. |
+| Each source has a shape as well as a colour | Accessibility | Colour is never the only cue. |
+
+Still no red: slips and stubborn cards use amber. Ratings: Again = SM-2 quality 1 (lapse, ease −0.2), Good = 4 (ease unchanged), Easy = 5 (ease +0.1, interval ×1.3). First intervals: Good 1 day then 6 days; Easy 4 days then 8 days; then interval × ease.
