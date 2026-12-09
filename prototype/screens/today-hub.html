@@ -132,6 +132,18 @@ td.s{text-align:center;font-weight:700;white-space:nowrap}
 .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;color:var(--mute);text-decoration:none;font-size:12px;font-weight:600}
 .tabbar svg{width:22px;height:22px}
 .tabbar a[aria-current]{color:var(--band)}
+.tops{display:flex;align-items:center;gap:8px}
+.ib{width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--band);display:grid;place-items:center;text-decoration:none}
+.ib svg{width:22px;height:22px}
+.wb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:16px;padding:14px 16px;border-radius:18px;background:color-mix(in srgb,var(--done) 12%,transparent)}
+.wb .dot{width:36px;height:36px;border-radius:50%;background:var(--done);color:#fff;display:grid;place-items:center;font:800 18px Archivo,sans-serif}
+.wb b{display:block;font:700 16px Archivo,sans-serif}
+.wb span{font-size:14px;color:var(--mute)}
+.lite{display:flex;justify-content:center;align-items:center;min-height:44px;margin-top:8px;color:var(--band);font:600 14px "Source Sans 3",sans-serif;text-underline-offset:3px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.links a{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:8px 16px;border-radius:14px;background:var(--soft);color:var(--band);text-decoration:none;font:700 15px Archivo,sans-serif}
+.more{display:flex;justify-content:center;align-items:center;min-height:48px;margin:0 18px 18px;border-radius:14px;border:1px solid var(--line);color:var(--band);text-decoration:none;font:700 15px Archivo,sans-serif}
+.more[hidden]{display:none}
 .why{margin-top:28px;border-top:1px solid var(--line);padding-top:8px}
 .why summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font:700 16px Archivo,sans-serif}
 .why ul{padding-left:18px;margin:4px 0 0;font-size:15px;max-width:70ch}.why li{margin-bottom:8px}
@@ -144,8 +156,11 @@ td.s{text-align:center;font-weight:700;white-space:nowrap}
 <div class="wrap">
 <header class="top">
 <h1 id="hello">Good morning<small id="dateline"></small></h1>
-<a class="pill" href="home-countdown.html"><b id="dleft">0</b> days to Prelims</a>
+<div class="tops"><a class="pill" href="home-countdown.html"><b id="dleft">0</b> days to Prelims</a>
+<a class="ib" href="progress-review.html" aria-label="Progress and weekly review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></a>
+<a class="ib" href="onboarding-settings.html#app-settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div>
 </header>
+<div class="wb" id="wb" hidden></div>
 <div class="cols">
 <div>
 <section class="sec">
@@ -162,6 +177,7 @@ td.s{text-align:center;font-weight:700;white-space:nowrap}
 <button id="b-quiz"><svg viewBox="0 0 50 50" id="g-quiz"></svg><b id="n-quiz">5</b><span>Quiz questions</span></button>
 <button id="b-news"><svg viewBox="0 0 50 50" id="g-news"></svg><b id="n-news">5</b><span>News to read</span></button>
 </div>
+<a class="lite" href="light-day.html">Low on energy? Make it a light day</a>
 <details class="plan"><summary>See the day as a list</summary><div id="list"></div></details>
 </section>
 </div>
@@ -179,6 +195,7 @@ td.s{text-align:center;font-weight:700;white-space:nowrap}
 <div id="cov"></div>
 <div class="ckey"><span style="--c:var(--gs)">Covered</span><span style="--c:var(--sun)">Today</span><span style="--c:var(--soft)">Not yet</span></div>
 <button class="chip" id="b-sweep"><div>Sunday gap sweep<span id="swl"></span></div><i>&#8250;</i></button>
+<div class="links"><a href="library-notes.html">Library &amp; notes<span aria-hidden="true">&#8250;</span></a><a href="syllabus-map.html">Syllabus map<span aria-hidden="true">&#8250;</span></a></div>
 </section>
 <section class="sec">
 <div class="opt"><div class="big" id="lockd">0<small>days</small></div><div><b style="font:700 16px Archivo,sans-serif">to choose your Optional</b></div>
@@ -194,6 +211,9 @@ td.s{text-align:center;font-weight:700;white-space:nowrap}
 <li><b>A 20-minute NCERT reread before the theme.</b> Rereading the basics just before the main session primes the new material and builds on what you know. The first round reads in full and makes fact cards; later rounds skim (spacing, retrieval).</li>
 <li><b>Map, cards, answer.</b> Every theme ends in something you produce, which fixes it in memory (generation and testing effects).</li>
 <li><b>Coverage bars and the Sunday sweep.</b> Empty space on a bar is a gap you can see. A fixed weekly slot closes them, so nothing is left unturned.</li>
+<li><b>A gentle way out, in plain sight.</b> "Low on energy?" swaps the day for a 30-minute light day that still counts, so a bad day bends the streak instead of breaking it (what-the-hell effect, self-compassion).</li>
+<li><b>A welcome-back card.</b> The morning after a light or rest day, or after days away, the hub greets you with a clean page instead of a tally of what was missed (fresh-start effect, no guilt framing).</li>
+<li><b>Every screen one tap away.</b> News opens the full feed, Practice opens a four-door chooser, progress and settings sit in the header, library and syllabus map under coverage.</li>
 <li><b>Short labels, one hint per section, details one tap away.</b> Less to read leaves more attention for study (cognitive load). No red anywhere.</li>
 </ul></details>
 </div>
@@ -201,10 +221,10 @@ td.s{text-align:center;font-weight:700;white-space:nowrap}
 <nav class="tabbar" aria-label="Main">
 <a href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Today</a>
 <a href="learn-anchor.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Learn</a>
-<a href="#" id="t-prac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg>Practice</a>
+<a href="practice.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg>Practice</a>
 <a href="home-countdown.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Countdown</a>
 </nav>
-<dialog id="sheet"><div class="shc" id="shc"></div></dialog>
+<dialog id="sheet"><div class="shc" id="shc"></div><a class="more" id="shmore" hidden></a></dialog>
 <script>
 {
 const OPTS=[{short:'PSIR',c:'var(--psir)'},{short:'Statistics',c:'var(--stat)'}];
@@ -375,7 +395,7 @@ $('ck').textContent=(done.includes(i)?'DONE':isNow?(mins(b.s)<=m?'NOW':'NEXT'):m
 $('ct').textContent=b.w;$('cs').textContent=b.d;$('cdone').setAttribute('aria-pressed',done.includes(i));$('cgo').dataset.i=i;$('cdone').dataset.i=i}
 $('pnum').textContent=done.length+' of '+PLAN.length+' done';
 $('list').innerHTML=PLAN.map((b,j)=>'<div class="row'+(j===ni?' now':'')+'"><span class="tm">'+b.s+'</span><em style="--c:'+(done.includes(j)?'var(--done)':COL[b.k])+'"></em><span class="w">'+esc(b.w)+'<small>'+esc(b.d)+'</small></span><button class="ck" data-i="'+j+'" aria-pressed="'+done.includes(j)+'" aria-label="Done: '+esc(b.w)+'">✓</button></div>').join('')}
-function toggle(i){done=done.includes(i)?done.filter(x=>x!==i):[...done,i];save('hub-plan-'+dkey(),done);sel=-1;renderRing();renderCov()}
+function toggle(i){done=done.includes(i)?done.filter(x=>x!==i):[...done,i];save('hub-plan-'+dkey(),done);logDay();sel=-1;renderRing();renderCov()}
 const pickArc=i=>{sel=sel===i?-1:i;renderRing()};
 $('ring').addEventListener('click',e=>{const a=e.target.closest('.arc');if(a)pickArc(+a.dataset.i)});
 $('ring').addEventListener('keydown',e=>{const a=e.target.closest('.arc');if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const i=+a.dataset.i;pickArc(i);$('ring').querySelector('[data-i="'+i+'"]').focus()}});
@@ -434,28 +454,29 @@ const pips=(t,d)=>'<div class="pips">'+Array.from({length:t},(_,i)=>'<i class="'
 let rq=[],rTot=0,rDone=0,qi=0,qs=0,qp=-1;
 const nextIv=(c,r)=>FSRS.next({...c},r,dayNo()).iv;
 const ivTxt=d=>d===0?'today':d===1?'tomorrow':'in '+d+' days';
-function openRev(){rq=dueCards().map(c=>c.id);rTot=rq.length;rDone=0;drawRev();sh.showModal()}
+const more=(h,t)=>{const a=$('shmore');if(h){a.href=h;a.textContent=t+' \u203a';a.hidden=false}else a.hidden=true};
+function openRev(){more('revision-deck.html','Open the full deck');rq=dueCards().map(c=>c.id);rTot=rq.length;rDone=0;drawRev();sh.showModal()}
 function drawRev(flip){if(!rq.length){shc.innerHTML=head('Revise')+'<div class="fc"><div class="q">'+(rTot?rTot+' revised. Well done.':'Nothing due now.')+'</div><p>Cards you know well come back later; shaky ones come back sooner.</p></div>';return}
 const c=deck.find(x=>x.id===rq[0]);
 shc.innerHTML=head('Revise')+pips(rTot,rDone)+'<div class="fc"><div class="sj">'+esc(c.sj)+'</div><div class="q">'+esc(c.q)+'</div>'+(flip?'<div class="a">'+esc(c.a)+'</div>':'<p style="color:var(--mute);margin:auto 0 0">Answer in your head first.</p>')+'</div>'+
 (flip?'<div class="rate">'+['Again','Good','Easy'].map((l,r)=>'<button data-r="'+r+'">'+l+'<small>'+ivTxt(nextIv(c,r))+'</small></button>').join('')+'</div>':'<div class="rate one"><button data-flip>Show answer</button></div>')}
 function rate(r){const c=deck.find(x=>x.id===rq[0]);Object.assign(c,FSRS.next(c,r,dayNo()));rq.shift();if(r===0)rq.push(c.id);else rDone++;save('hub-deck',deck);drawRev()}
-function openQuiz(){qi=0;qs=0;qp=-1;drawQ();sh.showModal()}
+function openQuiz(){more('practice.html','More practice: PYQs, answers, mocks');qi=0;qs=0;qp=-1;drawQ();sh.showModal()}
 function drawQ(){if(qi>=QZ.length){qDone=qs;save('hub-qday-'+dkey(),qs);const b=Math.max(qs,load('hub-qbest',0));save('hub-qbest',b);shc.innerHTML=head('Quiz')+pips(5,5)+'<div class="fc"><div class="q">'+qs+' of 5 right</div><p>'+(qs===5?'Clean sweep.':'Misses are now revision cards for tomorrow.')+'</p></div>';return}
 const z=QZ[qi];shc.innerHTML=head('Quiz')+pips(5,qi)+'<div class="fc"><div class="sj">'+esc(z.sj)+' · '+(qi+1)+'/5</div><div class="q">'+esc(z.q)+'</div><div class="opts">'+z.o.map((o,i)=>'<button data-op="'+i+'" class="'+(qp<0?'':i===z.a?'ok':i===qp?'no':'')+'"'+(qp<0?'':' disabled')+'>'+esc(o)+'</button>').join('')+'</div>'+(qp<0?'':'<div class="exp"><b>'+(qp===z.a?'Right.':'Not quite.')+'</b> '+esc(z.x)+'</div><div class="rate one"><button data-next>'+(qi<4?'Next':'See score')+'</button></div>')+'</div>'}
 function pickQ(i){const z=QZ[qi];qp=i;if(i===z.a)qs++;else{const id='qz'+qi;if(!deck.some(c=>c.id===id)){deck.push({id,sj:z.nc?'NCERT \u00b7 '+NB[z.nc.split(':')[0]]:z.sj,nc:z.nc,q:z.q,a:z.o[z.a]+'. '+z.x,iv:0,due:dayNo()+1});save('hub-deck',deck)}}drawQ()}
 function openNews(){drawNews();sh.showModal()}
 function drawNews(){const k=caS.read.length;shc.innerHTML=head('News · '+k+'/'+CA.length+' read')+CA.map(s=>{const r=caS.read.includes(s.id),c=caS.card.includes(s.id);return'<div class="li"><div>'+esc(s.h)+'<small>'+esc(s.m)+'</small></div><div style="display:grid;gap:6px"><button class="mini" data-read="'+s.id+'" aria-pressed="'+r+'">'+(r?'✓ Read':'Read')+'</button><button class="mini" data-card="'+s.id+'" aria-pressed="'+c+'">'+(c?'✓ Card':'+ Card')+'</button></div></div>'}).join('')+(k===CA.length?'<p class="exp" style="margin-top:10px">That’s all five. Back to the plan.</p>':'')+'<p style="font-size:13px;color:var(--mute)">Sample stories for the prototype.</p>'}
-function openAns(){shc.innerHTML=head('Write one answer')+'<div class="fc"><div class="sj">GS III · 150 words · 7 minutes</div><div class="q">'+esc(THEME.q)+'</div><p style="color:var(--mute);margin:auto 0 0">Write it on paper, timed.</p></div><div class="rate one"><button data-ansdone>I’ve written it</button></div>';sh.showModal()}
-function openNcert(){drawNcert();sh.showModal()}
+function openAns(){more();shc.innerHTML=head('Write one answer')+'<div class="fc"><div class="sj">GS III · 150 words · 7 minutes</div><div class="q">'+esc(THEME.q)+'</div><p style="color:var(--mute);margin:auto 0 0">Write it on paper, timed.</p></div><div class="rate one"><button data-ansdone>I’ve written it</button></div>';sh.showModal()}
+function openNcert(){more();drawNcert();sh.showModal()}
 function drawNcert(){const full=firstRead(),cr=curRound(),nx=ROUNDS.find(x=>x[0].includes('NCERT')&&x[1]>iso());
 shc.innerHTML=head('NCERT reread \u00b7 20 min')+'<p style="margin:0 0 6px;font-size:14px;color:var(--mute)">'+(full?'First round: read each chapter in full and make fact cards.':'Skim headings, boxes, maps and your margin notes.')+'</p>'+
 NCERT.map(c=>{const[b,ch]=c.id.split(':'),r=ncS.read.includes(c.id),k=ncS.cards.includes(c.id);return'<div class="li"><div>'+esc(ch)+'<small>'+esc(NB[b])+' \u00b7 '+esc(c.topics.join(', '))+'</small></div><div style="display:grid;gap:6px"><button class="mini" data-nread="'+esc(c.id)+'" aria-pressed="'+r+'">'+(r?'\u2713 Read':'Read')+'</button>'+(full?'<button class="mini" data-ncard="'+esc(c.id)+'" aria-pressed="'+k+'">'+(k?'\u2713 Cards':'+ '+c.cards.length+' cards')+'</button>':'')+'</div></div>'}).join('')+
 '<p style="font-size:13px;color:var(--mute);margin:10px 0 0">'+(cr?esc(cr[0])+' now. ':'Round 1 starts '+fmt(ROUNDS[0][1])+'. ')+(nx?'Next reread week: '+fmt(nx[1])+' to '+fmt(nx[2])+'. ':'')+'Final full pass: 9 to 29 Apr 2028. Sample cards for the prototype; aim for 5 to 10 per chapter.</p>'}
-function openSweep(){const p=sweep(),wd=(nowIST().getUTCDay()+6)%7;
+function openSweep(){more();const p=sweep(),wd=(nowIST().getUTCDay()+6)%7;
 shc.innerHTML=head('Sunday gap sweep')+'<div class="wk">'+WEEK.map((w,i)=>'<div class="'+(w.sw?'sw ':'')+(i===wd?'t':'')+'"><b>'+w.d+'</b>'+esc(w.t)+'</div>').join('')+'</div><p style="font-size:14px;color:var(--mute);margin:4px 0">Themes overlap and leave gaps. Sunday takes these, from the papers covered least:</p>'+
 p.map(g=>'<div class="li"><div>'+esc(g.t)+'</div><b style="font:700 12px Archivo,sans-serif;color:'+(g.o!=null?OPTS[g.o].c:'var(--mute)')+'">'+esc(g.n)+'</b></div>').join('')+'<p style="font-size:13px;color:var(--mute)">'+p.left+' of '+ALLT.length+' topics still untouched after this week.</p>';sh.showModal()}
-function openOpt(){const R=[['Now to Sep 2027','Build both to the Core ring'],['Oct to Dec 2027','Mock papers in both, scored'],['By 25 Jan 2028','Choose one, on your scores',1],['About 1 Feb 2028','CSE 2028 form closes',1],['Aug 2028','Mains: one Optional, 500 marks']];
+function openOpt(){more();const R=[['Now to Sep 2027','Build both to the Core ring'],['Oct to Dec 2027','Mock papers in both, scored'],['By 25 Jan 2028','Choose one, on your scores',1],['About 1 Feb 2028','CSE 2028 form closes',1],['Aug 2028','Mains: one Optional, 500 marks']];
 const OV=[['GS II · Polity',2,0],['GS II · IR',2,0],['GS I · Society, population',1,1],['GS III · Economy',0,1],['GS IV · Thinkers',1,0],['CSAT',0,2],['Essay',2,1]];const dt=n=>n===2?'●●':n?'●':'–';
 shc.innerHTML=head('Choosing your Optional')+'<div class="road">'+R.map(r=>'<b class="'+(r[2]?'k':'')+'">'+r[0]+'</b><span>'+r[1]+'</span>').join('')+'</div><table><tr><th>Also helps</th><th style="color:var(--psir)">PSIR</th><th style="color:var(--stat)">Stats</th></tr>'+OV.map(o=>'<tr><td>'+o[0]+'</td><td class="s" style="color:var(--psir)">'+dt(o[1])+'</td><td class="s" style="color:var(--stat)">'+dt(o[2])+'</td></tr>').join('')+'</table>';sh.showModal()}
 shc.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
@@ -469,9 +490,19 @@ else if(!caS.card.includes(id)){const s=CA.find(x=>x.id===id);caS.card.push(id);
 save('hub-ca-'+dkey(),caS);drawNews()}});
 sh.addEventListener('click',e=>{if(e.target===sh)sh.close()});
 sh.addEventListener('close',renderCounts);
-$('b-rev').addEventListener('click',openRev);$('b-quiz').addEventListener('click',openQuiz);$('b-news').addEventListener('click',openNews);
+$('b-rev').addEventListener('click',openRev);$('b-quiz').addEventListener('click',openQuiz);$('b-news').addEventListener('click',()=>{location.href='current-affairs.html'});
 $('b-sweep').addEventListener('click',openSweep);$('b-opt').addEventListener('click',openOpt);
-$('t-prac').addEventListener('click',e=>{e.preventDefault();openQuiz()});
+/* study-days log (shared with light-day.html): a ticked block makes today a full study day */
+function logDay(){const L=load('study-days',{}),k=dkey();if(done.length&&L[k]!=='full')L[k]='full';else if(!done.length&&L[k]==='full')delete L[k];else return;save('study-days',L)}
+/* welcome-back card: the morning after a light or rest day, or after days away */
+{const L=load('study-days',{}),y=new Date(nowIST().getTime()-DAY),yk=y.getUTCFullYear()+'-'+(y.getUTCMonth()+1)+'-'+y.getUTCDate(),seen=load('hub-wb',''),k=dkey();
+const days=Object.keys(L).filter(x=>x!==k).map(x=>{const[a,b,c]=x.split('-');return Date.UTC(+a,b-1,+c)}).sort((a,b)=>b-a);
+const gap=days.length?Math.round((Date.UTC(y.getUTCFullYear(),y.getUTCMonth(),y.getUTCDate())-days[0])/DAY):0;
+let t=null;if(L[yk]==='light')t=['Welcome back','Yesterday was a light day and it counted. Today runs in full.'];
+else if(L[yk]==='rest')t=['Rested and back','Yesterday was a rest day. Start small: the first block only.'];
+else if(!L[yk]&&gap>=1)t=['Fresh start','Missed days don\u2019t carry over. Today is a clean page.'];
+if(t&&seen!==k){const w=$('wb');w.innerHTML='<span class="dot">\u2713</span><div><b>'+t[0]+'</b><span>'+t[1]+'</span></div><button class="x" aria-label="Dismiss">\u00d7</button>';w.hidden=false;
+w.querySelector('button').addEventListener('click',()=>{save('hub-wb',k);w.hidden=true})}}
 
 renderRing();renderCounts();renderWeb();renderOuts();renderCov();
 setInterval(()=>{if(!sh.open)renderRing()},60000);
