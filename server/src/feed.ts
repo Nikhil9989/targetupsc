@@ -11,6 +11,7 @@
  */
 import { z } from 'zod';
 
+import { aiReady } from './auth.js';
 import { structured } from './claude.js';
 
 /* ---------- RSS ---------- */
@@ -195,7 +196,6 @@ export async function readFeeds(ids?: string[], from = FEEDS, label = 'Indian Ex
   return { items, failed };
 }
 
-const aiReady = () => !!process.env.ANTHROPIC_API_KEY || !!process.env.ANTHROPIC_AUTH_TOKEN;
 
 const IE = { feeds: FEEDS, label: 'Indian Express', who: 'Indian Express headlines' };
 const GOVT = { feeds: GOVT_FEEDS, label: 'PIB', who: 'Press Information Bureau (PIB) releases, the government’s own announcements of schemes, decisions, reports, MoUs and data,' };

@@ -1,5 +1,5 @@
 /**
- * The app's Claude layer. Calls go to the small targetupsc server (server/), which holds the API key;
+ * The app's Claude layer. Calls go to the targetupsc server (server/), which runs on Nikhil's PC with his own Claude sign-in;
  * the phone only stores the server address and an app key. Without a server, callers fall back to
  * offline checks (keyword rubrics), so nothing in the app is blocked on a network.
  */
@@ -10,12 +10,16 @@ export interface AiServer {
   key: string;
 }
 export const AI_KEY = 'ai-server';
-/** Nikhil's hosted server (Vercel). Only the app key has to be typed in Settings. */
-export const DEFAULT_AI_URL = 'https://targetupsc-server.vercel.app';
-export const getAiServer = (): AiServer => {
-  const s = load<AiServer>(AI_KEY, { url: '', key: '' });
-  return s.url ? s : { ...s, url: DEFAULT_AI_URL };
-};
+/** The AI server is Nikhil's PC (server/pc/setup.ps1), paired by scanning the QR it prints (see /pair). */
+export const getAiServer = (): AiServer => load<AiServer>(AI_KEY, { url: '', key: '' });
+/** A pairing link from the PC's QR: targetupsc://pair?u=<https address>&k=<app key>. */
+export function parsePair(u?: string, k?: string): AiServer | null {
+  if (!u || !k) return null;
+  const m = /^https:\/\/([a-z0-9-]+(?:\.[a-z0-9-]+)+)(:\d{2,5})?\/?$/i.exec(u.trim());
+  if (!m) return null;
+  if (!/^[A-Za-z0-9_-]{16,128}$/.test(k)) return null;
+  return { url: `https://${m[1].toLowerCase()}${m[2] ?? ''}`, key: k };
+}
 export const setAiServer = (s: AiServer) => save(AI_KEY, { url: s.url.trim().replace(/\/+$/, ''), key: s.key.trim() });
 export const aiConfigured = () => !!getAiServer().url && !!getAiServer().key;
 
@@ -59,6 +63,9 @@ export async function health(): Promise<{ ok: boolean; model: string; ai: boolea
 
 /** Checks the address and the app key together, without spending an AI call. */
 export const ping = () => call<{ ok: boolean; model: string; ai: boolean }>('/v1/ping', {}, 20_000);
+export const pingMessage = (h: { ai: boolean; model: string }) => (h.ai ? `Connected to your PC · ${h.model}` : 'Your PC answered, but Claude is not signed in there. On the PC run: ant auth login');
+export const pingError = (e: unknown) => (e instanceof AiError && e.status === 401 ? 'Wrong app key' : e instanceof Error ? e.message : 'Could not reach the PC');
+
 
 export interface GradeResult {
   accuracy: number;
