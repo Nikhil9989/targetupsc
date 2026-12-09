@@ -144,10 +144,50 @@ dialog::backdrop{background:rgba(5,8,30,.55)}
 .ov th{font:700 14px Archivo,sans-serif;color:var(--mute)}
 .ov td.s{text-align:center;white-space:nowrap;font:700 14px Archivo,sans-serif}
 .ov td small{display:block;color:var(--mute);font-size:13px}
+.venn{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
+.venn svg{width:100%;height:auto;display:block}
+.venn svg text{font-family:Archivo,sans-serif;font-weight:700}
+.venn svg .sat{cursor:pointer}
+.venn svg .sat:focus-visible circle{stroke:var(--sun);stroke-width:3}
+.ang{list-style:none;margin:0;padding:0}
+.ang li{padding:9px 0 9px 12px;border-top:1px solid var(--line);border-left:3px solid var(--c);font-size:15px;transition:background .3s}
+.ang li.hl{background:var(--soft)}
+.ang b{display:block;font-weight:600;line-height:1.3}
+.ang small{display:block;color:var(--mute);font-size:14px}
+.ang .pp{font:700 12px Archivo,sans-serif;color:var(--c)}
+.outs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.outs button{min-height:84px;border-radius:12px;border:1px solid var(--line);background:none;text-align:left;padding:10px 12px;font-size:14px;color:var(--mute)}
+.outs button b{display:block;font:700 15px/1.2 Archivo,sans-serif;color:var(--ink);margin-bottom:2px}
+.outs button[aria-pressed=true]{background:color-mix(in srgb,var(--done) 12%,transparent);border-color:transparent}
+.outs button[aria-pressed=true] b{color:var(--done)}
+.ansq{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:15px}
+.ansq b{font-family:Archivo,sans-serif}
+.cov{display:grid;grid-template-columns:minmax(0,6.4em) minmax(0,1fr) 3em;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.cov .nm{font:700 14px/1.2 Archivo,sans-serif}
+.cov .pc{font:700 14px Archivo,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.cells{display:flex;flex-wrap:wrap;gap:3px}
+.cells i{width:16px;height:16px;border-radius:4px;background:var(--soft);border:1px solid var(--line)}
+.cells i.c1{background:var(--l2);border-color:transparent}
+.cells i.c2{background:var(--band);border-color:transparent}
+:root[data-theme=dark] .cells i.c2{background:#9fb0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cells i.c2{background:#9fb0ff}}
+.cells i.td{border:2px solid var(--sun)}
+.ckey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-top:8px}
+.ckey span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c);box-shadow:var(--s,none)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:12px}
+.wk div{background:var(--soft);border-radius:10px;padding:7px 6px;font-size:12px;line-height:1.25;min-height:66px}
+.wk div b{display:block;font:700 13px Archivo,sans-serif}
+.wk div.t{box-shadow:inset 0 0 0 2px var(--sun)}
+.wk div.sw{background:var(--band);color:#fff}
+.gl{list-style:none;margin:0;padding:0}
+.gl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.gl small{display:block;color:var(--mute);font-size:13px}
+.gl .pp{font:700 12px Archivo,sans-serif;color:var(--mute);white-space:nowrap}
 .why-ui{border-top:1px solid var(--line);padding-top:12px}
 .why-ui summary{font:700 18px Archivo,sans-serif;cursor:pointer;min-height:44px;display:flex;align-items:center}
 .why-ui ul{padding-left:18px;max-width:75ch;margin:8px 0 0}.why-ui li{margin-bottom:10px}
 @media(max-width:860px){.hero,main .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.venn{grid-template-columns:minmax(0,1fr)}.venn svg{max-width:320px;margin:0 auto}.outs{grid-template-columns:minmax(0,1fr)}.outs button{min-height:56px}.wk div{font-size:11px;padding:6px 4px}}
 @media(max-width:420px){.quick b{font-size:24px}.quick span{font-size:14px}.rings{grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:12px}.sub-l{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3em}}
 @media(prefers-reduced-motion:reduce){.meter .tr div{transition:none}}
 </style>
@@ -184,14 +224,31 @@ dialog::backdrop{background:rgba(5,8,30,.55)}
 <div>
 <section id="plan">
 <h3>Today's plan</h3>
-<p class="lead">GS gets about three quarters of the day. Each Optional gets 75 minutes, every day, so neither falls behind before you choose.</p>
+<p class="lead">One anchor theme runs through the day, with a protected depth slot in the afternoon. GS gets about three quarters of the time; each Optional gets 75 minutes.</p>
 <div class="split" id="split" aria-hidden="true"></div><div class="skey" id="skey"></div>
 <div class="meter"><div class="tr"><div id="pbar"></div></div><b id="pnum"></b></div>
 <div id="blocks"></div>
 </section>
+<section id="anchor">
+<h3 id="anh">Today's anchor</h3>
+<p class="lead">One theme a day, followed across every paper, so you learn how things work together instead of in isolation. Tap a circle to see its angle.</p>
+<div class="venn">
+<svg viewBox="-14 -6 348 332" id="vennsvg" role="img" aria-label="Today's anchor theme and the papers it reaches"></svg>
+<ul class="ang" id="ang"></ul>
+</div>
+<div class="outs" id="outs"></div>
+<div class="ansq" id="ansq"></div>
+</section>
+<section id="coverage">
+<h3>Syllabus coverage</h3>
+<p class="lead">Every Mains topic is a square. Each anchor ticks the squares it reaches, the depth slot fills one in fully, and the Sunday sweep goes after the empty ones.</p>
+<div id="covmap"></div>
+<div class="ckey"><span style="--c:var(--soft);--s:inset 0 0 0 1px var(--line)">Not yet</span><span style="--c:var(--l2)">Linked by an anchor</span><span style="--c:var(--band)">Studied in depth</span><span style="--c:transparent;--s:inset 0 0 0 2px var(--sun)">Today</span></div>
+<p class="sample" id="covline"></p>
+</section>
 <section id="layers">
-<h3>Concentric learning</h3>
-<p class="lead">Every subject grows in rings. Finish the inner ring before the next one opens, so each pass builds on the last.</p>
+<h3>Depth layers</h3>
+<p class="lead">Inside each subject, depth still grows in rings: NCERT, then standard books, then PYQs and answer writing, then linking to current affairs.</p>
 <div class="rings">
 <svg viewBox="0 0 200 200" id="ringsvg" role="img" aria-label="Progress in each learning layer"></svg>
 <ul class="lyr" id="lyr"></ul>
@@ -208,6 +265,13 @@ dialog::backdrop{background:rgba(5,8,30,.55)}
 <ol class="road" id="road"></ol>
 <table class="ov"><thead><tr><th>Where it helps in GS</th><th id="ov0"></th><th id="ov1"></th></tr></thead><tbody id="ovb"></tbody></table>
 <p class="sample">●● strong overlap, ● some overlap, – little or none.</p>
+</section>
+<section id="sweep">
+<h3>Sunday gap sweep</h3>
+<p class="lead">Anchors overlap, and gaps form between the circles. Every Sunday goes to the topics the week's anchors didn't reach, so nothing is left unturned.</p>
+<div class="wk" id="wkan"></div>
+<ul class="gl" id="gaps"></ul>
+<p class="sample" id="gapline"></p>
 </section>
 <section id="revise">
 <h3>Revise before you forget</h3>
@@ -238,6 +302,10 @@ dialog::backdrop{background:rgba(5,8,30,.55)}
 <li><b>GS, PSIR and Statistics side by side.</b> Switching subjects inside a day helps you tell topics apart and remember them longer (interleaving). Each Optional has its own colour and a fixed daily slot, and the bar shows GS still gets about three quarters of the day.</li>
 <li><b>A fixed date to choose your Optional.</b> Open-ended choices drag on and drain energy. A deadline set in advance, with a test phase before it, turns the choice into a decision made on your own scores (precommitment, evidence over mood).</li>
 <li><b>Where each Optional helps GS.</b> Seeing the overlap shows that hours on the Optional you don't pick aren't wasted, which makes preparing both easier to stick with.</li>
+<li><b>One anchor theme a day.</b> A single idea, like the monsoon, followed into geography, farming, federal finance, ethics, PSIR, Statistics and the essay. Knowledge linked into a web is recalled better than isolated facts, and UPSC questions increasingly cut across papers (elaboration, schema building, transfer).</li>
+<li><b>A protected depth slot.</b> 90 minutes on one topic, no switching. Some topics need sustained depth, and task-switching costs focus (deep work, attention residue).</li>
+<li><b>Every anchor ends with outputs.</b> A one-page mind map, five cards and one written answer. Producing something from what you learned fixes it far better than finishing the reading (generation effect, testing effect).</li>
+<li><b>A coverage map and a Sunday sweep.</b> Every topic is a visible square, and the empty ones are easy to see. Unfinished things stay on the mind (Zeigarnik effect), so a weekly slot that goes after the gaps gives closure and makes sure nothing is missed.</li>
 <li><b>Concentric rings.</b> NCERT first, then standard books, then PYQs and answer writing, then linking to current affairs. Coming back to the same subject at a deeper level each time is how complex material sticks (spiral curriculum). The outer rings stay locked until the inner one is 70% done, so the next step is always clear.</li>
 <li><b>Five stories, then an end.</b> No endless scroll. A feed that finishes tells you you're done and protects study time. "Make a card" turns a story into revision, and writing the card yourself helps you remember it (generation effect).</li>
 <li><b>This week, not a streak.</b> Seven dots that reset every Monday. A missed day doesn't wipe out a long streak, so one bad day doesn't turn into giving up, and each Monday is a clean start (fresh-start effect).</li>
@@ -279,13 +347,14 @@ $('dateline').textContent=n.toLocaleDateString('en-IN',{weekday:'long',day:'nume
 
 /* Plan */
 const PLAN=[
-{p:'Morning',s:'06:00',e:'06:45',w:'Revision',d:'Spaced-repetition cards, then yesterday’s notes',tag:'Recall',act:'rev'},
-{p:'Morning',s:'07:00',e:'09:30',w:'Polity: Constitution, why and how',d:'NCERT XI, Indian Constitution at Work, ch. 1',tag:'GS II'},
-{p:'Morning',s:'10:00',e:'11:15',w:'Political theory: what is politics',d:'NCERT XI, Political Theory, ch. 1',tag:OPTS[0].short,opt:0},
-{p:'Morning',s:'11:30',e:'12:45',w:'Probability: the basics',d:'NCERT XII Mathematics, ch. 13, Probability',tag:OPTS[1].short,opt:1},
-{p:'Afternoon',s:'14:00',e:'15:00',w:'Current affairs',d:'Today’s five stories, then make cards',tag:'GS',act:'ca'},
-{p:'Afternoon',s:'15:30',e:'18:00',w:'Geography: the earth in the solar system',d:'NCERT XI, Fundamentals of Physical Geography, ch. 2',tag:'GS I'},
-{p:'Evening',s:'20:00',e:'20:30',w:'Quick quiz and plan tomorrow',d:'Five questions, then set tomorrow’s first block',tag:'Test',act:'quiz'}];
+{p:'Morning',s:'06:00',e:'06:45',w:'Revision',d:'Spaced-repetition cards, then yesterday\u2019s anchor map',tag:'Recall',act:'rev'},
+{p:'Morning',s:'07:00',e:'09:30',w:'Anchor: the monsoon',d:'How it works, then follow it through geography, farming, disasters and federal finance',tag:'Anchor',act:'anchor',anc:1},
+{p:'Morning',s:'10:00',e:'11:15',w:'PSIR: who pays when the rains fail',d:'Anchor angle (30 min), then NCERT XI, Political Theory, ch. 1',tag:OPTS[0].short,opt:0},
+{p:'Morning',s:'11:30',e:'12:45',w:'Statistics: rainfall as data',d:'Anchor angle (30 min), then NCERT XII Mathematics, ch. 13, Probability',tag:OPTS[1].short,opt:1},
+{p:'Afternoon',s:'14:00',e:'15:00',w:'Current affairs',d:'Today\u2019s five stories, read through the anchor where they connect',tag:'GS',act:'ca'},
+{p:'Afternoon',s:'15:30',e:'17:00',w:'Depth slot: Fundamental Rights',d:'Articles 12 to 35, one topic, no switching. Protected time',tag:'Depth',dep:1},
+{p:'Afternoon',s:'17:15',e:'18:00',w:'Close the anchor',d:'One-page mind map, five cards, one 150-word answer',tag:'Output',act:'anchor',anc:1},
+{p:'Evening',s:'20:00',e:'20:30',w:'Quick quiz and plan tomorrow',d:'Five questions, then look at tomorrow\u2019s anchor',tag:'Test',act:'quiz'}];
 let done=load('hub-plan-'+dkey(),[]);
 const mins=t=>{const[a,b]=t.split(':');return a*60+ +b};
 function nowIdx(){const m=hr*60+n.getUTCMinutes();let i=PLAN.findIndex((b,j)=>!done.includes(j)&&mins(b.e)>m);if(i<0)i=PLAN.findIndex((b,j)=>!done.includes(j));return i}
@@ -293,13 +362,13 @@ function renderPlan(){
 const ni=nowIdx();let last='';
 $('blocks').innerHTML=PLAN.map((b,i)=>{const h=b.p!==last?'<div class="part">'+b.p+'</div>':'';last=b.p;
 return h+'<div class="blk'+(done.includes(i)?' dn':'')+(i===ni?' nw':'')+'"><div class="tm">'+b.s+'<small>to '+b.e+'</small></div><div class="w">'+esc(b.w)+'<span class="tg'+(b.opt!=null?' o'+b.opt:'')+'">'+esc(b.tag)+'</span><small>'+esc(b.d)+'</small></div><button class="ck" data-i="'+i+'" aria-pressed="'+done.includes(i)+'" aria-label="Done: '+esc(b.w)+'">'+tick+'</button></div>'}).join('');
-renderSplit();const c=done.length;$('pbar').style.width=(c/PLAN.length*100)+'%';$('pnum').textContent=c+' of '+PLAN.length+' done';
+renderSplit();if(typeof renderCov==='function')renderCov();const c=done.length;$('pbar').style.width=(c/PLAN.length*100)+'%';$('pnum').textContent=c+' of '+PLAN.length+' done';
 if(ni<0){$('nowk').textContent='Day complete';$('nowt').textContent='';$('nowh').textContent='Every block done. Rest well.';$('nowp').textContent='Tomorrow’s plan is ready. Sleep is when today’s learning settles in.';$('nowgo').hidden=$('nowdone').hidden=true}
 else{const b=PLAN[ni],m=hr*60+n.getUTCMinutes();$('nowgo').hidden=$('nowdone').hidden=false;$('nowk').textContent=mins(b.s)<=m?'Now':'Next up';$('nowt').textContent=b.s+' to '+b.e;$('nowh').textContent=b.w;$('nowp').textContent=b.d+' · '+b.tag;$('nowgo').dataset.i=ni}
 renderWeek()}
 $('blocks').addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b)return;const i=+b.dataset.i;done=done.includes(i)?done.filter(x=>x!==i):[...done,i];save('hub-plan-'+dkey(),done);renderPlan()});
 $('nowdone').addEventListener('click',()=>{const i=nowIdx();if(i<0)return;done=[...done,i];save('hub-plan-'+dkey(),done);renderPlan()});
-$('nowgo').addEventListener('click',()=>{const b=PLAN[+$('nowgo').dataset.i];if(b.act==='rev')openRev();else if(b.act==='quiz')openQuiz();else if(b.act==='ca')$('ca').scrollIntoView({behavior:'smooth'});else $('plan').scrollIntoView({behavior:'smooth'})});
+$('nowgo').addEventListener('click',()=>{const b=PLAN[+$('nowgo').dataset.i];if(b.act==='rev')openRev();else if(b.act==='quiz')openQuiz();else if(b.act==='ca')$('ca').scrollIntoView({behavior:'smooth'});else if(b.act==='anchor')$('anchor').scrollIntoView({behavior:'smooth'});else $('plan').scrollIntoView({behavior:'smooth'})});
 
 function renderSplit(){const m={GS:0,0:0,1:0};PLAN.forEach(b=>{m[b.opt!=null?b.opt:'GS']+=mins(b.e)-mins(b.s)});
 const parts=[['GS','var(--band)',m.GS],[OPTS[0].short,OPTS[0].c,m[0]],[OPTS[1].short,OPTS[1].c,m[1]]];const hm=x=>Math.floor(x/60)+'h'+(x%60?' '+x%60+'m':'');
@@ -394,6 +463,77 @@ g+='<circle cx="100" cy="100" r="13" fill="var(--sun)"/>';$('ringsvg').innerHTML
 $('subjects').innerHTML=SUBJ.map(s=>{const tot=Math.round(s.p.reduce((a,b)=>a+b,0)/4);
 return'<div class="sub-l'+(s.opt!=null?' opt':'')+'"'+(s.opt!=null?' style="--oc:'+OPTS[s.opt].c+'"':'')+'><div class="nm">'+esc(s.n)+'<small>'+esc(s.t)+'</small></div><div class="seg">'+s.p.map((p,i)=>{const lock=i>0&&s.p[i-1]<OPEN;return'<i class="'+(lock?'lock':'')+'" style="--p:'+p+'%;--c:'+LAYERS[i].c+'" title="'+LAYERS[i].n+(lock?' (locked)':': '+p+'%')+'"></i>'}).join('')+'</div><div class="pc">'+tot+'%</div></div>'}).join('');
 
+/* Anchor, coverage map, gap sweep */
+const SYL=[
+{id:'gs1',n:'GS I',t:['Art and culture','Modern history','Freedom struggle','India after independence','World history','Indian society and diversity','Women, population, poverty','Urbanisation','Globalisation and society','Physical geography','Resources and industry location','Geophysical phenomena']},
+{id:'gs2',n:'GS II',t:['Constitution and amendments','Federalism, centre–state relations','Separation of powers, disputes','Parliament and state legislatures','Executive and judiciary','Constitutional and statutory bodies','Government policies','NGOs, SHGs, development sector','Welfare of vulnerable sections','Health, education, human resources','Governance and e-governance','India and its neighbourhood','Groupings and agreements','International institutions']},
+{id:'gs3',n:'GS III',t:['Economy, planning, growth','Inclusive growth, budgeting','Agriculture, cropping, irrigation','Farm subsidies, MSP, PDS','Food processing','Land reforms','Infrastructure and energy','Investment models','Science and tech in daily life','Space, IT, biotech, IPR','Environment and conservation','Disaster management','Internal security','Borders and cyber security']},
+{id:'gs4',n:'GS IV',t:['Ethics and human interface','Attitude','Aptitude and civil service values','Emotional intelligence','Moral thinkers','Public service values','Probity in governance','Case studies']},
+{id:'p1',n:'PSIR I',o:0,t:['Political theory','Theories of the state','Justice, equality, rights','Democracy','Power, hegemony, legitimacy','Political ideologies','Indian political thought','Western political thinkers','Nationalism and the Constitution','Federalism and institutions','Grassroots democracy','Parties and social movements']},
+{id:'p2',n:'PSIR II',o:0,t:['Comparative politics','IR theories','Key IR concepts','Changing world order','Global economy','UN and regional bodies','Global concerns','Indian foreign policy','India and its neighbours','India and major powers']},
+{id:'s1',n:'Stats I',o:1,t:['Probability','Distributions','Estimation','Hypothesis testing','Linear models','Multivariate analysis','Sampling theory','Design of experiments']},
+{id:'s2',n:'Stats II',o:1,t:['Quality control','Reliability','Optimisation','Queuing and inventory','Quantitative economics, time series','Official statistics, national accounts','Demography','Psychometry']},
+{id:'es',n:'Essay',t:['Philosophical','Society','Economy and development','Polity and governance','Science and environment']}];
+const ALLT=SYL.flatMap(p=>p.t.map((_,i)=>p.id+'-'+i));
+const ANCHOR={name:'The monsoon',q:'The monsoon has been called India’s real finance minister. Explain how one season links farm output, food prices and centre–state finances. (150 words)',
+sats:[
+{k:'GS I',c:'var(--l3)',a:[{t:'How the monsoon works',x:'Land heats faster than sea, the ITCZ moves north, the jet streams shift. El Niño tends to weaken it; a positive Indian Ocean Dipole can offset that.',cells:['gs1-9','gs1-11']},{t:'Rain, soils and where crops grow',x:'Rainfall pattern decides cropping zones and where agro-industries sit.',cells:['gs1-10']}]},
+{k:'GS II',c:'var(--l3)',a:[{t:'Federal money for disasters',x:'State Disaster Response Funds, topped up by the national fund in severe years. The Finance Commission sets the shares.',cells:['gs2-1','gs2-5']}]},
+{k:'GS III',c:'var(--l3)',a:[{t:'Farms, food prices, the economy',x:'About half of India’s net sown area is rainfed. A weak monsoon cuts kharif output and pushes food inflation.',cells:['gs3-2','gs3-3','gs3-0']},{t:'Floods and droughts',x:'Early warning, NDMA guidelines, impact-based forecasts.',cells:['gs3-11','gs3-10']}]},
+{k:'GS IV',c:'var(--l3)',a:[{t:'Who gets relief first?',x:'Equity against speed when relief is short. A ready case-study frame.',cells:['gs4-5','gs4-7']}]},
+{k:OPTS[0].short,c:OPTS[0].c,a:[{t:'Who pays when the rains fail',x:'Cooperative against competitive federalism in disaster relief; the role of panchayats on the ground.',cells:['p1-9','p1-10']}]},
+{k:OPTS[1].short,c:OPTS[1].c,a:[{t:'Rainfall as data',x:'IMD measures each season against a long period average; 96–104% is “normal”. Treat years as a time series and correlate with kharif output.',cells:['s1-1','s2-4','s2-5']}]},
+{k:'Essay',c:'var(--mute)',a:[{t:'An essay theme in one season',x:'Nature, economy and the state in one argument. Collect two facts and one example.',cells:['es-2','es-4']}]}]};
+const DEPTH=['gs2-0'];
+const WEEK=[{d:'Mon 7',t:'Before day 1'},{d:'Tue 8',t:'Before day 1'},{d:'Wed 9',t:'The monsoon',cells:ANCHOR.sats.flatMap(s=>s.a.flatMap(a=>a.cells))},{d:'Thu 10',t:'Federalism',cells:['gs2-1','gs2-2','gs2-5','p1-8','p1-9','gs4-6','es-3']},{d:'Fri 11',t:'Inflation and the RBI',cells:['gs3-0','gs3-1','gs3-3','s1-2','s2-4','s2-5','es-2']},{d:'Sat 12',t:'India and its neighbours',cells:['gs2-11','gs2-12','p2-7','p2-8','gs1-3','gs3-13']},{d:'Sun 13',t:'Gap sweep',sw:1}];
+const todayCells=new Set(ANCHOR.sats.flatMap(s=>s.a.flatMap(a=>a.cells)));
+let cov=load('hub-cov',{});
+let outs=load('hub-anchor-'+dkey(),[]);
+let hlSat=-1;
+function renderVenn(){
+const S=ANCHOR.sats,N=S.length,cx=160,cy=160;let g='';
+S.forEach((s,i)=>{const an=(i/N)*2*Math.PI-Math.PI/2,x=cx+Math.cos(an)*104,y=cy+Math.sin(an)*104;
+g+='<g class="sat" tabindex="0" role="button" data-s="'+i+'" aria-label="'+esc(s.k)+'"><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="50" fill="'+s.c+'" fill-opacity="'+(hlSat===i?.32:.14)+'" stroke="'+s.c+'" stroke-width="1.5"/>'+
+'<text x="'+(cx+Math.cos(an)*118).toFixed(1)+'" y="'+(cy+Math.sin(an)*118).toFixed(1)+'" text-anchor="middle" font-size="14" fill="currentColor">'+esc(s.k)+'</text>'+
+'<text x="'+(cx+Math.cos(an)*118).toFixed(1)+'" y="'+(cy+Math.sin(an)*118+16).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="500" fill="currentColor" opacity=".65">'+s.a.length+(s.a.length===1?' angle':' angles')+'</text></g>'});
+g+='<circle cx="'+cx+'" cy="'+cy+'" r="58" fill="var(--band)"/><text x="'+cx+'" y="'+(cy-4)+'" text-anchor="middle" font-size="17" fill="#fff">'+esc(ANCHOR.name)+'</text><text x="'+cx+'" y="'+(cy+16)+'" text-anchor="middle" font-size="11" font-weight="500" fill="#ffd2a8">anchor</text>';
+$('vennsvg').innerHTML=g;$('anh').textContent='Today’s anchor: '+ANCHOR.name.toLowerCase();
+$('ang').innerHTML=S.flatMap((s,i)=>s.a.map(a=>'<li style="--c:'+s.c+'" class="'+(hlSat===i?'hl':'')+'" data-s="'+i+'"><span class="pp">'+esc(s.k)+'</span><b>'+esc(a.t)+'</b><small>'+esc(a.x)+'</small></li>')).join('')}
+$('vennsvg').addEventListener('click',e=>{const g=e.target.closest('.sat');if(!g)return;hlSat=+g.dataset.s===hlSat?-1:+g.dataset.s;renderVenn();const li=$('ang').querySelector('li.hl');if(li)li.scrollIntoView({block:'nearest',behavior:'smooth'})});
+$('vennsvg').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.closest('.sat')?.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+const OUTS=[{k:'map',t:'Mind map',d:'One page: the anchor in the centre, a branch per paper'},{k:'cards',t:'Five cards',d:'Adds the anchor’s cards to revision'},{k:'ans',t:'One answer',d:'150 words, timed at 7 minutes'}];
+const ACARDS=[
+{id:'m1',sj:'Anchor · monsoon',q:'What range of the long period average counts as a “normal” monsoon?',a:'96% to 104% of the LPA. The LPA for 1971–2020 is about 87 cm.'},
+{id:'m2',sj:'Anchor · monsoon',q:'How does El Niño usually affect the Indian monsoon, and what can offset it?',a:'It tends to weaken it. A positive Indian Ocean Dipole can offset part of the effect.'},
+{id:'m3',sj:'Anchor · monsoon',q:'Which funds pay for disaster relief, and who sets their size?',a:'The State Disaster Response Fund in each state, topped up by the National Disaster Response Fund in severe events. Allocations follow the Finance Commission.'},
+{id:'m4',sj:'Anchor · monsoon',q:'Why does a weak monsoon raise food inflation?',a:'About half of net sown area is rainfed, so kharif output falls, and pulses, vegetables and cereals get dearer.'},
+{id:'m5',sj:'Anchor · '+OPTS[0].short,q:'What is the difference between cooperative and competitive federalism?',a:'Cooperative: centre and states work together on shared goals. Competitive: states compete with each other for investment and outcomes.'}];
+function renderOuts(){
+$('outs').innerHTML=OUTS.map(o=>'<button data-out="'+o.k+'" aria-pressed="'+outs.includes(o.k)+'"><b>'+(outs.includes(o.k)?'✓ ':'')+o.t+'</b>'+o.d+'</button>').join('');
+$('ansq').innerHTML='<b>Answer to write:</b> '+esc(ANCHOR.q)}
+$('outs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.out;
+if(outs.includes(k))outs=outs.filter(x=>x!==k);else{outs.push(k);if(k==='cards'){ACARDS.forEach(c=>{if(!deck.some(d=>d.id===c.id))deck.push({...c,iv:0,due:dayNo()+1})});save('hub-deck',deck)}}
+save('hub-anchor-'+dkey(),outs);renderOuts()});
+function renderCov(){
+const ancDone=PLAN.some((b,i)=>b.anc&&done.includes(i)),depDone=PLAN.some((b,i)=>b.dep&&done.includes(i));
+if(ancDone)todayCells.forEach(c=>{cov[c]=Math.max(cov[c]||0,1)});
+if(depDone)DEPTH.forEach(c=>{cov[c]=2});
+save('hub-cov',cov);
+$('covmap').innerHTML=SYL.map(p=>{const k=p.t.filter((_,i)=>cov[p.id+'-'+i]).length;
+return'<div class="cov"><div class="nm"'+(p.o!=null?' style="color:'+OPTS[p.o].c+'"':'')+'>'+esc(p.n)+'</div><div class="cells">'+p.t.map((t,i)=>{const id=p.id+'-'+i,v=cov[id]||0,td=todayCells.has(id)||DEPTH.includes(id);return'<i class="'+(v?'c'+v:'')+(td?' td':'')+'" title="'+esc(t)+(v===2?': in depth':v?': linked':'')+'"></i>'}).join('')+'</div><div class="pc">'+Math.round(k/p.t.length*100)+'%</div></div>'}).join('');
+const tot=ALLT.filter(id=>cov[id]).length;
+$('covline').textContent=tot+' of '+ALLT.length+' topics reached so far. Today’s anchor and depth slot reach '+(todayCells.size+DEPTH.length)+'.';
+renderSweep()}
+function renderSweep(){
+const d=nowIST(),wd=(d.getUTCDay()+6)%7;
+$('wkan').innerHTML=WEEK.map((w,i)=>'<div class="'+(w.sw?'sw ':'')+(i===wd?'t':'')+'"><b>'+esc(w.d)+'</b>'+esc(w.t)+'</div>').join('');
+const reach=new Set(Object.keys(cov));WEEK.forEach(w=>(w.cells||[]).forEach(c=>reach.add(c)));DEPTH.forEach(c=>reach.add(c));
+const pc=SYL.map(p=>({p,f:p.t.filter((_,i)=>reach.has(p.id+'-'+i)).length/p.t.length,left:p.t.map((t,i)=>({t,id:p.id+'-'+i})).filter(x=>!reach.has(x.id))})).filter(x=>x.left.length).sort((a,b)=>a.f-b.f);
+const pick=[];let r=0;while(pick.length<6&&pc.some(x=>x.left.length>r)){pc.forEach(x=>{if(pick.length<6&&x.left[r])pick.push({...x.left[r],n:x.p.n,o:x.p.o})});r++}
+const gapsLeft=ALLT.filter(id=>!reach.has(id)).length;
+$('gaps').innerHTML=pick.map(g=>'<li><div>'+esc(g.t)+'<small>No anchor reaches it this week</small></div><span class="pp"'+(g.o!=null?' style="color:'+OPTS[g.o].c+'"':'')+'>'+esc(g.n)+'</span></li>').join('');
+$('gapline').textContent='Sunday 13 Dec takes these '+pick.length+'. After this week’s anchors, '+gapsLeft+' of '+ALLT.length+' topics are still untouched. With about 15 new topics a week from anchors and 6 from each sweep, every topic is reached in about '+Math.ceil(gapsLeft/21)+' more weeks; after that, sweeps go after topics only linked, never studied in depth.'}
+
 /* Two optionals */
 $('lockd').firstChild.textContent=Math.max(0,Math.ceil((LOCK-Date.now())/DAY));
 const ROAD=[
@@ -415,7 +555,7 @@ const OV=[
 const dots=n=>n===2?'●●':n===1?'●':'–';
 $('ovb').innerHTML=OV.map(o=>'<tr><td>'+esc(o.g)+'<small>'+esc(o.w)+'</small></td><td class="s" style="color:'+OPTS[0].c+'">'+dots(o.a)+'</td><td class="s" style="color:'+OPTS[1].c+'">'+dots(o.b)+'</td></tr>').join('');
 
-renderPlan();renderDue();renderCA();
+renderVenn();renderOuts();renderPlan();renderDue();renderCA();
 const qb=load('hub-qbest',0);if(qb){$('qline').textContent='questions. Best so far: '+qb+'/5'}
 }
 </script>
