@@ -8,6 +8,9 @@ import { addCard, deckPaperOfTopic, getDeck } from '@/core/deck';
 import { useProfile } from '@/core/profile';
 import { today as todayPlan } from '@/core/schedule';
 import { dkey, isoDay } from '@/core/time';
+import { IeFeed } from '@/components/ie-feed';
+import { NewsRevise } from '@/components/news-revise';
+import { logStory } from '@/content/reading';
 import { DIMS, fromLive, MONTHS, monthItems, PAPER_NAME, SAMPLE_TODAY, type Story } from '@/content/news';
 import { anchor, topic, TOPICS } from '@/content/syllabus';
 import { load, save, useKV } from '@/data/kv';
@@ -23,7 +26,7 @@ export default function News() {
   const [live, setLive] = useKV<Story[] | null>('ca-live-' + dkey(), null);
   const [ca, setCa] = useKV<{ read: string[]; card: string[] }>('hub-ca-' + dkey(), { read: [], card: [] });
   const [mainsQ, setMainsQ] = useKV<string[]>('ca-mains', []);
-  const [view, setView] = useState<'day' | 'month'>('day');
+  const [view, setView] = useState<'day' | 'ie' | 'revise' | 'month'>('day');
   const [cur, setCur] = useState<number | null>(null);
   const [mi, setMi] = useState(MONTHS.length - 1);
   const [fil, setFil] = useState<string | null>(null);
@@ -60,6 +63,8 @@ export default function News() {
     <Screen back="Today" title="Current affairs">
       <Row style={{ marginTop: space.lg }}>
         <Chip label="Today’s five" selected={view === 'day'} onPress={() => setView('day')} />
+        <Chip label="Indian Express" selected={view === 'ie'} onPress={() => setView('ie')} />
+        <Chip label="Revise" selected={view === 'revise'} onPress={() => setView('revise')} />
         <Chip label="Month" selected={view === 'month'} onPress={() => setView('month')} />
       </Row>
 
@@ -118,6 +123,10 @@ export default function News() {
           )}
           {nextIdx >= 0 ? <Button kind="next" label={done ? 'Next story' : 'Start reading'} onPress={() => setCur(nextIdx)} style={{ marginTop: space.lg }} /> : null}
         </>
+      ) : view === 'ie' ? (
+        <IeFeed />
+      ) : view === 'revise' ? (
+        <NewsRevise todayAnchor={plan.anchor.id} />
       ) : (
         <MonthView mi={mi} setMi={setMi} today={stories} onTest={(it) => setQuiz({ it, i: 0, show: false, ok: 0 })} />
       )}
@@ -144,7 +153,10 @@ export default function News() {
             }}
             onCard={(q, a) => {
               const s = stories[cur];
-              if (addCard({ id: s.id, q, a, src: 'news', sj: 'News · ' + fd(s.date), topics: s.topics, paper: s.topics[0] ? deckPaperOfTopic(s.topics[0]) : undefined })) setCa({ ...load('hub-ca-' + dkey(), ca), card: [...ca.card, s.id] });
+              if (addCard({ id: s.id, q, a, src: 'news', sj: 'News · ' + fd(s.date), topics: s.topics, paper: s.topics[0] ? deckPaperOfTopic(s.topics[0]) : undefined })) {
+                setCa({ ...load('hub-ca-' + dkey(), ca), card: [...ca.card, s.id] });
+                logStory(s, s.id);
+              }
             }}
             onDone={() => {
               const id = stories[cur].id;
@@ -226,9 +238,9 @@ function StoryView({ s, i, n, todayAnchor, inMains, toggleMains, onCard, onDone 
         {s.h}
       </T>
       {s.url ? (
-        <Pressable onPress={() => Linking.openURL(s.url!)} accessibilityRole="link">
+        <Pressable onPress={() => (/^https:\/\//.test(s.url!) ? router.push({ pathname: '/reader', params: { url: s.url!, title: s.h } }) : Linking.openURL(s.url!))} accessibilityRole="link">
           <T v="small" color={p.band}>
-            Read the source ›
+            Read it in the app ›
           </T>
         </Pressable>
       ) : null}

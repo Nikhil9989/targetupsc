@@ -16,6 +16,7 @@ import { LessonInput, writeLesson } from './lesson.js';
 import { PageInput, TagInput, readPage, tagQuestions } from './pyq.js';
 import { GetInput, PutInput, VaultInput, deleteVault, getBackup, listBackups, putBackup } from './backup.js';
 import { AnswerInput, CardsInput, Declined, GradeInput, InterviewInput, MODEL, NewsInput, TutorInput, gradeExplanation, interviewFeedback, makeCards, news, reviewAnswer, tutor } from './claude.js';
+import { FeedInput, MapInput, feed, mapArticle } from './feed.js';
 
 const APP_KEY = process.env.APP_KEY || '';
 const PORT = +(process.env.PORT || 8787);
@@ -33,6 +34,8 @@ const routes: Record<string, Handler> = {
   '/v1/news': (b) => news(NewsInput.parse(b)),
   '/v1/interview/feedback': (b) => interviewFeedback(InterviewInput.parse(b)),
   '/v1/ethics/breakdown': (b) => ethicsBreakdown(EthicsInput.parse(b)),
+  '/v1/feed/indianexpress': (b) => feed(FeedInput.parse(b)),
+  '/v1/article/map': (b) => mapArticle(MapInput.parse(b)),
   // Build-time tools for the PYQ bank (scripts/pyq/build_pyq.py), not called by the app.
   '/v1/pyq/page': (b) => readPage(PageInput.parse(b)),
   '/v1/pyq/tag': (b) => tagQuestions(TagInput.parse(b)),
@@ -47,7 +50,7 @@ const backupRoutes: Record<string, Handler> = {
   '/v1/backup/delete': (b) => deleteVault(VaultInput.parse(b)),
 };
 /** Page photos make answer reviews large; backups carry the whole encrypted store. Vercel caps bodies at 4.5 MB. */
-const MAX_BODY: Record<string, number> = { '/v1/answer/review': 4_500_000, '/v1/backup/put': 4_500_000, '/v1/pyq/page': 4_500_000, '/v1/pyq/tag': 1_000_000, '/v1/lesson/write': 1_000_000 };
+const MAX_BODY: Record<string, number> = { '/v1/answer/review': 4_500_000, '/v1/backup/put': 4_500_000, '/v1/pyq/page': 4_500_000, '/v1/pyq/tag': 1_000_000, '/v1/lesson/write': 1_000_000, '/v1/article/map': 400_000 };
 
 function send(res: ServerResponse, status: number, data: unknown) {
   res.writeHead(status, {
