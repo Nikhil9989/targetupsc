@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Nikhil9989/teachmebetter/contracts/upsc-content-pack.schema.json#1.0.0",
-  "title": "UPSC content pack 1.0.0",
+  "$id": "https://github.com/Nikhil9989/teachmebetter/contracts/upsc-content-pack.schema.json#1.1.0",
+  "title": "UPSC content pack 1.1.0",
   "type": "object",
   "properties": {
     "contract": {
@@ -42,6 +42,12 @@
     },
     "durationSec": {
       "type": "number"
+    },
+    "pages": {
+      "description": "Documents: number of pages (since 1.1.0)",
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
     },
     "syllabusVersion": {
       "type": "string",
@@ -108,11 +114,11 @@
                 "properties": {
                   "start": {
                     "type": "number",
-                    "description": "Seconds from the start of the recording"
+                    "description": "Lectures: seconds from the start of the recording. Documents: the page number"
                   },
                   "end": {
                     "type": "number",
-                    "description": "Seconds from the start of the recording"
+                    "description": "Lectures: seconds from the start of the recording. Documents: the page number"
                   }
                 },
                 "required": [
@@ -147,7 +153,7 @@
                   "pages"
                 ],
                 "additionalProperties": false,
-                "description": "Documents (planned): first and last page"
+                "description": "Documents: first and last page"
               }
             ]
           },
@@ -171,7 +177,7 @@
                 },
                 "at": {
                   "type": "number",
-                  "description": "Seconds from the start of the recording"
+                  "description": "Lectures: seconds from the start of the recording. Documents: the page number"
                 },
                 "kind": {
                   "type": "string"
@@ -198,7 +204,7 @@
                 },
                 "at": {
                   "type": "number",
-                  "description": "Seconds from the start of the recording"
+                  "description": "Lectures: seconds from the start of the recording. Documents: the page number"
                 }
               },
               "required": [
@@ -222,7 +228,7 @@
                 },
                 "at": {
                   "type": "number",
-                  "description": "Seconds from the start of the recording"
+                  "description": "Lectures: seconds from the start of the recording. Documents: the page number"
                 }
               },
               "required": [
@@ -246,7 +252,7 @@
                 },
                 "at": {
                   "type": "number",
-                  "description": "Seconds from the start of the recording"
+                  "description": "Lectures: seconds from the start of the recording. Documents: the page number"
                 },
                 "mermaid": {
                   "type": "string"
@@ -296,7 +302,7 @@
                 },
                 "at": {
                   "type": "number",
-                  "description": "Seconds from the start of the recording"
+                  "description": "Lectures: seconds from the start of the recording. Documents: the page number"
                 }
               },
               "required": [
@@ -366,7 +372,7 @@
           },
           "at": {
             "type": "number",
-            "description": "Seconds from the start of the recording"
+            "description": "Lectures: seconds from the start of the recording. Documents: the page number"
           }
         },
         "required": [
@@ -417,7 +423,7 @@
           },
           "at": {
             "type": "number",
-            "description": "Seconds from the start of the recording"
+            "description": "Lectures: seconds from the start of the recording. Documents: the page number"
           }
         },
         "required": [

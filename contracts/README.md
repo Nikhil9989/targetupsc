@@ -3,8 +3,8 @@
 ## teachmebetter/ : the content pack from TeachMeBetter Studio
 
 [TeachMeBetter](https://github.com/Nikhil9989/teachmebetter) is the desktop content engine of this app. It records
-and processes lectures (live classes, subscriptions, YouTube, video files; PDFs later), tags every section with
-the topic IDs in `syllabus/syllabus-map.json`, and exports each lecture as a **content pack**. The app only reads
+and processes lectures (live classes, subscriptions, YouTube, video files) and reads PDFs and photographed pages, tags every section with
+the topic IDs in `syllabus/syllabus-map.json`, and exports each lecture or document as a **content pack** (`kind` lecture or document; documents cite page numbers). The app only reads
 packs; it never records or processes. The engine owns content, the app owns progress.
 
 | File | What it is |
@@ -38,10 +38,23 @@ and commit. Lectures tagged with the old map offer a re-tag upgrade there; your 
 
 ### Where packs are used in the prototypes
 
-- `revision-deck.html`: an **Inbox** of cards from lectures; Keep adds a card to the deck as a new card (source
-  "Lecture"), Skip drops it; cards a newer pack removes leave the deck.
-- `topic-page.html`: **From your lectures** at the top of Sources: sections tagged with the topic, with key ideas
-  (the checklist for Explain it), what the teacher stressed, and terms.
+- `revision-deck.html`: an **Inbox** of cards from lectures and books; Keep adds a card to the deck as a new card
+  (source "Lecture"), Skip drops it; cards a newer pack removes leave the deck. Editing a kept card queues the edit
+  in `tmb-outbox` so Studio keeps it on the next rebuild.
+- `topic-page.html`: **From your sources** at the top of Sources: sections tagged with the topic, with key ideas
+  (the checklist for Explain it), what the teacher or book stressed, and terms. Documents show `p.N`.
 
-Both read `localStorage["tmb-packs"]` (sourceId → pack) and seed it with an embedded sample pack until the desktop
-sync exists. Sync (phase 6 of the plan) will run over home Wi-Fi through the engine's paired phone link.
+Both read `localStorage["tmb-packs"]` (sourceId → pack) and seed it with embedded sample packs until the first sync.
+
+### Wi-Fi sync (Settings → TeachMeBetter Studio)
+
+Studio's 📱 Phone link (`http://<computer>:<port>/phone#k=<key>`) is pasted once in Settings. Sync now:
+
+1. sends `tmb-outbox` to `POST /phone/api/upsc/overrides` (card edits made on the phone),
+2. reads `GET /phone/api/upsc/manifest?since=<last>` and refuses a contract major other than `PACK_MAJOR`,
+3. fetches each changed pack from `GET /phone/api/upsc/packs/<id>`, drops deleted sources and the samples,
+4. saves `tmb-packs` and `tmb-sync` {link, last, at, packs, err}.
+
+Every call carries the pairing key (`x-tmb-key`). Studio allows cross-origin calls on `/phone/api/upsc/*` only.
+A page served over https cannot call a plain-http LAN address, so test from a local file or `http://localhost`;
+the React Native app needs a cleartext network rule for the LAN.

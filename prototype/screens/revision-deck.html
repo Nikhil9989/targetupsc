@@ -178,7 +178,7 @@ label.l{display:block;font:700 13px Archivo,sans-serif;color:var(--mute);margin:
 </section>
 <section class="sec ibx" id="inboxsec" hidden>
 <div class="sh"><h2>Inbox</h2><b id="ninbox"></b></div>
-<p class="hint">New cards from your lectures. Keep the ones worth remembering; they join the deck as new cards.</p>
+<p class="hint">New cards from your lectures and books. Keep the ones worth remembering; they join the deck as new cards.</p>
 <div id="inbox"></div>
 </section>
 <section class="sec">
@@ -513,10 +513,11 @@ deck.forEach(norm);save('hub-deck',deck);
 /* ---------- Cards from TeachMeBetter Studio (the desktop lecture engine) ----------
    Packs follow contracts/teachmebetter (major PACK_MAJOR). They live in tmb-packs, keyed by sourceId; the
    sync from the desktop will fill it, the sample below stands in until then. Cards wait in an inbox until
-   kept, so a long lecture never floods the daily deck; dropped cards (pack.removed) leave the deck. */
+   kept, so a long lecture never floods the daily deck; dropped cards (pack.removed) leave the deck.
+   Rewriting a lecture card (Rewrite) queues the change in tmb-outbox; the next Studio sync sends it back. */
 const PACK_MAJOR=1;
 const packs=load('tmb-packs',{});
-{const el=document.getElementById('tmb-sample-pack');if(el){const sp=JSON.parse(el.textContent);if(!packs[sp.sourceId])packs[sp.sourceId]=sp;save('tmb-packs',packs)}}
+{const el=document.getElementById('tmb-sample-pack');if(el&&!load('tmb-sync',{}).last){const sp=JSON.parse(el.textContent);if(!packs[sp.sourceId])packs[sp.sourceId]=sp;save('tmb-packs',packs)}}
 const readable=Object.values(packs).filter(p=>+String(p.contract).split('.')[0]===PACK_MAJOR);
 let inbox=load('tmb-inbox',{kept:[],skipped:[]});
 {const gone=new Set(readable.flatMap(p=>p.removed||[]));const before=deck.length;deck=deck.filter(c=>!(c.src==='lecture'&&gone.has(c.key)));if(deck.length!==before)save('hub-deck',deck)}
@@ -528,7 +529,7 @@ function drawInbox(){
 const pend=pending(),box=$('inboxsec');box.hidden=!pend.length;if(!pend.length)return;
 $('ninbox').textContent=pend.length+' waiting';
 const show=pend.slice(0,3);
-$('inbox').innerHTML='<div class="stack">'+show.map((c,i)=>'<div class="it">'+ico('lecture',20)+'<div><div class="q">'+esc(c.front)+'</div><div class="a">'+esc(c.back)+'</div><div class="from">'+esc(c.pack.title)+(c.at!=null?' · '+mmss(c.at):'')+(c.topics.length?' · '+esc(c.topics.join(', ')):' · not tagged yet')+'</div></div><div class="kb"><button class="k" data-keep="'+i+'">Keep</button><button data-skip="'+i+'" aria-label="Skip this card">Skip</button></div></div>').join('')+'</div>'+
+$('inbox').innerHTML='<div class="stack">'+show.map((c,i)=>'<div class="it">'+ico('lecture',20)+'<div><div class="q">'+esc(c.front)+'</div><div class="a">'+esc(c.back)+'</div><div class="from">'+esc(c.pack.title)+(c.at!=null?' · '+(c.pack.kind==='document'?'p.'+c.at:mmss(c.at)):'')+(c.topics.length?' · '+esc(c.topics.join(', ')):' · not tagged yet')+'</div></div><div class="kb"><button class="k" data-keep="'+i+'">Keep</button><button data-skip="'+i+'" aria-label="Skip this card">Skip</button></div></div>').join('')+'</div>'+
 (pend.length>3?'<div class="more">'+(pend.length-3)+' more after these</div>':'')+
 '<div class="go"><button class="d" id="ib-all">Keep all '+pend.length+'</button></div>';
 $('inbox').querySelectorAll('[data-keep]').forEach(b=>b.onclick=()=>{keepCard(show[+b.dataset.keep]);saveInbox()});
@@ -665,7 +666,7 @@ shc.innerHTML=head('Revise')+'<div class="end"><div class="ok">&#10003;</div><b>
 '<button class="wide" data-close>Done</button>';S=null;render()}
 function openRewrite(id){const c=deck.find(x=>x.id===id);
 shc.innerHTML=head('Rewrite in your words')+'<p class="hint">Make the question narrower and the answer shorter. One fact per card.</p><label class="l" for="rq">Question</label><textarea id="rq">'+esc(c.q)+'</textarea><label class="l" for="ra">Answer</label><textarea id="ra">'+esc(c.a)+'</textarea><button class="wide" id="rsave">Save and start fresh</button>';
-sh.showModal();$('rsave').onclick=()=>{c.q=$('rq').value.trim()||c.q;c.a=$('ra').value.trim()||c.a;c.lapses=0;c.reps=0;c.iv=0;c.ef=Math.max(c.ef,2.3);c.due=TODAY+1;save('hub-deck',deck);sh.close();render()}}
+sh.showModal();$('rsave').onclick=()=>{c.q=$('rq').value.trim()||c.q;c.a=$('ra').value.trim()||c.a;if(c.src==='lecture'&&c.key){const ob=load('tmb-outbox',[]).filter(x=>x.key!==c.key);ob.push({key:c.key,front:c.q,back:c.a});save('tmb-outbox',ob)}c.lapses=0;c.reps=0;c.iv=0;c.ef=Math.max(c.ef,2.3);c.due=TODAY+1;save('hub-deck',deck);sh.close();render()}}
 function openHow(){
 const ex={ef:2.5,reps:2,iv:6,lapses:0,seen:true};
 shc.innerHTML=head('How intervals work')+'<p style="margin-top:0">Each card has an <b>ease</b> (starts at 2.5). Every Good multiplies the gap by the ease. Easy adds a bit more and raises the ease; Again sends the card back today and lowers it.</p>'+

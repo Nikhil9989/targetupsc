@@ -128,7 +128,7 @@ def main() -> int:
     readers = 0
     for html in sorted(SCREENS.glob("*.html")):
         text = html.read_text()
-        for m in re.finditer(r'<script type="application/json" id="tmb-sample-pack">(.*?)</script>', text, re.S):
+        for m in re.finditer(r'<script type="application/json" id="tmb-sample-pack[\w-]*">(.*?)</script>', text, re.S):
             try:
                 packs.append((f"{html.relative_to(ROOT)} (embedded sample)", json.loads(m.group(1))))
             except json.JSONDecodeError as e:
