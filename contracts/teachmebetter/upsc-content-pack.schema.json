@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Nikhil9989/teachmebetter/contracts/upsc-content-pack.schema.json#1.1.0",
-  "title": "UPSC content pack 1.1.0",
+  "$id": "https://github.com/Nikhil9989/teachmebetter/contracts/upsc-content-pack.schema.json#1.2.0",
+  "title": "UPSC content pack 1.2.0",
   "type": "object",
   "properties": {
     "contract": {

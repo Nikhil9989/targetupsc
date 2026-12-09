@@ -11,6 +11,8 @@ packs; it never records or processes. The engine owns content, the app owns prog
 | --- | --- |
 | `upsc-content-pack.schema.json` | JSON Schema of a pack (generated in the engine from its Zod schema) |
 | `sample-pack.json` | A real pack made by the engine from a sample lecture |
+| `upsc-lesson-pack.schema.json` | JSON Schema of a lesson pack (since 1.2.0): one Learn lesson per anchor theme, written by Studio from your material |
+| `sample-lesson.json` | A lesson pack for A01 made by the engine from a fixed draft |
 | `CHANGELOG.md` | Contract versions. Minor = optional fields added; major = anything else |
 
 These are **copies**. Never edit them here; change the engine, then sync.

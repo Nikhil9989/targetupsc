@@ -1,15 +1,18 @@
 /**
- * What a Learn session teaches for one anchor theme. Three layers, the most personal on top:
- *  1. Studio: a TeachMeBetter pack whose sections are tagged with today's topics replaces the flashcards
- *     and adds "From your lecture" notes (your own teacher's words beat a generic text).
- *  2. Written lessons in lessons/<id>.json: A01 by hand, the rest from scripts/lessons/build_lessons.py
+ * What a Learn session teaches for one anchor theme. Four layers, the most personal on top:
+ *  1. Studio packs: sections tagged with today's topics add "From your lecture" notes and replace the
+ *     flashcards (your own teacher's words beat a generic text).
+ *  2. A Studio lesson pack (synced into tmb-lessons): the whole lesson, written from the lectures and
+ *     documents Nikhil tagged with the theme's topics.
+ *  3. Written lessons in lessons/<id>.json: A01 by hand, the rest from scripts/lessons/build_lessons.py
  *     (meta.src "claude"), checked against the syllabus map.
- *  3. A lesson built from the syllabus map alone, for any anchor with no JSON yet.
+ *  4. A lesson built from the syllabus map alone, for any anchor with no JSON yet.
  */
 import { getPacks, readable, type Pack } from './packs';
 import { anchor as anchorById, ANCHORS, DEPTH_QUEUE, ncertChapter, topic, type Anchor } from './syllabus';
 
 import { LESSON_JSON } from './lessons/index';
+import { fromLessonPack, getLessonPacks } from './lesson-packs';
 
 export interface Rx {
   re: RegExp;
@@ -41,6 +44,8 @@ export interface Angle {
 export interface Lesson {
   anchor: Anchor;
   written: boolean;
+  /** Set when the lesson came from a Studio lesson pack, written from Nikhil's own material. */
+  lessonPack?: { rev: number; sections: number; missing: number; updatedAt: string };
   answerQ: string;
   guess?: { k: string; t: string; e: string }[];
   chain?: { e: string; t: string; s: string; k?: string }[];
@@ -170,8 +175,13 @@ const cache = new Map<string, Lesson>();
 
 function baseLesson(anchorId: string): Lesson {
   const a = anchorById(anchorId) ?? ANCHORS[0];
-  if (!cache.has(a.id)) cache.set(a.id, LESSON_JSON[a.id] ? writtenLesson(LESSON_JSON[a.id]) : builtLesson(a));
-  return cache.get(a.id)!;
+  const pack = getLessonPacks()[a.id];
+  const key = pack ? `${a.id}@${pack.rev}` : a.id;
+  if (!cache.has(key)) {
+    const base = LESSON_JSON[a.id] ? writtenLesson(LESSON_JSON[a.id]) : builtLesson(a);
+    cache.set(key, pack ? fromLessonPack(base, pack) : base);
+  }
+  return cache.get(key)!;
 }
 
 const MIN_CONF = 0.5;
@@ -205,3 +215,6 @@ export function withStudio(base: Lesson, packs: Pack[]): Lesson {
 export function lessonFor(anchorId: string): Lesson {
   return withStudio(baseLesson(anchorId), Object.values(getPacks()));
 }
+
+/** Is tomorrow's (or any) theme ready: a Studio lesson, or a written one. */
+export const lessonSource = (anchorId: string): 'studio' | 'written' | 'outline' => (getLessonPacks()[anchorId] ? 'studio' : LESSON_JSON[anchorId] ? 'written' : 'outline');
