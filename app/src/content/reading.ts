@@ -34,7 +34,13 @@ export interface NewsNote {
 
 export const getNotes = () => load<Record<string, NewsNote>>(NOTES_KEY, {});
 export const noteByUrl = (url: string) => Object.values(getNotes()).find((n) => n.url && canon(n.url) === canon(url));
-export const canon = (url: string) => url.split('#')[0].split('?')[0].replace(/\/+$/, '');
+/** Drops tracking parameters, but keeps the ones that name the page: PIB's PRID and a pasted Yojana article's issue. */
+export const canon = (url: string) => {
+  const [base, q = ''] = url.split('#')[0].split('?');
+  const qs = new URLSearchParams(q);
+  const keep = ['PRID', 'issue'].filter((k) => qs.get(k)).map((k) => `${k}=${encodeURIComponent(qs.get(k)!)}`);
+  return base.replace(/\/+$/, '') + (keep.length ? '?' + keep.join('&') : '');
+};
 
 export const isIndianExpress = (url?: string) => !!url && /^https:\/\/([a-z0-9-]+\.)*indianexpress\.com\//i.test(url);
 /** Article pages carry /article/ in their path; section fronts and the home page do not. */
