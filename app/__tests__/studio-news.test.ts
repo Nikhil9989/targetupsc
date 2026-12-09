@@ -3,7 +3,7 @@
  * The sample is Studio's own contract file (contracts/teachmebetter/sample-news.json).
  */
 import { DECK_KEY, getDeck } from '@/core/deck';
-import { canon, getNotes, importStudioNote, reviewSet, saveArticle, STUDIO_DRILLS, type StudioNewsNote } from '@/content/reading';
+import { canon, getNotes, importStudioNote, materialCards, materialOn, reviewSet, saveArticle, STUDIO_DRILLS, videoIdOf, watchUrl, type StudioNewsNote } from '@/content/reading';
 import { autoStudio, getSync, parseLink, setLink, syncStudio } from '@/content/studio';
 import { memoryBackend, save, setBackend } from '@/data/kv';
 import { dayNo } from '@/core/time';
@@ -74,7 +74,7 @@ test('sync brings news notes over the Funnel address, then only changes since St
   const r = await syncStudio(fakeStudio(seen, sampleNews));
   expect(seen[0]).toBe('https://pc.tail1234.ts.net/studio/phone/api/upsc/manifest');
   expect(seen.at(-1)).toBe('https://pc.tail1234.ts.net/studio/phone/api/upsc/news');
-  expect(r.news).toBe(1);
+  expect(r.news).toBe(sampleNews.notes.length);
   expect(getSync().newsAt).toBe(sampleNews.at);
   const ids = getNotes()[note.id].cardIds;
   // Review one card; then Studio deletes the article.
@@ -100,4 +100,43 @@ test('quiet sync runs only with a link and at most every 10 minutes', async () =
   const n = seen.length;
   expect(await autoStudio(Date.now() + 60_000, fakeStudio(seen, sampleNews))).toBeNull();
   expect(seen.length).toBe(n);
+});
+
+/* ---------- Daily sources (contract 1.4.0): notes Studio made from followed YouTube channels and websites ---------- */
+
+const sampleVideo = sampleNews.notes.find((n) => n.kind === 'video')!;
+// Its own cards (the deck keeps one card per question, and the sample reuses the article's notes).
+const video = { ...sampleVideo, map: sampleVideo.map && { ...sampleVideo.map, cards: sampleVideo.map.cards.map((c) => ({ q: 'Video: ' + c.q, a: c.a })), prelimsDrills: [] } };
+
+test('a video note from a followed channel keeps its kind, length and key moments, and opens YouTube at a moment', () => {
+  expect(sampleVideo).toBeDefined();
+  expect(importStudioNote(video)).toBe(true);
+  const n = getNotes()[video.id];
+  expect(n.kind).toBe('video');
+  expect(n.minutes).toBe(video.minutes);
+  expect(n.moments).toEqual(video.moments);
+  expect(n.src).toBe(video.src);
+  expect(n.cardIds.length).toBeGreaterThan(0);
+  expect(videoIdOf(n.url)).toBe('sampleVid01');
+  expect(watchUrl(n.url!, 65)).toBe('https://youtu.be/sampleVid01?t=65');
+  expect(watchUrl('https://www.youtube.com/watch?v=abcDEF12345&t=3', 0)).toBe('https://youtu.be/abcDEF12345');
+  // A newer rev with new moments replaces them.
+  expect(importStudioNote({ ...video, rev: video.rev + 1, moments: [{ t: 5, label: 'New' }] })).toBe(true);
+  expect(getNotes()[video.id].moments).toEqual([{ t: 5, label: 'New' }]);
+});
+
+test("the day's material lists Studio notes of that day, and its cards due first", () => {
+  const today = dayNo();
+  importStudioNote(note, today);
+  importStudioNote(video, today);
+  saveArticle({ url: 'https://example.org/mine', title: 'Mapped in the app', map: { ...note.map!, partial: false }, keepCards: [0], keepDrills: [] });
+  const day = materialOn(video.date);
+  expect(day.map((n) => n.id).sort()).toEqual([note.id, video.id].sort());
+  expect(materialOn('2001-01-01')).toEqual([]);
+  // One card reviewed (due later) goes after the ones still due.
+  const ids = getNotes()[video.id].cardIds;
+  save(DECK_KEY, getDeck().map((c) => (c.id === ids[0] ? { ...c, due: today + 3, reps: 1, seen: true } : c)));
+  const cs = materialCards(day, today);
+  expect(cs.at(-1)!.id).toBe(ids[0]);
+  expect(cs.length).toBe(getNotes()[note.id].cardIds.length + ids.length);
 });
