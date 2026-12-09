@@ -104,7 +104,7 @@ export function handler(req: IncomingMessage, res: ServerResponse): Promise<void
   });
 }
 
-if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()!)) {
+if (!process.env.VERCEL && process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()!)) {
   if (!APP_KEY) console.warn('APP_KEY is not set: every AI call will be refused. Set a long random string.');
   createServer(handler).listen(PORT, () => console.log(`targetupsc server on :${PORT}, model ${MODEL}`));
 }
