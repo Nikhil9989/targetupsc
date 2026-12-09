@@ -191,6 +191,7 @@ td.s{text-align:center;font-weight:700;white-space:nowrap}
 <li><b>One thing in the middle.</b> The centre of the ring shows only what to do now, with Start and Done. Fewer choices, faster starts (Hick's law, implementation intentions).</li>
 <li><b>Three counters that fill.</b> Revise, quiz, news: a closing ring is a small, clear goal (goal-gradient, Zeigarnik).</li>
 <li><b>Today's theme as a web.</b> One idea linked to every paper builds a connected picture instead of isolated facts, the point of concentric learning (schema building, elaboration). Thicker lines mean more angles.</li>
+<li><b>A 20-minute NCERT reread before the theme.</b> Rereading the basics just before the main session primes the new material and builds on what you know. The first round reads in full and makes fact cards; later rounds skim (spacing, retrieval).</li>
 <li><b>Map, cards, answer.</b> Every theme ends in something you produce, which fixes it in memory (generation and testing effects).</li>
 <li><b>Coverage bars and the Sunday sweep.</b> Empty space on a bar is a gap you can see. A fixed weekly slot closes them, so nothing is left unturned.</li>
 <li><b>Short labels, one hint per section, details one tap away.</b> Less to read leaves more attention for study (cognitive load). No red anywhere.</li>
@@ -228,7 +229,8 @@ $('lockd').firstChild.textContent=Math.max(0,Math.ceil((LOCK-Date.now())/DAY))}
 
 const PLAN=[
 {s:'06:00',e:'06:45',w:'Revision',d:'Spaced-repetition cards',k:'rec',act:'rev'},
-{s:'07:00',e:'09:30',w:'The monsoon',d:'Today’s theme, across every paper',k:'anc',act:'web',anc:1},
+{s:'06:50',e:'07:10',w:'NCERT reread',d:'3 chapters behind today\u2019s theme',k:'rec',act:'ncert'},
+{s:'07:15',e:'09:30',w:'The monsoon',d:'Today’s theme, across every paper',k:'anc',act:'web',anc:1},
 {s:'10:00',e:'11:15',w:'PSIR',d:'Who pays when the rains fail, then Political Theory ch. 1',k:'psir'},
 {s:'11:30',e:'12:45',w:'Statistics',d:'Rainfall as data, then probability basics',k:'stat'},
 {s:'14:00',e:'15:00',w:'News',d:'Five stories, linked to the theme',k:'gs',act:'news'},
@@ -246,7 +248,7 @@ const SEED=[
 const QZ=[
 {sj:'Polity',q:'The Directive Principles of State Policy are in which Part of the Constitution?',o:['Part III','Part IV','Part IVA','Part V'],a:1,x:'Part IV, Articles 36 to 51. Part III is Fundamental Rights; Part IVA is Fundamental Duties.'},
 {sj:'PSIR',q:'The idea of "passive revolution" is most associated with',o:['Antonio Gramsci','Louis Althusser','Max Weber','Hannah Arendt'],a:0,x:'Gramsci, in the Prison Notebooks: change brought about from above, without mass revolt from below.'},
-{sj:'Environment',q:'Most of the atmosphere’s ozone is found in the',o:['Troposphere','Stratosphere','Mesosphere','Thermosphere'],a:1,x:'About 90% of ozone is in the stratosphere, roughly 15 to 35 km up.'},
+{sj:'Environment',nc:'G11P:Composition and Structure of Atmosphere',q:'Most of the atmosphere’s ozone is found in the',o:['Troposphere','Stratosphere','Mesosphere','Thermosphere'],a:1,x:'About 90% of ozone is in the stratosphere, roughly 15 to 35 km up.'},
 {sj:'Statistics',q:'In a normal distribution, about what share of values lies within one standard deviation of the mean?',o:['50%','68%','95%','99.7%'],a:1,x:'About 68%. Within two SDs it is about 95%, and within three about 99.7%.'},
 {sj:'PSIR · IR',q:'"Anarchy is what states make of it" is a claim of which IR theory?',o:['Neorealism','Liberal institutionalism','Constructivism','World-systems theory'],a:2,x:'Alexander Wendt’s constructivism (1992): anarchy has no fixed logic; it depends on shared ideas and identities.'}];
 const CA=[
@@ -285,6 +287,26 @@ const ACARDS=[
 {id:'m5',sj:'Theme · PSIR',q:'Cooperative vs competitive federalism?',a:'Cooperative: centre and states work together on shared goals. Competitive: states compete with each other for investment and outcomes.'}];
 const WEEK=[{d:'Mon',t:'Before day 1'},{d:'Tue',t:'Before day 1'},{d:'Wed',t:'Monsoon',cells:[...TODAY]},{d:'Thu',t:'Federalism',cells:['gs2-1','gs2-2','gs2-5','p1-8','p1-9','gs4-6','es-3']},{d:'Fri',t:'Inflation, RBI',cells:['gs3-0','gs3-1','gs3-3','s1-2','s2-4','s2-5','es-2']},{d:'Sat',t:'Neighbours',cells:['gs2-11','gs2-12','p2-7','p2-8','gs1-3','gs3-13']},{d:'Sun',t:'Gap sweep',sw:1}];
 
+/* NCERT track (from syllabus/syllabus-map.json: anchors[].ncert_daily, ncert.books, ncert.revision.plan.rounds) */
+const NB={G11I:'India: Physical Environment (XI)',G11P:'Fundamentals of Physical Geography (XI)',G12I:'India: People and Economy (XII)',S11:'Statistics for Economics (XI)'};
+const NCERT=[
+{id:'G11I:Climate',topics:['GS1.GEO.05','GS1.GEO.07'],cards:[
+['Which season brings most of India\u2019s annual rainfall?','The south-west monsoon, June to September: roughly three quarters of the year\u2019s rain.'],
+['Which place has the highest average annual rainfall in India?','Mawsynram, in the Khasi Hills of Meghalaya.'],
+['What are \u201cmango showers\u201d?','Pre-monsoon showers along the Kerala and Karnataka coast that help mangoes ripen.']]},
+{id:'G11P:Composition and Structure of Atmosphere',topics:['GS1.GEO.04'],cards:[
+['Which two gases make up most of dry air?','Nitrogen, about 78%, and oxygen, about 21%.'],
+['In which layer does almost all weather happen, and how thick is it?','The troposphere: about 18 km at the equator, about 8 km at the poles.']]},
+{id:'G11P:Solar Radiation, Heat Balance and Temperature',topics:['GS1.GEO.04'],cards:[
+['What is the normal lapse rate?','Temperature falls about 6.5\u00b0C for every 1,000 m of height in the troposphere.'],
+['What is albedo?','The share of incoming sunlight a surface reflects. About 35 of every 100 units of solar radiation reaching the Earth are reflected back.']]}];
+const ROUNDS=[['Anchor round 1 (Foundation)','2026-12-14','2027-03-07'],['NCERT reread 1','2027-03-08','2027-03-14'],['Anchor round 2 (Core)','2027-03-15','2027-06-06'],['NCERT reread 2','2027-06-07','2027-06-13'],['Anchor round 3 (Advanced)','2027-06-14','2027-09-05'],['NCERT reread 3','2027-09-06','2027-09-12'],['Anchor round 4 (Mastery)','2027-09-13','2027-12-05'],['NCERT reread 4','2027-12-06','2027-12-12'],['Final full NCERT pass','2028-04-09','2028-04-29'],['NCERT flash pass','2028-05-08','2028-05-19']];
+const iso=()=>{const d=nowIST();return d.toISOString().slice(0,10)};
+const fmt=t=>new Date(t+'T00:00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const curRound=()=>ROUNDS.find(x=>x[1]<=iso()&&iso()<=x[2]);
+const firstRead=()=>{const c=curRound();return !c||c[0].startsWith('Anchor round 1')};
+let ncS=load('hub-ncert-'+dkey(),{read:[],cards:[]});
+
 let done=load('hub-plan-'+dkey(),[]);
 let deck=load('hub-deck',null);
 if(!deck){deck=SEED.map(c=>({...c,iv:0,due:dayNo()}))}else{SEED.forEach(c=>{if(!deck.some(d=>d.id===c.id))deck.push({...c,iv:0,due:dayNo()})})}
@@ -310,9 +332,9 @@ g+='<g class="arc" tabindex="0" role="button" data-i="'+i+'" aria-label="'+esc(b
 const np=pt(Math.min(Math.max(m,T0),T1),R);g+='<circle cx="'+np[0].toFixed(1)+'" cy="'+np[1].toFixed(1)+'" r="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="3" pointer-events="none"/>';
 $('ring').innerHTML=g;
 const i=sel>=0?sel:ni;
-if(i<0){$('ck').textContent='DAY COMPLETE';$('ct').textContent='All 8 done';$('cs').textContent='Rest well. Tomorrow’s theme is ready.';$('cgo').hidden=$('cdone').hidden=true}
+if(i<0){$('ck').textContent='DAY COMPLETE';$('ct').textContent='All '+PLAN.length+' done';$('cs').textContent='Rest well. Tomorrow’s theme is ready.';$('cgo').hidden=$('cdone').hidden=true}
 else{const b=PLAN[i],isNow=i===ni;$('cgo').hidden=$('cdone').hidden=false;
-$('ck').textContent=(done.includes(i)?'DONE':isNow?(mins(b.s)<=m?'NOW':'NEXT'):'LATER')+' · '+b.s+'–'+b.e;
+$('ck').textContent=(done.includes(i)?'DONE':isNow?(mins(b.s)<=m?'NOW':'NEXT'):mins(b.e)<=m?'EARLIER':'LATER')+' · '+b.s+'–'+b.e;
 $('ct').textContent=b.w;$('cs').textContent=b.d;$('cdone').setAttribute('aria-pressed',done.includes(i));$('cgo').dataset.i=i;$('cdone').dataset.i=i}
 $('pnum').textContent=done.length+' of '+PLAN.length+' done';
 $('list').innerHTML=PLAN.map((b,j)=>'<div class="row'+(j===ni?' now':'')+'"><span class="tm">'+b.s+'</span><em style="--c:'+(done.includes(j)?'var(--done)':COL[b.k])+'"></em><span class="w">'+esc(b.w)+'<small>'+esc(b.d)+'</small></span><button class="ck" data-i="'+j+'" aria-pressed="'+done.includes(j)+'" aria-label="Done: '+esc(b.w)+'">✓</button></div>').join('')}
@@ -322,7 +344,7 @@ $('ring').addEventListener('click',e=>{const a=e.target.closest('.arc');if(a)pic
 $('ring').addEventListener('keydown',e=>{const a=e.target.closest('.arc');if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const i=+a.dataset.i;pickArc(i);$('ring').querySelector('[data-i="'+i+'"]').focus()}});
 $('cdone').addEventListener('click',()=>toggle(+$('cdone').dataset.i));
 $('list').addEventListener('click',e=>{const b=e.target.closest('.ck');if(b)toggle(+b.dataset.i)});
-$('cgo').addEventListener('click',()=>{const b=PLAN[+$('cgo').dataset.i];if(b.act==='rev')openRev();else if(b.act==='quiz')openQuiz();else if(b.act==='news')openNews();else if(b.anc)location.href='learn-anchor.html';else $('ah').scrollIntoView({behavior:'smooth'})});
+$('cgo').addEventListener('click',()=>{const b=PLAN[+$('cgo').dataset.i];if(b.act==='rev')openRev();else if(b.act==='ncert')openNcert();else if(b.act==='quiz')openQuiz();else if(b.act==='news')openNews();else if(b.anc)location.href='learn-anchor.html';else $('ah').scrollIntoView({behavior:'smooth'})});
 
 /* counters */
 const donut=(id,v,t,c)=>{const r=19,C=2*Math.PI*r,f=t?Math.min(1,v/t):1;$(id).innerHTML='<circle cx="25" cy="25" r="'+r+'" fill="none" stroke="var(--line)" stroke-width="5"/>'+(f>0?'<circle cx="25" cy="25" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+(C*f).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 25 25)"/>':'')};
@@ -384,10 +406,15 @@ function rate(r){const c=deck.find(x=>x.id===rq[0]),iv=nextIv(c,r);c.iv=iv;c.due
 function openQuiz(){qi=0;qs=0;qp=-1;drawQ();sh.showModal()}
 function drawQ(){if(qi>=QZ.length){qDone=qs;save('hub-qday-'+dkey(),qs);const b=Math.max(qs,load('hub-qbest',0));save('hub-qbest',b);shc.innerHTML=head('Quiz')+pips(5,5)+'<div class="fc"><div class="q">'+qs+' of 5 right</div><p>'+(qs===5?'Clean sweep.':'Misses are now revision cards for tomorrow.')+'</p></div>';return}
 const z=QZ[qi];shc.innerHTML=head('Quiz')+pips(5,qi)+'<div class="fc"><div class="sj">'+esc(z.sj)+' · '+(qi+1)+'/5</div><div class="q">'+esc(z.q)+'</div><div class="opts">'+z.o.map((o,i)=>'<button data-op="'+i+'" class="'+(qp<0?'':i===z.a?'ok':i===qp?'no':'')+'"'+(qp<0?'':' disabled')+'>'+esc(o)+'</button>').join('')+'</div>'+(qp<0?'':'<div class="exp"><b>'+(qp===z.a?'Right.':'Not quite.')+'</b> '+esc(z.x)+'</div><div class="rate one"><button data-next>'+(qi<4?'Next':'See score')+'</button></div>')+'</div>'}
-function pickQ(i){const z=QZ[qi];qp=i;if(i===z.a)qs++;else{const id='qz'+qi;if(!deck.some(c=>c.id===id)){deck.push({id,sj:z.sj,q:z.q,a:z.o[z.a]+'. '+z.x,iv:0,due:dayNo()+1});save('hub-deck',deck)}}drawQ()}
+function pickQ(i){const z=QZ[qi];qp=i;if(i===z.a)qs++;else{const id='qz'+qi;if(!deck.some(c=>c.id===id)){deck.push({id,sj:z.nc?'NCERT \u00b7 '+NB[z.nc.split(':')[0]]:z.sj,nc:z.nc,q:z.q,a:z.o[z.a]+'. '+z.x,iv:0,due:dayNo()+1});save('hub-deck',deck)}}drawQ()}
 function openNews(){drawNews();sh.showModal()}
 function drawNews(){const k=caS.read.length;shc.innerHTML=head('News · '+k+'/'+CA.length+' read')+CA.map(s=>{const r=caS.read.includes(s.id),c=caS.card.includes(s.id);return'<div class="li"><div>'+esc(s.h)+'<small>'+esc(s.m)+'</small></div><div style="display:grid;gap:6px"><button class="mini" data-read="'+s.id+'" aria-pressed="'+r+'">'+(r?'✓ Read':'Read')+'</button><button class="mini" data-card="'+s.id+'" aria-pressed="'+c+'">'+(c?'✓ Card':'+ Card')+'</button></div></div>'}).join('')+(k===CA.length?'<p class="exp" style="margin-top:10px">That’s all five. Back to the plan.</p>':'')+'<p style="font-size:13px;color:var(--mute)">Sample stories for the prototype.</p>'}
 function openAns(){shc.innerHTML=head('Write one answer')+'<div class="fc"><div class="sj">GS III · 150 words · 7 minutes</div><div class="q">'+esc(THEME.q)+'</div><p style="color:var(--mute);margin:auto 0 0">Write it on paper, timed.</p></div><div class="rate one"><button data-ansdone>I’ve written it</button></div>';sh.showModal()}
+function openNcert(){drawNcert();sh.showModal()}
+function drawNcert(){const full=firstRead(),cr=curRound(),nx=ROUNDS.find(x=>x[0].includes('NCERT')&&x[1]>iso());
+shc.innerHTML=head('NCERT reread \u00b7 20 min')+'<p style="margin:0 0 6px;font-size:14px;color:var(--mute)">'+(full?'First round: read each chapter in full and make fact cards.':'Skim headings, boxes, maps and your margin notes.')+'</p>'+
+NCERT.map(c=>{const[b,ch]=c.id.split(':'),r=ncS.read.includes(c.id),k=ncS.cards.includes(c.id);return'<div class="li"><div>'+esc(ch)+'<small>'+esc(NB[b])+' \u00b7 '+esc(c.topics.join(', '))+'</small></div><div style="display:grid;gap:6px"><button class="mini" data-nread="'+esc(c.id)+'" aria-pressed="'+r+'">'+(r?'\u2713 Read':'Read')+'</button>'+(full?'<button class="mini" data-ncard="'+esc(c.id)+'" aria-pressed="'+k+'">'+(k?'\u2713 Cards':'+ '+c.cards.length+' cards')+'</button>':'')+'</div></div>'}).join('')+
+'<p style="font-size:13px;color:var(--mute);margin:10px 0 0">'+(cr?esc(cr[0])+' now. ':'Round 1 starts '+fmt(ROUNDS[0][1])+'. ')+(nx?'Next reread week: '+fmt(nx[1])+' to '+fmt(nx[2])+'. ':'')+'Final full pass: 9 to 29 Apr 2028. Sample cards for the prototype; aim for 5 to 10 per chapter.</p>'}
 function openSweep(){const p=sweep(),wd=(nowIST().getUTCDay()+6)%7;
 shc.innerHTML=head('Sunday gap sweep')+'<div class="wk">'+WEEK.map((w,i)=>'<div class="'+(w.sw?'sw ':'')+(i===wd?'t':'')+'"><b>'+w.d+'</b>'+esc(w.t)+'</div>').join('')+'</div><p style="font-size:14px;color:var(--mute);margin:4px 0">Themes overlap and leave gaps. Sunday takes these, from the papers covered least:</p>'+
 p.map(g=>'<div class="li"><div>'+esc(g.t)+'</div><b style="font:700 12px Archivo,sans-serif;color:'+(g.o!=null?OPTS[g.o].c:'var(--mute)')+'">'+esc(g.n)+'</b></div>').join('')+'<p style="font-size:13px;color:var(--mute)">'+p.left+' of '+ALLT.length+' topics still untouched after this week.</p>';sh.showModal()}
@@ -396,6 +423,9 @@ const OV=[['GS II · Polity',2,0],['GS II · IR',2,0],['GS I · Society, populat
 shc.innerHTML=head('Choosing your Optional')+'<div class="road">'+R.map(r=>'<b class="'+(r[2]?'k':'')+'">'+r[0]+'</b><span>'+r[1]+'</span>').join('')+'</div><table><tr><th>Also helps</th><th style="color:var(--psir)">PSIR</th><th style="color:var(--stat)">Stats</th></tr>'+OV.map(o=>'<tr><td>'+o[0]+'</td><td class="s" style="color:var(--psir)">'+dt(o[1])+'</td><td class="s" style="color:var(--stat)">'+dt(o[2])+'</td></tr>').join('')+'</table>';sh.showModal()}
 shc.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
 if('close' in d)sh.close();else if('flip' in d)drawRev(true);else if(d.r)rate(+d.r);else if(d.op)pickQ(+d.op);else if('next' in d){qi++;qp=-1;drawQ()}
+else if(d.nread||d.ncard){const id=d.nread||d.ncard;if(d.nread)ncS.read=ncS.read.includes(id)?ncS.read.filter(x=>x!==id):[...ncS.read,id];
+else if(!ncS.cards.includes(id)){const c=NCERT.find(x=>x.id===id),[b,ch]=id.split(':');ncS.cards.push(id);c.cards.forEach((q,i)=>{const cid='nc-'+b+'-'+ch.slice(0,12)+'-'+i;if(!deck.some(x=>x.id===cid))deck.push({id:cid,sj:'NCERT \u00b7 '+ch,nc:id,topics:c.topics,q:q[0],a:q[1],iv:0,due:dayNo()+1})});save('hub-deck',deck)}
+save('hub-ncert-'+dkey(),ncS);drawNcert()}
 else if('ansdone' in d){if(!outs.includes('ans'))outs.push('ans');save('hub-anchor-'+dkey(),outs);renderOuts();sh.close()}
 else if(d.read||d.card){const id=d.read||d.card;if(d.read)caS.read=caS.read.includes(id)?caS.read.filter(x=>x!==id):[...caS.read,id];
 else if(!caS.card.includes(id)){const s=CA.find(x=>x.id===id);caS.card.push(id);if(!caS.read.includes(id))caS.read.push(id);if(!deck.some(c=>c.id===id)){deck.push({id,sj:'News',q:s.card.q,a:s.card.a,iv:0,due:dayNo()+1});save('hub-deck',deck)}}
