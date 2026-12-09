@@ -5,6 +5,7 @@
  */
 import data from './practice/aw.json';
 
+import { caseAsQuestion, caseById } from './ethics';
 import { asAnswerQuestion } from './pyq';
 
 export type Kind = 'gs' | 'eth' | 'essay' | 'psir' | 'stat' | 'tel';
@@ -33,7 +34,10 @@ export const KINDS = data.TY as unknown as Record<Kind, { n: string }>;
 export const DIRECTIVES = data.DIR as Record<string, string>;
 export const GROUPS = data.GROUPS as { n: string; s: string; ts: Kind[] }[];
 export const todaysQuestion = () => QUESTIONS.find((q) => q.today) ?? QUESTIONS[0];
-export const question = (id: string) => QUESTIONS.find((q) => q.id === id) ?? asAnswerQuestion(id);
+export const question = (id: string) => {
+  const c = id.startsWith('eth-') ? caseById(id.slice(4)) : undefined;
+  return QUESTIONS.find((q) => q.id === id) ?? (c ? caseAsQuestion(c) : undefined) ?? asAnswerQuestion(id);
+};
 
 /** Full rubric = 7 of 10: Mains rarely gives more, and toppers average about 5. Rounded to half marks. */
 export const marks = (r: number[], max: number) => Math.round((r.reduce((a, b) => a + b, 0) / 12) * max * 0.7 * 2) / 2;

@@ -11,6 +11,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 
 import { z } from 'zod';
 
+import { EthicsInput, ethicsBreakdown } from './ethics.js';
 import { LessonInput, writeLesson } from './lesson.js';
 import { PageInput, TagInput, readPage, tagQuestions } from './pyq.js';
 import { GetInput, PutInput, VaultInput, deleteVault, getBackup, listBackups, putBackup } from './backup.js';
@@ -31,6 +32,7 @@ const routes: Record<string, Handler> = {
   '/v1/answer/review': (b) => reviewAnswer(AnswerInput.parse(b)),
   '/v1/news': (b) => news(NewsInput.parse(b)),
   '/v1/interview/feedback': (b) => interviewFeedback(InterviewInput.parse(b)),
+  '/v1/ethics/breakdown': (b) => ethicsBreakdown(EthicsInput.parse(b)),
   // Build-time tools for the PYQ bank (scripts/pyq/build_pyq.py), not called by the app.
   '/v1/pyq/page': (b) => readPage(PageInput.parse(b)),
   '/v1/pyq/tag': (b) => tagQuestions(TagInput.parse(b)),
