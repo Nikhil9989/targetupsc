@@ -428,6 +428,7 @@ if(e.got.length)h+='<div class="gh">YOU EXPLAINED</div><ul class="gl">'+e.got.ma
 if(e.miss.length)h+='<div class="gh">MISSING</div><ul class="gl">'+e.miss.map(i=>'<li class="m">'+esc(c.keys[i].k)+'</li>').join('')+'</ul>';
 h+='<div class="gh">LINKS TO OTHER PAPERS</div><p style="margin:4px 0 0;font-size:15px">'+(e.lk.length?esc(e.lk.join(' · ')):'None yet. Tie it to one more paper.')+'</p>';
 h+='<div class="row2">'+(e.miss.length||e.mis.length?'<button class="btn" data-exagain>Re-explain the gaps</button>':'<button class="btn g" disabled>✓ Nothing missing</button>')+(e.miss.length||st.cards?'<button class="btn'+(st.cards?' g':'')+'" data-exgap="'+c.id+'"'+(st.cards?' disabled':'')+'>'+(st.cards?'✓ Gap cards added':'Make '+e.miss.length+' gap card'+(e.miss.length===1?'':'s'))+'</button>':'<span></span>')+'</div>';
+if(e.miss.length||e.mis.length)h+='<a class="lnk" href="teach-me-better.html?from=explain" style="display:inline-flex;align-items:center;margin-top:4px">✦ Teach me better: '+(e.miss.length+e.mis.length)+' gap'+(e.miss.length+e.mis.length===1?'':'s')+', explained your way</a>';
 h+=(st.model?'<div class="self"><div class="q">A model explanation</div><div class="a">'+esc(c.model)+'</div></div>':'<button class="lnk" data-exmodel="'+c.id+'">See a model explanation</button>')+'</div>'}
 return h}
 function pExplain(){const c=EXPL.find(x=>x.id===S.exSel)||EXPL[0];
