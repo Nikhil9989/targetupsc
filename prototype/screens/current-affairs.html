@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPSC News: Today's five</title>
+<meta name="claude:search" content="Current affairs screen of a UPSC Civil Services study app. A finite daily feed of five news stories, drawn as a small constellation linking each story to the exam papers it serves. Each story opens to key facts, the syllabus concept behind it with topic links, a make-your-own revision card, and a Mains answer prompt where you pick the angles first. A month view compiles the stories by paper with a self-test. Similar to a news digest or daily briefing app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, resolute study coach; labels, not paragraphs
+   IDEA news is a lens on the syllabus, not a stream: five stories, each tied back to a static concept, then closed
+   PICTURE a small constellation (stories above, papers below), five rows, one story at a time in a sheet
+   COLOUR white ground, chakra blue, saffron only for the next action, violet PSIR, teal Statistics, amber Prelims, green done, no red
+   TYPE Archivo for figures and labels, Source Sans 3 for the few lines of text
+   LAYOUT phone first, one column; wide screens centre the column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1024);--ink:light-dark(#121629,#eef0fa);--mute:light-dark(#585e78,#a6acc8);--line:light-dark(#e3e5ef,#232a4a);--soft:light-dark(#f2f3fa,#141c3a);--band:light-dark(#1b2a8c,#8fa0ff);--bandbg:#1b2a8c;--sun:#ff8a1f;--est:light-dark(#8a5a00,#ffc27a);--done:light-dark(#1f9d6b,#3cc98f);--gs:light-dark(#4c5fd6,#7d8ff0);--psir:light-dark(#5a3fb0,#b9a6ff);--stat:light-dark(#0b6f80,#5fd0dc);--es:light-dark(#6b7088,#a6acc8);--pre:light-dark(#8a5a00,#ffc27a);--on:light-dark(#ffffff,#0b1024)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;padding-bottom:40px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default;opacity:.45}
+button:focus-visible,[tabindex]:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.wrap{max-width:620px;margin:0 auto;padding:14px max(4vw,16px) 0}
+.top{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center}
+.back{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--ink);text-decoration:none;font-size:22px}
+.top h1{font:800 22px/1.1 Archivo,sans-serif;margin:0;letter-spacing:-.01em}
+.top small{display:block;font:400 13px "Source Sans 3",sans-serif;color:var(--mute);margin-top:2px}
+.dn{position:relative;width:48px;height:48px}
+.dn svg{width:48px;height:48px;display:block}
+.dn b{position:absolute;inset:0;display:grid;place-items:center;font:800 14px Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:14px;padding:4px;border-radius:14px;background:var(--soft)}
+.seg button{min-height:44px;border:0;border-radius:11px;background:none;font:700 15px Archivo,sans-serif;color:var(--mute)}
+.seg button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(10,15,50,.12)}
+h2{font:800 clamp(21px,5.6vw,25px)/1.15 Archivo,sans-serif;margin:4px 0 6px;letter-spacing:-.015em;text-wrap:balance}
+h3{font:700 17px/1.25 Archivo,sans-serif;margin:0}
+.kick{font:700 12px Archivo,sans-serif;letter-spacing:.04em;color:var(--est);text-transform:uppercase}
+.hint{font-size:14px;color:var(--mute);margin:2px 0 8px}
+.sec{margin-top:18px}
+.sech{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sech span{font:700 12px Archivo,sans-serif;color:var(--mute)}
+/* constellation */
+.con{margin-top:8px;border:1px solid var(--line);border-radius:18px;padding:6px 6px 2px}
+.con svg{display:block;width:100%;height:auto}
+.con svg text{font-family:Archivo,sans-serif;pointer-events:none}
+.con .nd{cursor:pointer}
+svg g:focus{outline:none}svg g:focus-visible circle:first-child,svg g:focus-visible rect{stroke:var(--sun);stroke-width:3}
+/* story rows */
+.st{display:grid;grid-template-columns:36px minmax(0,1fr) 20px;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 0;min-height:64px}
+.st:first-child{border-top:0}
+.st .no{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font:800 15px Archivo,sans-serif}
+.st.nx .no{background:var(--sun);color:#1b1205}
+.st.ok .no{background:var(--done);color:#fff}
+.st .h{font-weight:600;line-height:1.3}
+.st.ok .h{color:var(--mute)}
+.st .m{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;align-items:center}
+.st .ch{color:var(--mute);font-size:20px}
+.dt{font:700 11.5px Archivo,sans-serif;color:var(--mute);margin-right:2px}
+.pp{display:inline-block;padding:1px 7px;border-radius:99px;font:700 11px/1.6 Archivo,sans-serif;background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c)}
+.thm{display:inline-block;padding:0 7px;border-radius:99px;font:700 11px/1.6 Archivo,sans-serif;border:1.5px solid var(--sun);color:var(--est)}
+.end{margin-top:12px;border-radius:18px;padding:16px;background:color-mix(in srgb,var(--done) 12%,transparent);text-align:center}
+.end .big{font:800 40px/1 Archivo,sans-serif;color:var(--done)}
+.end p{margin:6px 0 12px;color:var(--mute);font-size:15px}
+.end .row{display:flex;justify-content:center;gap:18px;margin:6px 0 12px}
+.end .row b{display:block;font:800 22px Archivo,sans-serif}
+.end .row span{font-size:13px;color:var(--mute)}
+.btn{min-height:50px;border-radius:14px;border:1px solid var(--line);background:none;font:700 15px Archivo,sans-serif;padding:0 16px;text-decoration:none;display:inline-grid;place-items:center;color:var(--ink)}
+.btn.p{background:var(--sun);border-color:var(--sun);color:#1b1205}
+.btn.g,.btn[aria-pressed=true]{background:color-mix(in srgb,var(--done) 14%,transparent);border-color:transparent;color:var(--done)}
+.btn.sm{min-height:40px;font-size:14px;border-radius:10px;padding:0 12px}
+.btn.w{width:100%;display:flex;justify-content:center;align-items:center;gap:6px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.note a{color:var(--band)}
+/* month */
+.mon{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;margin-top:14px}
+.mon button{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:22px}
+.mon div{text-align:center}
+.mon b{font:800 19px Archivo,sans-serif}
+.mon small{display:block;font-size:13px;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.tiles div{border-radius:14px;background:var(--soft);padding:10px 12px}
+.tiles b{display:block;font:800 26px/1.1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.tiles span{font-size:13px;color:var(--mute)}
+.bars{display:grid;gap:4px;margin-top:6px}
+.bars button{display:grid;grid-template-columns:62px minmax(0,1fr) 26px;gap:8px;align-items:center;border:0;background:none;padding:4px 0;min-height:36px;text-align:left;border-radius:8px}
+.bars button span{font:700 13px Archivo,sans-serif;color:var(--c)}
+.bars button i{display:block;height:14px;border-radius:5px;background:var(--c);opacity:.85;width:var(--w);min-width:4px;transition:width .3s}
+.bars button b{font:800 14px Archivo,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.bars button[aria-pressed=false]{opacity:.35}
+.grp{margin-top:16px}
+.grp>h3{font-size:15px;color:var(--c);display:flex;align-items:center;gap:8px}
+.grp>h3::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.it{border-top:1px solid var(--line)}
+.it>button{display:grid;grid-template-columns:46px minmax(0,1fr) 20px;gap:10px;width:100%;text-align:left;border:0;background:none;padding:10px 0;min-height:56px;align-items:start}
+.it .d{font:800 13px/1.1 Archivo,sans-serif;color:var(--mute);text-align:center;padding-top:2px}
+.it .d small{display:block;font:700 10.5px Archivo,sans-serif}
+.it .h{font-weight:600;line-height:1.3}
+.it .m{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.it .ch{color:var(--mute);font-size:18px;transition:transform .2s}
+.it[open]>button .ch{transform:rotate(90deg)}
+.it .bd{padding:0 0 12px 56px;font-size:15px}
+.it .bd ul{margin:0;padding-left:18px}.it .bd li{margin-bottom:4px}
+.anc{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.anc span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:var(--soft);font:700 12.5px Archivo,sans-serif}
+.anc span b{display:grid;place-items:center;min-width:20px;height:20px;border-radius:99px;background:var(--bandbg);color:#fff;font-size:11px;padding:0 5px}
+/* sheet */
+dialog{border:0;padding:0;width:min(560px,100%);max-height:92vh;margin:auto auto 0;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(5,8,30,.55)}
+@media(min-width:700px){dialog{margin:auto;border-radius:22px}}
+.shc{padding:14px 18px 0}
+.shh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.shh .pips{display:flex;gap:4px;flex:1}.shh .pips i{flex:1;max-width:38px;height:6px;border-radius:9px;background:var(--soft)}.shh .pips i.d{background:var(--done)}.shh .pips i.c{background:var(--sun)}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:22px;line-height:1;flex:none}
+.facts{display:grid;gap:0;margin-top:6px}
+.facts div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.facts div:first-child{border-top:0}
+.facts b{font:800 20px/1.1 Archivo,sans-serif;color:var(--band);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.facts span{line-height:1.35;font-size:15px}
+.box{border-radius:16px;background:var(--soft);padding:12px 14px;margin-top:8px}
+.box .k{font:700 12px Archivo,sans-serif;color:var(--mute);letter-spacing:.03em}
+.box p{margin:4px 0 0;line-height:1.4}
+.ids{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ids button{border:0;border-radius:8px;padding:3px 8px;font:700 12px Archivo,sans-serif;background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c);min-height:32px}
+.ids button[aria-expanded=true]{box-shadow:inset 0 0 0 1.5px var(--c)}
+.idt{font-size:14px;margin-top:6px;color:var(--ink)}
+.idt a{color:var(--band);font-weight:600}
+.ac{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;margin-top:8px;padding:8px 10px;border-radius:12px;border:1px solid var(--line)}
+.ac b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bandbg);color:#fff;font:800 13px Archivo,sans-serif}
+.ac.today{border-color:var(--sun)}
+.ac.today b{background:var(--sun);color:#1b1205}
+.ac div{line-height:1.3;font-weight:600}.ac small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.fc{border:1.5px dashed var(--line);border-radius:16px;padding:12px;margin-top:8px;display:grid;gap:8px}
+.fc label{font:700 12px Archivo,sans-serif;color:var(--mute)}
+.fc input,.fc textarea{width:100%;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.4 "Source Sans 3",sans-serif;padding:10px}
+.fc textarea{min-height:76px;resize:vertical}
+.sug{font-size:14px;border-left:3px solid var(--done);padding:2px 0 2px 10px;color:var(--ink)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px}
+.mq{border-radius:16px;background:var(--bandbg);color:#fff;padding:14px 16px;margin-top:8px}
+.mq .k{font:700 12px Archivo,sans-serif;color:#ffd2a8;letter-spacing:.03em}
+.mq p{margin:4px 0 0;font:600 16px/1.35 "Source Sans 3",sans-serif}
+.dims{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.dims button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:none;font:700 13px Archivo,sans-serif;padding:2px}
+.dims button[aria-pressed=true]{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 12%,transparent)}
+.dims button.hit{border-color:var(--done);background:color-mix(in srgb,var(--done) 14%,transparent);color:var(--done)}
+.dims button.miss{border-color:var(--est);border-style:dashed}
+.angs{display:grid;gap:0;margin-top:8px}
+.angs div{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35}
+.angs i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 12px Archivo,sans-serif;background:var(--soft);color:var(--mute);margin-top:1px}
+.angs i.y{background:var(--done);color:#fff}
+.angs b{font-family:Archivo,sans-serif}
+.score{font:700 14px Archivo,sans-serif;margin-top:8px;color:var(--done)}
+.foot{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);margin:18px -18px 0;padding:10px 18px calc(12px + env(safe-area-inset-bottom))}
+.foot .btn{width:100%;min-height:54px;font-size:16px;display:flex;justify-content:center;align-items:baseline;gap:6px;padding-top:14px}
+.foot .btn small{font:600 13px "Source Sans 3",sans-serif;opacity:.75;margin-left:6px}
+/* quiz */
+.qz{border:1px solid var(--line);border-radius:16px;padding:16px;min-height:180px;display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.qz .sj{font:700 12px Archivo,sans-serif;color:var(--mute)}
+.qz .q{font:700 18px/1.3 Archivo,sans-serif}
+.qz .a{border-top:1px dashed var(--line);padding-top:8px}
+.qp{display:flex;gap:4px;margin:6px 0 0}.qp i{flex:1;height:6px;border-radius:9px;background:var(--soft)}.qp i.d{background:var(--done)}.qp i.m{background:var(--est)}.qp i.c{background:var(--sun)}
+.why{margin-top:28px;border-top:1px solid var(--line);padding-top:8px}
+.why summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font:700 16px Archivo,sans-serif}
+.why ul{padding-left:18px;margin:4px 0 0;font-size:15px}.why li{margin-bottom:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(.5);opacity:0}}.pulse{animation:pl 2.2s ease-in-out infinite}@keyframes pl{50%{opacity:.4}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="back" href="today-hub.html" aria-label="Back to Today">&#8249;</a>
+<h1>News<small id="sub"></small></h1>
+<div class="dn" aria-label="Stories read"><svg viewBox="0 0 48 48" id="dn"></svg><b id="dnb"></b></div>
+</header>
+<div class="seg" role="tablist"><button role="tab" id="tb-day" aria-selected="true">Today&#8217;s five</button><button role="tab" id="tb-mon" aria-selected="false">Month</button></div>
+<main id="main" aria-live="polite"></main>
+<details class="why"><summary>Why it looks like this</summary><ul>
+<li><b>Five stories, then an end.</b> A feed that stops tells you you&#8217;re done; endless scrolling eats study time without you noticing (stopping cues, unit bias).</li>
+<li><b>Stories drawn onto the papers.</b> Seeing where each story lands turns news into syllabus, not trivia (elaboration, picture superiority).</li>
+<li><b>Every story points to a static concept.</b> UPSC asks the fixed idea through the news hook. Linking the two builds one memory, not two (schema building, encoding specificity).</li>
+<li><b>You write the card&#8217;s answer.</b> Putting it in your own words fixes it far better than saving someone else&#8217;s (generation effect). It returns tomorrow (spacing).</li>
+<li><b>Pick the angles before you see them.</b> Guessing first, even partly wrong, makes the full list stick (pretesting effect). Matches turn green, missed ones amber, never red.</li>
+<li><b>The month, grouped by paper.</b> Thirty days of news in a few named groups is easy to revise (chunking). A short self-test beats rereading (testing effect).</li>
+</ul></details>
+</div>
+<dialog id="sheet"><div class="shc" id="shc"></div></dialog>
+<script>
+{
+const $=id=>document.getElementById(id);
+const IST=330*60000,DAY=86400000;
+const nowIST=()=>new Date(Date.now()+IST);
+const dkey=()=>{const d=nowIST();return d.getUTCFullYear()+'-'+(d.getUTCMonth()+1)+'-'+d.getUTCDate()};
+const dayNo=()=>Math.floor((Date.now()+IST)/DAY);
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Today's anchor theme, shared with the hub and the Learn screen (sample: A01, the monsoon). */
+const TODAY_ANCHOR='A01';
+/* Papers, in the order drawn. Colours follow the hub: GS blue, PSIR violet, Statistics teal, Prelims amber. */
+const PAP=[{k:'PRE',n:'Prelims',c:'var(--pre)'},{k:'GS1',n:'GS I',c:'var(--gs)'},{k:'GS2',n:'GS II',c:'var(--gs)'},{k:'GS3',n:'GS III',c:'var(--gs)'},{k:'GS4',n:'GS IV',c:'var(--gs)'},{k:'PSIR',n:'PSIR',c:'var(--psir)'},{k:'STAT',n:'Stats',c:'var(--stat)'},{k:'ESSAY',n:'Essay',c:'var(--es)'}];
+const PC=Object.fromEntries(PAP.map(p=>[p.k,p]));
+/* Titles copied from syllabus/syllabus-map.json (topic IDs and anchors). */
+const TT={"GS3.ECO.05":"Money, banking and monetary policy","GS3.ECO.06":"Inflation: measures, causes, control","STAT2.QES.02":"Index numbers: Laspeyres, Paasche, Fisher; chain base; WPI, CPI, IIP; tests","GS1.GEO.05":"Climate systems: jet streams, El Nino, La Nina, IOD","GS2.STR.08":"Representation of the People Act; elections and the ECI","GS2.STR.09":"Constitutional bodies: CAG, Finance Commission, UPSC, NCSC, NCST","GS2.STR.05":"Judiciary: Supreme Court, High Courts, judicial review, PIL, appointments","PSIR1.B.12":"Party system, coalitions, pressure groups, electoral behaviour, profile of legislators","GS2.IR.02":"Bilateral, regional and global groupings and agreements","GS2.IR.05":"International institutions: structure and mandate","PSIR2.A.06":"Key IR concepts: national interest, power, balance of power, deterrence, collective security","GS1.GEO.16":"Mapping: straits, borders, places in the news","PRE.CUR.04":"International organisations, groupings and summits","PRE.ENV.01":"Species in news, IUCN status, protected areas of India","GS3.ENV.02":"Biodiversity and its conservation","GS1.SOC.04":"Poverty and developmental issues","GS2.GOV.07":"Poverty and hunger","STAT2.QES.05":"Official statistical system of India: agencies, sources, publications, reliability","ESSAY.TH.05":"Economy and development","GS3.ENV.04":"Climate change: science and the international regime","PSIR2.A.13":"Global concerns: democracy, rights, environment, gender, terrorism, proliferation","PRE.ENV.02":"Environmental conventions and bodies: Ramsar, CITES, CBD, IPCC","GS3.SCI.07":"Nuclear technology and energy","GS2.IR.01":"India and its neighbourhood","PSIR2.A.12":"Regionalisation: EU, ASEAN, APEC, SAARC, NAFTA/USMCA","GS3.ENV.07":"Renewable energy and conservation","GS3.AGR.07":"Economics of animal rearing; fisheries and allied sectors","GS3.SCI.03":"IT, computers, AI and digital technology","PRE.SCI.05":"Defence technology: missiles, platforms, programmes","GS2.STR.01":"Parliament: structure, functioning, conduct of business, privileges","GS2.CON.05":"Amendment procedure and landmark amendments","GS2.CON.06":"Federalism: Centre-state relations, devolution of powers and finances up to local levels","PSIR1.B.09":"Federalism: changing Centre-state relations, regional aspirations, inter-state disputes","GS3.ECO.07":"Financial markets and regulators","GS3.SCI.04":"Space technology","GS1.ART.10":"Religion and philosophy: Vedic, Buddhism, Jainism, six schools","GS1.ART.12":"Crafts, textiles, GI tags, UNESCO heritage sites","GS2.CON.02":"Preamble, salient features, basic structure","PSIR1.B.04":"Salient features: Preamble, rights, duties, DPSP, parliamentary system, judicial review, basic structure","PSIR2.B.05":"India and the centres of power: USA, EU, Japan, China, Russia","ESSAY.TH.04":"Polity, governance and democracy","ESSAY.TH.07":"Environment and sustainability","GS1.SOC.05":"Urbanisation: problems and remedies"};
+const AT={"A01":"The monsoon","A11":"The RBI rate decision","A17":"MSP, food stocks and the ration shop","A23":"Elections and the voter","A25":"Judiciary and judicial activism","A05":"Oceans and the Indo-Pacific","A42":"The UN, G20 and reforming global institutions","A07":"Forests, tribes and biodiversity","A02":"The Himalaya","A34":"Welfare delivery and the JAM trinity","A14":"Jobs and the informal economy","A06":"Climate change and the COPs","A57":"Making the Constitution","A09":"The energy transition","A37":"Neighbourhood first","A49":"AI and the digital state","A44":"Nuclear weapons and deterrence","A24":"Parliament at work","A28":"Women and gender justice","A21":"Federalism and the Governor","A18":"Banks, bad loans and fraud","A50":"ISRO and the space race","A60":"Temples, stupas and stone","A62":"Performing arts and living traditions","A39":"India, the US and strategic autonomy"};
+const tpap=id=>{const p=id.split('.')[0];return p.startsWith('PSIR')?'PSIR':p.startsWith('STAT')?'STAT':p};
+const DIMS=['Economy','Society','Polity','Federal','Global','Environment','Ethics','Data'];
+
+/* Today's five. Real news, 4 to 8 December 2026. The ids a1 to a5 match the hub's news counter and deck. */
+const TODAY=[
+{id:'a1',date:'2026-12-04',src:'RBI Monetary Policy Statement, 4 Dec 2026',h:'RBI raises the repo rate by 50 bps to 6% as food prices push inflation past 6%',papers:['GS3','STAT','PRE'],
+facts:[['6.00%','Repo rate, up from 5.50%. Second hike in a row since October.'],['5–1','MPC vote. One member wanted 25 bps.'],['6.1%','CPI inflation in October, above the 6% upper band for the first time in two years.'],['El Niño','Hit farm output; food is the main driver. Core inflation 4.5%.'],['7.5% · 5.3%','FY27 projections: GDP growth and CPI inflation.']],
+stat:'Flexible inflation targeting (RBI Act, amended 2016): the six-member MPC aims at 4% CPI inflation within a 2–6% band. A rate hike works on demand; it cannot make it rain.',
+topics:['GS3.ECO.05','GS3.ECO.06','STAT2.QES.02','GS1.GEO.05'],anchors:['A11','A01','A17'],
+card:{q:'What are the RBI’s inflation target and band, and what if it misses the band for three quarters in a row?',a:'4% CPI, band 2% to 6%. If inflation stays outside the band for three straight quarters, the RBI must report to the Centre with reasons, remedies and a timeline.'},
+mains:{q:'Food-led inflation is largely a supply problem. Is raising interest rates the right answer? Discuss with reference to the December 2026 policy.',m:'10 marks · 150 words',
+angles:[['Economy','Rate hikes cool demand and anchor expectations, but act with a lag and slow growth.'],['Environment','El Niño hit kharif output: a weather shock, not excess demand.'],['Society','Food is a larger share of poor households’ spending, so they lose most.'],['Data','CPI food weight (about 46% in the 2012 series) decides how far food drives the headline.'],['Polity','Supply tools sit with the government: buffer stocks, open-market sales, import duties.']]}},
+{id:'a2',date:'2026-12-07',src:'Supreme Court, 7 Dec 2026',h:'Supreme Court asks Centre and ECI to reply on a challenge to how the CEC and Election Commissioners were appointed',papers:['GS2','PSIR','PRE'],
+facts:[['Art 324','Creates the Election Commission. Removal of the CEC needs the process for a Supreme Court judge.'],['2023 Act','CEC and Other ECs Act: selection by PM, Leader of Opposition and a Cabinet Minister the PM picks.'],['2023','Anoop Baranwal judgment had put the CJI on the panel until Parliament made a law. The Act left the CJI out.'],['6 yrs / 65','Tenure, whichever comes first.']],
+stat:'Independence of constitutional bodies depends on how members are appointed and removed. Article 324 left appointment to the President “subject to any law made by Parliament”.',
+topics:['GS2.STR.08','GS2.STR.09','GS2.STR.05','PSIR1.B.12'],anchors:['A23','A25'],
+card:{q:'Who sits on the selection committee for the CEC and ECs under the 2023 Act?',a:'The Prime Minister (chair), the Leader of Opposition in the Lok Sabha (or leader of the largest opposition party), and a Union Cabinet Minister nominated by the PM.'},
+mains:{q:'Does the 2023 law on appointing Election Commissioners strengthen or weaken the independence of the Election Commission? Examine.',m:'10 marks · 150 words',
+angles:[['Polity','Article 324(2), the Baranwal judgment, and the executive holding two of three votes.'],['Ethics','Free and fair elections rest on trust; perceived bias damages legitimacy even without real bias.'],['Global','Compare: many democracies use multi-party or judicial panels for election bodies.'],['Federal','State Election Commissions and the ECI’s role in state polls.'],['Society','Voter confidence and turnout; way forward from the Goswami Committee and the Law Commission’s 255th report.']]}},
+{id:'a3',date:'2026-12-07',src:'Manama Declaration, 7 Dec 2026',h:'India joins a new UN “Group of Friends for Freedom of Navigation” launched by Bahrain and Greece',papers:['GS2','PSIR','GS1','PRE'],
+facts:[['20+','Countries, including Egypt, France, Indonesia, Japan, Singapore, the UAE and the UK.'],['Informal','A voluntary UN platform on sea lanes, shipping, seafarers, ports, undersea cables and pipelines.'],['UNCLOS','The 1982 law of the sea guides it: innocent passage (Art 17), transit passage (Art 38), high-seas freedom (Art 87).'],['Sep 2026','India and Liberia had launched a Group of Friends on the safety of shipping and seafarers.']],
+stat:'Law of the sea: baselines, 12 nm territorial sea, 24 nm contiguous zone, 200 nm EEZ. Chokepoints like Malacca, Hormuz and Bab-el-Mandeb make freedom of navigation a vital interest.',
+topics:['GS2.IR.02','GS2.IR.05','PSIR2.A.06','GS1.GEO.16','PRE.CUR.04'],anchors:['A05','A42'],
+card:{q:'Under UNCLOS, how far do the territorial sea and the EEZ extend?',a:'Territorial sea: 12 nautical miles from the baseline. EEZ: 200 nautical miles, with rights over resources but freedom of navigation for others.'},
+mains:{q:'Freedom of navigation is a public good India both depends on and must help provide. Discuss in the context of the Indo-Pacific.',m:'10 marks · 150 words',
+angles:[['Economy','About 95% of India’s trade by volume moves by sea; energy imports cross chokepoints.'],['Global','UNCLOS, the 2016 South China Sea award, Red Sea attacks on shipping.'],['Polity','India as net security provider: MAHASAGAR vision, IFC-IOR in Gurugram, anti-piracy patrols.'],['Ethics','Small island states depend on rules, not power; India speaks for the Global South.'],['Environment','Cables, pipelines and spills: the shared ocean commons.']]}},
+{id:'a4',date:'2026-12-08',src:'IUCN Red List assessment, 2026',h:'First global count of snow leopards: 6,118 adults in the wild, still Vulnerable',papers:['PRE','GS3','ESSAY'],
+facts:[['6,118','Mature snow leopards across 12 Asian countries (IUCN 2026).'],['Vulnerable','IUCN status. A fall of at least 10% expected over three generations (24 years).'],['718','India’s own count (SPAI 2019–23, released Jan 2024). About two-thirds in Ladakh.'],['9–30%','Habitat that may be lost by 2050 in key areas. Free-ranging dogs are a new local threat.']],
+stat:'Species protection works in layers: IUCN Red List (status), CITES appendices (trade), Wildlife (Protection) Act schedules (Indian law). The snow leopard is Vulnerable, Appendix I and Schedule I.',
+topics:['PRE.ENV.01','GS3.ENV.02','ESSAY.TH.07'],anchors:['A07','A02'],
+card:{q:'Snow leopard: IUCN status, CITES appendix, Wildlife Act schedule, and India’s count?',a:'Vulnerable; CITES Appendix I; Schedule I of the Wildlife (Protection) Act, 1972. India: 718 (SPAI, Jan 2024), mostly in Ladakh.'},
+mains:{q:'In the trans-Himalaya, wildlife and herders share the same land. How can conservation work with local communities rather than against them?',m:'10 marks · 150 words',
+angles:[['Environment','Apex predator of high-altitude ecosystems; climate shifts the tree line and prey.'],['Society','Livestock losses breed retaliation; herders are the first line of protection.'],['Economy','Homestays and ecotourism (e.g. Hemis) give wildlife a local value.'],['Polity','Project Snow Leopard (2009), SECURE Himalaya, Schedule I protection.'],['Data','Counting a rare cat: camera traps and capture–recapture estimates.']]}},
+{id:'a5',date:'2026-12-07',src:'Ministry of Labour and Employment; World Bank estimates',h:'World Bank: nearly 50 crore Indians rose above the $4.20-a-day poverty line between 2011 and 2023',papers:['GS1','GS2','STAT','ESSAY'],
+facts:[['49.6 cr','People who moved above the $4.20-a-day line (2021 PPP), 2011 to 2023.'],['57.7 → 16.1%','Share below that line, 2011 to 2023.'],['101 cr','Social security coverage in 2026, up from 25 crore in 2014 (ministry figure).'],['7 Dec','Ministry theme: “Shramik Kalyan Se Samaveshi Vikas”.']],
+stat:'Poverty lines are measurement choices. The World Bank uses survey consumption and purchasing power parity (PPP) prices; India’s past lines came from the Lakdawala, Tendulkar and Rangarajan methods.',
+topics:['GS1.SOC.04','GS2.GOV.07','STAT2.QES.05','STAT2.QES.02','ESSAY.TH.05'],anchors:['A34','A17','A14'],
+card:{q:'What does “$4.20 a day at 2021 PPP” mean?',a:'The World Bank’s poverty line for lower-middle-income countries, priced in 2021 purchasing power parity dollars: what $4.20 bought in the US, converted to what the same basket costs in Indian prices.'},
+mains:{q:'Falling poverty headcounts can hide vulnerability just above the line. Critically examine with reference to recent estimates for India.',m:'15 marks · 250 words',
+angles:[['Data','The line chosen, PPP revisions and changes in the consumption survey move the count.'],['Society','Nutrition, informal work and health shocks push people back below the line.'],['Economy','Growth, DBT and free grains under PMGKAY explain much of the fall.'],['Federal','Large gaps between states; poverty is concentrated in a few.'],['Ethics','Escaping poverty versus a life of dignity: capability approach (Amartya Sen).']]}}];
+
+/* Month compilation: real news. Today's five are added to December automatically. */
+const MONTHS=[
+{k:'2026-11',n:'November 2026',items:[
+{id:'n01',date:'2026-11-21',h:'COP31 in Antalya ends without a cover decision; just transition mechanism pushed to COP32 in Ethiopia',papers:['GS3','PSIR','PRE'],topics:['GS3.ENV.04','PSIR2.A.13','PRE.ENV.02'],anchors:['A06'],facts:['Held 9 Nov onward in Antalya, Türkiye; ran nearly 50 hours over, the longest COP so far.','At least 32 countries rejected the “Antalya pact”; the EU objected to no mention of fossil fuels.','About 80 nations backed 35% of final energy from electricity by 2035.'],card:{q:'Where are COP31 and COP32 held?',a:'COP31: Antalya, Türkiye (Nov 2026). COP32: Ethiopia (Nov 2027).'}},
+{id:'n02',date:'2026-11-26',h:'Constitution Day: 77 years since the Constituent Assembly adopted the Constitution',papers:['GS2','PSIR'],topics:['GS2.CON.02','PSIR1.B.04'],anchors:['A57'],facts:['Adopted 26 November 1949; came fully into force 26 January 1950.','Observed as Samvidhan Divas since 2015.'],card:{q:'When was the Constitution adopted, and when did it come into force?',a:'Adopted 26 November 1949; in force 26 January 1950.'}},
+{id:'n03',date:'2026-11-27',h:'RBI lowers the minimum daily CRR balance banks must keep from 99% to 90% of the requirement',papers:['GS3','PRE'],topics:['GS3.ECO.05'],anchors:['A11','A18'],facts:['Effective from the fortnight starting 1 December 2026.','Gives banks more room to manage day-to-day liquidity; the CRR rate itself is unchanged.'],card:{q:'What is the CRR?',a:'Cash Reserve Ratio: the share of a bank’s net demand and time liabilities it must keep as cash with the RBI, earning no interest.'}},
+{id:'n04',date:'2026-11-30',h:'RAPP-8, a 700 MW indigenous pressurised heavy water reactor at Rawatbhata, reaches first criticality',papers:['GS3','PRE'],topics:['GS3.SCI.07'],anchors:['A09'],facts:['Rajasthan Atomic Power Project unit 8, operated by NPCIL.','700 MW PHWRs are the core of India’s stage 1 nuclear programme.'],card:{q:'What fuel and moderator does a PHWR use?',a:'Natural uranium as fuel, heavy water as moderator and coolant: stage 1 of India’s three-stage programme.'}},
+{id:'n05',date:'2026-11-30',h:'Leaders of the Maldives and Bangladesh call for reviving SAARC',papers:['GS2','PSIR'],topics:['GS2.IR.01','PSIR2.A.12'],anchors:['A37'],facts:['SAARC has not held a summit since Kathmandu in 2014.','The 2016 Islamabad summit was called off after the Uri attack.'],card:{q:'When and where was the last SAARC summit?',a:'The 18th summit, Kathmandu, November 2014.'}},
+{id:'n06',date:'2026-11',h:'India re-elected President of the International Solar Alliance for a third term; the Bahamas joins as 116th member',papers:['GS2','GS3','PRE'],topics:['GS2.IR.02','GS3.ENV.07','PRE.CUR.04'],anchors:['A09','A42'],facts:['Ninth ISA Assembly in New Delhi; France re-elected Co-President.','ISA headquarters: Gurugram, Haryana. Launched by India and France at COP21, Paris, 2015.'],card:{q:'Where is the ISA headquartered, and who launched it?',a:'Gurugram, Haryana. Launched by India and France at COP21 in Paris, 2015.'}},
+{id:'n07',date:'2026-11',h:'Tiger Triumph 2026: fifth India–US tri-service disaster relief exercise held at Visakhapatnam',papers:['GS2','PRE'],topics:['GS2.IR.02','PSIR2.B.05'],anchors:['A39'],facts:['Humanitarian assistance and disaster relief (HADR) focus.','All three services from both sides.'],card:{q:'What is Tiger Triumph?',a:'An India–US tri-service humanitarian assistance and disaster relief exercise; the 2026 edition (5th) was at Visakhapatnam.'}},
+{id:'n08',date:'2026-11',h:'Soreng district in Sikkim notified as India’s first Organic Fisheries Cluster',papers:['GS3','PRE'],topics:['GS3.AGR.07'],anchors:['A05'],facts:['Under the Pradhan Mantri Matsya Sampada Yojana (PMMSY).','Sikkim was declared India’s first fully organic state in 2016.'],card:{q:'Which district became India’s first Organic Fisheries Cluster, and under which scheme?',a:'Soreng, Sikkim, under PMMSY.'}},
+{id:'n09',date:'2026-11',h:'IndiaAI Mission releases EKA-1, a model covering all 22 scheduled languages and English',papers:['GS3'],topics:['GS3.SCI.03'],anchors:['A49'],facts:['Built by Soket AI Labs; ZenteiQ AiTech also released Dhir 2B and 5B (English and 10 Indian languages).','Telugu is among the 22 Eighth Schedule languages.'],card:{q:'How many languages are in the Eighth Schedule?',a:'22.'}}]},
+{k:'2026-12',n:'December 2026',sofar:true,items:[
+{id:'d01',date:'2026-12-01',h:'Lok Sabha passes the Constitution (132nd Amendment) Bill, 363–166, raising its maximum strength to 850',papers:['GS2','PSIR','ESSAY'],topics:['GS2.STR.01','GS2.CON.05','GS2.CON.06','PSIR1.B.09','ESSAY.TH.04'],anchors:['A24','A28','A21'],facts:['Lok Sabha cap 550 → 850; state assemblies 500 → 650; every state gets 50% more seats.','Freeze on inter-state allocation of Lok Sabha seats extended to 2051.','Delimitation (Second) Bill sets up a commission that will also rotate seats reserved for women.'],card:{q:'What does the 132nd Amendment Bill change for the Lok Sabha?',a:'Raises the maximum to 850 seats, gives every state 50% more seats, and keeps the inter-state share frozen until 2051.'}},
+{id:'d02',date:'2026-12-04',h:'RBI drafts rules letting banks issue general-purpose bonds to raise funds',papers:['GS3','PRE'],topics:['GS3.ECO.05','GS3.ECO.07'],anchors:['A18'],facts:['Only qualified institutional buyers may invest; not covered by deposit insurance.','Capped at 25% of Tier 1 capital; CRR on them is 300 bps below the normal rate.','Comes as the CASA share of deposits fell to 35.7%.'],card:{q:'Why would banks want general-purpose bonds?',a:'Deposits, especially low-cost CASA, are growing slower than loans. Bonds give longer, cheaper funds than certificates of deposit.'}},
+{id:'d03',date:'2026-12-05',h:'China’s Tianwen-2 collects material from the near-Earth asteroid Kamoʻoalewa',papers:['GS3','PRE'],topics:['GS3.SCI.04'],anchors:['A50'],facts:['China is the third country to sample an asteroid, after Japan and the US.','Kamoʻoalewa is a quasi-satellite of Earth; sample return planned for 2027.'],card:{q:'Which missions have sampled asteroids?',a:'Hayabusa (Itokawa), Hayabusa2 (Ryugu), OSIRIS-REx (Bennu), Tianwen-2 (Kamoʻoalewa).'}},
+{id:'d04',date:'2026-12-07',h:'India Biennale ’26 opens at Purana Qila on the theme “Tat Tvam Asi”',papers:['GS1','PRE'],topics:['GS1.ART.10','GS1.ART.12'],anchors:['A60','A62'],facts:['Runs 4 Dec 2026 to 21 Mar 2027, 108 days, at 20+ Delhi venues.','“Tat Tvam Asi” (“That thou art”) is from the Chandogya Upanishad.','Includes a 72-metre Mahabharata scroll and over 150 repatriated antiquities.'],card:{q:'“Tat Tvam Asi” comes from which Upanishad?',a:'The Chandogya Upanishad (Sama Veda).'}}]}];
+
+/* State: shared with the hub. hub-ca-<date> keeps read and carded story ids; hub-deck is the revision deck. */
+let caS=load('hub-ca-'+dkey(),{read:[],card:[]});
+let deck=load('hub-deck',[]);
+let mainsQ=load('ca-mains',[]);
+let view='day',mi=MONTHS.length-1,fil=null,cur=0,picks={},shown={};
+const read=id=>caS.read.includes(id);
+const carded=id=>deck.some(c=>c.id===id);
+const nextIdx=()=>TODAY.findIndex(s=>!read(s.id));
+const fmtD=t=>{if(t.length===7)return{d:'',m:new Date(t+'-01T00:00:00Z').toLocaleDateString('en-IN',{month:'short',timeZone:'UTC'})};const x=new Date(t+'T00:00:00Z');return{d:x.getUTCDate(),m:x.toLocaleDateString('en-IN',{month:'short',timeZone:'UTC'})}};
+const shortD=t=>{const f=fmtD(t);return (f.d?f.d+' ':'')+f.m};
+const pills=ps=>ps.map(k=>'<span class="pp" style="--c:'+PC[k].c+'">'+PC[k].n+'</span>').join('');
+const isToday=s=>s.anchors.includes(TODAY_ANCHOR);
+
+function addCard(id,q,a,sj){if(carded(id))return;deck.push({id,sj:sj||'News',q,a,iv:0,due:dayNo()+1});save('hub-deck',deck);if(!caS.card.includes(id)&&TODAY.some(s=>s.id===id)){caS.card.push(id);save('hub-ca-'+dkey(),caS)}}
+function markRead(id){if(!read(id)){caS.read.push(id);save('hub-ca-'+dkey(),caS)}}
+
+function donut(){const k=TODAY.filter(s=>read(s.id)).length,n=TODAY.length,r=19,C=2*Math.PI*r;
+$('dn').innerHTML='<circle cx="24" cy="24" r="'+r+'" fill="none" stroke="var(--soft)" stroke-width="6"/><circle cx="24" cy="24" r="'+r+'" fill="none" stroke="var(--done)" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+(C*k/n)+' '+C+'" opacity="'+(k?1:0)+'" transform="rotate(-90 24 24)"/>';
+$('dnb').textContent=k+'/'+n}
+
+/* constellation: stories on top, papers below */
+function conSVG(){const W=360,H=176,papers=PAP.filter(p=>TODAY.some(s=>s.papers.includes(p.k)));
+const sx=i=>30+i*(W-60)/(TODAY.length-1),px=i=>24+i*(W-48)/(papers.length-1),sy=34,py=142,nx=nextIdx();let L='',N='';
+TODAY.forEach((s,i)=>s.papers.forEach(k=>{const j=papers.findIndex(p=>p.k===k);if(j<0)return;const on=fil?k===fil:true;
+L+='<path d="M'+sx(i)+' '+(sy+16)+' C'+sx(i)+' '+(sy+60)+' '+px(j)+' '+(py-60)+' '+px(j)+' '+(py-12)+'" fill="none" stroke="'+(read(s.id)?'var(--done)':PC[k].c)+'" stroke-width="'+(on?2:1)+'" opacity="'+(on?(read(s.id)?.75:.5):.12)+'"/>'}));
+TODAY.forEach((s,i)=>{const r=read(s.id),t=isToday(s),dim=fil&&!s.papers.includes(fil);
+N+='<g class="nd" tabindex="0" role="button" data-open="'+i+'" aria-label="Story '+(i+1)+': '+esc(s.h)+(r?' (read)':'')+'" opacity="'+(dim?.3:1)+'">'+(t?'<circle cx="'+sx(i)+'" cy="'+sy+'" r="21" fill="none" stroke="var(--sun)" stroke-width="2" stroke-dasharray="3 3"/>':'')+'<circle cx="'+sx(i)+'" cy="'+sy+'" r="16" fill="'+(r?'var(--done)':i===nx?'var(--sun)':'var(--soft)')+'" stroke="var(--line)" stroke-width="'+(r||i===nx?0:1)+'"/><text x="'+sx(i)+'" y="'+(sy+5)+'" text-anchor="middle" font-size="14" font-weight="800" fill="'+(r?'#fff':i===nx?'#1b1205':'var(--ink)')+'">'+(r?'✓':i+1)+'</text></g>'});
+papers.forEach((p,j)=>{const n=TODAY.filter(s=>s.papers.includes(p.k)).length,on=fil===p.k;
+N+='<g class="nd" tabindex="0" role="button" data-pap="'+p.k+'" aria-pressed="'+on+'" aria-label="'+p.n+': '+n+' stories"><rect x="'+(px(j)-21)+'" y="'+(py-12)+'" width="42" height="24" rx="8" fill="'+p.c+'" opacity="'+(on||!fil?1:.35)+'"/><text x="'+px(j)+'" y="'+(py+4)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on)">'+p.n+'</text><text x="'+px(j)+'" y="'+(py+28)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--mute)">'+n+'</text></g>'});
+return '<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="Where today’s stories land">'+L+N+'</svg>'}
+
+function drawDay(){const k=TODAY.filter(s=>read(s.id)).length,nx=nextIdx(),cards=TODAY.filter(s=>carded(s.id)).length,mq=TODAY.filter(s=>mainsQ.includes(s.id)).length;
+let h='<section class="sec"><div class="sech"><h3>Where today’s news lands</h3><span>Tap a paper to filter</span></div><div class="con">'+conSVG()+'</div></section>';
+h+='<section class="sec"><div class="sech"><h3>Today’s five</h3><span>~5 min each</span></div><div>'+TODAY.map((s,i)=>{const r=read(s.id),dim=fil&&!s.papers.includes(fil);
+return '<button class="st'+(r?' ok':i===nx?' nx':'')+'" data-open="'+i+'"'+(dim?' style="opacity:.35"':'')+'><span class="no">'+(r?'✓':i+1)+'</span><span><span class="h">'+esc(s.h)+'</span><span class="m"><span class="dt">'+shortD(s.date)+'</span>'+pills(s.papers)+(isToday(s)?'<span class="thm">Today’s theme</span>':'')+(carded(s.id)?'<span class="pp" style="--c:var(--done)">✓ card</span>':'')+'</span></span><span class="ch">&#8250;</span></button>'}).join('')+'</div></section>';
+if(k===TODAY.length)h+='<div class="end pop"><div class="big">5/5</div><p>That’s today’s news. Nothing more to scroll.</p><div class="row"><div><b>'+cards+'</b><span>cards made</span></div><div><b>'+mq+'</b><span>answers queued</span></div></div><a class="btn p" href="today-hub.html">Back to the plan</a></div>';
+else h+='<button class="btn p w" style="margin-top:12px" data-open="'+nx+'">'+(k?'Next: story '+(nx+1):'Start with story 1')+'<small style="font:600 13px \'Source Sans 3\',sans-serif;opacity:.75">'+(TODAY.length-k)*5+' min left</small></button>';
+h+='<p class="note">Sample stories from real news, 4–8 Dec 2026. Each opens to its facts, the syllabus idea behind it, a card and a Mains prompt.</p>';
+$('main').innerHTML=h}
+
+/* story sheet */
+const sh=$('sheet'),shc=$('shc');
+function openStory(i){cur=i;drawStory();if(!sh.open)sh.showModal();shc.scrollTop=0;sh.scrollTop=0}
+function drawStory(){const s=TODAY[cur],p=picks[s.id]||[],sw=shown[s.id],last=cur===TODAY.length-1;
+let h='<div class="shh"><div class="pips" aria-label="Story '+(cur+1)+' of 5">'+TODAY.map((t,j)=>'<i class="'+(read(t.id)?'d':j===cur?'c':'')+'"></i>').join('')+'</div><button class="x" data-x aria-label="Close">&times;</button></div>';
+h+='<div class="kick" style="margin-top:10px">'+shortD(s.date)+' · '+esc(s.src)+'</div><h2>'+esc(s.h)+'</h2><div class="m" style="display:flex;flex-wrap:wrap;gap:4px">'+pills(s.papers)+(isToday(s)?'<span class="thm">Today’s theme</span>':'')+'</div>';
+h+='<section class="sec"><h3>What happened</h3><div class="facts">'+s.facts.map(f=>'<div><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>').join('')+'</div></section>';
+h+='<section class="sec"><h3>The static idea behind it</h3><p class="hint">What the exam asks through this news.</p><div class="box"><div class="k">CONCEPT</div><p>'+esc(s.stat)+'</p></div>';
+h+='<div class="ids" id="ids">'+s.topics.map(t=>'<button data-tid="'+t+'" aria-expanded="false" style="--c:'+PC[tpap(t)].c+'">'+t+'</button>').join('')+'</div><div class="idt" id="idt" hidden></div>';
+h+=s.anchors.map(a=>{const t=a===TODAY_ANCHOR;return '<div class="ac'+(t?' today':'')+'"><b>'+a+'</b><div>'+esc(AT[a])+'<small>'+(t?'Today’s theme: use this story in today’s answer':'Saved as a current example for this theme (Ring 4)')+'</small></div></div>'}).join('')+'</section>';
+const cd=carded(s.id);
+h+='<section class="sec"><div class="sech"><h3>Make a card</h3><span>returns tomorrow</span></div>'+(cd?'<div class="box pop"><div class="k" style="color:var(--done)">✓ IN YOUR DECK</div><p>'+esc((deck.find(c=>c.id===s.id)||s.card).q)+'</p></div>':
+'<p class="hint">Write the answer yourself. It sticks better than a saved one.</p><div class="fc"><label for="fq">Front</label><input id="fq" value="'+esc(s.card.q)+'"><label for="fa">Back, in your words</label><textarea id="fa" placeholder="Type what you remember from the facts above"></textarea><div class="sug" id="sug" hidden>'+esc(s.card.a)+'</div><div class="row2"><button class="btn sm" id="bsug">Check</button><button class="btn sm p" id="badd">Add to deck</button></div></div>')+'</section>';
+h+='<section class="sec"><div class="sech"><h3>Mains angle</h3><span>'+esc(s.mains.m)+'</span></div><div class="mq"><div class="k">PRACTICE QUESTION</div><p>'+esc(s.mains.q)+'</p></div>';
+h+='<p class="hint" style="margin-top:10px">'+(sw?'Green: you had it. Dashed: worth adding.':'Which angles would you cover? Tap yours first.')+'</p><div class="dims">'+DIMS.map(d=>{const inA=s.mains.angles.some(a=>a[0]===d),pk=p.includes(d);let c='';if(sw){if(pk&&inA)c=' class="hit"';else if(inA)c=' class="miss"'}
+return '<button data-dim="'+d+'" aria-pressed="'+pk+'"'+c+(sw?' disabled style="opacity:1"':'')+'>'+d+'</button>'}).join('')+'</div>';
+if(!sw)h+='<button class="btn sm w" style="margin-top:8px" id="bshow"'+(p.length?'':' disabled')+'>Show the angles</button>';
+else{const hit=s.mains.angles.filter(a=>p.includes(a[0])).length;
+h+='<div class="score">'+hit+' of '+s.mains.angles.length+' angles spotted</div><div class="angs">'+s.mains.angles.map(a=>'<div><i class="'+(p.includes(a[0])?'y':'')+'">'+(p.includes(a[0])?'✓':'')+'</i><span><b>'+a[0]+'.</b> '+esc(a[1])+'</span></div>').join('')+'</div>';
+const q=mainsQ.includes(s.id);h+='<button class="btn sm w" style="margin-top:8px" id="bmq" aria-pressed="'+q+'">'+(q?'✓ In answer practice':'+ Add to answer practice')+'</button>'}
+h+='</section><div class="foot"><button class="btn '+(read(s.id)&&last?'g':'p')+'" id="bdone">'+(last||TODAY.every((t,j)=>j===cur||read(t.id))?'Done · finish':'Done · next story')+'<small>'+(cur+1)+' of 5</small></button></div>';
+shc.innerHTML=h}
+
+shc.addEventListener('click',e=>{const s=TODAY[cur],t=e.target.closest('button');if(!t)return;
+if(t.hasAttribute('data-x')){sh.close();return}
+if(t.dataset.tid){const on=t.getAttribute('aria-expanded')==='true';shc.querySelectorAll('[data-tid]').forEach(b=>b.setAttribute('aria-expanded','false'));const d=$('idt');if(on){d.hidden=true;return}
+t.setAttribute('aria-expanded','true');d.hidden=false;d.innerHTML='<b>'+t.dataset.tid+'</b> · '+esc(TT[t.dataset.tid]||'')+' · <a href="syllabus-map.html?t='+encodeURIComponent(t.dataset.tid)+'">Open in syllabus map</a>';return}
+if(t.id==='bsug'){$('sug').hidden=false;t.disabled=true;return}
+if(t.id==='badd'){const q=$('fq').value.trim()||s.card.q,a=$('fa').value.trim()||s.card.a;addCard(s.id,q,a);drawStory();return}
+if(t.dataset.dim){const p=picks[s.id]||(picks[s.id]=[]);const i=p.indexOf(t.dataset.dim);if(i<0)p.push(t.dataset.dim);else p.splice(i,1);t.setAttribute('aria-pressed',i<0);const b=$('bshow');if(b)b.disabled=!p.length;return}
+if(t.id==='bshow'){shown[s.id]=1;drawStory();return}
+if(t.id==='bmq'){const i=mainsQ.indexOf(s.id);if(i<0)mainsQ.push(s.id);else mainsQ.splice(i,1);save('ca-mains',mainsQ);drawStory();return}
+if(t.id==='bdone'){markRead(s.id);const n=TODAY.findIndex((x,j)=>!read(x.id));donut();draw();if(n<0){sh.close();return}openStory(n);return}});
+sh.addEventListener('click',e=>{if(e.target===sh)sh.close()});
+sh.addEventListener('close',()=>{donut();draw()});
+
+/* month */
+function monthItems(m){const M=MONTHS[m];let it=M.items.slice();if(M.sofar)it=it.concat(TODAY);return it.sort((a,b)=>a.date<b.date?-1:1)}
+function drawMonth(){const M=MONTHS[mi],it=monthItems(mi),cnt={};it.forEach(s=>s.papers.forEach(k=>cnt[k]=(cnt[k]||0)+1));
+const mx=Math.max(...Object.values(cnt)),cards=it.filter(s=>carded(s.id)).length,anc={};it.forEach(s=>s.anchors.forEach(a=>anc[a]=(anc[a]||0)+1));
+let h='<div class="mon"><button id="mp" aria-label="Previous month"'+(mi===0?' disabled':'')+'>&#8249;</button><div><b>'+M.n+'</b><small>'+(M.sofar?'So far · grows as you read':'Compilation')+'</small></div><button id="mn" aria-label="Next month"'+(mi===MONTHS.length-1?' disabled':'')+'>&#8250;</button></div>';
+h+='<div class="tiles"><div><b>'+it.length+'</b><span>stories</span></div><div><b>'+cards+'</b><span>cards made</span></div><div><b>'+Object.keys(anc).length+'</b><span>themes fed</span></div></div>';
+h+='<section class="sec"><div class="sech"><h3>By paper</h3><span>'+(fil?'<button class="btn sm" id="fall" style="min-height:32px">Show all</button>':'Tap to filter')+'</span></div><div class="bars">'+PAP.filter(p=>cnt[p.k]).map(p=>'<button data-mf="'+p.k+'" aria-pressed="'+(!fil||fil===p.k)+'" style="--c:'+p.c+';--w:'+(cnt[p.k]/mx*100)+'%"><span>'+p.n+'</span><i></i><b>'+cnt[p.k]+'</b></button>').join('')+'</div></section>';
+const groups=[['GS2','Polity, governance and IR'],['GS3','Economy, environment, science'],['GS1','Society, culture, geography']];const used=new Set();
+groups.forEach(([k,n])=>{const g=it.filter(s=>!used.has(s.id)&&s.papers.includes(k)&&(!fil||s.papers.includes(fil)));g.forEach(s=>used.add(s.id));if(!g.length)return;
+h+='<section class="grp" style="--c:'+PC[k].c+'"><h3>'+PC[k].n+' · '+n+'</h3>'+g.map(s=>{const f=fmtD(s.date),facts=Array.isArray(s.facts[0])?s.facts.map(x=>x[0]+': '+x[1]):s.facts,ti=TODAY.indexOf(s);
+return '<div class="it" data-it="'+s.id+'"><button aria-expanded="false" data-tog="'+s.id+'"><span class="d">'+f.d+'<small>'+f.m+'</small></span><span><span class="h">'+esc(s.h)+'</span><span class="m">'+pills(s.papers)+(carded(s.id)?'<span class="pp" style="--c:var(--done)">✓ card</span>':'')+'</span></span><span class="ch">&#8250;</span></button><div class="bd" hidden><ul>'+facts.slice(0,3).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div class="ids">'+s.topics.map(t=>'<span class="pp" style="--c:'+PC[tpap(t)].c+'" title="'+esc(TT[t]||'')+'">'+t+'</span>').join('')+'</div><div style="display:flex;gap:8px;margin-top:10px">'+(carded(s.id)?'<span class="pp" style="--c:var(--done)">✓ In your deck</span>':'<button class="btn sm" data-mcard="'+s.id+'">+ Card</button>')+(ti>=0?'<button class="btn sm" data-open="'+ti+'">Open story</button>':'')+'</div></div></div>'}).join('')+'</section>'});
+h+='<section class="sec"><h3>Themes this month fed</h3><p class="hint">Each becomes a current example when its theme comes round.</p><div class="anc">'+(()=>{const E=Object.entries(anc).sort((a,b)=>b[1]-a[1]);return E.slice(0,6).map(([a,n])=>'<span>'+a+' '+esc(AT[a])+'<b>'+n+'</b></span>').join('')+(E.length>6?'<span style="color:var(--mute)">+'+(E.length-6)+' more</span>':'')})()+'</div></section>';
+h+='<button class="btn p w" style="margin-top:18px" id="mtest">Test this month · '+it.length+' questions</button><p class="note">Recall beats rereading. Misses go into tomorrow’s revision.</p>';
+$('main').innerHTML=h}
+
+$('main').addEventListener('click',e=>{const t=e.target.closest('button,g[data-open],g[data-pap]');if(!t)return;
+if(t.dataset.open!=null){openStory(+t.dataset.open);return}
+if(t.dataset.pap){fil=fil===t.dataset.pap?null:t.dataset.pap;draw();return}
+if(t.id==='mp'){mi--;fil=null;draw();return}if(t.id==='mn'){mi++;fil=null;draw();return}
+if(t.id==='fall'){fil=null;draw();return}
+if(t.dataset.mf){fil=fil===t.dataset.mf?null:t.dataset.mf;draw();return}
+if(t.dataset.tog){const b=t.nextElementSibling,o=t.getAttribute('aria-expanded')==='true';t.setAttribute('aria-expanded',!o);b.hidden=o;t.parentElement.toggleAttribute('open',!o);return}
+if(t.dataset.mcard){const s=monthItems(mi).find(x=>x.id===t.dataset.mcard);addCard(s.id,s.card.q,s.card.a);draw();return}
+if(t.id==='mtest'){openQuiz();return}});
+$('main').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('g[data-open],g[data-pap]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+
+/* month self-test */
+let qz=null;
+function openQuiz(){qz={it:monthItems(mi),i:0,res:[],rev:false};drawQuiz();sh.showModal()}
+function drawQuiz(){const q=qz,s=q.it[q.i];let h='<div class="shh"><h3 style="font:700 20px Archivo,sans-serif;margin:0">'+MONTHS[mi].n+' · test</h3><button class="x" data-qx aria-label="Close">&times;</button></div><div class="qp">'+q.it.map((_,j)=>'<i class="'+(j<q.res.length?(q.res[j]?'d':'m'):j===q.i?'c':'')+'"></i>').join('')+'</div>';
+if(!s){const k=q.res.filter(Boolean).length;h+='<div class="end pop" style="margin:14px 0 18px"><div class="big">'+k+'/'+q.it.length+'</div><p>'+(k===q.it.length?'Every one recalled.':(q.it.length-k)+' missed '+(q.it.length-k===1?'story is':'stories are')+' in tomorrow’s revision.')+'</p><button class="btn p" data-qx>Done</button></div>';shc.innerHTML=h;return}
+h+='<div class="qz"><div class="sj">'+shortD(s.date)+' · '+s.papers.map(k=>PC[k].n).join(' · ')+'</div><div class="q">'+esc(s.card.q)+'</div>'+(q.rev?'<div class="a">'+esc(s.card.a)+'</div>':'')+'</div>';
+h+='<div class="foot">'+(q.rev?'<div class="row2" style="grid-template-columns:1fr 1fr"><button class="btn" data-qa="0" style="border-color:var(--est);color:var(--est)">Not yet</button><button class="btn g" data-qa="1">Knew it</button></div>':'<button class="btn p" data-qs>Show answer</button>')+'</div>';
+shc.innerHTML=h}
+shc.addEventListener('click',e=>{if(!qz)return;const t=e.target.closest('button');if(!t)return;
+if(t.hasAttribute('data-qx')){qz=null;sh.close();return}
+if(t.hasAttribute('data-qs')){qz.rev=true;drawQuiz();return}
+if(t.dataset.qa!=null){const s=qz.it[qz.i],ok=t.dataset.qa==='1';qz.res.push(ok);if(!ok)addCard(s.id,s.card.q,s.card.a);qz.i++;qz.rev=false;drawQuiz()}},true);
+sh.addEventListener('close',()=>{qz=null});
+
+function draw(){view==='day'?drawDay():drawMonth()}
+function setView(v){view=v;fil=null;$('tb-day').setAttribute('aria-selected',v==='day');$('tb-mon').setAttribute('aria-selected',v==='mon');draw()}
+$('tb-day').addEventListener('click',()=>setView('day'));$('tb-mon').addEventListener('click',()=>setView('mon'));
+$('sub').textContent=nowIST().toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})+' · five stories, ~25 min';
+donut();draw();
+}
+</script>
+</body>
+</html>

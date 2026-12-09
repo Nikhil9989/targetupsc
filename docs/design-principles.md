@@ -176,3 +176,23 @@ First run: Welcome, then seven one-question steps (Target, Pledge and reason, Op
 | Big change asks twice ("Move plan to CSE 2029", then "Tap again to confirm"); small changes save at once with Undo | Intentional friction, reversibility | Friction only where a slip would move every date. Everything else is quick, and Undo removes the fear of tapping. |
 | "Lock in one Optional" row with the days left | Precommitment, decision deadlines | The decision stays visible, but locking early is allowed. The other Optional's notes and cards stay for GS. |
 | Clear setup answers keeps study progress and cards | Loss aversion | Resetting answers should never cost work done. |
+
+## Screen 4: Current affairs feed
+
+Prototype: `prototype/screens/current-affairs.html`, with five real stories from 4–8 Dec 2026 and a month compilation (November 2026, December so far). Opened from the hub's News tile or its 14:00 News block. It shares `hub-ca-<date>` (read and carded story ids a1–a5) and `hub-deck` with the hub, so the hub's News counter and revision deck stay in step.
+
+News is treated as a lens on the syllabus, not a stream. Each story is closed in four short parts: facts, the static idea, a card, a Mains angle.
+
+| Element | Principle | Reasoning |
+| --- | --- | --- |
+| Five stories a day, a 5/5 end card and "Back to the plan" | Stopping cues, unit bias, protecting attention | A bounded unit feels complete when finished. No infinite scroll, no "load more". The end state sends you back to study. |
+| Constellation: stories on top, papers below, lines between | Picture superiority, elaboration | You see at a glance that today's news touches Prelims four times and GS II three times. Tapping a paper dims the rest (selective attention). |
+| "Today's theme" badge when a story links to the day's anchor | Encoding specificity, transfer | The story becomes the current example in today's 150-word answer, so news and the anchor are learned together. |
+| Facts as big figures with one line each | Cognitive load, chunking | Three to five numbers carry the story. Figures are what Prelims tests and what lifts a Mains answer. |
+| "The static idea behind it", topic IDs and anchor chips | Schema building, spiral curriculum | UPSC asks the fixed concept through the news hook. Each topic ID opens the syllabus map; each anchor stores the story as a Ring 4 (Mastery) example. |
+| Make a card: front given, back written by you, then Check | Generation effect, spacing | Writing the answer yourself beats saving one. It enters tomorrow's revision. |
+| Mains angle: pick the dimensions first, then reveal | Pretesting effect, metacognition | Choosing angles before seeing them shows what you would have missed. Matches turn green, missed angles show dashed amber. Still no red. |
+| Month view grouped by paper with bars and a self-test | Chunking, testing effect | A month of news in three groups is easy to revise. Missed test questions go straight into the deck (hypercorrection). |
+| "Themes this month fed", top six only | Visible progress, cognitive load | Shows which anchors gained fresh examples without a long list. |
+
+Sample content is real news with sources named on each story. In the app, stories would come from a daily curated source (PIB, The Hindu, Indian Express) and be tagged to topic IDs and anchors from `syllabus/syllabus-map.json`.
