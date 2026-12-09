@@ -13,10 +13,13 @@ Run:  python3 syllabus/build_map.py
 import json
 import pathlib
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import ncert  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 # ---------------------------------------------------------------- rings
 RINGS = [
@@ -859,6 +862,77 @@ def build():
         else:
             tp["coverage"] = "gap_sweep"
 
+    # ---------------- NCERT links
+    for tid, refs in ncert.LINKS.items():
+        if tid not in topics:
+            errors.append(f"NCERT link for unknown topic {tid}")
+            continue
+        out = []
+        for ref in refs:
+            book, ch = ref.split(":", 1)
+            if book not in ncert.BOOKS:
+                errors.append(f"{tid}: unknown NCERT book {book}")
+                continue
+            chapters = ncert.BOOKS[book][3]
+            if chapters is not None and ch not in chapters:
+                errors.append(f"{tid}: '{ch}' is not a chapter of {book}")
+                continue
+            out.append({"book": book, "chapter": ch})
+        topics[tid]["ncert"] = out
+    for tid in order:
+        topics[tid].setdefault("ncert", [])
+    if errors:
+        print("\n".join(errors), file=sys.stderr)
+        sys.exit(1)
+
+    key = lambda r: f"{r['book']}:{r['chapter']}"
+    chapter_topics = defaultdict(list)
+    for tid in order:
+        for r in topics[tid]["ncert"]:
+            chapter_topics[key(r)].append(tid)
+    book_order = list(ncert.BOOKS)
+    for a in anchors_out:
+        c = Counter(key(r) for tid in a["topics"] for r in topics[tid]["ncert"])
+        cls_rank = {"XII": 0, "XI": 0, "X": 1, "IX": 1, "VIII": 2, "VII": 2, "VI": 2}
+        ranked = sorted(c, key=lambda k: (-c[k], ncert.BOOKS[k.split(":")[0]][3] is None,
+                                          cls_rank.get(ncert.BOOKS[k.split(":")[0]][0], 3), book_order.index(k.split(":")[0])))
+        a["ncert_all"] = ranked
+        a["ncert_daily"] = [k for k in ranked if ncert.BOOKS[k.split(":")[0]][3] is not None][:ncert.DAILY_MAX_CHAPTERS]
+    anchored_ch = {k for a in anchors_out for k in a["ncert_all"]}
+    daily_ch = {k for a in anchors_out for k in a["ncert_daily"]}
+    shelf = []
+    for b, (cls, subj, title, chapters) in ncert.BOOKS.items():
+        items = chapters if chapters is not None else sorted({k.split(":", 1)[1] for k in chapter_topics if k.startswith(b + ":")})
+        rows = []
+        for ch in items:
+            k = f"{b}:{ch}"
+            state = ("daily" if k in daily_ch else "anchor" if k in anchored_ch
+                     else "linked" if chapter_topics.get(k) else "reread_only")
+            rows.append({"chapter": ch, "topics": chapter_topics.get(k, []), "state": state})
+        shelf.append({"id": b, "class": cls, "subject": subj, "title": title, "old": chapters is None, "chapters": rows})
+    all_ch = [c for b in shelf if not b["old"] for c in b["chapters"]]
+    ncert_stats = {
+        "books": sum(1 for b in shelf if not b["old"]),
+        "old_books": sum(1 for b in shelf if b["old"]),
+        "chapters": len(all_ch),
+        "chapters_linked": sum(1 for c in all_ch if c["topics"]),
+        "chapters_on_anchor_days": sum(1 for c in all_ch if c["state"] in ("daily", "anchor")),
+        "chapters_in_daily_reread": sum(1 for c in all_ch if c["state"] == "daily"),
+        "chapters_reread_rounds_only": sum(1 for c in all_ch if c["state"] in ("linked", "reread_only")),
+        "topics_with_ncert": sum(1 for t in order if topics[t]["ncert"]),
+        "cards_estimate": [len(all_ch) * ncert.CARDS_PER_CHAPTER[0], len(all_ch) * ncert.CARDS_PER_CHAPTER[1]],
+    }
+    revision = {
+        "daily": {"minutes": ncert.DAILY_MINUTES, "max_chapters": ncert.DAILY_MAX_CHAPTERS,
+                  "what": "Before the anchor session, reread the anchor's top NCERT chapters (anchor.ncert_daily): "
+                          "in full on the first round, then headings, boxes, maps and your margin notes."},
+        "cards": {"per_chapter": list(ncert.CARDS_PER_CHAPTER),
+                  "what": "On the first read of a chapter, make fact cards (one fact, date, map or definition each), "
+                          "tagged with book, chapter and topic IDs. They join the spaced-repetition deck in the Today hub. "
+                          "A wrong answer in any quiz or PYQ that an NCERT line would have answered becomes a new card."},
+        "plan": ncert.plan(len(anchors_out)),
+    }
+
     depth_queue = sorted([t for t in order if topics[t]["depth"]],
                          key=lambda t: (topics[t]["entry_ring"], "HML".index(topics[t]["pyq"]), order.index(t)))
     gap = [t for t in order if topics[t]["coverage"] == "gap_sweep"]
@@ -908,6 +982,10 @@ def build():
         "depth_queue": depth_queue,
         "gap_sweep": gap,
         "drill": drill,
+        "ncert": {"books": shelf, "revision": revision, "stats": ncert_stats,
+                  "note": "Chapters are named by title because numbers shift between editions. Titles follow the pre-2023 "
+                          "editions most UPSC booklists use; in the rationalised editions read the nearest chapter. "
+                          "Old NCERTs are listed by reading note."},
         "stats": {
             "topics": len(order),
             "anchors": len(anchors_out),
@@ -917,6 +995,7 @@ def build():
             "gap_sweep": len(gap),
             "depth_flagged": len(depth_queue),
             "per_paper": per_paper,
+            "ncert": ncert_stats,
         },
     }
     return data
@@ -924,6 +1003,7 @@ def build():
 
 def write_markdown(d):
     T = {t["id"]: t for t in d["topics"]}
+    BK = {b["id"]: b["title"] for b in d["ncert"]["books"]}
     s = d["stats"]
     L = []
     w = L.append
@@ -979,7 +1059,36 @@ def write_markdown(d):
         w(f"**{a['id']} {a['title']}.** _{a['question']}_ Reaches {', '.join(a['papers_reached'])}.{months}\n")
         for p, ids in a["by_paper"].items():
             w(f"- {p}: " + "; ".join(f"`{i}` {T[i]['title']}" for i in ids))
+        if a["ncert_daily"]:
+            w("- NCERT reread: " + "; ".join(f"{BK[k.split(':')[0]]}, _{k.split(':', 1)[1]}_" for k in a["ncert_daily"]))
         w(f"- News hooks: {'; '.join(a['ca_triggers'])}\n")
+    N = d["ncert"]
+    ns = N["stats"]
+    w("## NCERT revision track\n")
+    w("NCERT is the Foundation ring, and it is also the base most Prelims questions stand on, so it gets its own revision track "
+      "instead of being read once and left behind.\n")
+    w(f"- **Shelf:** {ns['books']} NCERT books from Class 6 to 12 ({ns['chapters']} chapters) plus {ns['old_books']} old NCERTs. "
+      f"{ns['chapters_linked']} chapters are linked to topics; {ns['topics_with_ncert']} of {s['topics']} topics have at least one NCERT chapter.")
+    w(f"- **Daily reread ({N['revision']['daily']['minutes']} minutes):** {N['revision']['daily']['what']} "
+      f"{ns['chapters_in_daily_reread']} chapters come up this way; {ns['chapters_on_anchor_days']} are touched on anchor days in all.")
+    w(f"- **Fact cards:** {N['revision']['cards']['what']} About {ns['cards_estimate'][0]}-{ns['cards_estimate'][1]} cards for the whole shelf.")
+    w(f"- **Full reread rounds:** {ns['chapters_reread_rounds_only']} chapters never come up on an anchor day; the reread weeks and the final passes cover them.\n")
+    w("| Round | Dates | What happens |\n| --- | --- | --- |")
+    import datetime as _dt
+    fmt = lambda x: _dt.date.fromisoformat(x).strftime("%-d %b %Y")
+    for r in N["revision"]["plan"]["rounds"]:
+        w(f"| {r['name']} | {fmt(r['start'])} to {fmt(r['end'])} | {r['what']} |")
+    w(f"\nPrelims 2028 date is an estimate ({fmt(N['revision']['plan']['prelims_estimate'])}); move the last two rows when UPSC publishes the calendar.\n")
+    w("### The shelf\n")
+    w("Each chapter, and the topics it feeds. **Daily** = in some anchor's daily reread; anchor = read on an anchor day; "
+      "rounds = only in the reread weeks and final passes.\n")
+    for b in N["books"]:
+        w(f"**{b['title']}** (Class {b['class']}, {b['subject']})\n")
+        for c in b["chapters"]:
+            tag = {"daily": "**daily**", "anchor": "anchor", "linked": "rounds", "reread_only": "rounds"}[c["state"]]
+            w(f"- {c['chapter']}: {tag}" + (f" · {', '.join(c['topics'])}" if c["topics"] else ""))
+        w("")
+    w(f"_{N['note']}_\n")
     w("## Weekly gap sweep\n")
     w("No anchor reaches these. The Sunday sweep picks them up, so the coverage map has no blind spots.\n")
     for i in d["gap_sweep"]:
@@ -1002,11 +1111,11 @@ def write_markdown(d):
         w(f"### {sec['paper']} · {sec['heading']}\n")
         first = T[sec["topics"][0]]
         w(f"Foundation: {'; '.join(first['rings']['1']) or 'starts at Core'}. Core: {'; '.join(first['rings']['2'])}.\n")
-        w("| ID | Topic | Ring | PYQ | Depth | Anchors |\n| --- | --- | :-: | :-: | :-: | --- |")
+        w("| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |\n| --- | --- | :-: | :-: | :-: | :-: | --- |")
         for i in sec["topics"]:
             tp = T[i]
             anc = ", ".join(tp["anchors"]) or {"drill": "drill", "depth_slot": "depth slot", "gap_sweep": "**gap sweep**"}[tp["coverage"]]
-            w(f"| `{i}` | {tp['title']} | {tp['entry_ring']} | {tp['pyq']} | {'yes' if tp['depth'] else ''} | {anc} |")
+            w(f"| `{i}` | {tp['title']} | {tp['entry_ring']} | {tp['pyq']} | {'yes' if tp['depth'] else ''} | {len(tp['ncert']) or ''} | {anc} |")
         w("")
     w("## Editing the map\n")
     w("Change `syllabus/build_map.py`, then run `python3 syllabus/build_map.py`. It rebuilds the JSON and this page, "
@@ -1038,7 +1147,11 @@ def compact(d):
         "s": [{"p": p, "c": c, "h": h, "r1": r1, "r2": r2} for (p, c), (_, _, h, r1, r2, _) in secs.items()],
         "t": rows,
         "a": [{"id": a["id"], "c": a["cluster"], "ti": a["title"], "q": a["question"], "tr": a["ca_triggers"],
-               "m": a["best_months"], "t": a["topics"], "r": a["papers_reached"]} for a in d["anchors"]],
+               "m": a["best_months"], "t": a["topics"], "r": a["papers_reached"], "nd": a["ncert_daily"], "na": a["ncert_all"]} for a in d["anchors"]],
+        "nb": [{"id": b["id"], "cl": b["class"], "su": b["subject"], "ti": b["title"], "old": b["old"],
+                "ch": [[c["chapter"], c["state"], c["topics"]] for c in b["chapters"]]} for b in d["ncert"]["books"]],
+        "nr": d["ncert"]["revision"], "ns": d["ncert"]["stats"],
+        "tn": {t["id"]: [f"{r['book']}:{r['chapter']}" for r in t["ncert"]] for t in d["topics"] if t["ncert"]},
         "gap": d["gap_sweep"], "dq": d["depth_queue"], "r3": R3, "r4": R4,
         "st": {k: v for k, v in d["stats"].items() if k != "per_paper"},
     }

@@ -62,6 +62,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - STAT2: `STAT2.QES.01` Time series: trend, seasonal and cyclical components; Box-Jenkins, ARIMA, forecasting
 - CSAT: `CSAT.SK.09` Data interpretation and data sufficiency
 - ESSAY: `ESSAY.TH.07` Environment and sustainability
+- NCERT reread: India: Physical Environment, _Climate_; Fundamentals of Physical Geography, _Composition and Structure of Atmosphere_; Fundamentals of Physical Geography, _Solar Radiation, Heat Balance and Temperature_
 - News hooks: IMD monsoon forecast; Monsoon onset over Kerala; Rainfall deficit news
 
 **A02 The Himalaya.** _How did a collision of plates shape India's rivers, borders and risks?_ Reaches PRE, GS1, GS2, GS3, PSIR2.
@@ -70,6 +71,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS3: `GS3.DM.01` Disaster management: framework, cycle and case studies; `GS3.ENV.02` Biodiversity and its conservation; `GS3.SEC.06` Border management; organised crime and terrorism
 - GS2: `GS2.IR.01` India and its neighbourhood
 - PSIR2: `PSIR2.B.05` India and the centres of power: USA, EU, Japan, China, Russia
+- NCERT reread: Fundamentals of Physical Geography, _The Origin and Evolution of the Earth_; Fundamentals of Physical Geography, _Interior of the Earth_; Fundamentals of Physical Geography, _Distribution of Oceans and Continents_
 - News hooks: Glacial lake outburst; Landslides; Border infrastructure news
 
 **A03 Rivers and who gets the water.** _Why do Indian states and neighbours fight over rivers?_ Reaches PRE, GS1, GS2, GS3, PSIR1, PSIR2, STAT2.
@@ -81,6 +83,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - PSIR2: `PSIR2.B.03` India and South Asia: SAARC, SAFTA, Act East, rivers, migration, borders, insurgency
 - STAT2: `STAT2.OPT.06` Storage models (dam type)
 - PRE: `PRE.CUR.03` Places, species and features in the news (maps)
+- NCERT reread: India: People and Economy, _Water Resources_; Indian Constitution at Work, _Federalism_; Democratic Politics II, _Power Sharing_
 - News hooks: Inter-state water tribunal verdicts; Indus Waters Treaty news; River-linking projects
 
 **A04 Earthquakes, cyclones and disasters.** _Can a country prepare for what it cannot predict?_ Reaches PRE, CSAT, ESSAY, GS1, GS2, GS3, GS4, STAT1. Best in: Apr, May, Oct, Nov.
@@ -91,6 +94,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - STAT1: `STAT1.PROB.07` Standard discrete and continuous distributions
 - GS4: `GS4.ETH.11` Ethical concerns and dilemmas in government and private institutions
 - ESSAY: `ESSAY.TH.07` Environment and sustainability
+- NCERT reread: India: Physical Environment, _Natural Hazards and Disasters_; Fundamentals of Physical Geography, _Distribution of Oceans and Continents_; Fundamentals of Physical Geography, _Water (Oceans)_
 - News hooks: Cyclone landfall; Earthquake anywhere in Asia; NDMA advisories
 
 **A05 Oceans and the Indo-Pacific.** _Why is the sea India's next frontier?_ Reaches PRE, GS1, GS2, GS3, PSIR2.
@@ -100,6 +104,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - PSIR2: `PSIR2.B.05` India and the centres of power: USA, EU, Japan, China, Russia; `PSIR2.A.06` Key IR concepts: national interest, power, balance of power, deterrence, collective security
 - GS3: `GS3.SEC.06` Border management; organised crime and terrorism; `GS3.AGR.07` Economics of animal rearing; fisheries and allied sectors
 - PRE: `PRE.CUR.03` Places, species and features in the news (maps)
+- NCERT reread: Contemporary World Politics, _Alternative Centres of Power_; Contemporary World Politics, _Security in the Contemporary World_; The Earth: Our Habitat, _Globe: Latitudes and Longitudes_
 - News hooks: Quad or IORA meetings; Naval exercises; Deep Ocean Mission
 
 **A06 Climate change and the COPs.** _Who should pay to fix a problem everyone caused unequally?_ Reaches PRE, ESSAY, GS1, GS2, GS3, GS4, PSIR2, STAT2. Best in: Nov, Dec.
@@ -112,6 +117,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS4: `GS4.ETH.15` Ethical issues in international relations and funding
 - STAT2: `STAT2.QES.01` Time series: trend, seasonal and cyclical components; Box-Jenkins, ARIMA, forecasting
 - ESSAY: `ESSAY.TH.07` Environment and sustainability
+- NCERT reread: Fundamentals of Physical Geography, _World Climate and Climate Change_; Contemporary World Politics, _Environment and Natural Resources_; Fundamentals of Physical Geography, _Water in the Atmosphere_
 - News hooks: COP summit; IPCC report; Heatwave records
 
 **A07 Forests, tribes and biodiversity.** _Can conservation and forest rights live together?_ Reaches PRE, ESSAY, GS1, GS2, GS3, PSIR1.
@@ -122,6 +128,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS2: `GS2.CON.09` Fifth and Sixth Schedules; special provisions (Art 370, 371)
 - PSIR1: `PSIR1.B.13` Social movements: civil liberties, human rights, women's, environmental
 - ESSAY: `ESSAY.TH.03` Society, women and social justice
+- NCERT reread: Biology, _Biodiversity and Conservation_; Contemporary India I, _Natural Vegetation and Wildlife_; Contemporary India II, _Forest and Wildlife Resources_
 - News hooks: Forest Rights Act cases; Tiger census; New Ramsar sites
 
 **A08 Air, cities and pollution.** _Why do Indian cities choke every winter?_ Reaches PRE, CSAT, ESSAY, GS1, GS2, GS3, GS4, STAT2. Best in: Oct, Nov, Dec, Jan.
@@ -132,6 +139,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS4: `GS4.ETH.16` Corporate governance
 - CSAT: `CSAT.SK.09` Data interpretation and data sufficiency
 - ESSAY: `ESSAY.TH.07` Environment and sustainability
+- NCERT reread: Biology, _Environmental Issues_; Themes in Indian History I-III, _Colonial Cities_; Fundamentals of Human Geography, _Human Settlements_
 - News hooks: Delhi air quality emergency; National Clean Air Programme data
 
 **A09 The energy transition.** _Can India grow fast and cut carbon at the same time?_ Reaches PRE, ESSAY, GS1, GS2, GS3, PSIR2, STAT2.
@@ -141,6 +149,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS2: `GS2.IR.03` Effect of other countries' policies and politics on India
 - STAT2: `STAT2.OPT.02` Linear programming: simplex, two-phase, duality, sensitivity; transportation and assignment
 - ESSAY: `ESSAY.TH.06` Science, technology and society
+- NCERT reread: India: People and Economy, _Mineral and Energy Resources_; Science, _Sources of Energy_; Fundamentals of Human Geography, _Transport and Communication_
 - News hooks: Renewable capacity milestones; Coal output data; Green hydrogen mission
 
 **A10 Soil, seeds and the Green Revolution.** _What did the Green Revolution give, and what did it cost?_ Reaches PRE, GS1, GS3, PSIR1, STAT1. Best in: Jun, Jul, Oct, Nov.
@@ -150,6 +159,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - PSIR1: `PSIR1.B.10` Planning and development: Nehruvian and Gandhian views, public sector, Green Revolution, liberalisation
 - STAT1: `STAT1.SDE.08` CRD, RBD, LSD; incomplete blocks; BIBD; missing plot; `STAT1.SDE.09` Factorial experiments, confounding, split-plot and lattice designs
 - PRE: `PRE.ENV.03` Soil health, organic and natural farming, agro-ecology
+- NCERT reread: Indian Economic Development, _Indian Economy 1950-1990_; India: People and Economy, _Land Resources and Agriculture_; Science, _Crop Production and Management_
 - News hooks: Kharif and rabi sowing data; Fertiliser subsidy news
 
 ### Money and markets
@@ -161,6 +171,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS2: `GS2.STR.10` Statutory, regulatory and quasi-judicial bodies
 - PRE: `PRE.CUR.05` Economic and social data: Survey and Budget numbers
 - ESSAY: `ESSAY.TH.05` Economy and development
+- NCERT reread: Statistics for Economics, _Index Numbers_; Introductory Macroeconomics, _Money and Banking_; Introductory Macroeconomics, _Determination of Income and Employment_
 - News hooks: RBI Monetary Policy Committee meeting (every two months)
 
 **A12 The Union Budget.** _Where does the government's money come from, and where does it go?_ Reaches PRE, GS2, GS3, GS4, PSIR1, STAT2. Best in: Jan, Feb.
@@ -171,6 +182,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS4: `GS4.ETH.20` Use of public funds; challenges of corruption
 - STAT2: `STAT2.QES.05` Official statistical system of India: agencies, sources, publications, reliability
 - PRE: `PRE.CUR.05` Economic and social data: Survey and Budget numbers
+- NCERT reread: Indian Constitution at Work, _Election and Representation_; Introductory Macroeconomics, _Government Budget and the Economy_; India: People and Economy, _Planning and Sustainable Development in Indian Context_
 - News hooks: Union Budget (1 Feb); Economic Survey
 
 **A13 How fast is India growing?.** _What does a GDP number actually measure, and what does it miss?_ Reaches PRE, CSAT, ESSAY, GS3, STAT1, STAT2. Best in: Feb, May, Aug, Nov.
@@ -180,6 +192,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - STAT1: `STAT1.SDE.01` Finite population sampling: fixed and super-population approaches, probability designs; `STAT1.SDE.06` Non-sampling errors
 - CSAT: `CSAT.SK.09` Data interpretation and data sufficiency
 - ESSAY: `ESSAY.TH.05` Economy and development
+- NCERT reread: Statistics for Economics, _Collection of Data_; India: People and Economy, _Planning and Sustainable Development in Indian Context_; Political Theory, _Development_
 - News hooks: Quarterly GDP release (end of Feb, May, Aug, Nov)
 
 **A14 Jobs and the informal economy.** _Why does growth not always bring jobs?_ Reaches PRE, ESSAY, GS1, GS2, GS3, PSIR1, STAT1, STAT2.
@@ -191,6 +204,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - STAT2: `STAT2.QES.05` Official statistical system of India: agencies, sources, publications, reliability
 - PSIR1: `PSIR1.B.10` Planning and development: Nehruvian and Gandhian views, public sector, Green Revolution, liberalisation
 - ESSAY: `ESSAY.TH.05` Economy and development
+- NCERT reread: Statistics for Economics, _Collection of Data_; Politics in India since Independence, _Politics of Planned Development_; Indian Economic Development, _Employment: Growth, Informalisation and Other Issues_
 - News hooks: PLFS quarterly bulletin; EPFO payroll data
 
 **A15 Trade, tariffs and the WTO.** _Is free trade good for a developing country?_ Reaches PRE, ESSAY, GS1, GS2, GS3, PSIR2, STAT2.
@@ -201,6 +215,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS1: `GS1.WH.04` Colonisation and decolonisation of Asia and Africa
 - STAT2: `STAT2.QES.02` Index numbers: Laspeyres, Paasche, Fisher; chain base; WPI, CPI, IIP; tests
 - ESSAY: `ESSAY.TH.08` International relations and globalisation
+- NCERT reread: India and the Contemporary World II, _The Making of a Global World_; Themes in World History, _Displacing Indigenous Peoples_; Themes in World History, _Paths to Modernisation_
 - News hooks: WTO ministerial; Free trade agreement signed; Tariff wars
 
 **A16 GST and cooperative federalism.** _Can one tax make the states and the Centre partners?_ Reaches PRE, GS2, GS3, PSIR1.
@@ -209,6 +224,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS2: `GS2.CON.06` Federalism: Centre-state relations, devolution of powers and finances up to local levels; `GS2.CON.05` Amendment procedure and landmark amendments; `GS2.STR.09` Constitutional bodies: CAG, Finance Commission, UPSC, NCSC, NCST
 - PSIR1: `PSIR1.B.09` Federalism: changing Centre-state relations, regional aspirations, inter-state disputes
 - PRE: `PRE.CUR.05` Economic and social data: Survey and Budget numbers
+- NCERT reread: Indian Constitution at Work, _Federalism_; Indian Constitution at Work, _Constitution as a Living Document_; Indian Constitution at Work, _Election and Representation_
 - News hooks: GST Council meeting; GST collection data
 
 **A17 MSP, food stocks and the ration shop.** _How does India feed 80 crore people every month?_ Reaches PRE, ESSAY, GS1, GS2, GS3, STAT2. Best in: Jun, Oct.
@@ -218,6 +234,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - STAT2: `STAT2.OPT.04` Replacement policies; inventory with deterministic and stochastic demand; `STAT2.QES.02` Index numbers: Laspeyres, Paasche, Fisher; chain base; WPI, CPI, IIP; tests
 - GS1: `GS1.SOC.04` Poverty and developmental issues
 - ESSAY: `ESSAY.TH.05` Economy and development
+- NCERT reread: Indian Economic Development, _Poverty_; Economics, _Food Security in India_; Economics, _Poverty as a Challenge_
 - News hooks: MSP announcement; Farmer protests; Food inflation
 
 **A18 Banks, bad loans and fraud.** _Why do banks fail, and who pays when they do?_ Reaches PRE, GS3, GS4, STAT1. Best in: Jun, Dec.
@@ -225,6 +242,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS3: `GS3.ECO.05` Money, banking and monetary policy; `GS3.ECO.07` Financial markets and regulators; `GS3.SEC.05` Money laundering and its prevention
 - GS4: `GS4.ETH.16` Corporate governance; `GS4.ETH.20` Use of public funds; challenges of corruption
 - STAT1: `STAT1.LMA.03` Multivariate normal, Hotelling T2, Mahalanobis D2, discriminant, canonical correlation, PCA; `STAT1.INF.05` Tests: Neyman-Pearson lemma, UMP and UMPU tests, likelihood ratio tests
+- NCERT reread: Introductory Macroeconomics, _Money and Banking_; Understanding Economic Development, _Money and Credit_; Understanding Economic Development, _Consumer Rights_
 - News hooks: RBI Financial Stability Report; Bank fraud or insolvency news
 
 **A19 Roads, ports and PPP.** _Who should build infrastructure, the state or the market?_ Reaches PRE, ESSAY, GS1, GS3, GS4, STAT2.
@@ -234,6 +252,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - STAT2: `STAT2.OPT.01` OR models, simulation and Monte Carlo methods
 - GS4: `GS4.ETH.20` Use of public funds; challenges of corruption
 - ESSAY: `ESSAY.TH.05` Economy and development
+- NCERT reread: Fundamentals of Human Geography, _Transport and Communication_; Fundamentals of Human Geography, _Secondary Activities_; Fundamentals of Human Geography, _Tertiary and Quaternary Activities_
 - News hooks: National Infrastructure Pipeline; Gati Shakti; Port and airport privatisation
 
 **A20 1991 and liberalisation.** _What changed in India when the licence raj ended?_ Reaches PRE, ESSAY, GS1, GS3, PSIR1, PSIR2. Best in: Jul.
@@ -243,6 +262,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - PSIR1: `PSIR1.B.10` Planning and development: Nehruvian and Gandhian views, public sector, Green Revolution, liberalisation
 - PSIR2: `PSIR2.A.04` Globalisation: responses from developed and developing societies; `PSIR2.A.10` International economic system: Bretton Woods to WTO, NIEO, globalisation
 - ESSAY: `ESSAY.TH.05` Economy and development
+- NCERT reread: Indian Economic Development, _Liberalisation, Privatisation and Globalisation: An Appraisal_; Understanding Economic Development, _Globalisation and the Indian Economy_; Contemporary World Politics, _Globalisation_
 - News hooks: Reform anniversaries; New industrial or PLI policy
 
 ### State and citizen
@@ -252,6 +272,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS2: `GS2.CON.06` Federalism: Centre-state relations, devolution of powers and finances up to local levels; `GS2.CON.07` Emergency provisions; `GS2.STR.03` President and Governor: powers and controversies; `GS2.STR.06` Separation of powers; dispute redressal mechanisms
 - PSIR1: `PSIR1.B.09` Federalism: changing Centre-state relations, regional aspirations, inter-state disputes; `PSIR1.B.05` Union organs: executive, Parliament, Supreme Court, envisaged and actual; `PSIR1.B.06` State organs: executive, legislature, High Courts
 - ESSAY: `ESSAY.TH.04` Polity, governance and democracy
+- NCERT reread: Indian Constitution at Work, _Executive_; Indian Constitution at Work, _Federalism_; Indian Constitution at Work, _Legislature_
 - News hooks: Governor-state disputes; Supreme Court on Governor's assent
 
 **A22 Fundamental rights in court.** _How far can the state limit your freedom?_ Reaches PRE, ESSAY, GS2, GS4, PSIR1.
@@ -260,6 +281,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - PSIR1: `PSIR1.A.05` Rights: meaning, theories, kinds; human rights; `PSIR1.B.04` Salient features: Preamble, rights, duties, DPSP, parliamentary system, judicial review, basic structure
 - GS4: `GS4.ETH.12` Laws, rules, regulations and conscience as sources of guidance
 - ESSAY: `ESSAY.TH.04` Polity, governance and democracy
+- NCERT reread: Indian Constitution at Work, _Rights in the Indian Constitution_; Indian Constitution at Work, _The Philosophy of the Constitution_; Political Theory, _Rights_
 - News hooks: Landmark Supreme Court judgments
 
 **A23 Elections and the voter.** _What makes an Indian voter choose, and how do we know?_ Reaches PRE, ESSAY, GS2, PSIR1, STAT1.
@@ -268,6 +290,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - PSIR1: `PSIR1.B.12` Party system, coalitions, pressure groups, electoral behaviour, profile of legislators; `PSIR1.A.06` Democracy: classical and contemporary theories; representative, participatory, deliberative
 - STAT1: `STAT1.SDE.01` Finite population sampling: fixed and super-population approaches, probability designs; `STAT1.SDE.02` Simple random, stratified and systematic sampling; `STAT1.SDE.06` Non-sampling errors; `STAT1.INF.06` Confidence intervals and their link with tests
 - ESSAY: `ESSAY.TH.04` Polity, governance and democracy
+- NCERT reread: Statistics for Economics, _Collection of Data_; Indian Constitution at Work, _Election and Representation_; Politics in India since Independence, _Era of One-Party Dominance_
 - News hooks: State or general elections; Exit polls; ECI reforms
 
 **A24 Parliament at work.** _Is Parliament still where the nation debates?_ Reaches PRE, ESSAY, GS2, PSIR1, PSIR2. Best in: Feb, Mar, Jul, Aug, Dec.
@@ -276,6 +299,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - PSIR1: `PSIR1.B.05` Union organs: executive, Parliament, Supreme Court, envisaged and actual; `PSIR1.B.06` State organs: executive, legislature, High Courts
 - PSIR2: `PSIR2.A.03` Representation and participation: parties, pressure groups, movements
 - ESSAY: `ESSAY.TH.04` Polity, governance and democracy
+- NCERT reread: Indian Constitution at Work, _Legislature_; Indian Constitution at Work, _Executive_; Indian Constitution at Work, _Judiciary_
 - News hooks: Parliament session; Bills passed without debate
 
 **A25 Judiciary and judicial activism.** _Who guards the guardians of the Constitution?_ Reaches PRE, GS2, GS4, PSIR1.
@@ -283,6 +307,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS2: `GS2.STR.05` Judiciary: Supreme Court, High Courts, judicial review, PIL, appointments; `GS2.STR.06` Separation of powers; dispute redressal mechanisms; `GS2.CON.02` Preamble, salient features, basic structure
 - PSIR1: `PSIR1.B.04` Salient features: Preamble, rights, duties, DPSP, parliamentary system, judicial review, basic structure; `PSIR1.B.05` Union organs: executive, Parliament, Supreme Court, envisaged and actual
 - GS4: `GS4.ETH.13` Accountability and ethical governance
+- NCERT reread: Indian Constitution at Work, _Judiciary_; Indian Constitution at Work, _The Philosophy of the Constitution_; Indian Constitution at Work, _Constitution as a Living Document_
 - News hooks: Collegium appointments; Judicial overreach debates
 
 **A26 Panchayats and cities.** _Can a village or a city govern itself?_ Reaches PRE, ESSAY, GS1, GS2, PSIR1. Best in: Apr.
@@ -291,6 +316,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - PSIR1: `PSIR1.B.07` Grassroots democracy: 73rd and 74th amendments, grassroots movements
 - GS1: `GS1.SOC.05` Urbanisation: problems and remedies; `GS1.SOC.02` Role of women and women's organisations; `GS1.GEO.17` Human and settlement geography; migration
 - ESSAY: `ESSAY.TH.04` Polity, governance and democracy
+- NCERT reread: Indian Constitution at Work, _Local Governments_; Themes in Indian History I-III, _Colonial Cities_; Fundamentals of Human Geography, _Human Settlements_
 - News hooks: Local body elections; Smart Cities and AMRUT reviews
 
 **A27 Caste and reservation.** _Does affirmative action end caste or entrench it?_ Reaches PRE, ESSAY, GS1, GS2, GS4, PSIR1.
@@ -299,6 +325,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS2: `GS2.GOV.03` Welfare schemes for vulnerable sections and how they perform; `GS2.GOV.04` Laws, institutions and bodies protecting vulnerable sections; `GS2.STR.09` Constitutional bodies: CAG, Finance Commission, UPSC, NCSC, NCST
 - PSIR1: `PSIR1.B.11` Caste, religion and ethnicity in Indian politics; `PSIR1.A.04` Equality: social, political, economic; equality and freedom; affirmative action; `PSIR1.A.10` Modern Indian thinkers: Sir Syed, Aurobindo, Gandhi, Ambedkar, M.N. Roy
 - ESSAY: `ESSAY.TH.03` Society, women and social justice
+- NCERT reread: Social and Political Life III, _Confronting Marginalisation_; Themes in Indian History I-III, _Kinship, Caste and Class_; Themes in Indian History I-III, _Mahatma Gandhi and the Nationalist Movement_
 - News hooks: Reservation judgments; Caste census debate
 
 **A28 Women and gender justice.** _What would a gender-equal India look like?_ Reaches PRE, ESSAY, GS1, GS2, GS3, PSIR1, PSIR2, STAT2. Best in: Mar.
@@ -309,6 +336,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - PSIR2: `PSIR2.A.13` Global concerns: democracy, rights, environment, gender, terrorism, proliferation
 - STAT2: `STAT2.DEM.02` Fertility, reproduction and morbidity rates; standardised death rates
 - ESSAY: `ESSAY.TH.03` Society, women and social justice
+- NCERT reread: Our Pasts III, _Women, Caste and Reform_; Political Theory, _Freedom_; Political Theory, _Nationalism_
 - News hooks: Women's reservation; NFHS data; Crimes against women
 
 **A29 Secularism and communalism.** _What does secular mean in India?_ Reaches PRE, ESSAY, GS1, GS2, PSIR1.
@@ -317,12 +345,14 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - PSIR1: `PSIR1.B.11` Caste, religion and ethnicity in Indian politics
 - GS2: `GS2.CON.03` Fundamental Rights
 - ESSAY: `ESSAY.TH.03` Society, women and social justice
+- NCERT reread: Indian Society, _The Challenges of Cultural Diversity_; Democratic Politics II, _Gender, Religion and Caste_; Themes in Indian History I-III, _Understanding Partition_
 - News hooks: Communal violence; Personal law debates
 
 **A30 Language, region and identity.** _Can India stay one while speaking many languages?_ Reaches PRE, GS1, GS2, GS3, PSIR1.
 
 - GS1: `GS1.SOC.09` Regionalism; `GS1.POST.01` Integration of princely states; linguistic reorganisation; `GS1.ART.09` Languages and literature: Sanskrit, Pali, Prakrit, Sangam, regional; `GS1.SOC.01` Salient features and diversity of Indian society; `GS1.POST.05` Regional movements: North-East, Punjab, Jammu and Kashmir
 - PSIR1: `PSIR1.B.09` Federalism: changing Centre-state relations, regional aspirations, inter-state disputes
+- NCERT reread: Politics in India since Independence, _Regional Aspirations_; Indian Society, _The Challenges of Cultural Diversity_; Indian Constitution at Work, _Federalism_
 - News hooks: Language policy rows; Demands for new states
 
 **A31 Census and the population story.** _Is India's population a dividend or a burden?_ Reaches PRE, ESSAY, GS1, STAT2. Best in: Jul.
@@ -331,6 +361,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - STAT2: `STAT2.DEM.01` Demographic data: census, registration, NSS; vital rates and ratios; `STAT2.DEM.02` Fertility, reproduction and morbidity rates; standardised death rates; `STAT2.DEM.03` Life tables: complete and abridged, construction and uses; `STAT2.DEM.04` Population growth curves, logistic fitting, projections, stable populations
 - PRE: `PRE.CUR.05` Economic and social data: Survey and Budget numbers
 - ESSAY: `ESSAY.TH.03` Society, women and social justice
+- NCERT reread: Indian Society, _The Demographic Structure of the Indian Society_; India: People and Economy, _Population: Distribution, Density, Growth and Composition_; Fundamentals of Human Geography, _The World Population: Distribution, Density and Growth_
 - News hooks: Census operations; SRS bulletin; UN World Population Prospects
 
 **A32 Public health and pandemics.** _What does it take to keep a billion people healthy?_ Reaches PRE, CSAT, GS1, GS2, GS3, GS4, STAT1, STAT2.
@@ -341,6 +372,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - STAT1: `STAT1.PROB.07` Standard discrete and continuous distributions; `STAT1.INF.07` Non-parametric tests: Kolmogorov goodness of fit, sign, Wilcoxon signed-rank, runs, K-S two-sample, Mann-Whitney, median
 - PRE: `PRE.SCI.03` Human body, diseases, nutrition, vaccines
 - GS4: `GS4.ETH.11` Ethical concerns and dilemmas in government and private institutions
+- NCERT reread: Science, _Why Do We Fall Ill?_; India: Physical Environment, _Natural Hazards and Disasters_; Indian Economic Development, _Human Capital Formation in India_
 - News hooks: Outbreaks; National Health Accounts; Vaccine approvals
 
 **A33 Schools and the learning crisis.** _Why are children in school but not learning?_ Reaches PRE, ESSAY, GS1, GS2, GS4, STAT2. Best in: Jan.
@@ -350,6 +382,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS4: `GS4.ETH.04` Role of family, society and education in values
 - GS1: `GS1.MOD.13` Press, education and civil services under British rule
 - ESSAY: `ESSAY.TH.09` Education, youth and human values
+- NCERT reread: Themes in Indian History I-III, _Colonial Cities_; Indian Economic Development, _Human Capital Formation in India_; India and the Contemporary World II, _Print Culture and the Modern World_
 - News hooks: ASER report; NEP implementation; Exam paper leaks
 
 **A34 Welfare delivery and the JAM trinity.** _How do you get money to the poor without losing it on the way?_ Reaches PRE, ESSAY, GS1, GS2, GS3, GS4, STAT2.
@@ -361,6 +394,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS4: `GS4.ETH.19` Codes of ethics and conduct, citizens' charters, work culture, service delivery
 - PRE: `PRE.CUR.01` Government schemes and flagship programmes
 - ESSAY: `ESSAY.TH.05` Economy and development
+- NCERT reread: Indian Economic Development, _Poverty_; Economics, _Food Security in India_; Economics, _Poverty as a Challenge_
 - News hooks: DBT savings data; Scheme evaluations; Poverty estimates
 
 **A35 Transparency, RTI and corruption.** _Does sunlight really disinfect?_ Reaches PRE, ESSAY, GS1, GS2, GS3, GS4, PSIR1. Best in: Dec.
@@ -370,6 +404,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - PSIR1: `PSIR1.B.13` Social movements: civil liberties, human rights, women's, environmental
 - PRE: `PRE.CUR.02` Reports and indices (HDI, GHI, SDG index, etc.)
 - ESSAY: `ESSAY.TH.04` Polity, governance and democracy
+- NCERT reread: Fundamentals of Human Geography, _Human Development_; India: People and Economy, _Human Development_; Politics in India since Independence, _Rise of Popular Movements_
 - News hooks: RTI amendments; Lokpal cases; Transparency International index
 
 **A36 The civil servant.** _What kind of officer do you want to be?_ Reaches PRE, ESSAY, GS1, GS2, GS4. Best in: Apr.
@@ -378,6 +413,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS4: `GS4.ETH.07` Aptitude and foundational values for the civil service; `GS4.ETH.10` Public service values and ethics in public administration; `GS4.ETH.17` Probity: concept of public service, philosophical basis; `GS4.ETH.19` Codes of ethics and conduct, citizens' charters, work culture, service delivery; `GS4.ETH.14` Strengthening ethical and moral values in governance
 - GS1: `GS1.MOD.13` Press, education and civil services under British rule
 - ESSAY: `ESSAY.TH.09` Education, youth and human values
+- NCERT reread: Themes in Indian History I-III, _Colonial Cities_; India and the Contemporary World II, _Print Culture and the Modern World_; Our Pasts III, _Civilising the "Native", Educating the Nation_
 - News hooks: Civil Services Day (21 Apr); Lateral entry and Mission Karmayogi
 
 ### India and the world
@@ -389,6 +425,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS3: `GS3.SEC.06` Border management; organised crime and terrorism
 - GS1: `GS1.GEO.16` Mapping: straits, borders, places in the news
 - PRE: `PRE.CUR.03` Places, species and features in the news (maps)
+- NCERT reread: Contemporary World Politics, _Contemporary South Asia_; The Earth: Our Habitat, _Globe: Latitudes and Longitudes_; The Earth: Our Habitat, _Maps_
 - News hooks: Elections or crises in Nepal, Sri Lanka, Bangladesh, Maldives, Pakistan
 
 **A38 India and China.** _Rival, partner or both?_ Reaches PRE, GS1, GS2, GS3, PSIR1, PSIR2.
@@ -397,6 +434,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS2: `GS2.IR.01` India and its neighbourhood
 - GS3: `GS3.SEC.06` Border management; organised crime and terrorism; `GS3.ECO.09` External sector: balance of payments, exchange rate, trade policy
 - GS1: `GS1.GEO.08` Physiography of India: Himalaya, plains, peninsula, coasts, islands; `GS1.WH.08` Russian and Chinese revolutions
+- NCERT reread: Contemporary World Politics, _Security in the Contemporary World_; Themes in World History, _Paths to Modernisation_; India: Physical Environment, _Structure and Physiography_
 - News hooks: LAC talks; Trade deficit data; BRICS and SCO summits
 
 **A39 India, the US and strategic autonomy.** _Can India be close to America without being its ally?_ Reaches PRE, ESSAY, GS2, GS3, PSIR2.
@@ -405,6 +443,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS2: `GS2.IR.02` Bilateral, regional and global groupings and agreements; `GS2.IR.03` Effect of other countries' policies and politics on India; `GS2.IR.04` Indian diaspora
 - GS3: `GS3.ECO.09` External sector: balance of payments, exchange rate, trade policy
 - ESSAY: `ESSAY.TH.08` International relations and globalisation
+- NCERT reread: Contemporary World Politics, _Alternative Centres of Power_; Contemporary World Politics, _US Hegemony in World Politics_; Fundamentals of Human Geography, _International Trade_
 - News hooks: Quad summit; US visas and tariffs; Defence deals
 
 **A40 Russia, Ukraine and Europe.** _Why didn't India take sides?_ Reaches PRE, GS1, GS2, PSIR2.
@@ -412,6 +451,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - PSIR2: `PSIR2.B.05` India and the centres of power: USA, EU, Japan, China, Russia; `PSIR2.A.07` Changing world order: superpowers, bipolarity, arms race, Cold War, nuclear threat; `PSIR2.A.09` Soviet collapse, unipolarity, American hegemony, relevance of non-alignment; `PSIR2.A.12` Regionalisation: EU, ASEAN, APEC, SAARC, NAFTA/USMCA
 - GS1: `GS1.WH.05` World Wars and the inter-war years; `GS1.WH.07` Cold War and the redrawing of national boundaries
 - GS2: `GS2.IR.05` International institutions: structure and mandate
+- NCERT reread: Contemporary World Politics, _Alternative Centres of Power_; Contemporary World Politics, _The Cold War Era_; Contemporary World Politics, _The End of Bipolarity_
 - News hooks: Ukraine war developments; India-EU FTA talks
 
 **A41 West Asia, oil and the diaspora.** _Why does a war in the Gulf hit Kerala's households?_ Reaches PRE, ESSAY, GS1, GS2, GS3, PSIR2.
@@ -420,6 +460,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS2: `GS2.IR.04` Indian diaspora
 - GS1: `GS1.WH.04` Colonisation and decolonisation of Asia and Africa; `GS1.GEO.12` Mineral and energy resources: world and India
 - GS3: `GS3.ECO.09` External sector: balance of payments, exchange rate, trade policy
+- NCERT reread: Themes in World History, _Displacing Indigenous Peoples_; Themes in World History, _Paths to Modernisation_; Fundamentals of Human Geography, _International Trade_
 - News hooks: West Asia conflicts; Oil price spikes; IMEC corridor
 
 **A42 The UN, G20 and reforming global institutions.** _Who runs the world, and should India get a bigger say?_ Reaches PRE, ESSAY, GS2, GS4, PSIR2. Best in: Sep.
@@ -429,6 +470,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - PRE: `PRE.CUR.04` International organisations, groupings and summits
 - GS4: `GS4.ETH.15` Ethical issues in international relations and funding
 - ESSAY: `ESSAY.TH.08` International relations and globalisation
+- NCERT reread: Contemporary World Politics, _International Organisations_; Contemporary World Politics, _Alternative Centres of Power_
 - News hooks: UNGA session (Sep); G20 summit; UNSC reform talks
 
 **A43 The Global South.** _Can India speak for the developing world?_ Reaches ESSAY, GS1, GS2, GS3, PSIR1, PSIR2.
@@ -436,6 +478,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - PSIR2: `PSIR2.B.04` India and the Global South: Africa, Latin America, NIEO, WTO; `PSIR2.B.02` India's contribution to NAM: phases and current role; `PSIR2.A.08` Non-Aligned Movement: aims and achievements; `PSIR2.A.10` International economic system: Bretton Woods to WTO, NIEO, globalisation
 - GS1: `GS1.WH.04` Colonisation and decolonisation of Asia and Africa; `GS1.POST.02` Nehruvian planning and the origins of non-alignment
 - ESSAY: `ESSAY.TH.08` International relations and globalisation
+- NCERT reread: Politics in India since Independence, _India's External Relations_; India and the Contemporary World II, _The Making of a Global World_; Themes in World History, _Displacing Indigenous Peoples_
 - News hooks: Voice of Global South summit; India-Africa forum; BRICS expansion
 
 **A44 Nuclear weapons and deterrence.** _Do nuclear weapons keep the peace?_ Reaches PRE, GS1, GS3, PSIR2.
@@ -444,6 +487,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS3: `GS3.SCI.07` Nuclear technology and energy
 - GS1: `GS1.WH.07` Cold War and the redrawing of national boundaries
 - PRE: `PRE.SCI.05` Defence technology: missiles, platforms, programmes
+- NCERT reread: Contemporary World Politics, _The Cold War Era_; Political Theory, _Peace_; Contemporary World Politics, _Security in the Contemporary World_
 - News hooks: NPT review; Missile tests; Civil nuclear deals
 
 **A45 Terrorism and internal security.** _How does a democracy fight terror without losing itself?_ Reaches PRE, ESSAY, GS1, GS3, GS4, PSIR1, PSIR2.
@@ -452,6 +496,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - PSIR2: `PSIR2.A.13` Global concerns: democracy, rights, environment, gender, terrorism, proliferation
 - GS4: `GS4.ETH.11` Ethical concerns and dilemmas in government and private institutions
 - GS1: `GS1.SOC.08` Communalism
+- NCERT reread: Contemporary World Politics, _Security in the Contemporary World_; Contemporary World Politics, _Environment and Natural Resources_; Indian Society, _The Challenges of Cultural Diversity_
 - News hooks: Terror attacks; UAPA cases; FATF reviews
 
 **A46 Left-wing extremism and the tribal belt.** _Why did the Maoists find support, and why is it fading?_ Reaches PRE, GS1, GS2, GS3, PSIR1.
@@ -460,6 +505,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS1: `GS1.SOC.13` Tribes and their concerns; `GS1.MOD.05` Peasant and tribal uprisings
 - GS2: `GS2.CON.09` Fifth and Sixth Schedules; special provisions (Art 370, 371)
 - PSIR1: `PSIR1.B.13` Social movements: civil liberties, human rights, women's, environmental
+- NCERT reread: Our Pasts III, _Tribals, Dikus and the Vision of a Golden Age_; Indian Constitution at Work, _Federalism_; Politics in India since Independence, _Rise of Popular Movements_
 - News hooks: LWE district data; Surrender and rehabilitation policy
 
 **A47 The North-East and the borders.** _How do you integrate a frontier without erasing it?_ Reaches PRE, GS1, GS2, GS3, PSIR1, PSIR2.
@@ -468,6 +514,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS3: `GS3.SEC.06` Border management; organised crime and terrorism; `GS3.SEC.03` Communication networks, media and social media as security challenges
 - GS2: `GS2.CON.09` Fifth and Sixth Schedules; special provisions (Art 370, 371)
 - PSIR2: `PSIR2.B.03` India and South Asia: SAARC, SAFTA, Act East, rivers, migration, borders, insurgency
+- NCERT reread: Politics in India since Independence, _Regional Aspirations_; India: Physical Environment, _India: Location_; Indian Constitution at Work, _Federalism_
 - News hooks: AFSPA reviews; Act East connectivity projects; Manipur
 
 **A48 Migration and the diaspora.** _Why do people move, and what do they bring back?_ Reaches ESSAY, GS1, GS2, PSIR2, STAT2.
@@ -477,6 +524,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - STAT2: `STAT2.DEM.04` Population growth curves, logistic fitting, projections, stable populations
 - PSIR2: `PSIR2.B.03` India and South Asia: SAARC, SAFTA, Act East, rivers, migration, borders, insurgency
 - ESSAY: `ESSAY.TH.08` International relations and globalisation
+- NCERT reread: Fundamentals of Human Geography, _The World Population: Distribution, Density and Growth_; Themes in Indian History I-III, _Colonial Cities_; Fundamentals of Human Geography, _Population Composition_
 - News hooks: Remittance data; Migration agreements; Internal migrant crises
 
 ### Science and the future
@@ -489,6 +537,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - PSIR1: `PSIR1.A.07` Power, hegemony, ideology and legitimacy
 - GS4: `GS4.ETH.11` Ethical concerns and dilemmas in government and private institutions
 - ESSAY: `ESSAY.TH.06` Science, technology and society
+- NCERT reread: Statistics for Economics, _Correlation_; Democratic Politics II, _Power Sharing_
 - News hooks: IndiaAI mission; Data protection rules; AI regulation globally
 
 **A50 ISRO and the space race.** _Why does a developing country go to the Moon?_ Reaches PRE, ESSAY, GS2, GS3, PSIR2, STAT2.
@@ -498,6 +547,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS2: `GS2.IR.02` Bilateral, regional and global groupings and agreements
 - STAT2: `STAT2.IND.03` Reliability, maintainability, availability; series and parallel systems; failure models; `STAT2.IND.04` Life testing: censored and truncated experiments
 - ESSAY: `ESSAY.TH.06` Science, technology and society
+- NCERT reread: Contemporary World Politics, _Alternative Centres of Power_; Contemporary World Politics, _International Organisations_; Science, _Sound_
 - News hooks: Launches; Space policy and private launchers
 
 **A51 Biotech, GM crops and vaccines.** _Who should decide what we eat and inject?_ Reaches PRE, ESSAY, GS3, STAT1.
@@ -506,6 +556,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - PRE: `PRE.SCI.03` Human body, diseases, nutrition, vaccines; `PRE.SCI.04` Plant and animal biology, genetics basics
 - STAT1: `STAT1.SDE.07` Fixed, random and mixed effects models; `STAT1.SDE.08` CRD, RBD, LSD; incomplete blocks; BIBD; missing plot
 - ESSAY: `ESSAY.TH.06` Science, technology and society
+- NCERT reread: Indian Economic Development, _Rural Development_; Biology, _Biotechnology: Principles and Processes_; Biology, _Biotechnology and its Applications_
 - News hooks: GM mustard decision; Vaccine development; Genome India
 
 **A52 Chips, factories and Make in India.** _Can India become the world's factory?_ Reaches PRE, GS1, GS3, PSIR1, STAT2.
@@ -513,6 +564,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS3: `GS3.ECO.10` Liberalisation, industrial policy and their effects; `GS3.SCI.06` Nanotech, robotics and intellectual property; `GS3.SCI.02` Indian achievements in S&T; indigenisation
 - GS1: `GS1.GEO.13` Location factors of primary, secondary and tertiary industries; `GS1.WH.01` Industrial Revolution
 - STAT2: `STAT2.IND.01` Control charts: X, R, s, p, np, c; CUSUM; `STAT2.IND.02` Acceptance sampling: plans, OC/ASN/AOQ/ATI curves, AQL, LTPD, Dodge-Romig tables; `STAT2.QES.02` Index numbers: Laspeyres, Paasche, Fisher; chain base; WPI, CPI, IIP; tests
+- NCERT reread: Themes in World History, _The Industrial Revolution_; Fundamentals of Human Geography, _Secondary Activities_; Fundamentals of Human Geography, _Tertiary and Quaternary Activities_
 - News hooks: PLI scheme results; Semiconductor fabs; IIP release
 
 **A53 Cyber security and social media.** _Who controls what you see and believe online?_ Reaches PRE, ESSAY, GS2, GS3, GS4.
@@ -521,6 +573,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS2: `GS2.GOV.08` Transparency, accountability, e-governance, citizens' charters
 - GS4: `GS4.ETH.06` Social influence and persuasion; `GS4.ETH.05` Attitude: content, structure, function; moral and political attitudes
 - ESSAY: `ESSAY.TH.06` Science, technology and society
+- NCERT reread: Social Change and Development in India, _Mass Media and Communications_
 - News hooks: Cyber attacks; IT rules; Misinformation during elections
 
 **A54 Modelling a queue: from ration shops to hospitals.** _How do you make a system people wait less in?_ Reaches CSAT, GS2, GS4, STAT1, STAT2.
@@ -529,6 +582,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS2: `GS2.GOV.08` Transparency, accountability, e-governance, citizens' charters
 - GS4: `GS4.ETH.19` Codes of ethics and conduct, citizens' charters, work culture, service delivery
 - CSAT: `CSAT.SK.08` Permutation, combination and probability
+- NCERT reread: Mathematics, _Permutations and Combinations_; Mathematics, _Probability_
 - News hooks: Hospital wait times; Railway reservation; Passport Seva
 
 ### Past that shapes the present
@@ -538,6 +592,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS1: `GS1.MOD.01` European companies and the British conquest of India; `GS1.MOD.02` Colonial economy: drain, land settlements, deindustrialisation; `GS1.WH.01` Industrial Revolution; `GS1.WH.04` Colonisation and decolonisation of Asia and Africa; `GS1.MOD.13` Press, education and civil services under British rule
 - PSIR1: `PSIR1.B.03` Making of the Constitution: British legacies, social and political perspectives
 - ESSAY: `ESSAY.TH.05` Economy and development
+- NCERT reread: India and the Contemporary World II, _The Age of Industrialisation_; Themes in World History, _The Industrial Revolution_; Themes in World History, _Displacing Indigenous Peoples_
 - News hooks: Debates on colonial reparations; Anniversaries
 
 **A56 Gandhi and the mass movement.** _How did non-violence move millions?_ Reaches PRE, ESSAY, GS1, GS4, PSIR1. Best in: Jan, Mar, Aug, Oct.
@@ -546,6 +601,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - PSIR1: `PSIR1.B.01` Indian nationalism: strategies from constitutionalism to mass satyagraha; revolutionary, peasant, worker movements; `PSIR1.B.02` Perspectives on the national movement: liberal, socialist, Marxist, radical humanist, Dalit; `PSIR1.A.10` Modern Indian thinkers: Sir Syed, Aurobindo, Gandhi, Ambedkar, M.N. Roy
 - GS4: `GS4.ETH.03` Human values: lessons from leaders, reformers, administrators; `GS4.ETH.09` Moral thinkers and philosophers of India and the world
 - ESSAY: `ESSAY.TH.02` Philosophical and abstract themes
+- NCERT reread: Themes in Indian History I-III, _Mahatma Gandhi and the Nationalist Movement_; India and the Contemporary World II, _Nationalism in India_; Our Pasts III, _The Making of the National Movement: 1870s-1947_
 - News hooks: Gandhi Jayanti (2 Oct); Anniversaries of Dandi, Quit India
 
 **A57 Making the Constitution.** _What did the founders fear, and what did they hope?_ Reaches PRE, ESSAY, GS1, GS2, PSIR1, PSIR2. Best in: Jan, Nov.
@@ -554,6 +610,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS2: `GS2.CON.01` Historical underpinnings and making of the Constitution; `GS2.CON.02` Preamble, salient features, basic structure; `GS2.CON.08` Comparing India's constitution with others; `GS2.CON.10` Citizenship
 - PSIR1: `PSIR1.B.03` Making of the Constitution: British legacies, social and political perspectives; `PSIR1.B.04` Salient features: Preamble, rights, duties, DPSP, parliamentary system, judicial review, basic structure
 - ESSAY: `ESSAY.TH.04` Polity, governance and democracy
+- NCERT reread: Indian Constitution at Work, _Constitution: Why and How?_; Themes in Indian History I-III, _Framing the Constitution_; Indian Constitution at Work, _The Philosophy of the Constitution_
 - News hooks: Constitution Day (26 Nov); Republic Day
 
 **A58 Reformers and social awakening.** _Who changed Indian society from the inside?_ Reaches PRE, ESSAY, GS1, GS4, PSIR1.
@@ -561,6 +618,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS1: `GS1.MOD.03` Socio-religious reform movements; `GS1.SOC.02` Role of women and women's organisations; `GS1.SOC.11` Caste: continuity and change; `GS1.ART.11` Bhakti and Sufi movements; `GS1.SOC.12` Family, marriage and kinship in transition
 - GS4: `GS4.ETH.03` Human values: lessons from leaders, reformers, administrators
 - PSIR1: `PSIR1.A.10` Modern Indian thinkers: Sir Syed, Aurobindo, Gandhi, Ambedkar, M.N. Roy
+- NCERT reread: Indian Society, _Patterns of Social Inequality and Exclusion_; Indian Society, _Social Institutions: Continuity and Change_; Our Pasts III, _Women, Caste and Reform_
 - News hooks: Birth anniversaries of reformers; Social reform laws
 
 **A59 1857 and the many resistances.** _Was 1857 a mutiny, a revolt or a war of independence?_ Reaches PRE, GS1, PSIR1. Best in: May, Nov.
@@ -568,12 +626,14 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS1: `GS1.MOD.04` The revolt of 1857; `GS1.MOD.05` Peasant and tribal uprisings; `GS1.MOD.10` Left, socialist, peasant and worker movements; INA; `GS1.MOD.11` Contributors from every region; women; lesser-known figures
 - PSIR1: `PSIR1.B.02` Perspectives on the national movement: liberal, socialist, Marxist, radical humanist, Dalit
 - PRE: `PRE.AHM.09` Marathas and the decline of the Mughals
+- NCERT reread: Our Pasts III, _The Making of the National Movement: 1870s-1947_; Themes in Indian History I-III, _Rebels and the Raj_; India and the Contemporary World I, _Forest Society and Colonialism_
 - News hooks: Anniversaries; Tribal icons recognised (Janjatiya Gaurav Divas)
 
 **A60 Temples, stupas and stone.** _What do India's monuments say about who built them?_ Reaches PRE, GS1. Best in: Jul.
 
 - GS1: `GS1.ART.01` Harappan art, seals and town planning; `GS1.ART.02` Mauryan and post-Mauryan art: pillars, stupas, Gandhara, Mathura, Amaravati; `GS1.ART.03` Rock-cut caves; Buddhist and Jain architecture; `GS1.ART.04` Temple architecture: Nagara, Dravida, Vesara; `GS1.ART.05` Indo-Islamic architecture: Sultanate, Mughal, provincial; `GS1.ART.10` Religion and philosophy: Vedic, Buddhism, Jainism, six schools; `GS1.ART.12` Crafts, textiles, GI tags, UNESCO heritage sites
 - PRE: `PRE.AHM.01` Prehistory and the Harappan civilisation; `PRE.AHM.02` Vedic age, Mahajanapadas, rise of Magadha
+- NCERT reread: Themes in Indian History I-III, _Bricks, Beads and Bones_; Themes in Indian History I-III, _Thinkers, Beliefs and Buildings_; An Introduction to Indian Art Part I, _Arts of the Indus Valley_
 - News hooks: New UNESCO sites; Excavations; Repatriated antiquities
 
 **A61 Empires and how they governed.** _What did the Mauryas, Cholas and Mughals know about running a state?_ Reaches PRE, GS1, GS4, PSIR1.
@@ -581,12 +641,14 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - PRE: `PRE.AHM.03` Mauryan empire and Ashoka's dhamma; `PRE.AHM.04` Post-Mauryan kingdoms, Sangam age and the Guptas; `PRE.AHM.05` Early medieval south: Pallavas, Cholas, Rashtrakutas; `PRE.AHM.06` Delhi Sultanate: administration, economy, society; `PRE.AHM.07` Vijayanagara, Bahmani and regional kingdoms; `PRE.AHM.08` Mughal empire: administration, land revenue, mansabdari
 - PSIR1: `PSIR1.A.09` Indian thought: Dharmashastra, Arthashastra, Buddhist traditions
 - GS1: `GS1.ART.09` Languages and literature: Sanskrit, Pali, Prakrit, Sangam, regional
+- NCERT reread: Themes in Indian History I-III, _Kings, Farmers and Towns_; Themes in Indian History I-III, _An Imperial Capital: Vijayanagara_; Themes in Indian History I-III, _Through the Eyes of Travellers_
 - News hooks: Excavations; Heritage debates
 
 **A62 Performing arts and living traditions.** _Why do classical arts survive in a smartphone age?_ Reaches PRE, GS1. Best in: Dec.
 
 - GS1: `GS1.ART.06` Indian painting: murals, miniatures, schools; `GS1.ART.07` Classical and folk dance, theatre, puppetry; `GS1.ART.08` Music: Hindustani, Carnatic, folk, instruments; `GS1.ART.12` Crafts, textiles, GI tags, UNESCO heritage sites; `GS1.ART.13` Festivals, calendars and intangible heritage
 - PRE: `PRE.CUR.03` Places, species and features in the news (maps)
+- NCERT reread: An Introduction to Indian Art Part I, _Later Mural Traditions_; An Introduction to Indian Art Part II, _The Manuscript Painting Tradition_; An Introduction to Indian Art Part II, _The Rajasthani Schools of Painting_
 - News hooks: Sangeet Natak awards; GI tags; UNESCO intangible heritage list
 
 **A63 Revolutions that made the modern world.** _Where do our ideas of liberty and equality come from?_ Reaches ESSAY, GS1, GS4, PSIR1. Best in: Jul.
@@ -594,6 +656,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS1: `GS1.WH.02` American and French Revolutions; `GS1.WH.03` Nationalism in Europe; unification of Italy and Germany; `GS1.WH.06` Political philosophies: communism, capitalism, socialism, fascism; `GS1.WH.08` Russian and Chinese revolutions
 - PSIR1: `PSIR1.A.08` Ideologies: liberalism, socialism, Marxism, fascism, Gandhism, feminism; `PSIR1.A.11` Western thinkers: Plato, Aristotle, Machiavelli, Hobbes, Locke, Mill, Marx, Gramsci, Arendt; `PSIR1.A.02` Theories of the state: liberal, neo-liberal, Marxist, pluralist, post-colonial, feminist
 - ESSAY: `ESSAY.TH.04` Polity, governance and democracy
+- NCERT reread: India and the Contemporary World I, _Socialism in Europe and the Russian Revolution_; Themes in World History, _Paths to Modernisation_; Political Theory, _Freedom_
 - News hooks: Constitutional anniversaries worldwide
 
 **A64 World wars and the Cold War.** _How did two wars and a long standoff shape today's order?_ Reaches PRE, GS1, GS2, PSIR1, PSIR2.
@@ -602,12 +665,14 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - PSIR2: `PSIR2.A.07` Changing world order: superpowers, bipolarity, arms race, Cold War, nuclear threat; `PSIR2.A.08` Non-Aligned Movement: aims and achievements; `PSIR2.A.09` Soviet collapse, unipolarity, American hegemony, relevance of non-alignment; `PSIR2.A.05` Approaches to IR: idealist, realist, Marxist, functionalist, systems
 - GS2: `GS2.IR.05` International institutions: structure and mandate
 - PRE: `PRE.CUR.04` International organisations, groupings and summits
+- NCERT reread: Contemporary World Politics, _The Cold War Era_; Contemporary World Politics, _The End of Bipolarity_; Contemporary World Politics, _International Organisations_
 - News hooks: War anniversaries; Arms control news
 
 **A65 Since 1947: building a nation.** _How did a divided, poor country hold together?_ Reaches PRE, GS1, GS2, GS3, PSIR1, PSIR2. Best in: Jun, Aug.
 
 - GS1: `GS1.POST.01` Integration of princely states; linguistic reorganisation; `GS1.POST.02` Nehruvian planning and the origins of non-alignment; `GS1.POST.04` Emergency, coalition era and the 1991 reforms; `GS1.MOD.12` Partition and the transfer of power
 - PSIR1: `PSIR1.B.10` Planning and development: Nehruvian and Gandhian views, public sector, Green Revolution, liberalisation; `PSIR1.B.12` Party system, coalitions, pressure groups, electoral behaviour, profile of legislators
+- NCERT reread: Politics in India since Independence, _Politics of Planned Development_; Politics in India since Independence, _Challenges to and Restoration of the Congress System_; Politics in India since Independence, _Recent Developments in Indian Politics_
 - News hooks: Independence Day; Anniversaries of the Emergency (25 Jun)
 
 ### Mind and values
@@ -619,6 +684,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - ESSAY: `ESSAY.TH.02` Philosophical and abstract themes
 - GS2: `GS2.GOV.03` Welfare schemes for vulnerable sections and how they perform
 - CSAT: `CSAT.SK.01` Reading comprehension
+- NCERT reread: Political Theory, _Social Justice_; Political Theory, _Equality_; Economics, _Food Security in India_
 - News hooks: Inequality reports; Judgments on equality
 
 **A67 Power, legitimacy and the state.** _Why do people obey?_ Reaches CSAT, ESSAY, GS4, PSIR1, PSIR2.
@@ -628,6 +694,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS4: `GS4.ETH.17` Probity: concept of public service, philosophical basis
 - ESSAY: `ESSAY.TH.02` Philosophical and abstract themes
 - CSAT: `CSAT.SK.01` Reading comprehension
+- NCERT reread: Political Theory, _Political Theory: An Introduction_; Democratic Politics II, _Power Sharing_
 - News hooks: Protests and crackdowns worldwide
 
 **A68 Democracy under stress.** _Is democracy the best system, or only the least bad?_ Reaches CSAT, ESSAY, GS2, GS3, PSIR1, PSIR2.
@@ -637,6 +704,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS2: `GS2.STR.11` Pressure groups and formal and informal associations
 - ESSAY: `ESSAY.TH.04` Polity, governance and democracy
 - CSAT: `CSAT.SK.01` Reading comprehension
+- NCERT reread: Democratic Politics II, _Political Parties_; Contemporary World Politics, _Security in the Contemporary World_; Contemporary World Politics, _Environment and Natural Resources_
 - News hooks: Democracy indices; Elections worldwide
 
 **A69 Emotional intelligence and leadership.** _What makes people follow a leader?_ Reaches CSAT, ESSAY, GS4.
@@ -653,6 +721,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS3: `GS3.ECO.10` Liberalisation, industrial policy and their effects
 - ESSAY: `ESSAY.TH.08` International relations and globalisation
 - CSAT: `CSAT.SK.01` Reading comprehension
+- NCERT reread: Understanding Economic Development, _Globalisation and the Indian Economy_; Contemporary World Politics, _Globalisation_; Indian Economic Development, _Liberalisation, Privatisation and Globalisation: An Appraisal_
 - News hooks: Cultural exports; Protectionism
 
 **A71 Conscience and the rulebook.** _When the rule and your conscience disagree, which wins?_ Reaches ESSAY, GS4, PSIR1.
@@ -661,6 +730,490 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - PSIR1: `PSIR1.A.11` Western thinkers: Plato, Aristotle, Machiavelli, Hobbes, Locke, Mill, Marx, Gramsci, Arendt
 - ESSAY: `ESSAY.TH.02` Philosophical and abstract themes
 - News hooks: Whistleblower cases; Officer transfers in the news
+
+## NCERT revision track
+
+NCERT is the Foundation ring, and it is also the base most Prelims questions stand on, so it gets its own revision track instead of being read once and left behind.
+
+- **Shelf:** 38 NCERT books from Class 6 to 12 (312 chapters) plus 3 old NCERTs. 302 chapters are linked to topics; 204 of 314 topics have at least one NCERT chapter.
+- **Daily reread (20 minutes):** Before the anchor session, reread the anchor's top NCERT chapters (anchor.ncert_daily): in full on the first round, then headings, boxes, maps and your margin notes. 128 chapters come up this way; 291 are touched on anchor days in all.
+- **Fact cards:** On the first read of a chapter, make fact cards (one fact, date, map or definition each), tagged with book, chapter and topic IDs. They join the spaced-repetition deck in the Today hub. A wrong answer in any quiz or PYQ that an NCERT line would have answered becomes a new card. About 1560-3120 cards for the whole shelf.
+- **Full reread rounds:** 21 chapters never come up on an anchor day; the reread weeks and the final passes cover them.
+
+| Round | Dates | What happens |
+| --- | --- | --- |
+| Anchor round 1 (Foundation) | 14 Dec 2026 to 7 Mar 2027 | First full NCERT read: each anchor day reads its chapters in full and makes fact cards. Sundays read the chapters no anchor reaches. |
+| NCERT reread 1 | 8 Mar 2027 to 14 Mar 2027 | Speed-reread every linked chapter at ring speed (about 25 chapters a day), review all due NCERT cards, make cards for anything you got wrong. Sets up the next anchor round. |
+| Anchor round 2 (Core) | 15 Mar 2027 to 6 Jun 2027 | Daily 20-minute reread of the anchor's NCERT chapters before the main session. |
+| NCERT reread 2 | 7 Jun 2027 to 13 Jun 2027 | Speed-reread every linked chapter at ring speed (about 25 chapters a day), review all due NCERT cards, make cards for anything you got wrong. Sets up the next anchor round. |
+| Anchor round 3 (Advanced) | 14 Jun 2027 to 5 Sep 2027 | Daily 20-minute reread of the anchor's NCERT chapters before the main session. |
+| NCERT reread 3 | 6 Sep 2027 to 12 Sep 2027 | Speed-reread every linked chapter at ring speed (about 25 chapters a day), review all due NCERT cards, make cards for anything you got wrong. Sets up the next anchor round. |
+| Anchor round 4 (Mastery) | 13 Sep 2027 to 5 Dec 2027 | Daily 20-minute reread of the anchor's NCERT chapters before the main session. |
+| NCERT reread 4 | 6 Dec 2027 to 12 Dec 2027 | Closes the anchor rounds: speed-reread the whole shelf and clear the NCERT card backlog before the Optional decision and the Prelims build-up. |
+| Final full NCERT pass | 9 Apr 2028 to 29 Apr 2028 | Every chapter on the shelf, old NCERTs included, at about 12 chapters a day; marking only, no new notes. |
+| NCERT flash pass | 8 May 2028 to 19 May 2028 | Fact cards and your own chapter margins only, all subjects. Stops two days before Prelims. |
+
+Prelims 2028 date is an estimate (21 May 2028); move the last two rows when UPSC publishes the calendar.
+
+### The shelf
+
+Each chapter, and the topics it feeds. **Daily** = in some anchor's daily reread; anchor = read on an anchor day; rounds = only in the reread weeks and final passes.
+
+**Our Pasts I** (Class VI, History)
+
+- What, Where, How and When?: rounds
+- From Hunting-Gathering to Growing Food: anchor · PRE.AHM.01
+- In the Earliest Cities: anchor · PRE.AHM.01
+- What Books and Burials Tell Us: anchor · PRE.AHM.02
+- Kingdoms, Kings and an Early Republic: anchor · PRE.AHM.02
+- New Questions and Ideas: anchor · GS1.ART.10, PSIR1.A.09
+- Ashoka, the Emperor Who Gave Up War: anchor · PRE.AHM.03
+- Vital Villages, Thriving Towns: anchor · PRE.AHM.04
+- Traders, Kings and Pilgrims: anchor · PRE.AHM.04
+- New Empires and Kingdoms: anchor · PRE.AHM.04
+- Buildings, Paintings and Books: anchor · GS1.ART.04, GS1.ART.09
+
+**Our Pasts II** (Class VII, History)
+
+- Tracing Changes Through a Thousand Years: anchor · PRE.AHM.06
+- New Kings and Kingdoms: anchor · PRE.AHM.05
+- The Delhi Sultans: anchor · PRE.AHM.06
+- The Mughal Empire: anchor · PRE.AHM.08
+- Rulers and Buildings: anchor · GS1.ART.05
+- Towns, Traders and Craftspersons: anchor · GS1.ART.12
+- Tribes, Nomads and Settled Communities: anchor · GS1.SOC.13
+- Devotional Paths to the Divine: anchor · GS1.ART.11
+- The Making of Regional Cultures: anchor · GS1.ART.09, GS1.ART.13
+- Eighteenth-Century Political Formations: anchor · PRE.AHM.09, GS1.MOD.01
+
+**Our Pasts III** (Class VIII, History)
+
+- How, When and Where: anchor · GS1.MOD.01
+- From Trade to Territory: anchor · GS1.MOD.01
+- Ruling the Countryside: anchor · GS1.MOD.02
+- Tribals, Dikus and the Vision of a Golden Age: **daily** · GS1.MOD.05, GS1.SOC.13
+- When People Rebel: 1857 and After: anchor · GS1.MOD.04
+- Weavers, Iron Smelters and Factory Owners: anchor · GS1.MOD.02
+- Civilising the "Native", Educating the Nation: **daily** · GS1.MOD.13
+- Women, Caste and Reform: **daily** · GS1.MOD.03, GS1.MOD.11, GS1.SOC.02
+- The Changing World of Visual Arts: anchor · GS1.ART.06
+- The Making of the National Movement: 1870s-1947: **daily** · GS1.MOD.06, GS1.MOD.07, GS1.MOD.10, GS1.MOD.11, PSIR1.B.01
+- India After Independence: anchor · GS1.MOD.12, GS1.POST.01
+
+**India and the Contemporary World I** (Class IX, History)
+
+- The French Revolution: anchor · GS1.WH.02
+- Socialism in Europe and the Russian Revolution: **daily** · GS1.WH.06, GS1.WH.08, PSIR1.A.08
+- Nazism and the Rise of Hitler: anchor · GS1.WH.05
+- Forest Society and Colonialism: **daily** · GS1.MOD.05
+- Pastoralists in the Modern World: anchor · GS1.MOD.05
+
+**India and the Contemporary World II** (Class X, History)
+
+- The Rise of Nationalism in Europe: anchor · GS1.WH.03
+- Nationalism in India: **daily** · GS1.MOD.06, GS1.MOD.08, PSIR1.B.01
+- The Making of a Global World: **daily** · GS1.WH.04, GS1.WH.05, PSIR2.A.10
+- The Age of Industrialisation: **daily** · GS1.MOD.02, GS1.WH.01
+- Print Culture and the Modern World: **daily** · GS1.MOD.13
+
+**Themes in World History** (Class XI, History)
+
+- From the Beginning of Time: rounds
+- Writing and City Life: rounds
+- An Empire Across Three Continents: rounds
+- The Central Islamic Lands: rounds
+- Nomadic Empires: rounds
+- The Three Orders: rounds
+- Changing Cultural Traditions: rounds
+- Confrontation of Cultures: rounds
+- The Industrial Revolution: **daily** · GS1.WH.01
+- Displacing Indigenous Peoples: **daily** · GS1.WH.04
+- Paths to Modernisation: **daily** · GS1.WH.04, GS1.WH.08
+
+**Themes in Indian History I-III** (Class XII, History)
+
+- Bricks, Beads and Bones: **daily** · PRE.AHM.01, GS1.ART.01
+- Kings, Farmers and Towns: **daily** · PRE.AHM.02, PRE.AHM.03, PSIR1.A.09
+- Kinship, Caste and Class: **daily** · GS1.SOC.11
+- Thinkers, Beliefs and Buildings: **daily** · GS1.ART.03, GS1.ART.10
+- Through the Eyes of Travellers: **daily** · PRE.AHM.07
+- Bhakti-Sufi Traditions: anchor · GS1.ART.11
+- An Imperial Capital: Vijayanagara: **daily** · PRE.AHM.07
+- Peasants, Zamindars and the State: anchor · PRE.AHM.08
+- Kings and Chronicles: anchor · PRE.AHM.08
+- Colonialism and the Countryside: anchor · GS1.MOD.02
+- Rebels and the Raj: **daily** · GS1.MOD.04
+- Colonial Cities: **daily** · GS1.MOD.13, GS1.SOC.05
+- Mahatma Gandhi and the Nationalist Movement: **daily** · GS1.MOD.08, PSIR1.A.10, PSIR1.B.01
+- Understanding Partition: **daily** · GS1.MOD.12
+- Framing the Constitution: **daily** · GS2.CON.01, PSIR1.B.03
+
+**Ancient India (RS Sharma, old NCERT)** (Class old XI, History)
+
+- Harappan culture: anchor · PRE.AHM.01
+- Mauryan age: anchor · PRE.AHM.03
+- Post-Mauryan, Sangam and Gupta ages: anchor · PRE.AHM.04
+- Vedic age to Magadha: anchor · PRE.AHM.02
+
+**Medieval India (Satish Chandra, old NCERT)** (Class old XI, History)
+
+- Delhi Sultanate: anchor · PRE.AHM.06
+- Early medieval kingdoms: anchor · PRE.AHM.05
+- Marathas and later Mughals: anchor · PRE.AHM.09
+- Mughals: anchor · PRE.AHM.08
+- Vijayanagara and Bahmani: anchor · PRE.AHM.07
+
+**Modern India (Bipan Chandra, old NCERT)** (Class old XII, History)
+
+- Constitutional developments: anchor · GS1.MOD.09
+- Economic impact of British rule: anchor · GS1.MOD.02
+- Left movements and the INA: anchor · GS1.MOD.10
+- Peasant and tribal movements: anchor · GS1.MOD.05
+- Rise of British power: anchor · GS1.MOD.01
+- Rise of the national movement: anchor · GS1.MOD.06
+- Social and cultural awakening: anchor · GS1.MOD.03
+- Swadeshi and the militant nationalists: anchor · GS1.MOD.07
+- The Gandhian era: anchor · GS1.MOD.08
+- The revolt of 1857: anchor · GS1.MOD.04
+
+**An Introduction to Indian Art Part I** (Class XI, Fine Arts)
+
+- Prehistoric Rock Paintings: anchor · GS1.ART.01
+- Arts of the Indus Valley: **daily** · PRE.AHM.01, GS1.ART.01
+- Arts of the Mauryan Period: anchor · PRE.AHM.03, GS1.ART.02
+- Post-Mauryan Trends in Indian Art and Architecture: anchor · GS1.ART.02, GS1.ART.03
+- Later Mural Traditions: **daily** · GS1.ART.06
+- Temple Architecture and Sculpture: anchor · GS1.ART.04
+- Indian Bronze Sculpture: anchor · GS1.ART.04
+- Some Aspects of Indo-Islamic Architecture: anchor · GS1.ART.05
+
+**An Introduction to Indian Art Part II** (Class XII, Fine Arts)
+
+- The Manuscript Painting Tradition: **daily** · GS1.ART.06
+- The Rajasthani Schools of Painting: **daily** · GS1.ART.06
+- The Pahari Schools of Painting: anchor · GS1.ART.06
+- The Mughal School of Painting: anchor · GS1.ART.06
+- The Deccani Schools of Painting: anchor · GS1.ART.06
+- The Bengal School and Cultural Nationalism: anchor · GS1.ART.06
+- The Modern Indian Art: anchor · GS1.ART.06
+- Living Art Traditions of India: anchor · GS1.ART.12
+
+**The Earth: Our Habitat** (Class VI, Geography)
+
+- The Earth in the Solar System: anchor · GS1.GEO.11, GS3.SCI.04
+- Globe: Latitudes and Longitudes: **daily** · PRE.CUR.03, GS1.GEO.16
+- Motions of the Earth: anchor · GS1.GEO.04
+- Maps: **daily** · PRE.CUR.03, GS1.GEO.16
+- Major Domains of the Earth: anchor · GS1.GEO.11
+- Major Landforms of the Earth: anchor · GS1.GEO.02, GS1.GEO.11
+- Our Country: India: anchor · GS1.GEO.08
+- India: Climate, Vegetation and Wildlife: anchor · GS1.GEO.07
+
+**Our Environment** (Class VII, Geography)
+
+- Environment: anchor · GS3.ENV.01
+- Inside Our Earth: anchor · GS1.GEO.01
+- Our Changing Earth: anchor · GS1.GEO.02, GS1.GEO.03
+- Air: anchor · GS1.GEO.04
+- Water: anchor · GS1.GEO.06
+- Natural Vegetation and Wildlife: anchor · PRE.ENV.01
+- Human Environment: Settlement, Transport and Communication: anchor · GS1.GEO.17
+
+**Resources and Development** (Class VIII, Geography)
+
+- Resources: anchor · GS1.GEO.11
+- Land, Soil, Water, Natural Vegetation and Wildlife Resources: anchor · PRE.ENV.03
+- Mineral and Power Resources: anchor · GS1.GEO.12
+- Agriculture: anchor · GS1.GEO.14
+- Industries: anchor · GS1.GEO.13
+- Human Resources: anchor · GS1.SOC.03
+
+**Contemporary India I** (Class IX, Geography)
+
+- India: Size and Location: anchor · GS1.GEO.08
+- Physical Features of India: anchor · GS1.GEO.08
+- Drainage: anchor · GS1.GEO.09
+- Climate: anchor · GS1.GEO.07
+- Natural Vegetation and Wildlife: **daily** · PRE.ENV.01, GS1.GEO.10
+- Population: anchor · GS1.SOC.03
+
+**Contemporary India II** (Class X, Geography)
+
+- Resources and Development: anchor · GS1.GEO.10
+- Forest and Wildlife Resources: **daily** · PRE.ENV.01, GS3.ENV.02
+- Water Resources: anchor · GS3.AGR.01
+- Agriculture: anchor · GS1.GEO.14, GS3.AGR.01
+- Minerals and Energy Resources: anchor · GS1.GEO.12
+- Manufacturing Industries: anchor · GS1.GEO.13
+- Lifelines of National Economy: anchor · GS3.ECO.11
+
+**Fundamentals of Physical Geography** (Class XI, Geography)
+
+- Geography as a Discipline: rounds
+- The Origin and Evolution of the Earth: **daily** · GS1.GEO.01
+- Interior of the Earth: **daily** · GS1.GEO.01
+- Distribution of Oceans and Continents: **daily** · GS1.GEO.01, GS1.GEO.03
+- Minerals and Rocks: anchor · GS1.GEO.01
+- Geomorphic Processes: anchor · GS1.GEO.02
+- Landforms and their Evolution: anchor · GS1.GEO.02
+- Composition and Structure of Atmosphere: **daily** · GS1.GEO.04
+- Solar Radiation, Heat Balance and Temperature: **daily** · GS1.GEO.04
+- Atmospheric Circulation and Weather Systems: anchor · GS1.GEO.04
+- Water in the Atmosphere: **daily** · GS1.GEO.05
+- World Climate and Climate Change: **daily** · GS1.GEO.05, GS1.GEO.15, GS3.ENV.04
+- Water (Oceans): **daily** · GS1.GEO.06
+- Movements of Ocean Water: anchor · GS1.GEO.06
+- Life on the Earth: anchor · GS1.GEO.15, GS3.ENV.01
+- Biodiversity and Conservation: anchor · GS3.ENV.02
+
+**India: Physical Environment** (Class XI, Geography)
+
+- India: Location: **daily** · GS1.GEO.08, GS1.GEO.16
+- Structure and Physiography: **daily** · GS1.GEO.08
+- Drainage System: anchor · GS1.GEO.09
+- Climate: **daily** · GS1.GEO.05, GS1.GEO.07
+- Natural Vegetation: anchor · GS1.GEO.10
+- Soils: anchor · GS1.GEO.10
+- Natural Hazards and Disasters: **daily** · GS1.GEO.03, GS3.DM.01
+
+**Fundamentals of Human Geography** (Class XII, Geography)
+
+- Human Geography: Nature and Scope: anchor · GS1.GEO.17
+- The World Population: Distribution, Density and Growth: **daily** · GS1.GEO.17, STAT2.DEM.04
+- Population Composition: **daily** · GS1.GEO.17
+- Human Development: **daily** · PRE.CUR.02
+- Primary Activities: anchor · GS1.GEO.11
+- Secondary Activities: **daily** · GS1.GEO.13
+- Tertiary and Quaternary Activities: **daily** · GS1.GEO.13
+- Transport and Communication: **daily** · GS3.ECO.11
+- International Trade: **daily** · GS3.ECO.09
+- Human Settlements: **daily** · GS1.SOC.05
+
+**India: People and Economy** (Class XII, Geography)
+
+- Population: Distribution, Density, Growth and Composition: **daily** · GS1.SOC.03, STAT2.DEM.01
+- Migration: Types, Causes and Consequences: anchor · GS1.GEO.17
+- Human Development: **daily** · PRE.CUR.02
+- Human Settlements: anchor · GS1.SOC.05
+- Land Resources and Agriculture: **daily** · GS1.POST.03, GS1.GEO.14, GS3.AGR.01
+- Water Resources: **daily** · GS1.GEO.09, GS3.AGR.01
+- Mineral and Energy Resources: **daily** · GS1.GEO.12, GS3.ENV.07
+- Manufacturing Industries: anchor · GS1.GEO.13
+- Planning and Sustainable Development in Indian Context: **daily** · GS3.ECO.02
+- Transport and Communication: anchor · GS3.ECO.11
+- International Trade: anchor · GS3.ECO.09
+- Geographical Perspective on Selected Issues and Problems: anchor · GS1.GEO.15, GS3.ENV.03
+
+**Social and Political Life III** (Class VIII, Polity)
+
+- The Indian Constitution: anchor · GS2.CON.01
+- Understanding Secularism: anchor · GS1.SOC.10
+- Why Do We Need a Parliament?: anchor · GS2.STR.01
+- Understanding Laws: anchor · GS2.STR.01
+- Judiciary: anchor · GS2.STR.05
+- Understanding Our Criminal Justice System: anchor · GS2.STR.05
+- Understanding Marginalisation: anchor · GS1.SOC.07
+- Confronting Marginalisation: **daily** · GS1.SOC.07, GS2.GOV.03, GS2.GOV.04
+- Public Facilities: anchor · GS2.GOV.01
+- Law and Social Justice: anchor · GS2.GOV.04
+
+**Democratic Politics I** (Class IX, Polity)
+
+- What is Democracy? Why Democracy?: anchor · PSIR1.A.06
+- Constitutional Design: anchor · GS2.CON.02
+- Electoral Politics: anchor · GS2.STR.08
+- Working of Institutions: anchor · GS2.STR.01, GS2.STR.04
+- Democratic Rights: anchor · GS2.CON.03, PSIR1.A.05
+
+**Democratic Politics II** (Class X, Polity)
+
+- Power Sharing: **daily** · GS2.CON.06, GS2.STR.06, PSIR1.A.07
+- Federalism: anchor · GS2.CON.06
+- Gender, Religion and Caste: **daily** · GS1.SOC.02, GS1.SOC.08, PSIR1.B.11
+- Political Parties: **daily** · GS2.STR.11, PSIR1.B.12, PSIR2.A.03
+- Outcomes of Democracy: anchor · PSIR1.A.06
+
+**Indian Constitution at Work** (Class XI, Polity)
+
+- Constitution: Why and How?: **daily** · GS1.MOD.09, GS2.CON.01, GS2.CON.08, PSIR1.B.03
+- Rights in the Indian Constitution: **daily** · GS2.CON.03, GS2.CON.04, PSIR1.B.04
+- Election and Representation: **daily** · GS2.STR.08, GS2.STR.09, PSIR1.B.08
+- Executive: **daily** · GS2.STR.03, GS2.STR.04, PSIR1.B.05, PSIR1.B.06
+- Legislature: **daily** · GS2.STR.01, GS2.STR.02, PSIR1.B.05, PSIR1.B.06
+- Judiciary: **daily** · GS2.STR.05, PSIR1.B.05, PSIR1.B.06
+- Federalism: **daily** · GS2.CON.06, GS2.CON.09, PSIR1.B.09
+- Local Governments: **daily** · GS2.STR.07, PSIR1.B.07
+- Constitution as a Living Document: **daily** · GS2.CON.02, GS2.CON.05
+- The Philosophy of the Constitution: **daily** · GS2.CON.02, PSIR1.B.04
+
+**Political Theory** (Class XI, Polity)
+
+- Political Theory: An Introduction: **daily** · PSIR1.A.01
+- Freedom: **daily** · PSIR1.A.08
+- Equality: **daily** · PSIR1.A.04
+- Social Justice: **daily** · PSIR1.A.03
+- Rights: **daily** · GS2.CON.03, PSIR1.A.05
+- Citizenship: anchor · GS2.CON.10
+- Nationalism: **daily** · PSIR1.A.08
+- Secularism: anchor · GS1.SOC.10
+- Peace: **daily** · PSIR2.A.06
+- Development: **daily** · GS3.ECO.02
+
+**Contemporary World Politics** (Class XII, Polity)
+
+- The Cold War Era: **daily** · GS1.WH.07, PSIR2.A.07, PSIR2.A.08
+- The End of Bipolarity: **daily** · GS1.WH.07, PSIR2.A.09
+- US Hegemony in World Politics: **daily** · GS2.IR.03, PSIR2.A.09
+- Alternative Centres of Power: **daily** · GS2.IR.02, PSIR2.A.12, PSIR2.B.05
+- Contemporary South Asia: **daily** · GS2.IR.01, PSIR2.B.03
+- International Organisations: **daily** · PRE.CUR.04, GS2.IR.02, GS2.IR.05, PSIR2.A.11, PSIR2.B.06
+- Security in the Contemporary World: **daily** · GS3.SEC.02, GS3.SEC.06, PSIR2.A.06, PSIR2.A.13
+- Environment and Natural Resources: **daily** · PRE.ENV.02, GS3.ENV.04, PSIR2.A.13
+- Globalisation: **daily** · GS2.IR.03, PSIR2.A.04
+
+**Politics in India since Independence** (Class XII, Polity)
+
+- Challenges of Nation Building: anchor · GS1.POST.01
+- Era of One-Party Dominance: **daily** · PSIR1.B.12
+- Politics of Planned Development: **daily** · GS1.POST.02, PSIR1.B.10
+- India's External Relations: **daily** · GS1.POST.02, GS2.IR.01, PSIR2.B.01, PSIR2.B.02, PSIR2.B.07
+- Challenges to and Restoration of the Congress System: **daily** · GS1.POST.04, PSIR1.B.12
+- The Crisis of Democratic Order: anchor · GS1.POST.04, GS2.CON.07
+- Rise of Popular Movements: **daily** · GS2.STR.11, PSIR1.B.13
+- Regional Aspirations: **daily** · GS1.POST.05, GS1.SOC.09, PSIR1.B.09
+- Recent Developments in Indian Politics: **daily** · GS1.POST.04, PSIR1.B.12
+
+**Economics** (Class IX, Economy)
+
+- The Story of Village Palampur: anchor · GS1.SOC.04
+- People as Resource: anchor · GS2.GOV.06
+- Poverty as a Challenge: **daily** · GS1.SOC.04, GS2.GOV.07
+- Food Security in India: **daily** · GS2.GOV.03, GS2.GOV.07, GS3.AGR.04
+
+**Understanding Economic Development** (Class X, Economy)
+
+- Development: anchor · GS3.ECO.01
+- Sectors of the Indian Economy: anchor · GS3.ECO.01, GS3.ECO.03
+- Money and Credit: **daily** · GS3.ECO.05
+- Globalisation and the Indian Economy: **daily** · GS1.SOC.06, GS3.ECO.10
+- Consumer Rights: **daily** · GS3.ECO.07
+
+**Indian Economic Development** (Class XI, Economy)
+
+- Indian Economy on the Eve of Independence: anchor · GS1.MOD.02
+- Indian Economy 1950-1990: **daily** · GS1.POST.02, GS1.POST.03, GS3.ECO.02, GS3.AGR.03, GS3.AGR.06, PSIR1.B.10
+- Liberalisation, Privatisation and Globalisation: An Appraisal: **daily** · GS1.POST.04, GS3.ECO.10
+- Poverty: **daily** · GS1.SOC.04, GS2.GOV.07
+- Human Capital Formation in India: **daily** · GS2.GOV.05, GS2.GOV.06
+- Rural Development: **daily** · GS2.GOV.02, GS3.AGR.02, GS3.AGR.09
+- Employment: Growth, Informalisation and Other Issues: **daily** · GS3.ECO.03
+- Infrastructure: anchor · GS3.ECO.11
+- Environment and Sustainable Development: anchor · GS3.ENV.06
+- Comparative Development Experiences of India and its Neighbours: anchor · GS2.IR.01
+
+**Introductory Macroeconomics** (Class XII, Economy)
+
+- Introduction: anchor · GS3.ECO.01
+- National Income Accounting: anchor · GS3.ECO.01
+- Money and Banking: **daily** · GS3.ECO.05
+- Determination of Income and Employment: **daily** · GS3.ECO.03, GS3.ECO.06
+- Government Budget and the Economy: **daily** · GS3.ECO.04, GS3.ECO.08
+- Open Economy Macroeconomics: anchor · GS3.ECO.09
+
+**Statistics for Economics** (Class XI, Economy)
+
+- Introduction: anchor · STAT1.SDE.01
+- Collection of Data: **daily** · STAT1.SDE.01, STAT1.SDE.02, STAT1.SDE.06, STAT2.QES.05
+- Organisation of Data: anchor · CSAT.SK.09
+- Presentation of Data: anchor · CSAT.SK.09
+- Measures of Central Tendency: rounds · CSAT.SK.06
+- Measures of Dispersion: rounds · STAT1.PROB.03
+- Correlation: **daily** · STAT1.LMA.02
+- Index Numbers: **daily** · GS3.ECO.06, STAT2.QES.02
+- Use of Statistical Tools: anchor · STAT2.QES.05
+
+**Indian Society** (Class XII, Society)
+
+- Introducing Indian Society: anchor · GS1.SOC.01
+- The Demographic Structure of the Indian Society: **daily** · GS1.SOC.03, STAT2.DEM.01, STAT2.DEM.02
+- Social Institutions: Continuity and Change: **daily** · GS1.SOC.11, GS1.SOC.12
+- The Market as a Social Institution: anchor · GS1.SOC.06
+- Patterns of Social Inequality and Exclusion: **daily** · GS1.SOC.02, GS1.SOC.11, GS1.SOC.13
+- The Challenges of Cultural Diversity: **daily** · GS1.SOC.01, GS1.SOC.08, GS1.SOC.09
+
+**Social Change and Development in India** (Class XII, Society)
+
+- Structural Change: anchor · GS1.SOC.11
+- Cultural Change: anchor · GS1.SOC.01
+- The Story of Indian Democracy: anchor · PSIR1.A.06
+- Change and Development in Rural Society: anchor · GS3.AGR.06
+- Change and Development in Industrial Society: anchor · GS3.ECO.10
+- Globalisation and Social Change: anchor · GS1.SOC.06
+- Mass Media and Communications: **daily** · GS3.SEC.03
+- Social Movements: anchor · PSIR1.B.13
+
+**Science** (Class VIII, Science)
+
+- Crop Production and Management: **daily** · PRE.ENV.03, GS3.AGR.02
+- Microorganisms: Friend and Foe: anchor · PRE.SCI.04
+- Synthetic Fibres and Plastics: rounds · PRE.SCI.02
+- Coal and Petroleum: anchor · GS3.ENV.07
+- Combustion and Flame: anchor · PRE.SCI.01
+- Conservation of Plants and Animals: anchor · PRE.ENV.01
+- Some Natural Phenomena: rounds · GS3.SCI.01
+- Stars and the Solar System: anchor · GS3.SCI.04
+- Pollution of Air and Water: anchor · GS3.ENV.03
+
+**Science** (Class IX, Science)
+
+- Matter in Our Surroundings: rounds · PRE.SCI.02
+- Atoms and Molecules: rounds · PRE.SCI.02
+- Gravitation: anchor · PRE.SCI.01
+- Sound: **daily** · PRE.SCI.01
+- Why Do We Fall Ill?: **daily** · PRE.SCI.03, GS2.GOV.05
+- Natural Resources: rounds · GS3.SCI.01
+- Improvement in Food Resources: anchor · GS3.AGR.02, GS3.AGR.07
+
+**Science** (Class X, Science)
+
+- Acids, Bases and Salts: rounds · PRE.SCI.02
+- Carbon and its Compounds: rounds · PRE.SCI.02
+- Life Processes: anchor · PRE.SCI.03
+- Heredity and Evolution: anchor · PRE.SCI.04
+- Light: Reflection and Refraction: anchor · PRE.SCI.01
+- Electricity: anchor · PRE.SCI.01
+- Magnetic Effects of Electric Current: anchor · PRE.SCI.01
+- Sources of Energy: **daily** · GS3.SCI.01, GS3.SCI.07, GS3.ENV.07
+- Our Environment: anchor · GS3.ENV.01
+- Management of Natural Resources: anchor · GS3.ENV.07
+
+**Biology** (Class XII, Science)
+
+- Principles of Inheritance and Variation: anchor · PRE.SCI.04
+- Evolution: anchor · PRE.SCI.04
+- Human Health and Disease: anchor · PRE.SCI.03
+- Strategies for Enhancement in Food Production: anchor · PRE.ENV.03, GS3.AGR.07
+- Microbes in Human Welfare: anchor · PRE.SCI.04
+- Biotechnology: Principles and Processes: **daily** · GS3.SCI.05
+- Biotechnology and its Applications: **daily** · GS3.SCI.05
+- Organisms and Populations: anchor · GS3.ENV.01
+- Ecosystem: anchor · GS3.ENV.01
+- Biodiversity and Conservation: **daily** · PRE.ENV.01, GS3.ENV.02
+- Environmental Issues: **daily** · PRE.ENV.02, GS3.ENV.03, GS3.ENV.06
+
+**Mathematics** (Class XI, Maths)
+
+- Permutations and Combinations: **daily** · CSAT.SK.08
+- Statistics: rounds · STAT1.PROB.03
+- Probability: **daily** · CSAT.SK.08, STAT1.PROB.01
+
+**Mathematics** (Class XII, Maths)
+
+- Matrices: rounds · STAT1.LMA.01
+- Linear Programming: anchor · STAT2.OPT.02
+- Probability: anchor · STAT1.PROB.02, STAT1.PROB.03, STAT1.PROB.07
+
+_Chapters are named by title because numbers shift between editions. Titles follow the pre-2023 editions most UPSC booklists use; in the rationalised editions read the nearest chapter. Old NCERTs are listed by reading note._
 
 ## Weekly gap sweep
 
@@ -752,574 +1305,574 @@ Skills that grow by steady practice rather than by theme days.
 
 Foundation: NCERT VI-VIII Our Pasts I-II; Old NCERT Ancient India (RS Sharma); Old NCERT Medieval India (Satish Chandra). Core: Tamil Nadu State Board XI History; Upinder Singh, A History of Ancient and Early Medieval India (reference).
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `PRE.AHM.01` | Prehistory and the Harappan civilisation | 1 | M |  | A60 |
-| `PRE.AHM.02` | Vedic age, Mahajanapadas, rise of Magadha | 1 | M |  | A60 |
-| `PRE.AHM.03` | Mauryan empire and Ashoka's dhamma | 1 | M |  | A61 |
-| `PRE.AHM.04` | Post-Mauryan kingdoms, Sangam age and the Guptas | 1 | M |  | A61 |
-| `PRE.AHM.05` | Early medieval south: Pallavas, Cholas, Rashtrakutas | 1 | M |  | A61 |
-| `PRE.AHM.06` | Delhi Sultanate: administration, economy, society | 1 | M |  | A61 |
-| `PRE.AHM.07` | Vijayanagara, Bahmani and regional kingdoms | 1 | M |  | A61 |
-| `PRE.AHM.08` | Mughal empire: administration, land revenue, mansabdari | 1 | M |  | A61 |
-| `PRE.AHM.09` | Marathas and the decline of the Mughals | 1 | L |  | A59 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `PRE.AHM.01` | Prehistory and the Harappan civilisation | 1 | M |  | 5 | A60 |
+| `PRE.AHM.02` | Vedic age, Mahajanapadas, rise of Magadha | 1 | M |  | 4 | A60 |
+| `PRE.AHM.03` | Mauryan empire and Ashoka's dhamma | 1 | M |  | 4 | A61 |
+| `PRE.AHM.04` | Post-Mauryan kingdoms, Sangam age and the Guptas | 1 | M |  | 4 | A61 |
+| `PRE.AHM.05` | Early medieval south: Pallavas, Cholas, Rashtrakutas | 1 | M |  | 2 | A61 |
+| `PRE.AHM.06` | Delhi Sultanate: administration, economy, society | 1 | M |  | 3 | A61 |
+| `PRE.AHM.07` | Vijayanagara, Bahmani and regional kingdoms | 1 | M |  | 3 | A61 |
+| `PRE.AHM.08` | Mughal empire: administration, land revenue, mansabdari | 1 | M |  | 4 | A61 |
+| `PRE.AHM.09` | Marathas and the decline of the Mughals | 1 | L |  | 2 | A59 |
 
 ### PRE · General science (Prelims)
 
 Foundation: NCERT VI-X Science. Core: Science Reporter, The Hindu Science page.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `PRE.SCI.01` | Physics in daily life: light, sound, electricity, motion | 1 | L |  | A50 |
-| `PRE.SCI.02` | Chemistry in daily life: acids, polymers, materials | 1 | L |  | **gap sweep** |
-| `PRE.SCI.03` | Human body, diseases, nutrition, vaccines | 1 | M |  | A32, A51 |
-| `PRE.SCI.04` | Plant and animal biology, genetics basics | 1 | M |  | A51 |
-| `PRE.SCI.05` | Defence technology: missiles, platforms, programmes | 1 | M |  | A44 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `PRE.SCI.01` | Physics in daily life: light, sound, electricity, motion | 1 | L |  | 6 | A50 |
+| `PRE.SCI.02` | Chemistry in daily life: acids, polymers, materials | 1 | L |  | 5 | **gap sweep** |
+| `PRE.SCI.03` | Human body, diseases, nutrition, vaccines | 1 | M |  | 3 | A32, A51 |
+| `PRE.SCI.04` | Plant and animal biology, genetics basics | 1 | M |  | 5 | A51 |
+| `PRE.SCI.05` | Defence technology: missiles, platforms, programmes | 1 | M |  |  | A44 |
 
 ### PRE · Environmental ecology, biodiversity, climate change (Prelims detail)
 
 Foundation: NCERT XII Biology ch 13-16. Core: Shankar IAS, Environment.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `PRE.ENV.01` | Species in news, IUCN status, protected areas of India | 1 | H |  | A07 |
-| `PRE.ENV.02` | Environmental conventions and bodies: Ramsar, CITES, CBD, IPCC | 1 | H |  | A06 |
-| `PRE.ENV.03` | Soil health, organic and natural farming, agro-ecology | 1 | L |  | A10 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `PRE.ENV.01` | Species in news, IUCN status, protected areas of India | 1 | H |  | 5 | A07 |
+| `PRE.ENV.02` | Environmental conventions and bodies: Ramsar, CITES, CBD, IPCC | 1 | H |  | 2 | A06 |
+| `PRE.ENV.03` | Soil health, organic and natural farming, agro-ecology | 1 | L |  | 3 | A10 |
 
 ### PRE · Current events of national and international importance
 
 Foundation: Daily newspaper. Core: Monthly compilation; India Year Book (selected chapters).
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `PRE.CUR.01` | Government schemes and flagship programmes | 1 | H |  | A34 |
-| `PRE.CUR.02` | Reports and indices (HDI, GHI, SDG index, etc.) | 1 | M |  | A35 |
-| `PRE.CUR.03` | Places, species and features in the news (maps) | 1 | H |  | A03, A05, A37, A62 |
-| `PRE.CUR.04` | International organisations, groupings and summits | 1 | H |  | A42, A64 |
-| `PRE.CUR.05` | Economic and social data: Survey and Budget numbers | 1 | H |  | A11, A12, A16, A31 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `PRE.CUR.01` | Government schemes and flagship programmes | 1 | H |  |  | A34 |
+| `PRE.CUR.02` | Reports and indices (HDI, GHI, SDG index, etc.) | 1 | M |  | 2 | A35 |
+| `PRE.CUR.03` | Places, species and features in the news (maps) | 1 | H |  | 2 | A03, A05, A37, A62 |
+| `PRE.CUR.04` | International organisations, groupings and summits | 1 | H |  | 1 | A42, A64 |
+| `PRE.CUR.05` | Economic and social data: Survey and Budget numbers | 1 | H |  |  | A11, A12, A16, A31 |
 
 ### CSAT · Comprehension, reasoning, mental ability, basic numeracy (Class X), data interpretation
 
 Foundation: NCERT VI-X Mathematics. Core: RS Aggarwal, Quantitative Aptitude; MK Pandey, Analytical Reasoning.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `CSAT.SK.01` | Reading comprehension | 1 | H |  | A66, A67, A68, A70 |
-| `CSAT.SK.02` | Interpersonal and communication skills | 1 | L |  | A69 |
-| `CSAT.SK.03` | Logical reasoning and analytical ability | 1 | H |  | drill |
-| `CSAT.SK.04` | Decision making and problem solving | 1 | L |  | drill |
-| `CSAT.SK.05` | General mental ability: series, coding, directions, relations | 1 | H |  | drill |
-| `CSAT.SK.06` | Number system and arithmetic: percentages, ratio, averages | 1 | H |  | drill |
-| `CSAT.SK.07` | Time, speed, work; profit and loss; interest | 1 | M |  | drill |
-| `CSAT.SK.08` | Permutation, combination and probability | 1 | M |  | A54 |
-| `CSAT.SK.09` | Data interpretation and data sufficiency | 1 | M |  | A01, A08, A13 |
-| `CSAT.SK.10` | Geometry and mensuration | 1 | L |  | drill |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `CSAT.SK.01` | Reading comprehension | 1 | H |  |  | A66, A67, A68, A70 |
+| `CSAT.SK.02` | Interpersonal and communication skills | 1 | L |  |  | A69 |
+| `CSAT.SK.03` | Logical reasoning and analytical ability | 1 | H |  |  | drill |
+| `CSAT.SK.04` | Decision making and problem solving | 1 | L |  |  | drill |
+| `CSAT.SK.05` | General mental ability: series, coding, directions, relations | 1 | H |  |  | drill |
+| `CSAT.SK.06` | Number system and arithmetic: percentages, ratio, averages | 1 | H |  | 1 | drill |
+| `CSAT.SK.07` | Time, speed, work; profit and loss; interest | 1 | M |  |  | drill |
+| `CSAT.SK.08` | Permutation, combination and probability | 1 | M |  | 2 | A54 |
+| `CSAT.SK.09` | Data interpretation and data sufficiency | 1 | M |  | 2 | A01, A08, A13 |
+| `CSAT.SK.10` | Geometry and mensuration | 1 | L |  |  | drill |
 
 ### LANG · Paper A: comprehension, précis, usage and vocabulary, short essays, translation (Class X level)
 
 Foundation: AP/Telangana SSC Class X Telugu textbook. Core: A standard Telugu grammar (Vyakaranam) and Telugu-English dictionary.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `LANG.QL.01` | Comprehension of given passages | 1 | H |  | drill |
-| `LANG.QL.02` | Précis writing | 1 | H |  | drill |
-| `LANG.QL.03` | Usage and vocabulary | 1 | H |  | drill |
-| `LANG.QL.04` | Short essays | 1 | M |  | drill |
-| `LANG.QL.05` | Translation: English to Telugu and Telugu to English | 1 | H |  | drill |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `LANG.QL.01` | Comprehension of given passages | 1 | H |  |  | drill |
+| `LANG.QL.02` | Précis writing | 1 | H |  |  | drill |
+| `LANG.QL.03` | Usage and vocabulary | 1 | H |  |  | drill |
+| `LANG.QL.04` | Short essays | 1 | M |  |  | drill |
+| `LANG.QL.05` | Translation: English to Telugu and Telugu to English | 1 | H |  |  | drill |
 
 ### ENG · Paper B: comprehension, précis, usage and vocabulary, short essays (Class X level)
 
 Foundation: NCERT IX-X English. Core: Wren and Martin, High School English Grammar and Composition.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `ENG.QL.01` | Comprehension of given passages | 1 | H |  | drill |
-| `ENG.QL.02` | Précis writing | 1 | H |  | drill |
-| `ENG.QL.03` | Usage and vocabulary | 1 | H |  | drill |
-| `ENG.QL.04` | Short essays | 1 | M |  | drill |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `ENG.QL.01` | Comprehension of given passages | 1 | H |  |  | drill |
+| `ENG.QL.02` | Précis writing | 1 | H |  |  | drill |
+| `ENG.QL.03` | Usage and vocabulary | 1 | H |  |  | drill |
+| `ENG.QL.04` | Short essays | 1 | M |  |  | drill |
 
 ### ESSAY · Essays on multiple topics: coherent, organised, concise
 
 Foundation: Your own anchor notes. Core: Previous toppers' essays (UPSC-published marks + copies); Yojana themes.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `ESSAY.TH.01` | Essay craft: structure, introductions, conclusions, flow | 1 | H | yes | drill |
-| `ESSAY.TH.02` | Philosophical and abstract themes | 1 | H |  | A56, A66, A67, A71 |
-| `ESSAY.TH.03` | Society, women and social justice | 1 | M |  | A07, A27, A28, A29, A31 |
-| `ESSAY.TH.04` | Polity, governance and democracy | 1 | M |  | A21, A22, A23, A24, A26, A35, A57, A63, A68 |
-| `ESSAY.TH.05` | Economy and development | 1 | M |  | A11, A13, A14, A17, A19, A20, A34, A55 |
-| `ESSAY.TH.06` | Science, technology and society | 1 | M |  | A09, A49, A50, A51, A53 |
-| `ESSAY.TH.07` | Environment and sustainability | 1 | M |  | A01, A04, A06, A08 |
-| `ESSAY.TH.08` | International relations and globalisation | 1 | L |  | A15, A39, A42, A43, A48, A70 |
-| `ESSAY.TH.09` | Education, youth and human values | 1 | M |  | A33, A36, A69 |
-| `ESSAY.TH.10` | Toolkit: quotes, stories, data, multi-dimensional framing | 1 | M |  | drill |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `ESSAY.TH.01` | Essay craft: structure, introductions, conclusions, flow | 1 | H | yes |  | drill |
+| `ESSAY.TH.02` | Philosophical and abstract themes | 1 | H |  |  | A56, A66, A67, A71 |
+| `ESSAY.TH.03` | Society, women and social justice | 1 | M |  |  | A07, A27, A28, A29, A31 |
+| `ESSAY.TH.04` | Polity, governance and democracy | 1 | M |  |  | A21, A22, A23, A24, A26, A35, A57, A63, A68 |
+| `ESSAY.TH.05` | Economy and development | 1 | M |  |  | A11, A13, A14, A17, A19, A20, A34, A55 |
+| `ESSAY.TH.06` | Science, technology and society | 1 | M |  |  | A09, A49, A50, A51, A53 |
+| `ESSAY.TH.07` | Environment and sustainability | 1 | M |  |  | A01, A04, A06, A08 |
+| `ESSAY.TH.08` | International relations and globalisation | 1 | L |  |  | A15, A39, A42, A43, A48, A70 |
+| `ESSAY.TH.09` | Education, youth and human values | 1 | M |  |  | A33, A36, A69 |
+| `ESSAY.TH.10` | Toolkit: quotes, stories, data, multi-dimensional framing | 1 | M |  |  | drill |
 
 ### GS1 · Indian culture: art forms, literature and architecture, ancient to modern
 
 Foundation: NCERT XI An Introduction to Indian Art; NCERT XII Themes in Indian History I-II. Core: Nitin Singhania, Indian Art and Culture; CCRT website.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `GS1.ART.01` | Harappan art, seals and town planning | 1 | M |  | A60 |
-| `GS1.ART.02` | Mauryan and post-Mauryan art: pillars, stupas, Gandhara, Mathura, Amaravati | 1 | H |  | A60 |
-| `GS1.ART.03` | Rock-cut caves; Buddhist and Jain architecture | 1 | M |  | A60 |
-| `GS1.ART.04` | Temple architecture: Nagara, Dravida, Vesara | 1 | H | yes | A60 |
-| `GS1.ART.05` | Indo-Islamic architecture: Sultanate, Mughal, provincial | 1 | M |  | A60 |
-| `GS1.ART.06` | Indian painting: murals, miniatures, schools | 1 | M |  | A62 |
-| `GS1.ART.07` | Classical and folk dance, theatre, puppetry | 1 | H |  | A62 |
-| `GS1.ART.08` | Music: Hindustani, Carnatic, folk, instruments | 1 | M |  | A62 |
-| `GS1.ART.09` | Languages and literature: Sanskrit, Pali, Prakrit, Sangam, regional | 1 | M |  | A30, A61 |
-| `GS1.ART.10` | Religion and philosophy: Vedic, Buddhism, Jainism, six schools | 1 | H | yes | A60 |
-| `GS1.ART.11` | Bhakti and Sufi movements | 1 | H |  | A58 |
-| `GS1.ART.12` | Crafts, textiles, GI tags, UNESCO heritage sites | 1 | M |  | A60, A62 |
-| `GS1.ART.13` | Festivals, calendars and intangible heritage | 1 | L |  | A62 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `GS1.ART.01` | Harappan art, seals and town planning | 1 | M |  | 3 | A60 |
+| `GS1.ART.02` | Mauryan and post-Mauryan art: pillars, stupas, Gandhara, Mathura, Amaravati | 1 | H |  | 2 | A60 |
+| `GS1.ART.03` | Rock-cut caves; Buddhist and Jain architecture | 1 | M |  | 2 | A60 |
+| `GS1.ART.04` | Temple architecture: Nagara, Dravida, Vesara | 1 | H | yes | 3 | A60 |
+| `GS1.ART.05` | Indo-Islamic architecture: Sultanate, Mughal, provincial | 1 | M |  | 2 | A60 |
+| `GS1.ART.06` | Indian painting: murals, miniatures, schools | 1 | M |  | 9 | A62 |
+| `GS1.ART.07` | Classical and folk dance, theatre, puppetry | 1 | H |  |  | A62 |
+| `GS1.ART.08` | Music: Hindustani, Carnatic, folk, instruments | 1 | M |  |  | A62 |
+| `GS1.ART.09` | Languages and literature: Sanskrit, Pali, Prakrit, Sangam, regional | 1 | M |  | 2 | A30, A61 |
+| `GS1.ART.10` | Religion and philosophy: Vedic, Buddhism, Jainism, six schools | 1 | H | yes | 2 | A60 |
+| `GS1.ART.11` | Bhakti and Sufi movements | 1 | H |  | 2 | A58 |
+| `GS1.ART.12` | Crafts, textiles, GI tags, UNESCO heritage sites | 1 | M |  | 2 | A60, A62 |
+| `GS1.ART.13` | Festivals, calendars and intangible heritage | 1 | L |  | 1 | A62 |
 
 ### GS1 · Modern Indian history, mid-18th century to the present; the freedom struggle
 
 Foundation: NCERT VIII Our Pasts III; NCERT XII Themes in Indian History III; Old NCERT Modern India (Bipan Chandra). Core: Spectrum, A Brief History of Modern India; Bipan Chandra, India's Struggle for Independence.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `GS1.MOD.01` | European companies and the British conquest of India | 1 | M |  | A55 |
-| `GS1.MOD.02` | Colonial economy: drain, land settlements, deindustrialisation | 1 | H | yes | A55 |
-| `GS1.MOD.03` | Socio-religious reform movements | 1 | H |  | A58 |
-| `GS1.MOD.04` | The revolt of 1857 | 1 | M |  | A59 |
-| `GS1.MOD.05` | Peasant and tribal uprisings | 1 | M |  | A46, A59 |
-| `GS1.MOD.06` | Rise of nationalism: INC, moderates and extremists | 1 | H |  | A56 |
-| `GS1.MOD.07` | Swadeshi, partition of Bengal, revolutionary nationalism | 1 | M |  | A56 |
-| `GS1.MOD.08` | Gandhian phase: Non-Cooperation, Civil Disobedience, Quit India | 1 | H | yes | A56 |
-| `GS1.MOD.09` | Constitutional development: Regulating Act 1773 to Independence Act 1947 | 1 | H |  | A57 |
-| `GS1.MOD.10` | Left, socialist, peasant and worker movements; INA | 1 | M |  | A59 |
-| `GS1.MOD.11` | Contributors from every region; women; lesser-known figures | 1 | M |  | A28, A59 |
-| `GS1.MOD.12` | Partition and the transfer of power | 1 | M |  | A29, A65 |
-| `GS1.MOD.13` | Press, education and civil services under British rule | 1 | L |  | A33, A36, A55 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `GS1.MOD.01` | European companies and the British conquest of India | 1 | M |  | 4 | A55 |
+| `GS1.MOD.02` | Colonial economy: drain, land settlements, deindustrialisation | 1 | H | yes | 6 | A55 |
+| `GS1.MOD.03` | Socio-religious reform movements | 1 | H |  | 2 | A58 |
+| `GS1.MOD.04` | The revolt of 1857 | 1 | M |  | 3 | A59 |
+| `GS1.MOD.05` | Peasant and tribal uprisings | 1 | M |  | 4 | A46, A59 |
+| `GS1.MOD.06` | Rise of nationalism: INC, moderates and extremists | 1 | H |  | 3 | A56 |
+| `GS1.MOD.07` | Swadeshi, partition of Bengal, revolutionary nationalism | 1 | M |  | 2 | A56 |
+| `GS1.MOD.08` | Gandhian phase: Non-Cooperation, Civil Disobedience, Quit India | 1 | H | yes | 3 | A56 |
+| `GS1.MOD.09` | Constitutional development: Regulating Act 1773 to Independence Act 1947 | 1 | H |  | 2 | A57 |
+| `GS1.MOD.10` | Left, socialist, peasant and worker movements; INA | 1 | M |  | 2 | A59 |
+| `GS1.MOD.11` | Contributors from every region; women; lesser-known figures | 1 | M |  | 2 | A28, A59 |
+| `GS1.MOD.12` | Partition and the transfer of power | 1 | M |  | 2 | A29, A65 |
+| `GS1.MOD.13` | Press, education and civil services under British rule | 1 | L |  | 3 | A33, A36, A55 |
 
 ### GS1 · Post-independence consolidation and reorganisation within the country
 
 Foundation: NCERT XII Politics in India since Independence. Core: Bipan Chandra, India Since Independence; Ramachandra Guha, India After Gandhi.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `GS1.POST.01` | Integration of princely states; linguistic reorganisation | 1 | M |  | A30, A57, A65 |
-| `GS1.POST.02` | Nehruvian planning and the origins of non-alignment | 1 | M |  | A43, A64, A65 |
-| `GS1.POST.03` | Land reforms and the Green Revolution | 1 | M |  | A10 |
-| `GS1.POST.04` | Emergency, coalition era and the 1991 reforms | 1 | M |  | A20, A65 |
-| `GS1.POST.05` | Regional movements: North-East, Punjab, Jammu and Kashmir | 1 | L |  | A30, A47 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `GS1.POST.01` | Integration of princely states; linguistic reorganisation | 1 | M |  | 2 | A30, A57, A65 |
+| `GS1.POST.02` | Nehruvian planning and the origins of non-alignment | 1 | M |  | 3 | A43, A64, A65 |
+| `GS1.POST.03` | Land reforms and the Green Revolution | 1 | M |  | 2 | A10 |
+| `GS1.POST.04` | Emergency, coalition era and the 1991 reforms | 1 | M |  | 4 | A20, A65 |
+| `GS1.POST.05` | Regional movements: North-East, Punjab, Jammu and Kashmir | 1 | L |  | 1 | A30, A47 |
 
 ### GS1 · World history from the 18th century: events, forms and effects on society
 
 Foundation: NCERT IX-X India and the Contemporary World; NCERT XI Themes in World History. Core: Norman Lowe, Mastering Modern World History; Arjun Dev, History of the World.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `GS1.WH.01` | Industrial Revolution | 1 | M |  | A52, A55 |
-| `GS1.WH.02` | American and French Revolutions | 1 | M |  | A63 |
-| `GS1.WH.03` | Nationalism in Europe; unification of Italy and Germany | 1 | L |  | A63 |
-| `GS1.WH.04` | Colonisation and decolonisation of Asia and Africa | 1 | M |  | A15, A41, A43, A55 |
-| `GS1.WH.05` | World Wars and the inter-war years | 1 | M |  | A40, A64 |
-| `GS1.WH.06` | Political philosophies: communism, capitalism, socialism, fascism | 1 | M |  | A63 |
-| `GS1.WH.07` | Cold War and the redrawing of national boundaries | 1 | M |  | A40, A44, A64 |
-| `GS1.WH.08` | Russian and Chinese revolutions | 1 | L |  | A38, A63 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `GS1.WH.01` | Industrial Revolution | 1 | M |  | 2 | A52, A55 |
+| `GS1.WH.02` | American and French Revolutions | 1 | M |  | 1 | A63 |
+| `GS1.WH.03` | Nationalism in Europe; unification of Italy and Germany | 1 | L |  | 1 | A63 |
+| `GS1.WH.04` | Colonisation and decolonisation of Asia and Africa | 1 | M |  | 3 | A15, A41, A43, A55 |
+| `GS1.WH.05` | World Wars and the inter-war years | 1 | M |  | 2 | A40, A64 |
+| `GS1.WH.06` | Political philosophies: communism, capitalism, socialism, fascism | 1 | M |  | 1 | A63 |
+| `GS1.WH.07` | Cold War and the redrawing of national boundaries | 1 | M |  | 2 | A40, A44, A64 |
+| `GS1.WH.08` | Russian and Chinese revolutions | 1 | L |  | 2 | A38, A63 |
 
 ### GS1 · Salient features of Indian society, diversity, and social issues
 
 Foundation: NCERT XI-XII Sociology (Indian Society; Social Change and Development). Core: Ram Ahuja, Indian Society / Social Problems in India; Yojana issues on society.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `GS1.SOC.01` | Salient features and diversity of Indian society | 1 | M |  | A29, A30 |
-| `GS1.SOC.02` | Role of women and women's organisations | 1 | H |  | A26, A28, A58 |
-| `GS1.SOC.03` | Population and associated issues | 1 | H |  | A31 |
-| `GS1.SOC.04` | Poverty and developmental issues | 1 | M |  | A14, A17, A34 |
-| `GS1.SOC.05` | Urbanisation: problems and remedies | 1 | H |  | A08, A26, A48 |
-| `GS1.SOC.06` | Effects of globalisation on Indian society | 1 | H |  | A20, A70 |
-| `GS1.SOC.07` | Social empowerment | 1 | M |  | A27 |
-| `GS1.SOC.08` | Communalism | 1 | H |  | A29, A45 |
-| `GS1.SOC.09` | Regionalism | 1 | H |  | A30, A47 |
-| `GS1.SOC.10` | Secularism | 1 | H |  | A29 |
-| `GS1.SOC.11` | Caste: continuity and change | 1 | M |  | A27, A58 |
-| `GS1.SOC.12` | Family, marriage and kinship in transition | 1 | L |  | A31, A58, A70 |
-| `GS1.SOC.13` | Tribes and their concerns | 1 | M |  | A07, A46 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `GS1.SOC.01` | Salient features and diversity of Indian society | 1 | M |  | 3 | A29, A30 |
+| `GS1.SOC.02` | Role of women and women's organisations | 1 | H |  | 3 | A26, A28, A58 |
+| `GS1.SOC.03` | Population and associated issues | 1 | H |  | 4 | A31 |
+| `GS1.SOC.04` | Poverty and developmental issues | 1 | M |  | 3 | A14, A17, A34 |
+| `GS1.SOC.05` | Urbanisation: problems and remedies | 1 | H |  | 3 | A08, A26, A48 |
+| `GS1.SOC.06` | Effects of globalisation on Indian society | 1 | H |  | 3 | A20, A70 |
+| `GS1.SOC.07` | Social empowerment | 1 | M |  | 2 | A27 |
+| `GS1.SOC.08` | Communalism | 1 | H |  | 2 | A29, A45 |
+| `GS1.SOC.09` | Regionalism | 1 | H |  | 2 | A30, A47 |
+| `GS1.SOC.10` | Secularism | 1 | H |  | 2 | A29 |
+| `GS1.SOC.11` | Caste: continuity and change | 1 | M |  | 4 | A27, A58 |
+| `GS1.SOC.12` | Family, marriage and kinship in transition | 1 | L |  | 1 | A31, A58, A70 |
+| `GS1.SOC.13` | Tribes and their concerns | 1 | M |  | 3 | A07, A46 |
 
 ### GS1 · Physical geography of the world; resource distribution; India's geography
 
 Foundation: NCERT XI Fundamentals of Physical Geography; NCERT XI India Physical Environment; NCERT XII Fundamentals of Human Geography; NCERT XII India People and Economy. Core: GC Leong, Certificate Physical and Human Geography; Majid Husain, Geography of India; Oxford School Atlas.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `GS1.GEO.01` | Earth's interior, plate tectonics, rocks | 1 | H | yes | A02 |
-| `GS1.GEO.02` | Geomorphology: landforms and their evolution | 1 | H |  | A02 |
-| `GS1.GEO.03` | Earthquakes, tsunamis, volcanoes, cyclones | 1 | H |  | A04 |
-| `GS1.GEO.04` | Atmosphere: composition, heat budget, pressure belts, winds | 1 | H | yes | A01 |
-| `GS1.GEO.05` | Climate systems: jet streams, El Nino, La Nina, IOD | 1 | H |  | A01, A06 |
-| `GS1.GEO.06` | Oceans: relief, currents, tides, salinity | 1 | M |  | A04, A05 |
-| `GS1.GEO.07` | Indian monsoon: mechanism and variability | 1 | H |  | A01 |
-| `GS1.GEO.08` | Physiography of India: Himalaya, plains, peninsula, coasts, islands | 1 | H |  | A02, A38 |
-| `GS1.GEO.09` | Drainage systems and river basins of India | 1 | H |  | A03 |
-| `GS1.GEO.10` | Soils and natural vegetation of India | 1 | M |  | A07, A10 |
-| `GS1.GEO.11` | World physiography; key natural resources across the world, South Asia and the subcontinent | 1 | M |  | A09 |
-| `GS1.GEO.12` | Mineral and energy resources: world and India | 1 | M |  | A09, A41 |
-| `GS1.GEO.13` | Location factors of primary, secondary and tertiary industries | 1 | M |  | A19, A52 |
-| `GS1.GEO.14` | Agricultural geography and cropping patterns | 1 | M |  | A10 |
-| `GS1.GEO.15` | Critical geophysical changes: water bodies, ice caps, flora and fauna | 1 | M |  | A02, A06 |
-| `GS1.GEO.16` | Mapping: straits, borders, places in the news | 1 | H |  | A05, A37, A47 |
-| `GS1.GEO.17` | Human and settlement geography; migration | 1 | L |  | A26, A48 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `GS1.GEO.01` | Earth's interior, plate tectonics, rocks | 1 | H | yes | 5 | A02 |
+| `GS1.GEO.02` | Geomorphology: landforms and their evolution | 1 | H |  | 4 | A02 |
+| `GS1.GEO.03` | Earthquakes, tsunamis, volcanoes, cyclones | 1 | H |  | 3 | A04 |
+| `GS1.GEO.04` | Atmosphere: composition, heat budget, pressure belts, winds | 1 | H | yes | 5 | A01 |
+| `GS1.GEO.05` | Climate systems: jet streams, El Nino, La Nina, IOD | 1 | H |  | 3 | A01, A06 |
+| `GS1.GEO.06` | Oceans: relief, currents, tides, salinity | 1 | M |  | 3 | A04, A05 |
+| `GS1.GEO.07` | Indian monsoon: mechanism and variability | 1 | H |  | 3 | A01 |
+| `GS1.GEO.08` | Physiography of India: Himalaya, plains, peninsula, coasts, islands | 1 | H |  | 5 | A02, A38 |
+| `GS1.GEO.09` | Drainage systems and river basins of India | 1 | H |  | 3 | A03 |
+| `GS1.GEO.10` | Soils and natural vegetation of India | 1 | M |  | 4 | A07, A10 |
+| `GS1.GEO.11` | World physiography; key natural resources across the world, South Asia and the subcontinent | 1 | M |  | 5 | A09 |
+| `GS1.GEO.12` | Mineral and energy resources: world and India | 1 | M |  | 3 | A09, A41 |
+| `GS1.GEO.13` | Location factors of primary, secondary and tertiary industries | 1 | M |  | 5 | A19, A52 |
+| `GS1.GEO.14` | Agricultural geography and cropping patterns | 1 | M |  | 3 | A10 |
+| `GS1.GEO.15` | Critical geophysical changes: water bodies, ice caps, flora and fauna | 1 | M |  | 3 | A02, A06 |
+| `GS1.GEO.16` | Mapping: straits, borders, places in the news | 1 | H |  | 3 | A05, A37, A47 |
+| `GS1.GEO.17` | Human and settlement geography; migration | 1 | L |  | 5 | A26, A48 |
 
 ### GS2 · Indian Constitution: history, features, amendments, provisions, basic structure; federal structure
 
 Foundation: NCERT XI Indian Constitution at Work. Core: M. Laxmikanth, Indian Polity; DD Basu, Introduction to the Constitution of India.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `GS2.CON.01` | Historical underpinnings and making of the Constitution | 1 | M |  | A57 |
-| `GS2.CON.02` | Preamble, salient features, basic structure | 1 | H | yes | A22, A25, A57 |
-| `GS2.CON.03` | Fundamental Rights | 1 | H | yes | A22, A29 |
-| `GS2.CON.04` | Directive Principles and Fundamental Duties | 1 | M |  | A22 |
-| `GS2.CON.05` | Amendment procedure and landmark amendments | 1 | H |  | A16, A24 |
-| `GS2.CON.06` | Federalism: Centre-state relations, devolution of powers and finances up to local levels | 1 | H | yes | A03, A12, A16, A21 |
-| `GS2.CON.07` | Emergency provisions | 1 | M |  | A21 |
-| `GS2.CON.08` | Comparing India's constitution with others | 1 | M |  | A24, A57 |
-| `GS2.CON.09` | Fifth and Sixth Schedules; special provisions (Art 370, 371) | 1 | M |  | A07, A46, A47 |
-| `GS2.CON.10` | Citizenship | 1 | L |  | A57 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `GS2.CON.01` | Historical underpinnings and making of the Constitution | 1 | M |  | 3 | A57 |
+| `GS2.CON.02` | Preamble, salient features, basic structure | 1 | H | yes | 3 | A22, A25, A57 |
+| `GS2.CON.03` | Fundamental Rights | 1 | H | yes | 3 | A22, A29 |
+| `GS2.CON.04` | Directive Principles and Fundamental Duties | 1 | M |  | 1 | A22 |
+| `GS2.CON.05` | Amendment procedure and landmark amendments | 1 | H |  | 1 | A16, A24 |
+| `GS2.CON.06` | Federalism: Centre-state relations, devolution of powers and finances up to local levels | 1 | H | yes | 3 | A03, A12, A16, A21 |
+| `GS2.CON.07` | Emergency provisions | 1 | M |  | 1 | A21 |
+| `GS2.CON.08` | Comparing India's constitution with others | 1 | M |  | 1 | A24, A57 |
+| `GS2.CON.09` | Fifth and Sixth Schedules; special provisions (Art 370, 371) | 1 | M |  | 1 | A07, A46, A47 |
+| `GS2.CON.10` | Citizenship | 1 | L |  | 1 | A57 |
 
 ### GS2 · Parliament, state legislatures, executive, judiciary, local bodies, elections, constitutional and statutory bodies
 
 Foundation: NCERT XI Indian Constitution at Work. Core: M. Laxmikanth, Indian Polity; PRS Legislative Research primers.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `GS2.STR.01` | Parliament: structure, functioning, conduct of business, privileges | 1 | H | yes | A24 |
-| `GS2.STR.02` | State legislatures | 1 | M |  | A24 |
-| `GS2.STR.03` | President and Governor: powers and controversies | 1 | H |  | A21 |
-| `GS2.STR.04` | PM, Council of Ministers, CM; ministries and departments | 1 | M |  | A24 |
-| `GS2.STR.05` | Judiciary: Supreme Court, High Courts, judicial review, PIL, appointments | 1 | H | yes | A22, A25 |
-| `GS2.STR.06` | Separation of powers; dispute redressal mechanisms | 1 | M |  | A03, A21, A25 |
-| `GS2.STR.07` | Local government: Panchayats and municipalities | 1 | H |  | A26 |
-| `GS2.STR.08` | Representation of the People Act; elections and the ECI | 1 | H |  | A23 |
-| `GS2.STR.09` | Constitutional bodies: CAG, Finance Commission, UPSC, NCSC, NCST | 1 | H |  | A12, A16, A23, A27 |
-| `GS2.STR.10` | Statutory, regulatory and quasi-judicial bodies | 1 | M |  | A04, A11, A35 |
-| `GS2.STR.11` | Pressure groups and formal and informal associations | 1 | M |  | A68 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `GS2.STR.01` | Parliament: structure, functioning, conduct of business, privileges | 1 | H | yes | 4 | A24 |
+| `GS2.STR.02` | State legislatures | 1 | M |  | 1 | A24 |
+| `GS2.STR.03` | President and Governor: powers and controversies | 1 | H |  | 1 | A21 |
+| `GS2.STR.04` | PM, Council of Ministers, CM; ministries and departments | 1 | M |  | 2 | A24 |
+| `GS2.STR.05` | Judiciary: Supreme Court, High Courts, judicial review, PIL, appointments | 1 | H | yes | 3 | A22, A25 |
+| `GS2.STR.06` | Separation of powers; dispute redressal mechanisms | 1 | M |  | 1 | A03, A21, A25 |
+| `GS2.STR.07` | Local government: Panchayats and municipalities | 1 | H |  | 1 | A26 |
+| `GS2.STR.08` | Representation of the People Act; elections and the ECI | 1 | H |  | 2 | A23 |
+| `GS2.STR.09` | Constitutional bodies: CAG, Finance Commission, UPSC, NCSC, NCST | 1 | H |  | 1 | A12, A16, A23, A27 |
+| `GS2.STR.10` | Statutory, regulatory and quasi-judicial bodies | 1 | M |  |  | A04, A11, A35 |
+| `GS2.STR.11` | Pressure groups and formal and informal associations | 1 | M |  | 2 | A68 |
 
 ### GS2 · Governance, policies, welfare schemes, social sector, role of civil services
 
 Foundation: India Year Book (relevant chapters). Core: 2nd ARC reports (summaries); Economic Survey social sector chapters.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `GS2.GOV.01` | Government policies and interventions: design and implementation | 1 | H |  | A34 |
-| `GS2.GOV.02` | Development sector: NGOs, SHGs, donors, charities | 1 | M |  | A26 |
-| `GS2.GOV.03` | Welfare schemes for vulnerable sections and how they perform | 1 | H |  | A27, A34, A66 |
-| `GS2.GOV.04` | Laws, institutions and bodies protecting vulnerable sections | 1 | M |  | A27, A28 |
-| `GS2.GOV.05` | Health: issues and services | 1 | H |  | A08, A32 |
-| `GS2.GOV.06` | Education and human resources | 1 | H |  | A14, A33 |
-| `GS2.GOV.07` | Poverty and hunger | 1 | H |  | A17, A34 |
-| `GS2.GOV.08` | Transparency, accountability, e-governance, citizens' charters | 1 | H |  | A35, A49, A53, A54 |
-| `GS2.GOV.09` | Role of civil services in a democracy | 1 | M |  | A36 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `GS2.GOV.01` | Government policies and interventions: design and implementation | 1 | H |  | 1 | A34 |
+| `GS2.GOV.02` | Development sector: NGOs, SHGs, donors, charities | 1 | M |  | 1 | A26 |
+| `GS2.GOV.03` | Welfare schemes for vulnerable sections and how they perform | 1 | H |  | 2 | A27, A34, A66 |
+| `GS2.GOV.04` | Laws, institutions and bodies protecting vulnerable sections | 1 | M |  | 2 | A27, A28 |
+| `GS2.GOV.05` | Health: issues and services | 1 | H |  | 2 | A08, A32 |
+| `GS2.GOV.06` | Education and human resources | 1 | H |  | 2 | A14, A33 |
+| `GS2.GOV.07` | Poverty and hunger | 1 | H |  | 3 | A17, A34 |
+| `GS2.GOV.08` | Transparency, accountability, e-governance, citizens' charters | 1 | H |  |  | A35, A49, A53, A54 |
+| `GS2.GOV.09` | Role of civil services in a democracy | 1 | M |  |  | A36 |
 
 ### GS2 · India and its neighbourhood; groupings and agreements; diaspora; international institutions
 
 Foundation: NCERT XII Contemporary World Politics. Core: Rajiv Sikri, Challenge and Strategy; MEA annual report.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `GS2.IR.01` | India and its neighbourhood | 1 | H |  | A02, A37, A38 |
-| `GS2.IR.02` | Bilateral, regional and global groupings and agreements | 1 | H |  | A05, A39, A42, A50 |
-| `GS2.IR.03` | Effect of other countries' policies and politics on India | 1 | H |  | A09, A15, A39 |
-| `GS2.IR.04` | Indian diaspora | 1 | M |  | A39, A41, A48 |
-| `GS2.IR.05` | International institutions: structure and mandate | 1 | H |  | A06, A40, A42, A64 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `GS2.IR.01` | India and its neighbourhood | 1 | H |  | 3 | A02, A37, A38 |
+| `GS2.IR.02` | Bilateral, regional and global groupings and agreements | 1 | H |  | 2 | A05, A39, A42, A50 |
+| `GS2.IR.03` | Effect of other countries' policies and politics on India | 1 | H |  | 2 | A09, A15, A39 |
+| `GS2.IR.04` | Indian diaspora | 1 | M |  |  | A39, A41, A48 |
+| `GS2.IR.05` | International institutions: structure and mandate | 1 | H |  | 1 | A06, A40, A42, A64 |
 
 ### GS3 · Indian economy: planning, growth, development, employment, budgeting, reforms, infrastructure
 
 Foundation: NCERT IX-XII Economics (Indian Economic Development; Macroeconomics). Core: Ramesh Singh, Indian Economy; Economic Survey (latest).
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `GS3.ECO.01` | National income and measuring growth | 1 | H | yes | A13 |
-| `GS3.ECO.02` | Planning, resource mobilisation, growth and development | 1 | M |  | A12, A13 |
-| `GS3.ECO.03` | Inclusive growth and employment | 1 | H |  | A14, A46 |
-| `GS3.ECO.04` | Government budgeting and fiscal policy | 1 | H |  | A12 |
-| `GS3.ECO.05` | Money, banking and monetary policy | 1 | H | yes | A11, A18 |
-| `GS3.ECO.06` | Inflation: measures, causes, control | 1 | H |  | A01, A11 |
-| `GS3.ECO.07` | Financial markets and regulators | 1 | M |  | A11, A18 |
-| `GS3.ECO.08` | Taxation and GST | 1 | H |  | A12, A16 |
-| `GS3.ECO.09` | External sector: balance of payments, exchange rate, trade policy | 1 | H |  | A15, A38, A39, A41 |
-| `GS3.ECO.10` | Liberalisation, industrial policy and their effects | 1 | M |  | A20, A52, A70 |
-| `GS3.ECO.11` | Infrastructure: energy, ports, roads, airports, railways | 1 | H |  | A03, A09, A19 |
-| `GS3.ECO.12` | Investment models: PPP, InvIT, hybrid annuity | 1 | M |  | A19 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `GS3.ECO.01` | National income and measuring growth | 1 | H | yes | 4 | A13 |
+| `GS3.ECO.02` | Planning, resource mobilisation, growth and development | 1 | M |  | 3 | A12, A13 |
+| `GS3.ECO.03` | Inclusive growth and employment | 1 | H |  | 3 | A14, A46 |
+| `GS3.ECO.04` | Government budgeting and fiscal policy | 1 | H |  | 1 | A12 |
+| `GS3.ECO.05` | Money, banking and monetary policy | 1 | H | yes | 2 | A11, A18 |
+| `GS3.ECO.06` | Inflation: measures, causes, control | 1 | H |  | 2 | A01, A11 |
+| `GS3.ECO.07` | Financial markets and regulators | 1 | M |  | 1 | A11, A18 |
+| `GS3.ECO.08` | Taxation and GST | 1 | H |  | 1 | A12, A16 |
+| `GS3.ECO.09` | External sector: balance of payments, exchange rate, trade policy | 1 | H |  | 3 | A15, A38, A39, A41 |
+| `GS3.ECO.10` | Liberalisation, industrial policy and their effects | 1 | M |  | 3 | A20, A52, A70 |
+| `GS3.ECO.11` | Infrastructure: energy, ports, roads, airports, railways | 1 | H |  | 4 | A03, A09, A19 |
+| `GS3.ECO.12` | Investment models: PPP, InvIT, hybrid annuity | 1 | M |  |  | A19 |
 
 ### GS3 · Agriculture: crops, irrigation, inputs, subsidies, MSP, PDS, food processing, land reforms
 
 Foundation: NCERT XII India People and Economy (agriculture). Core: Ramesh Singh (agriculture chapters); Economic Survey agriculture chapter.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `GS3.AGR.01` | Major crops, cropping patterns, irrigation systems | 1 | H |  | A01, A03 |
-| `GS3.AGR.02` | Farm inputs: seeds, fertiliser, credit, technology missions | 1 | M |  | A10, A51 |
-| `GS3.AGR.03` | Farm subsidies and MSP | 1 | H |  | A17 |
-| `GS3.AGR.04` | PDS, buffer stocks and food security | 1 | H |  | A17 |
-| `GS3.AGR.05` | Food processing and supply chains | 1 | M |  | A17 |
-| `GS3.AGR.06` | Land reforms | 1 | M |  | A10 |
-| `GS3.AGR.07` | Economics of animal rearing; fisheries and allied sectors | 1 | L |  | A05 |
-| `GS3.AGR.08` | e-technology for farmers | 1 | M |  | **gap sweep** |
-| `GS3.AGR.09` | Storage, transport and marketing of farm produce (APMC, e-NAM, warehousing) | 1 | H |  | A17 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `GS3.AGR.01` | Major crops, cropping patterns, irrigation systems | 1 | H |  | 4 | A01, A03 |
+| `GS3.AGR.02` | Farm inputs: seeds, fertiliser, credit, technology missions | 1 | M |  | 3 | A10, A51 |
+| `GS3.AGR.03` | Farm subsidies and MSP | 1 | H |  | 1 | A17 |
+| `GS3.AGR.04` | PDS, buffer stocks and food security | 1 | H |  | 1 | A17 |
+| `GS3.AGR.05` | Food processing and supply chains | 1 | M |  |  | A17 |
+| `GS3.AGR.06` | Land reforms | 1 | M |  | 2 | A10 |
+| `GS3.AGR.07` | Economics of animal rearing; fisheries and allied sectors | 1 | L |  | 2 | A05 |
+| `GS3.AGR.08` | e-technology for farmers | 1 | M |  |  | **gap sweep** |
+| `GS3.AGR.09` | Storage, transport and marketing of farm produce (APMC, e-NAM, warehousing) | 1 | H |  | 1 | A17 |
 
 ### GS3 · Science and technology: developments, applications, indigenisation, IT, space, biotech, IPR
 
 Foundation: NCERT VI-X Science. Core: The Hindu S&T page; ISRO, DBT, MeitY annual reports.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `GS3.SCI.01` | S&T in everyday life | 1 | M |  | **gap sweep** |
-| `GS3.SCI.02` | Indian achievements in S&T; indigenisation | 1 | L |  | A50, A52 |
-| `GS3.SCI.03` | IT, computers, AI and digital technology | 1 | H |  | A34, A49 |
-| `GS3.SCI.04` | Space technology | 1 | H |  | A50 |
-| `GS3.SCI.05` | Biotechnology and health technology | 1 | H |  | A32, A51 |
-| `GS3.SCI.06` | Nanotech, robotics and intellectual property | 1 | M |  | A51, A52 |
-| `GS3.SCI.07` | Nuclear technology and energy | 1 | M |  | A09, A44 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `GS3.SCI.01` | S&T in everyday life | 1 | M |  | 3 | **gap sweep** |
+| `GS3.SCI.02` | Indian achievements in S&T; indigenisation | 1 | L |  |  | A50, A52 |
+| `GS3.SCI.03` | IT, computers, AI and digital technology | 1 | H |  |  | A34, A49 |
+| `GS3.SCI.04` | Space technology | 1 | H |  | 2 | A50 |
+| `GS3.SCI.05` | Biotechnology and health technology | 1 | H |  | 2 | A32, A51 |
+| `GS3.SCI.06` | Nanotech, robotics and intellectual property | 1 | M |  |  | A51, A52 |
+| `GS3.SCI.07` | Nuclear technology and energy | 1 | M |  | 1 | A09, A44 |
 
 ### GS3 · Conservation, pollution, degradation, impact assessment
 
 Foundation: NCERT XII Biology ch 13-16; NCERT XI-XII Geography (environment chapters). Core: Shankar IAS, Environment; MoEFCC annual report.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `GS3.ENV.01` | Ecology basics: ecosystems, food chains, cycles | 1 | H | yes | A07 |
-| `GS3.ENV.02` | Biodiversity and its conservation | 1 | H |  | A02, A07 |
-| `GS3.ENV.03` | Pollution and environmental degradation | 1 | H |  | A08 |
-| `GS3.ENV.04` | Climate change: science and the international regime | 1 | H |  | A06 |
-| `GS3.ENV.05` | Environmental impact assessment | 1 | M |  | A08 |
-| `GS3.ENV.06` | Environmental laws and institutions | 1 | M |  | A08 |
-| `GS3.ENV.07` | Renewable energy and conservation | 1 | M |  | A09 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `GS3.ENV.01` | Ecology basics: ecosystems, food chains, cycles | 1 | H | yes | 5 | A07 |
+| `GS3.ENV.02` | Biodiversity and its conservation | 1 | H |  | 3 | A02, A07 |
+| `GS3.ENV.03` | Pollution and environmental degradation | 1 | H |  | 3 | A08 |
+| `GS3.ENV.04` | Climate change: science and the international regime | 1 | H |  | 2 | A06 |
+| `GS3.ENV.05` | Environmental impact assessment | 1 | M |  |  | A08 |
+| `GS3.ENV.06` | Environmental laws and institutions | 1 | M |  | 2 | A08 |
+| `GS3.ENV.07` | Renewable energy and conservation | 1 | M |  | 4 | A09 |
 
 ### GS3 · Disaster management
 
 Foundation: NCERT XI India Physical Environment ch 7. Core: NDMA guidelines; 2nd ARC Report 3 (Crisis Management).
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `GS3.DM.01` | Disaster management: framework, cycle and case studies | 1 | H |  | A01, A02, A04, A32 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `GS3.DM.01` | Disaster management: framework, cycle and case studies | 1 | H |  | 1 | A01, A02, A04, A32 |
 
 ### GS3 · Internal security: extremism, external actors, cyber, money laundering, borders, forces
 
 Foundation: Newspaper explainers. Core: Ashok Kumar, Challenges to Internal Security of India; MHA annual report.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `GS3.SEC.01` | Development and the spread of extremism (LWE) | 1 | H |  | A46 |
-| `GS3.SEC.02` | External state and non-state actors | 1 | M |  | A45 |
-| `GS3.SEC.03` | Communication networks, media and social media as security challenges | 1 | M |  | A47, A53 |
-| `GS3.SEC.04` | Cyber security basics | 1 | H |  | A49, A53 |
-| `GS3.SEC.05` | Money laundering and its prevention | 1 | M |  | A18, A45 |
-| `GS3.SEC.06` | Border management; organised crime and terrorism | 1 | H |  | A02, A05, A37, A38, A45, A47 |
-| `GS3.SEC.07` | Security forces and agencies and their mandate | 1 | M |  | A45 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `GS3.SEC.01` | Development and the spread of extremism (LWE) | 1 | H |  |  | A46 |
+| `GS3.SEC.02` | External state and non-state actors | 1 | M |  | 1 | A45 |
+| `GS3.SEC.03` | Communication networks, media and social media as security challenges | 1 | M |  | 1 | A47, A53 |
+| `GS3.SEC.04` | Cyber security basics | 1 | H |  |  | A49, A53 |
+| `GS3.SEC.05` | Money laundering and its prevention | 1 | M |  |  | A18, A45 |
+| `GS3.SEC.06` | Border management; organised crime and terrorism | 1 | H |  | 1 | A02, A05, A37, A38, A45, A47 |
+| `GS3.SEC.07` | Security forces and agencies and their mandate | 1 | M |  |  | A45 |
 
 ### GS4 · Ethics, integrity and aptitude
 
 Foundation: 2nd ARC Report 4: Ethics in Governance. Core: Lexicon, Ethics, Integrity and Aptitude; G. Subba Rao and PN Roy Chowdhury, Ethics, Integrity and Aptitude.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `GS4.ETH.01` | Ethics and human interface: essence, determinants, consequences | 1 | H |  | A66, A71 |
-| `GS4.ETH.02` | Dimensions of ethics; ethics in private and public relationships | 1 | M |  | A66 |
-| `GS4.ETH.03` | Human values: lessons from leaders, reformers, administrators | 1 | H |  | A56, A58, A69 |
-| `GS4.ETH.04` | Role of family, society and education in values | 1 | M |  | A33 |
-| `GS4.ETH.05` | Attitude: content, structure, function; moral and political attitudes | 1 | M |  | A53, A69 |
-| `GS4.ETH.06` | Social influence and persuasion | 1 | M |  | A53, A69 |
-| `GS4.ETH.07` | Aptitude and foundational values for the civil service | 1 | H | yes | A36 |
-| `GS4.ETH.08` | Emotional intelligence: concepts and use in governance | 1 | H |  | A69 |
-| `GS4.ETH.09` | Moral thinkers and philosophers of India and the world | 1 | H | yes | A56, A66 |
-| `GS4.ETH.10` | Public service values and ethics in public administration | 1 | M |  | A36, A71 |
-| `GS4.ETH.11` | Ethical concerns and dilemmas in government and private institutions | 1 | H |  | A04, A32, A45, A49, A71 |
-| `GS4.ETH.12` | Laws, rules, regulations and conscience as sources of guidance | 1 | M |  | A22, A71 |
-| `GS4.ETH.13` | Accountability and ethical governance | 1 | M |  | A25, A35 |
-| `GS4.ETH.14` | Strengthening ethical and moral values in governance | 1 | M |  | A36, A71 |
-| `GS4.ETH.15` | Ethical issues in international relations and funding | 1 | L |  | A06, A42 |
-| `GS4.ETH.16` | Corporate governance | 1 | M |  | A08, A18 |
-| `GS4.ETH.17` | Probity: concept of public service, philosophical basis | 1 | M |  | A36, A67 |
-| `GS4.ETH.18` | Information sharing, transparency, Right to Information | 1 | M |  | A35 |
-| `GS4.ETH.19` | Codes of ethics and conduct, citizens' charters, work culture, service delivery | 1 | M |  | A34, A36, A54 |
-| `GS4.ETH.20` | Use of public funds; challenges of corruption | 1 | H |  | A12, A18, A19, A35 |
-| `GS4.ETH.21` | Case studies on all of the above | 1 | H | yes | drill |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `GS4.ETH.01` | Ethics and human interface: essence, determinants, consequences | 1 | H |  |  | A66, A71 |
+| `GS4.ETH.02` | Dimensions of ethics; ethics in private and public relationships | 1 | M |  |  | A66 |
+| `GS4.ETH.03` | Human values: lessons from leaders, reformers, administrators | 1 | H |  |  | A56, A58, A69 |
+| `GS4.ETH.04` | Role of family, society and education in values | 1 | M |  |  | A33 |
+| `GS4.ETH.05` | Attitude: content, structure, function; moral and political attitudes | 1 | M |  |  | A53, A69 |
+| `GS4.ETH.06` | Social influence and persuasion | 1 | M |  |  | A53, A69 |
+| `GS4.ETH.07` | Aptitude and foundational values for the civil service | 1 | H | yes |  | A36 |
+| `GS4.ETH.08` | Emotional intelligence: concepts and use in governance | 1 | H |  |  | A69 |
+| `GS4.ETH.09` | Moral thinkers and philosophers of India and the world | 1 | H | yes |  | A56, A66 |
+| `GS4.ETH.10` | Public service values and ethics in public administration | 1 | M |  |  | A36, A71 |
+| `GS4.ETH.11` | Ethical concerns and dilemmas in government and private institutions | 1 | H |  |  | A04, A32, A45, A49, A71 |
+| `GS4.ETH.12` | Laws, rules, regulations and conscience as sources of guidance | 1 | M |  |  | A22, A71 |
+| `GS4.ETH.13` | Accountability and ethical governance | 1 | M |  |  | A25, A35 |
+| `GS4.ETH.14` | Strengthening ethical and moral values in governance | 1 | M |  |  | A36, A71 |
+| `GS4.ETH.15` | Ethical issues in international relations and funding | 1 | L |  |  | A06, A42 |
+| `GS4.ETH.16` | Corporate governance | 1 | M |  |  | A08, A18 |
+| `GS4.ETH.17` | Probity: concept of public service, philosophical basis | 1 | M |  |  | A36, A67 |
+| `GS4.ETH.18` | Information sharing, transparency, Right to Information | 1 | M |  |  | A35 |
+| `GS4.ETH.19` | Codes of ethics and conduct, citizens' charters, work culture, service delivery | 1 | M |  |  | A34, A36, A54 |
+| `GS4.ETH.20` | Use of public funds; challenges of corruption | 1 | H |  |  | A12, A18, A19, A35 |
+| `GS4.ETH.21` | Case studies on all of the above | 1 | H | yes |  | drill |
 
 ### PSIR1 · Political theory and thought
 
 Foundation: NCERT XI Political Theory. Core: OP Gauba, An Introduction to Political Theory; Andrew Heywood, Political Theory; Mukherjee and Ramaswamy, A History of Political Thought.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `PSIR1.A.01` | Political theory: meaning and approaches | 1 | H | yes | A67 |
-| `PSIR1.A.02` | Theories of the state: liberal, neo-liberal, Marxist, pluralist, post-colonial, feminist | 1 | H | yes | A63, A67 |
-| `PSIR1.A.03` | Justice: Rawls and the communitarian critiques | 1 | H | yes | A66 |
-| `PSIR1.A.04` | Equality: social, political, economic; equality and freedom; affirmative action | 1 | H |  | A27, A66 |
-| `PSIR1.A.05` | Rights: meaning, theories, kinds; human rights | 1 | H |  | A22 |
-| `PSIR1.A.06` | Democracy: classical and contemporary theories; representative, participatory, deliberative | 1 | H | yes | A23, A68 |
-| `PSIR1.A.07` | Power, hegemony, ideology and legitimacy | 1 | H |  | A49, A67 |
-| `PSIR1.A.08` | Ideologies: liberalism, socialism, Marxism, fascism, Gandhism, feminism | 1 | H |  | A28, A63 |
-| `PSIR1.A.09` | Indian thought: Dharmashastra, Arthashastra, Buddhist traditions | 1 | M |  | A61 |
-| `PSIR1.A.10` | Modern Indian thinkers: Sir Syed, Aurobindo, Gandhi, Ambedkar, M.N. Roy | 1 | H | yes | A27, A56, A58 |
-| `PSIR1.A.11` | Western thinkers: Plato, Aristotle, Machiavelli, Hobbes, Locke, Mill, Marx, Gramsci, Arendt | 1 | H | yes | A63, A71 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `PSIR1.A.01` | Political theory: meaning and approaches | 1 | H | yes | 1 | A67 |
+| `PSIR1.A.02` | Theories of the state: liberal, neo-liberal, Marxist, pluralist, post-colonial, feminist | 1 | H | yes |  | A63, A67 |
+| `PSIR1.A.03` | Justice: Rawls and the communitarian critiques | 1 | H | yes | 1 | A66 |
+| `PSIR1.A.04` | Equality: social, political, economic; equality and freedom; affirmative action | 1 | H |  | 1 | A27, A66 |
+| `PSIR1.A.05` | Rights: meaning, theories, kinds; human rights | 1 | H |  | 2 | A22 |
+| `PSIR1.A.06` | Democracy: classical and contemporary theories; representative, participatory, deliberative | 1 | H | yes | 3 | A23, A68 |
+| `PSIR1.A.07` | Power, hegemony, ideology and legitimacy | 1 | H |  | 1 | A49, A67 |
+| `PSIR1.A.08` | Ideologies: liberalism, socialism, Marxism, fascism, Gandhism, feminism | 1 | H |  | 3 | A28, A63 |
+| `PSIR1.A.09` | Indian thought: Dharmashastra, Arthashastra, Buddhist traditions | 1 | M |  | 2 | A61 |
+| `PSIR1.A.10` | Modern Indian thinkers: Sir Syed, Aurobindo, Gandhi, Ambedkar, M.N. Roy | 1 | H | yes | 1 | A27, A56, A58 |
+| `PSIR1.A.11` | Western thinkers: Plato, Aristotle, Machiavelli, Hobbes, Locke, Mill, Marx, Gramsci, Arendt | 1 | H | yes |  | A63, A71 |
 
 ### PSIR1 · Indian government and politics
 
 Foundation: NCERT XII Politics in India since Independence; NCERT XI Indian Constitution at Work. Core: Laxmikanth, Indian Polity; Bipan Chandra, India's Struggle for Independence; Granville Austin, The Indian Constitution; Rajni Kothari, Politics in India.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `PSIR1.B.01` | Indian nationalism: strategies from constitutionalism to mass satyagraha; revolutionary, peasant, worker movements | 1 | H |  | A56 |
-| `PSIR1.B.02` | Perspectives on the national movement: liberal, socialist, Marxist, radical humanist, Dalit | 1 | M |  | A56, A59 |
-| `PSIR1.B.03` | Making of the Constitution: British legacies, social and political perspectives | 1 | H |  | A55, A57 |
-| `PSIR1.B.04` | Salient features: Preamble, rights, duties, DPSP, parliamentary system, judicial review, basic structure | 1 | H |  | A22, A25, A57 |
-| `PSIR1.B.05` | Union organs: executive, Parliament, Supreme Court, envisaged and actual | 1 | H |  | A21, A24, A25 |
-| `PSIR1.B.06` | State organs: executive, legislature, High Courts | 1 | M |  | A21, A24 |
-| `PSIR1.B.07` | Grassroots democracy: 73rd and 74th amendments, grassroots movements | 1 | H |  | A26 |
-| `PSIR1.B.08` | Statutory and constitutional commissions: ECI, CAG, FC, UPSC, NCSC, NCST, NCW, NHRC, NCM, NCBC | 1 | M |  | A12 |
-| `PSIR1.B.09` | Federalism: changing Centre-state relations, regional aspirations, inter-state disputes | 1 | H |  | A03, A16, A21, A30 |
-| `PSIR1.B.10` | Planning and development: Nehruvian and Gandhian views, public sector, Green Revolution, liberalisation | 1 | H |  | A10, A14, A20, A65 |
-| `PSIR1.B.11` | Caste, religion and ethnicity in Indian politics | 1 | H |  | A27, A29 |
-| `PSIR1.B.12` | Party system, coalitions, pressure groups, electoral behaviour, profile of legislators | 1 | H |  | A23, A65, A68 |
-| `PSIR1.B.13` | Social movements: civil liberties, human rights, women's, environmental | 1 | H |  | A07, A28, A35, A46 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `PSIR1.B.01` | Indian nationalism: strategies from constitutionalism to mass satyagraha; revolutionary, peasant, worker movements | 1 | H |  | 3 | A56 |
+| `PSIR1.B.02` | Perspectives on the national movement: liberal, socialist, Marxist, radical humanist, Dalit | 1 | M |  |  | A56, A59 |
+| `PSIR1.B.03` | Making of the Constitution: British legacies, social and political perspectives | 1 | H |  | 2 | A55, A57 |
+| `PSIR1.B.04` | Salient features: Preamble, rights, duties, DPSP, parliamentary system, judicial review, basic structure | 1 | H |  | 2 | A22, A25, A57 |
+| `PSIR1.B.05` | Union organs: executive, Parliament, Supreme Court, envisaged and actual | 1 | H |  | 3 | A21, A24, A25 |
+| `PSIR1.B.06` | State organs: executive, legislature, High Courts | 1 | M |  | 3 | A21, A24 |
+| `PSIR1.B.07` | Grassroots democracy: 73rd and 74th amendments, grassroots movements | 1 | H |  | 1 | A26 |
+| `PSIR1.B.08` | Statutory and constitutional commissions: ECI, CAG, FC, UPSC, NCSC, NCST, NCW, NHRC, NCM, NCBC | 1 | M |  | 1 | A12 |
+| `PSIR1.B.09` | Federalism: changing Centre-state relations, regional aspirations, inter-state disputes | 1 | H |  | 2 | A03, A16, A21, A30 |
+| `PSIR1.B.10` | Planning and development: Nehruvian and Gandhian views, public sector, Green Revolution, liberalisation | 1 | H |  | 2 | A10, A14, A20, A65 |
+| `PSIR1.B.11` | Caste, religion and ethnicity in Indian politics | 1 | H |  | 1 | A27, A29 |
+| `PSIR1.B.12` | Party system, coalitions, pressure groups, electoral behaviour, profile of legislators | 1 | H |  | 4 | A23, A65, A68 |
+| `PSIR1.B.13` | Social movements: civil liberties, human rights, women's, environmental | 1 | H |  | 2 | A07, A28, A35, A46 |
 
 ### PSIR2 · Comparative politics and international relations
 
 Foundation: NCERT XII Contemporary World Politics. Core: Andrew Heywood, Politics and Global Politics; Baylis, Smith and Owens, The Globalization of World Politics.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `PSIR2.A.01` | Comparative politics: nature, approaches, limits of the comparative method | 1 | M | yes | A67 |
-| `PSIR2.A.02` | The state in comparative perspective: capitalist, socialist, advanced and developing | 1 | M |  | A67 |
-| `PSIR2.A.03` | Representation and participation: parties, pressure groups, movements | 1 | M |  | A24, A68 |
-| `PSIR2.A.04` | Globalisation: responses from developed and developing societies | 1 | H |  | A20, A70 |
-| `PSIR2.A.05` | Approaches to IR: idealist, realist, Marxist, functionalist, systems | 1 | H | yes | A64 |
-| `PSIR2.A.06` | Key IR concepts: national interest, power, balance of power, deterrence, collective security | 1 | H | yes | A05, A38, A44 |
-| `PSIR2.A.07` | Changing world order: superpowers, bipolarity, arms race, Cold War, nuclear threat | 1 | H |  | A40, A44, A64 |
-| `PSIR2.A.08` | Non-Aligned Movement: aims and achievements | 1 | M |  | A43, A64 |
-| `PSIR2.A.09` | Soviet collapse, unipolarity, American hegemony, relevance of non-alignment | 1 | M |  | A39, A40, A64 |
-| `PSIR2.A.10` | International economic system: Bretton Woods to WTO, NIEO, globalisation | 1 | H |  | A15, A20, A43 |
-| `PSIR2.A.11` | United Nations: role, record, agencies, reform | 1 | H |  | A42 |
-| `PSIR2.A.12` | Regionalisation: EU, ASEAN, APEC, SAARC, NAFTA/USMCA | 1 | M |  | A37, A40 |
-| `PSIR2.A.13` | Global concerns: democracy, rights, environment, gender, terrorism, proliferation | 1 | H |  | A06, A28, A41, A45, A68 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `PSIR2.A.01` | Comparative politics: nature, approaches, limits of the comparative method | 1 | M | yes |  | A67 |
+| `PSIR2.A.02` | The state in comparative perspective: capitalist, socialist, advanced and developing | 1 | M |  |  | A67 |
+| `PSIR2.A.03` | Representation and participation: parties, pressure groups, movements | 1 | M |  | 1 | A24, A68 |
+| `PSIR2.A.04` | Globalisation: responses from developed and developing societies | 1 | H |  | 1 | A20, A70 |
+| `PSIR2.A.05` | Approaches to IR: idealist, realist, Marxist, functionalist, systems | 1 | H | yes |  | A64 |
+| `PSIR2.A.06` | Key IR concepts: national interest, power, balance of power, deterrence, collective security | 1 | H | yes | 2 | A05, A38, A44 |
+| `PSIR2.A.07` | Changing world order: superpowers, bipolarity, arms race, Cold War, nuclear threat | 1 | H |  | 1 | A40, A44, A64 |
+| `PSIR2.A.08` | Non-Aligned Movement: aims and achievements | 1 | M |  | 1 | A43, A64 |
+| `PSIR2.A.09` | Soviet collapse, unipolarity, American hegemony, relevance of non-alignment | 1 | M |  | 2 | A39, A40, A64 |
+| `PSIR2.A.10` | International economic system: Bretton Woods to WTO, NIEO, globalisation | 1 | H |  | 1 | A15, A20, A43 |
+| `PSIR2.A.11` | United Nations: role, record, agencies, reform | 1 | H |  | 1 | A42 |
+| `PSIR2.A.12` | Regionalisation: EU, ASEAN, APEC, SAARC, NAFTA/USMCA | 1 | M |  | 1 | A37, A40 |
+| `PSIR2.A.13` | Global concerns: democracy, rights, environment, gender, terrorism, proliferation | 1 | H |  | 2 | A06, A28, A41, A45, A68 |
 
 ### PSIR2 · India and the world
 
 Foundation: NCERT XII Contemporary World Politics. Core: Harsh V. Pant, Indian Foreign Policy; Shivshankar Menon, Choices; Rajiv Sikri, Challenge and Strategy.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `PSIR2.B.01` | Foreign policy: determinants, institutions, continuity and change | 1 | H | yes | A39 |
-| `PSIR2.B.02` | India's contribution to NAM: phases and current role | 1 | M |  | A43 |
-| `PSIR2.B.03` | India and South Asia: SAARC, SAFTA, Act East, rivers, migration, borders, insurgency | 1 | H |  | A03, A37, A47, A48 |
-| `PSIR2.B.04` | India and the Global South: Africa, Latin America, NIEO, WTO | 1 | M |  | A15, A43 |
-| `PSIR2.B.05` | India and the centres of power: USA, EU, Japan, China, Russia | 1 | H |  | A02, A05, A38, A39, A40 |
-| `PSIR2.B.06` | India and the UN: peacekeeping, Security Council seat | 1 | M |  | A42 |
-| `PSIR2.B.07` | India and the nuclear question | 1 | H |  | A44 |
-| `PSIR2.B.08` | Recent developments: Afghanistan, West Asia, US and Israel ties, new world order | 1 | H |  | A39, A41 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `PSIR2.B.01` | Foreign policy: determinants, institutions, continuity and change | 1 | H | yes | 1 | A39 |
+| `PSIR2.B.02` | India's contribution to NAM: phases and current role | 1 | M |  | 1 | A43 |
+| `PSIR2.B.03` | India and South Asia: SAARC, SAFTA, Act East, rivers, migration, borders, insurgency | 1 | H |  | 1 | A03, A37, A47, A48 |
+| `PSIR2.B.04` | India and the Global South: Africa, Latin America, NIEO, WTO | 1 | M |  |  | A15, A43 |
+| `PSIR2.B.05` | India and the centres of power: USA, EU, Japan, China, Russia | 1 | H |  | 1 | A02, A05, A38, A39, A40 |
+| `PSIR2.B.06` | India and the UN: peacekeeping, Security Council seat | 1 | M |  | 1 | A42 |
+| `PSIR2.B.07` | India and the nuclear question | 1 | H |  | 1 | A44 |
+| `PSIR2.B.08` | Recent developments: Afghanistan, West Asia, US and Israel ties, new world order | 1 | H |  |  | A39, A41 |
 
 ### STAT1 · Probability
 
 Foundation: NCERT XI-XII Mathematics (probability chapters); NCERT XI Statistics for Economics. Core: Gupta and Kapoor, Fundamentals of Mathematical Statistics; Rohatgi and Saleh, Introduction to Probability and Statistics.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `STAT1.PROB.01` | Sample space, events, probability measure; random variable as a measurable function | 1 | H | yes | depth slot |
-| `STAT1.PROB.02` | Distribution functions; discrete and continuous r.v.s; joint, marginal, conditional; independence | 1 | M | yes | depth slot |
-| `STAT1.PROB.03` | Expectation, moments, conditional expectation | 1 | H |  | **gap sweep** |
-| `STAT1.PROB.04` | Modes of convergence and how they relate | 2 | M | yes | depth slot |
-| `STAT1.PROB.05` | Chebyshev's inequality; weak and strong laws of large numbers | 1 | H |  | **gap sweep** |
-| `STAT1.PROB.06` | Generating and characteristic functions; inversion; Lindeberg and Levy CLT | 2 | M | yes | depth slot |
-| `STAT1.PROB.07` | Standard discrete and continuous distributions | 1 | H |  | A04, A32 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `STAT1.PROB.01` | Sample space, events, probability measure; random variable as a measurable function | 1 | H | yes | 1 | depth slot |
+| `STAT1.PROB.02` | Distribution functions; discrete and continuous r.v.s; joint, marginal, conditional; independence | 1 | M | yes | 1 | depth slot |
+| `STAT1.PROB.03` | Expectation, moments, conditional expectation | 1 | H |  | 3 | **gap sweep** |
+| `STAT1.PROB.04` | Modes of convergence and how they relate | 2 | M | yes |  | depth slot |
+| `STAT1.PROB.05` | Chebyshev's inequality; weak and strong laws of large numbers | 1 | H |  |  | **gap sweep** |
+| `STAT1.PROB.06` | Generating and characteristic functions; inversion; Lindeberg and Levy CLT | 2 | M | yes |  | depth slot |
+| `STAT1.PROB.07` | Standard discrete and continuous distributions | 1 | H |  | 1 | A04, A32 |
 
 ### STAT1 · Statistical inference
 
 Foundation: starts at Core. Core: Hogg, McKean and Craig, Introduction to Mathematical Statistics; Goon, Gupta and Dasgupta, An Outline of Statistical Theory Vol 2.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `STAT1.INF.01` | Consistency, unbiasedness, efficiency, sufficiency, completeness; Rao-Blackwell, Lehmann-Scheffe | 2 | H | yes | depth slot |
-| `STAT1.INF.02` | Cramer-Rao inequality and Bhattacharya bounds | 2 | M | yes | depth slot |
-| `STAT1.INF.03` | Methods of estimation: moments, maximum likelihood, least squares, minimum chi-square | 1 | H |  | A49 |
-| `STAT1.INF.04` | Prior and posterior; loss and risk; minimax and Bayes estimators | 1 | M |  | A49 |
-| `STAT1.INF.05` | Tests: Neyman-Pearson lemma, UMP and UMPU tests, likelihood ratio tests | 2 | H | yes | A18 |
-| `STAT1.INF.06` | Confidence intervals and their link with tests | 1 | M |  | A23 |
-| `STAT1.INF.07` | Non-parametric tests: Kolmogorov goodness of fit, sign, Wilcoxon signed-rank, runs, K-S two-sample, Mann-Whitney, median | 1 | M |  | A32 |
-| `STAT1.INF.08` | Wald's SPRT: OC and ASN functions, Wald's fundamental identity | 2 | M |  | **gap sweep** |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `STAT1.INF.01` | Consistency, unbiasedness, efficiency, sufficiency, completeness; Rao-Blackwell, Lehmann-Scheffe | 2 | H | yes |  | depth slot |
+| `STAT1.INF.02` | Cramer-Rao inequality and Bhattacharya bounds | 2 | M | yes |  | depth slot |
+| `STAT1.INF.03` | Methods of estimation: moments, maximum likelihood, least squares, minimum chi-square | 1 | H |  |  | A49 |
+| `STAT1.INF.04` | Prior and posterior; loss and risk; minimax and Bayes estimators | 1 | M |  |  | A49 |
+| `STAT1.INF.05` | Tests: Neyman-Pearson lemma, UMP and UMPU tests, likelihood ratio tests | 2 | H | yes |  | A18 |
+| `STAT1.INF.06` | Confidence intervals and their link with tests | 1 | M |  |  | A23 |
+| `STAT1.INF.07` | Non-parametric tests: Kolmogorov goodness of fit, sign, Wilcoxon signed-rank, runs, K-S two-sample, Mann-Whitney, median | 1 | M |  |  | A32 |
+| `STAT1.INF.08` | Wald's SPRT: OC and ASN functions, Wald's fundamental identity | 2 | M |  |  | **gap sweep** |
 
 ### STAT1 · Linear inference and multivariate analysis
 
 Foundation: starts at Core. Core: CR Rao, Linear Statistical Inference; Johnson and Wichern, Applied Multivariate Statistical Analysis.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `STAT1.LMA.01` | Linear models, least squares, Gauss-Markov, ANOVA for one, two, three-way data | 2 | H | yes | depth slot |
-| `STAT1.LMA.02` | Regression: linear, curvilinear, orthogonal polynomials, multiple and partial correlation | 1 | H |  | A49 |
-| `STAT1.LMA.03` | Multivariate normal, Hotelling T2, Mahalanobis D2, discriminant, canonical correlation, PCA | 2 | M | yes | A18, A49 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `STAT1.LMA.01` | Linear models, least squares, Gauss-Markov, ANOVA for one, two, three-way data | 2 | H | yes | 1 | depth slot |
+| `STAT1.LMA.02` | Regression: linear, curvilinear, orthogonal polynomials, multiple and partial correlation | 1 | H |  | 1 | A49 |
+| `STAT1.LMA.03` | Multivariate normal, Hotelling T2, Mahalanobis D2, discriminant, canonical correlation, PCA | 2 | M | yes |  | A18, A49 |
 
 ### STAT1 · Sampling theory and design of experiments
 
 Foundation: NCERT XI Statistics for Economics (collection of data). Core: WG Cochran, Sampling Techniques; Douglas Montgomery, Design and Analysis of Experiments.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `STAT1.SDE.01` | Finite population sampling: fixed and super-population approaches, probability designs | 1 | H |  | A13, A23 |
-| `STAT1.SDE.02` | Simple random, stratified and systematic sampling | 1 | H |  | A14, A23 |
-| `STAT1.SDE.03` | Cluster, two-stage and multi-stage sampling | 1 | M |  | A14 |
-| `STAT1.SDE.04` | Ratio and regression estimators; two-phase sampling | 2 | H |  | **gap sweep** |
-| `STAT1.SDE.05` | PPS sampling: Hansen-Hurwitz and Horvitz-Thompson estimators | 2 | M |  | **gap sweep** |
-| `STAT1.SDE.06` | Non-sampling errors | 1 | M |  | A13, A23 |
-| `STAT1.SDE.07` | Fixed, random and mixed effects models | 2 | M |  | A51 |
-| `STAT1.SDE.08` | CRD, RBD, LSD; incomplete blocks; BIBD; missing plot | 2 | H | yes | A10, A51 |
-| `STAT1.SDE.09` | Factorial experiments, confounding, split-plot and lattice designs | 2 | M |  | A10 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `STAT1.SDE.01` | Finite population sampling: fixed and super-population approaches, probability designs | 1 | H |  | 2 | A13, A23 |
+| `STAT1.SDE.02` | Simple random, stratified and systematic sampling | 1 | H |  | 1 | A14, A23 |
+| `STAT1.SDE.03` | Cluster, two-stage and multi-stage sampling | 1 | M |  |  | A14 |
+| `STAT1.SDE.04` | Ratio and regression estimators; two-phase sampling | 2 | H |  |  | **gap sweep** |
+| `STAT1.SDE.05` | PPS sampling: Hansen-Hurwitz and Horvitz-Thompson estimators | 2 | M |  |  | **gap sweep** |
+| `STAT1.SDE.06` | Non-sampling errors | 1 | M |  | 1 | A13, A23 |
+| `STAT1.SDE.07` | Fixed, random and mixed effects models | 2 | M |  |  | A51 |
+| `STAT1.SDE.08` | CRD, RBD, LSD; incomplete blocks; BIBD; missing plot | 2 | H | yes |  | A10, A51 |
+| `STAT1.SDE.09` | Factorial experiments, confounding, split-plot and lattice designs | 2 | M |  |  | A10 |
 
 ### STAT2 · Industrial statistics
 
 Foundation: NCERT XI Statistics for Economics. Core: Douglas Montgomery, Introduction to Statistical Quality Control; Gupta and Kapoor, Fundamentals of Applied Statistics.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `STAT2.IND.01` | Control charts: X, R, s, p, np, c; CUSUM | 1 | H |  | A52 |
-| `STAT2.IND.02` | Acceptance sampling: plans, OC/ASN/AOQ/ATI curves, AQL, LTPD, Dodge-Romig tables | 1 | H |  | A52 |
-| `STAT2.IND.03` | Reliability, maintainability, availability; series and parallel systems; failure models | 2 | M |  | A50 |
-| `STAT2.IND.04` | Life testing: censored and truncated experiments | 2 | L |  | A50 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `STAT2.IND.01` | Control charts: X, R, s, p, np, c; CUSUM | 1 | H |  |  | A52 |
+| `STAT2.IND.02` | Acceptance sampling: plans, OC/ASN/AOQ/ATI curves, AQL, LTPD, Dodge-Romig tables | 1 | H |  |  | A52 |
+| `STAT2.IND.03` | Reliability, maintainability, availability; series and parallel systems; failure models | 2 | M |  |  | A50 |
+| `STAT2.IND.04` | Life testing: censored and truncated experiments | 2 | L |  |  | A50 |
 
 ### STAT2 · Optimisation techniques
 
 Foundation: NCERT XII Mathematics (linear programming). Core: HA Taha, Operations Research; Kanti Swarup, Gupta and Man Mohan, Operations Research.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `STAT2.OPT.01` | OR models, simulation and Monte Carlo methods | 1 | M |  | A19, A54 |
-| `STAT2.OPT.02` | Linear programming: simplex, two-phase, duality, sensitivity; transportation and assignment | 1 | H | yes | A09 |
-| `STAT2.OPT.03` | Game theory: two-person zero-sum games | 1 | M |  | A54 |
-| `STAT2.OPT.04` | Replacement policies; inventory with deterministic and stochastic demand | 2 | M |  | A17 |
-| `STAT2.OPT.05` | Markov chains (discrete and continuous time), Poisson process, queues M/M/1, M/M/K, G/M/1, M/G/1 | 2 | H |  | A54 |
-| `STAT2.OPT.06` | Storage models (dam type) | 2 | L |  | A03 |
-| `STAT2.OPT.07` | Solving statistical problems on a computer with packages such as SPSS | 1 | M |  | drill |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `STAT2.OPT.01` | OR models, simulation and Monte Carlo methods | 1 | M |  |  | A19, A54 |
+| `STAT2.OPT.02` | Linear programming: simplex, two-phase, duality, sensitivity; transportation and assignment | 1 | H | yes | 1 | A09 |
+| `STAT2.OPT.03` | Game theory: two-person zero-sum games | 1 | M |  |  | A54 |
+| `STAT2.OPT.04` | Replacement policies; inventory with deterministic and stochastic demand | 2 | M |  |  | A17 |
+| `STAT2.OPT.05` | Markov chains (discrete and continuous time), Poisson process, queues M/M/1, M/M/K, G/M/1, M/G/1 | 2 | H |  |  | A54 |
+| `STAT2.OPT.06` | Storage models (dam type) | 2 | L |  |  | A03 |
+| `STAT2.OPT.07` | Solving statistical problems on a computer with packages such as SPSS | 1 | M |  |  | drill |
 
 ### STAT2 · Quantitative economics and official statistics
 
 Foundation: NCERT XI Statistics for Economics (index numbers). Core: Damodar Gujarati, Basic Econometrics; Gupta and Kapoor, Fundamentals of Applied Statistics; MoSPI, Statistical Year Book.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `STAT2.QES.01` | Time series: trend, seasonal and cyclical components; Box-Jenkins, ARIMA, forecasting | 1 | H |  | A01, A06, A11 |
-| `STAT2.QES.02` | Index numbers: Laspeyres, Paasche, Fisher; chain base; WPI, CPI, IIP; tests | 1 | H |  | A11, A15, A17, A52 |
-| `STAT2.QES.03` | General linear model: OLS, GLS, multicollinearity, autocorrelation, heteroscedasticity | 2 | H | yes | A13 |
-| `STAT2.QES.04` | Simultaneous equations: identification, rank and order conditions, 2SLS | 2 | M |  | **gap sweep** |
-| `STAT2.QES.05` | Official statistical system of India: agencies, sources, publications, reliability | 1 | H |  | A12, A13, A14, A34 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `STAT2.QES.01` | Time series: trend, seasonal and cyclical components; Box-Jenkins, ARIMA, forecasting | 1 | H |  |  | A01, A06, A11 |
+| `STAT2.QES.02` | Index numbers: Laspeyres, Paasche, Fisher; chain base; WPI, CPI, IIP; tests | 1 | H |  | 1 | A11, A15, A17, A52 |
+| `STAT2.QES.03` | General linear model: OLS, GLS, multicollinearity, autocorrelation, heteroscedasticity | 2 | H | yes |  | A13 |
+| `STAT2.QES.04` | Simultaneous equations: identification, rank and order conditions, 2SLS | 2 | M |  |  | **gap sweep** |
+| `STAT2.QES.05` | Official statistical system of India: agencies, sources, publications, reliability | 1 | H |  | 2 | A12, A13, A14, A34 |
 
 ### STAT2 · Demography and psychometry
 
 Foundation: NCERT XII Geography (population chapters); NCERT XI Statistics for Economics. Core: Bhende and Kanitkar, Principles of Population Studies; Anastasi and Urbina, Psychological Testing.
 
-| ID | Topic | Ring | PYQ | Depth | Anchors |
-| --- | --- | :-: | :-: | :-: | --- |
-| `STAT2.DEM.01` | Demographic data: census, registration, NSS; vital rates and ratios | 1 | H |  | A31 |
-| `STAT2.DEM.02` | Fertility, reproduction and morbidity rates; standardised death rates | 1 | H |  | A28, A31 |
-| `STAT2.DEM.03` | Life tables: complete and abridged, construction and uses | 1 | H | yes | A31 |
-| `STAT2.DEM.04` | Population growth curves, logistic fitting, projections, stable populations | 2 | M |  | A31, A48 |
-| `STAT2.DEM.05` | Cause-of-death classification; health surveys; hospital statistics | 1 | L |  | A32 |
-| `STAT2.DEM.06` | Scaling tests: z, T and percentile scores; IQ | 1 | M |  | A33 |
-| `STAT2.DEM.07` | Validity and reliability of tests; factor and path analysis | 2 | M |  | A33 |
+| ID | Topic | Ring | PYQ | Depth | NCERT | Anchors |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| `STAT2.DEM.01` | Demographic data: census, registration, NSS; vital rates and ratios | 1 | H |  | 2 | A31 |
+| `STAT2.DEM.02` | Fertility, reproduction and morbidity rates; standardised death rates | 1 | H |  | 1 | A28, A31 |
+| `STAT2.DEM.03` | Life tables: complete and abridged, construction and uses | 1 | H | yes |  | A31 |
+| `STAT2.DEM.04` | Population growth curves, logistic fitting, projections, stable populations | 2 | M |  | 1 | A31, A48 |
+| `STAT2.DEM.05` | Cause-of-death classification; health surveys; hospital statistics | 1 | L |  |  | A32 |
+| `STAT2.DEM.06` | Scaling tests: z, T and percentile scores; IQ | 1 | M |  |  | A33 |
+| `STAT2.DEM.07` | Validity and reliability of tests; factor and path analysis | 2 | M |  |  | A33 |
 
 ## Editing the map
 
