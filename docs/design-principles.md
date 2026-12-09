@@ -304,3 +304,29 @@ Shared data (localStorage, same conventions as the hub):
 - Revision ratings and the optional news card update the shared `hub-deck` with the hub's interval rule.
 
 To wire into the hub: a "Low on energy?" link under the day ring opens this screen; on the morning after a `light` or `rest` day, the hub shows the welcome-back card (view `back` here) above the ring.
+
+## Library and notes
+
+Prototype: `prototype/screens/library-notes.html`. Opened from the Learn tab. Sample state: Round 1, week 8 (Sunday 7 Feb 2027), themes A01 to A47 done. The syllabus data is embedded from `syllabus/syllabus-map.json` by `syllabus/library_data.py` (run it after `build_map.py`).
+
+One shelf for the whole syllabus and everything the aspirant makes from it. Two tabs: **Syllabus** (all 314 topics) and **Yours** (notes, mind maps, own-words explanations). Search sits above both.
+
+| Element | Principle | Reasoning |
+| --- | --- | --- |
+| Search on top, matching titles, IDs, section names and note text | Recognition over recall, information scent | Finding beats remembering where something lives. IDs like GS2.CON.06 work, so this screen, the syllabus map and the learning module share one language. Matches are highlighted. |
+| Four groups (Prelims, GS Mains, Optional, Qualifying), then paper pills, then collapsed sections | Chunking, Hick's law | 314 topics in one list overwhelm. Each level offers a handful of choices; sections stay closed until opened. |
+| A square per topic, per section and a split bar per paper: deep, linked, not yet | Visible progress, Zeigarnik effect | The same squares as the syllabus map. Empty squares are gaps you can see, which pulls you to close them. |
+| Ring lens: Foundation, Core, Advanced, Mastery | Spiral curriculum (Bruner) | One switch shows what you read for every topic at that depth. The same topic comes back deeper each pass. |
+| Topic sheet: sources at each ring, NCERT chapters, themes it appears in, your notes, and three actions | Single source of truth, reduced search cost | Everything about a topic is one tap from the list. "Explain it" is first and in saffron because it is the app's core habit. |
+| Every note, map and explanation is filed under a topic | Organisation, encoding specificity | Notes tied to a topic are found again and show up as badges on the syllabus; loose notes are lost. |
+| Explain it in your own words, to a Class 8 student, with no notes | Feynman technique, generation effect, illusion of explanatory depth | Teaching simply exposes exactly where understanding breaks. A sentence that cannot be made plain is a sentence not yet understood. |
+| Check with three meters: Simple, Complete, Concrete, plus "not in your words yet" and one tip | Specific feedback, metacognition | Named gaps are actionable; a single score is not. Verdicts are Clear, Nearly there or Patchy, in green, blue or amber. No red. The prototype check runs on the phone (sentence length, key ideas, an example); the app will use the AI evaluator. |
+| Explain again starts blank; the last try hides behind "Peek" | Retrieval practice, desirable difficulty | Rewriting from memory strengthens it; copying the old text would not. |
+| Bars for each try | Goal-gradient, growth framing | Each attempt is a visible step up, and "Up from your last try" marks the gain. |
+| One explanation from 3+ weeks ago returns at the top: "Can you still explain it?" | Spacing effect, forgetting curve | It comes back just as it starts to fade, and asks for recall before reading. |
+| Yours grouped by This week, Last week, Earlier | Fresh-start effect, temporal landmarks | Each Monday starts a new page instead of a growing pile. |
+| At most three pins | Scarcity, prioritisation | A limit forces a choice about what matters most this week. |
+| Kind filter: All, Explained, Maps, Notes | Hick's law | Four fixed choices with counts. |
+| "+ New" button: explain, map or note, then pick a topic (recent themes first) | Defaults, reduced friction | Two taps to start; the most likely topics are already listed. |
+
+Storage (shared with other screens): reads `learn-cov` (topics ticked in the learning module) for the squares; writes `lib-notes` (array of `{id, k: note|map|explain, t: topicId, title, d, u, pin, body | map {c, b: [[branch, [leaves]]]} | v: [{d, text, sc: [simple, complete, concrete], miss, tips}]}`) and `lib-view` (tab, group, paper, ring, filter, open sections). The learning module can save its own-words explanations into `lib-notes` with `k: 'explain'` so they appear here.
