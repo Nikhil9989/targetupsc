@@ -148,3 +148,31 @@ It does two jobs: show where the aspirant stands, and run a short weekly ritual 
 | Signed card: "Week 8 closed. Week 9 starts Monday, fresh." | Peak-end rule, fresh-start effect | The review ends on a clear, positive moment. The commitment is saved (`review-commit` in localStorage) for the Today hub to show each morning. |
 
 Still no red: behind and misses are amber. Optional colours stay violet (PSIR) and teal (Statistics).
+
+## Screen: First-run setup and Settings
+
+Prototype: `prototype/screens/onboarding-settings.html` (`#first-run` or `#app-settings`; `#settings` is avoided because claude.ai reserves it). Answers are stored in `localStorage` as `upsc-profile`; the written reason shares `upsc-why` with the Countdown screen, so it's written once and shown there every day.
+
+First run: Welcome, then seven one-question steps (Target, Pledge and reason, Optional, Paper A, Your day, Starting level, Reminders), then a summary. Every answer is prefilled with decisions already made (CSE 2028, PSIR + Statistics until 25 Jan 2028, Telugu, 8 hours a day), so most steps are one confirming tap.
+
+| Element | Principle | Reasoning |
+| --- | --- | --- |
+| One question per screen, sticky button that names the answer ("Keep Telugu", "Aim for CSE 2028") | Cognitive load, default effect | One decision at a time. A good default plus a button that states it turns setup into confirming, not deciding. |
+| Progress bar whose first segment is already green | Endowed progress, goal-gradient | A head start makes finishing more likely, and effort rises as the end comes into view. |
+| Easy question first (target year), harder ones later (pledge, reason) | Foot-in-the-door | A small yes makes the next, larger one easier. |
+| Hold-to-sign pledge, about one second | Commitment and consistency, effort justification | A small physical act makes the promise feel real, and people value what took effort. Signed once, it stays. |
+| Pledge promises the daily work, not the rank | Process vs outcome goals | Effort is controllable; rank isn't. Process goals bring less performance anxiety, which fits "resolute, not anxious". |
+| "Why I'm doing this", written to yourself on the night before Prelims, with starter phrases | Future-self continuity, blank-page friction | Picturing a concrete future self makes a far goal feel near. Starters remove the stall of an empty box. |
+| Optionals: two cards, a decide-by date with a day count, the full list of 48 behind a search | Precommitment, Hick's law | A fixed date ends an open choice. Only the chosen two are on screen; the long list is one tap away. |
+| Paper A as three figures: 300 marks, 75 to pass, 0 added to rank | Picture superiority, salience | The stakes in numbers: it can't help the rank but failing it voids the GS and Optional papers. |
+| Hours and wake time as steppers, a live day ring, total study hours left and a lights-out time | Picture superiority, loss aversion, sleep and memory | The ring shows where the day goes. A total that runs down makes time feel spendable. Bedtime comes from 7½ hours of sleep, which consolidates memory. |
+| Amber note above 12 hours or below 6 | Planning fallacy, burnout | People overestimate what they can sustain. Steady beats heroic over 17 months. No red. |
+| Starting level: three choices per area (New, Some, Strong), shown as where each area starts | Hick's law, calibration | Three options are quick. Self-ratings are rough (Dunning–Kruger), so the first two weeks of quizzes correct them and a wrong guess costs nothing. |
+| Reminders each tied to a moment (wake, 18:00, before lights out, Sunday), with "at most 3 a day" | Cue-based habits, alert fatigue | A reminder linked to a routine moment builds a habit. Few alerts get read. |
+| Why-first, then the Android permission prompt; quiet hours from bedtime to wake | Permission priming | Explaining before the system dialog earns trust and more grants. |
+| No "you missed a day" message, ever | Abstinence-violation effect | Guilt after a lapse often leads to giving up. Matches the hub's weekly count instead of streaks. |
+| Summary screen with a green check and your reason quoted back | Peak-end rule | Setup ends on a clear win and the reason you came. |
+| Settings in five groups (Goal, Subjects, Your day, Level, Reminders), each row showing its current value | Chunking, recognition over recall | You see what is set without opening anything. Each row opens the same editor as the first run, so there's one way to change a thing. |
+| Big change asks twice ("Move plan to CSE 2029", then "Tap again to confirm"); small changes save at once with Undo | Intentional friction, reversibility | Friction only where a slip would move every date. Everything else is quick, and Undo removes the fear of tapping. |
+| "Lock in one Optional" row with the days left | Precommitment, decision deadlines | The decision stays visible, but locking early is allowed. The other Optional's notes and cards stay for GS. |
+| Clear setup answers keeps study progress and cards | Loss aversion | Resetting answers should never cost work done. |
