@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPSC Setup and Settings</title>
+<meta name="claude:search" content="First-run setup and settings screens for a single-attempt UPSC Civil Services 2028 study app. Short one-question-per-screen onboarding: target exam cycle, a hold-to-sign commitment and a written reason, two Optional subjects with a lock-in date, the Mains Paper A language, daily study hours and wake time with a live day ring, a starting-level self check and reminders. Then a grouped settings screen to change each answer later. Similar to a fitness or study app onboarding flow and preferences page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Noto+Sans+Telugu:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE serious, resolute, never anxious; one question at a time, labels not paragraphs
+   IDEA filling in the hall-ticket form for your own campaign, once, then keeping it in a drawer
+   PICTURE one big answer per screen under a segmented progress bar; settings as a short grouped list
+   COLOUR white ground, chakra blue, saffron only for the next action, violet PSIR, teal Statistics, green done, no red
+   TYPE Archivo for questions, figures and labels, Source Sans 3 for hints
+   LAYOUT phone: single column with a sticky Continue; wide: the same column centred */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1024);--ink:light-dark(#121629,#eef0fa);--mute:light-dark(#585e78,#a6acc8);--line:light-dark(#e3e5ef,#232a4a);--soft:light-dark(#f2f3fa,#141c3a);--band:light-dark(#1b2a8c,#8fa0ff);--bandbg:#1b2a8c;--sun:#ff8a1f;--est:light-dark(#8a5a00,#ffc27a);--done:light-dark(#1f9d6b,#3cc98f);--gs:light-dark(#4c5fd6,#7d8ff0);--psir:light-dark(#5a3fb0,#b9a6ff);--stat:light-dark(#0b6f80,#5fd0dc);--es:light-dark(#6b7088,#a6acc8);--rec:light-dark(#8e9df5,#4559c9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+.col{max-width:560px;margin:0 auto;padding:0 max(4vw,16px)}
+.proto{display:flex;justify-content:center;gap:6px;align-items:center;padding:8px 12px;font-size:13px;color:var(--mute);border-bottom:1px dashed var(--line)}
+.proto button{border:0;background:var(--soft);border-radius:99px;min-height:32px;padding:0 12px;font:600 13px "Source Sans 3",sans-serif}
+.proto button[aria-pressed=true]{background:var(--bandbg);color:#fff}
+/* onboarding */
+.obh{position:sticky;top:0;background:var(--bg);z-index:3;padding-top:10px}
+.obh .r{display:flex;align-items:center;gap:10px;min-height:44px}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:none;display:grid;place-items:center;flex:none}
+.ib svg{width:22px;height:22px}
+.segs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;flex:1}
+.segs i{height:6px;border-radius:99px;background:var(--line);transition:background .3s}
+.segs i.on{background:var(--done)}
+.segs i.cur{background:var(--sun)}
+.obh .n{font:700 13px Archivo,sans-serif;color:var(--mute);white-space:nowrap;min-width:3.6em;text-align:right}
+.stage{padding-top:18px;padding-bottom:120px;min-height:calc(100vh - 60px)}
+.k{font:700 13px Archivo,sans-serif;letter-spacing:.03em;color:var(--est);margin:0 0 6px;text-transform:uppercase}
+h1{font:800 clamp(28px,7vw,36px)/1.08 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.hint{color:var(--mute);margin:0 0 20px;font-size:16px}
+.cta{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 24%);padding:24px 0 calc(14px + env(safe-area-inset-bottom));z-index:3}
+.cta .col{display:grid;gap:6px}
+.go{min-height:56px;border:0;border-radius:16px;background:var(--sun);color:#1b1205;font:800 18px Archivo,sans-serif;width:100%}
+.go:disabled{background:var(--soft);color:var(--mute);cursor:default}
+.later{font-size:13px;color:var(--mute);text-align:center;margin:0}
+/* option cards */
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;width:100%;border:2px solid var(--line);background:none;border-radius:18px;padding:14px 16px;min-height:72px}
+.opt[aria-checked=true]{border-color:var(--band);background:color-mix(in srgb,var(--band) 7%,transparent)}
+.opt .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}
+.opt[aria-checked=true] .dot{border-color:var(--band);background:var(--band)}
+.opt[aria-checked=true] .dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--bg)}
+.opt b{font:700 19px/1.15 Archivo,sans-serif;display:block}
+.opt small{display:block;color:var(--mute);font-size:14px;line-height:1.3;margin-top:2px}
+.opt .big{font:800 26px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;text-align:right}
+.opt .big small{font:600 12px "Source Sans 3",sans-serif;margin-top:2px}
+.tag{display:inline-block;font:600 12px "Source Sans 3",sans-serif;padding:1px 7px;border-radius:99px;margin-left:6px;vertical-align:2px;background:color-mix(in srgb,var(--sun) 16%,transparent);color:var(--est)}
+.tag.o{background:color-mix(in srgb,var(--done) 16%,transparent);color:var(--done)}
+.note{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px;margin-top:14px;line-height:1.4}
+.note.warm{background:color-mix(in srgb,var(--sun) 13%,transparent)}
+.note b{font-weight:600}
+/* pledge */
+.pledge{border-radius:22px;background:var(--bandbg);color:#fff;padding:22px 20px 18px;position:relative;overflow:hidden}
+.pledge p{font:700 clamp(21px,5.6vw,25px)/1.25 Archivo,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+.pledge .sm{font:400 15px/1.4 "Source Sans 3",sans-serif;color:rgba(255,255,255,.8);margin:0}
+.hold{position:relative;margin-top:18px;width:100%;min-height:60px;border-radius:16px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:800 17px Archivo,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.hold i{position:absolute;inset:0;width:0;background:var(--sun);transition:none}
+.hold span{position:relative}
+.hold.done{border-color:var(--done);background:var(--done)}
+.sig{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:13px;color:rgba(255,255,255,.75)}
+.sig b{font:700 13px Archivo,sans-serif;color:#fff}
+label.lb{display:block;font:700 17px Archivo,sans-serif;margin:24px 0 4px}
+textarea{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:17px;line-height:1.45;resize:vertical;min-height:112px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1px solid var(--line);background:none;border-radius:99px;min-height:40px;padding:0 14px;font-size:15px}
+.wc{font-size:13px;color:var(--mute);margin:6px 0 0}
+/* optionals */
+.ocard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;border-radius:18px;padding:14px 16px;background:color-mix(in srgb,var(--c) 10%,transparent);border:1.5px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.ocard .sw{width:14px;height:44px;border-radius:7px;background:var(--c)}
+.ocard b{font:800 20px/1.1 Archivo,sans-serif;color:var(--c)}
+.ocard small{display:block;color:var(--mute);font-size:14px;line-height:1.3}
+.ocard .x{font:700 14px Archivo,sans-serif;border:0;background:none;color:var(--mute);min-height:44px;padding:0 6px}
+.add{width:100%;min-height:52px;border:1.5px dashed var(--line);border-radius:18px;background:none;font:700 15px Archivo,sans-serif;color:var(--band)}
+.lock{display:flex;align-items:center;gap:14px;margin-top:16px;padding:14px 16px;border-radius:18px;background:var(--soft)}
+.lock .d{flex:none;text-align:center;font:800 30px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.lock .d small{display:block;font:600 12px "Source Sans 3",sans-serif;color:var(--mute)}
+.lock p{margin:0;font-size:15px;line-height:1.35}
+.lock p b{font:700 16px Archivo,sans-serif;display:block}
+/* language */
+.lang{border-radius:22px;border:2px solid var(--band);padding:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;background:color-mix(in srgb,var(--band) 6%,transparent)}
+.lang .nat{font:700 40px/1.2 "Noto Sans Telugu",system-ui,sans-serif}
+.lang b{font:700 18px Archivo,sans-serif}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.facts div{background:var(--soft);border-radius:14px;padding:10px 12px}
+.facts b{display:block;font:800 22px/1.1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.facts span{font-size:13px;color:var(--mute);line-height:1.25;display:block}
+.link{border:0;background:none;color:var(--band);font:700 15px Archivo,sans-serif;min-height:44px;padding:0}
+/* day */
+.dayg{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media(min-width:520px){.dayg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.ctl{border-radius:18px;background:var(--soft);padding:12px 14px}
+.ctl .l{font:700 13px Archivo,sans-serif;color:var(--mute)}
+.step{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px}
+.step button{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);font:800 22px/1 Archivo,sans-serif;flex:none}
+.step b{font:800 clamp(24px,7vw,34px)/1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.step b small{font:700 15px Archivo,sans-serif;color:var(--mute);margin-left:2px}
+.ring{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;margin-top:18px}
+.ring svg{width:150px;height:150px}
+.ring svg text{font-family:Archivo,sans-serif}
+.split{display:grid;gap:6px;font-size:15px}
+.split div{display:flex;align-items:center;gap:8px}
+.split em{width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.split b{font:700 15px Archivo,sans-serif;margin-left:auto;font-variant-numeric:tabular-nums}
+.tot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.tot div{border-top:1px solid var(--line);padding-top:8px}
+.tot b{display:block;font:800 26px/1.1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.tot span{font-size:14px;color:var(--mute)}
+/* level */
+.lvl{display:grid;gap:2px}
+.lv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.lv .w{font-weight:600;line-height:1.25}
+.lv .w small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.seg3{display:grid;grid-template-columns:repeat(3,auto);background:var(--soft);border-radius:12px;padding:3px}
+.seg3 button{border:0;background:none;border-radius:9px;min-height:40px;min-width:56px;padding:0 8px;font:700 13px Archivo,sans-serif;color:var(--mute)}
+.seg3 button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(10,14,40,.18)}
+.lvout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.lvout div{border-radius:14px;padding:10px 12px;background:var(--soft)}
+.lvout b{display:block;font:800 24px/1 Archivo,sans-serif}
+.lvout span{font-size:13px;color:var(--mute);line-height:1.25;display:block;margin-top:2px}
+/* notifications */
+.nt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.nt .w{font-weight:600;line-height:1.25}
+.nt .w small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.nt .w i{font-style:normal;font:700 13px Archivo,sans-serif;color:var(--band);margin-left:6px}
+.tg{width:52px;height:32px;border-radius:99px;border:0;background:var(--line);position:relative;flex:none}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.tg[aria-checked=true]{background:var(--done)}
+.tg[aria-checked=true]::after{transform:translateX(20px)}
+.perm{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px 16px;border-radius:18px;background:var(--soft)}
+.perm p{margin:0;font-size:15px;line-height:1.35;flex:1}
+.perm button{border:0;border-radius:12px;min-height:44px;padding:0 14px;background:var(--bandbg);color:#fff;font:700 14px Archivo,sans-serif;white-space:nowrap}
+.perm button:disabled{background:var(--done);cursor:default}
+/* done */
+.done-ic{width:84px;height:84px;margin:6px 0 14px}
+.sum{border-radius:22px;border:1.5px solid var(--line);overflow:hidden}
+.sum .r{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;padding:11px 16px;border-top:1px solid var(--line);font-size:15px;align-items:baseline}
+.sum .r:first-child{border-top:0}
+.sum .r span{font:700 13px Archivo,sans-serif;color:var(--mute)}
+.sum .r b{font-weight:600}
+.quote{margin:16px 0 0;padding:14px 16px;border-left:4px solid var(--sun);background:var(--soft);border-radius:0 14px 14px 0;font-size:17px;line-height:1.45}
+.quote:empty{display:none}
+/* settings */
+.sth{display:flex;align-items:center;gap:6px;padding-top:12px}
+.sth h1{font-size:28px;margin:0}
+.who{display:flex;align-items:center;gap:14px;margin:14px 0 4px;padding:16px;border-radius:20px;background:var(--bandbg);color:#fff}
+.who .av{width:52px;height:52px;border-radius:50%;background:var(--sun);color:#1b1205;display:grid;place-items:center;font:800 18px Archivo,sans-serif;flex:none}
+.who b{font:800 19px/1.15 Archivo,sans-serif;display:block}
+.who small{color:rgba(255,255,255,.8);font-size:14px}
+.grp{margin-top:22px}
+.grp h2{font:700 13px Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}
+.rows{border-radius:18px;background:var(--soft);overflow:hidden}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:12px 16px;min-height:56px;border-top:1px solid var(--line)}
+.rows>:first-child{border-top:0}
+.srow .w{font-weight:600;line-height:1.25}
+.srow .w small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.srow .v{font:700 15px Archivo,sans-serif;color:var(--band);text-align:right;max-width:13em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow svg{width:16px;height:16px;color:var(--mute)}
+.srow.t{grid-template-columns:minmax(0,1fr) auto;cursor:default}
+.seg3.th button{min-width:64px}
+.foot{font-size:13px;color:var(--mute);margin:14px 0 0}
+.why-ui{margin:26px 0 40px;border-top:1px solid var(--line);padding-top:6px}
+.why-ui summary{font:700 16px Archivo,sans-serif;cursor:pointer;min-height:48px;display:flex;align-items:center}
+.why-ui ul{padding-left:18px;margin:4px 0 0;font-size:15px}
+.why-ui li{margin-bottom:8px}
+/* sheet */
+dialog{border:0;padding:0;width:min(560px,100%);max-width:100%;max-height:90vh;margin:auto auto 0;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(5,8,30,.55)}
+@media(min-width:700px){dialog{margin:auto;border-radius:22px}}
+.shc{padding:14px 18px 20px}
+.shh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.shh h3{font:800 20px Archivo,sans-serif;margin:0}
+.shb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px;margin-top:18px}
+.shb button{min-height:52px;border-radius:14px;border:0;font:800 16px Archivo,sans-serif}
+.shb .c{background:var(--soft)}
+.shb .s{background:var(--sun);color:#1b1205}
+.srch{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);margin-bottom:8px}
+.list{max-height:50vh;overflow:auto;margin:0 -4px;padding:0 4px}
+.li{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;min-height:50px;padding:6px 4px}
+.li .bx{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;flex:none;color:#fff;font:800 14px Archivo,sans-serif}
+.li[aria-checked=true] .bx{background:var(--band);border-color:var(--band)}
+.li[aria-disabled=true]{opacity:.45}
+.li small{color:var(--mute);font-size:13px;margin-left:auto;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#121629;color:#fff;border-radius:14px;padding:6px 6px 6px 16px;display:flex;align-items:center;gap:10px;font-size:15px;transition:.25s;z-index:20;width:max-content;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{border:0;background:none;color:var(--sun);font:800 15px Archivo,sans-serif;min-height:40px;padding:0 10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:380px){.facts b{font-size:18px}.ring{grid-template-columns:120px minmax(0,1fr)}.ring svg{width:120px;height:120px}}
+</style>
+</head>
+<body>
+<div class="proto" role="group" aria-label="Prototype view"><span>Prototype view:</span><button id="v-ob" aria-pressed="true">First run</button><button id="v-st" aria-pressed="false">Settings</button></div>
+
+<div id="ob">
+<header class="obh"><div class="col"><div class="r">
+<button class="ib" id="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5 8 12l7 7"/></svg></button>
+<div class="segs" id="segs" aria-hidden="true"></div>
+<span class="n" id="stn"></span>
+</div></div></header>
+<main class="stage col" id="stage" aria-live="polite"></main>
+<div class="cta"><div class="col"><button class="go" id="next">Continue</button><p class="later" id="later">You can change any answer later in Settings.</p></div></div>
+</div>
+
+<div id="st" hidden>
+<div class="col">
+<div class="sth"><a class="ib" href="today-hub.html" aria-label="Back to Today" style="color:inherit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5 8 12l7 7"/></svg></a><h1>Settings</h1></div>
+<div class="who"><div class="av">N</div><div><b id="who-t"></b><small id="who-s"></small></div></div>
+<div id="groups"></div>
+<details class="why-ui"><summary>Why these screens look like this</summary><ul>
+<li><b>One question per screen, answers already filled in.</b> Small, finished steps keep load low, and good defaults turn setup into a few confirming taps (default effect).</li>
+<li><b>Progress bar starts with one segment green.</b> A head start makes people more likely to finish (endowed progress), and the pull grows as the end nears (goal-gradient).</li>
+<li><b>Hold to sign, and a pledge about effort.</b> A small physical act makes a commitment feel real (commitment and consistency). It promises the daily work, which you control, not the rank, which you don't: process goals bring less anxiety.</li>
+<li><b>Your reason, written to the you of Prelims eve.</b> Picturing your future self makes long goals feel nearer (future-self continuity). Starter phrases remove the blank-page stall.</li>
+<li><b>Optionals with a fixed decide-by date.</b> Open choices drag on. A date ends them (precommitment).</li>
+<li><b>Hours shown as a day ring and as hours left.</b> A picture beats a number (picture superiority), and a total that runs down makes time feel spendable (loss aversion). Bedtime is shown because sleep fixes memory.</li>
+<li><b>Three levels only, checked by quizzes later.</b> Few choices are quick (Hick's law). Self-ratings are rough, so the first quizzes correct them (calibration).</li>
+<li><b>Few reminders, explained before Android asks.</b> Asking only after showing why earns more trust (permission priming). Fewer alerts get read (alert fatigue). Nothing ever says "you missed a day".</li>
+<li><b>Settings in five groups, each current value visible.</b> You recognise rather than recall (chunking). Big changes like the target cycle ask twice, small ones save at once with Undo.</li>
+</ul></details>
+</div>
+</div>
+
+<dialog id="sheet"><div class="shc" id="shc"></div></dialog>
+<dialog id="pick"><div class="shc" id="pkc"></div></dialog>
+<div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tundo">Undo</button></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const IST=330*60000,DAY=86400000;
+const at=(y,m,d,h=0,mi=0)=>Date.UTC(y,m-1,d,h,mi)-IST;
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const daysTo=t=>Math.max(0,Math.ceil((t-Date.now())/DAY));
+const fmtN=n=>n.toLocaleString('en-IN');
+const fmtD=t=>new Date(t+IST).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const toM=s=>{const[a,b]=s.split(':');return(+a)*60+(+b)};
+const toT=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const hm=m=>m<60?m+'m':Math.floor(m/60)+'h'+(m%60?' '+m%60+'m':'');
+const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>';
+
+/* ---- reference data ---- */
+const CYCLES={
+2027:{pre:at(2027,5,23,9,30),date:'23 May 2027',off:1,app:'2 Feb 2027'},
+2028:{pre:at(2028,5,21,9,30),date:'about 21 May 2028',app:'about 1 Feb 2028'},
+2029:{pre:at(2029,5,20,9,30),date:'about 20 May 2029',app:'about 1 Feb 2029'}};
+const LIT=['Assamese','Bengali','Bodo','Dogri','English','Gujarati','Hindi','Kannada','Kashmiri','Konkani','Maithili','Malayalam','Manipuri','Marathi','Nepali','Odia','Punjabi','Sanskrit','Santhali','Sindhi','Tamil','Telugu','Urdu'];
+const OPTIONALS=[['AGRI','Agriculture'],['AHVS','Animal Husbandry & Veterinary Science'],['ANTH','Anthropology'],['BOT','Botany'],['CHEM','Chemistry'],['CIVIL','Civil Engineering'],['COMM','Commerce & Accountancy'],['ECO','Economics'],['EE','Electrical Engineering'],['GEOG','Geography'],['GEOL','Geology'],['HIST','History'],['LAW','Law'],['MGMT','Management'],['MATH','Mathematics'],['MECH','Mechanical Engineering'],['MED','Medical Science'],['PHIL','Philosophy'],['PHY','Physics'],['PSIR','Political Science & International Relations'],['PSY','Psychology'],['PUBAD','Public Administration'],['SOC','Sociology'],['STAT','Statistics'],['ZOO','Zoology']].concat(LIT.map(l=>['LIT-'+l,l+' Literature']));
+const OPT_INFO={PSIR:{short:'PSIR',c:'var(--psir)',sub:'45 topics · strong overlap with GS II and Essay'},STAT:{short:'Statistics',c:'var(--stat)',sub:'50 topics · helps CSAT and your AI career'}};
+const optInfo=id=>OPT_INFO[id]||{short:(OPTIONALS.find(o=>o[0]===id)||[id,id])[1],c:'var(--es)',sub:'Not mapped to the syllabus yet'};
+const LANGS=[['Assamese','অসমীয়া'],['Bengali','বাংলা'],['Bodo','बड़ो'],['Dogri','डोगरी'],['Gujarati','ગુજરાતી'],['Hindi','हिन्दी'],['Kannada','ಕನ್ನಡ'],['Kashmiri','کٲشُر'],['Konkani','कोंकणी'],['Maithili','मैथिली'],['Malayalam','മലയാളം'],['Manipuri','মৈতৈলোন্'],['Marathi','मराठी'],['Nepali','नेपाली'],['Odia','ଓଡ଼ିଆ'],['Punjabi','ਪੰਜਾਬੀ'],['Sanskrit','संस्कृतम्'],['Santhali','ᱥᱟᱱᱛᱟᱲᱤ'],['Sindhi','سنڌي'],['Tamil','தமிழ்'],['Telugu','తెలుగు'],['Urdu','اردو']];
+const AREAS=[['his','History & culture','GS I · Prelims'],['geo','Geography','GS I · Prelims'],['pol','Polity & governance','GS II · Prelims'],['eco','Economy','GS III · Prelims'],['env','Environment, science & tech','GS III · Prelims'],['eth','Ethics','GS IV'],['csat','CSAT maths & reasoning','Prelims Paper II']];
+const LV=['New','Some','Strong'];
+const NOTIF=[
+['morning',"Today's plan",p=>toT(toM(p.wake)+15),'Your first block, when you wake'],
+['rev','Revision due',()=> '18:00','Only on days cards are waiting'],
+['close','Close the day',p=>toT(bedM(p)-30),"Tick blocks, see tomorrow's question"],
+['sweep','Sunday gap sweep',()=> 'Sun 09:00','Six untouched topics, once a week'],
+['upsc','UPSC notices',()=> 'when issued','Calendar, notification, admit card, results']];
+
+/* ---- profile: prefilled with Nikhil's choices ---- */
+const DEF={cycle:2028,pledge:null,optionals:['PSIR','STAT'],lockBy:'2028-01-25',lockedOn:null,paperA:'Telugu',hours:8,wake:'05:30',level:{},notif:{morning:1,rev:1,close:1,sweep:1,upsc:1},perm:'default',theme:'system',onboarded:null};
+let P=Object.assign({},DEF,load('upsc-profile',{}));
+P.level=Object.assign({},P.level);P.notif=Object.assign({},DEF.notif,P.notif);
+let WHY='';try{WHY=localStorage.getItem('upsc-why')||''}catch(e){}
+const persist=()=>save('upsc-profile',P);
+const saveWhy=v=>{WHY=v;try{localStorage.setItem('upsc-why',v)}catch(e){}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const lockTs=p=>{const[y,m,d]=p.lockBy.split('-');return at(+y,+m,+d)};
+const bedM=p=>toM(p.wake)-8*60;
+const levelAreas=p=>AREAS.concat(p.optionals.map(id=>['opt-'+id,optInfo(id).short,'Optional'])).concat(p.paperA==='Exempt'?[]:[['lang',p.paperA+' writing','Paper A, qualifying']]);
+const levelSum=p=>{const c=[0,0,0];levelAreas(p).forEach(a=>c[p.level[a[0]]??0]++);return c};
+const splitDay=p=>{const tot=p.hours*60,op=p.optionals.length?75:0,n=p.optionals.length,rev=30,gs=Math.max(30,tot-rev-op*n);
+return [['Revision',rev,'var(--rec)'],['GS: theme + depth',gs,'var(--gs)']].concat(p.optionals.map(id=>[optInfo(id).short,op,optInfo(id).c]))};
+
+function applyTheme(){const r=document.documentElement;if(P.theme==='system')delete r.dataset.theme;else r.dataset.theme=P.theme}
+applyTheme();
+
+/* ---- shared editors: each draws into el and edits object d ---- */
+const E={};
+E.cycle=(el,d,redraw)=>{
+el.innerHTML='<div class="opts" role="radiogroup" aria-label="Target cycle">'+[2027,2028,2029].map(y=>{const c=CYCLES[y],dl=daysTo(c.pre);
+return '<button class="opt" role="radio" data-y="'+y+'" aria-checked="'+(d.cycle===y)+'"><span class="dot"></span><span><b>CSE '+y+'</b><small>Prelims '+c.date+(c.off?' <span class="tag o">official</span>':' <span class="tag">estimate</span>')+'</small></span><span class="big">'+Math.round(dl/7)+'<small>weeks</small></span></button>'}).join('')+'</div><div id="cyn"></div>';
+const note=()=>{const y=d.cycle;el.querySelector('#cyn').innerHTML=
+y===2027?'<div class="note warm"><b>Only '+Math.round(daysTo(CYCLES[2027].pre)/7)+' weeks.</b> Too short to cover the syllabus once. Your plan uses 2027 Prelims as a timed dry run instead.</div>':
+y===2028?'<div class="note">'+fmtN(daysTo(CYCLES[2028].pre))+' days: enough for four passes over every topic, with a real-paper dry run on 23 May 2027.</div>':
+'<div class="note">A longer runway. Every date in the plan moves one year later.</div>'};
+el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{d.cycle=+b.dataset.y;d.lockBy=d.cycle+'-01-25';el.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-checked',x===b));note();redraw&&redraw()});note()};
+
+E.pledge=(el,d,redraw,whyBox=true)=>{
+const signed=d.pledge;
+el.innerHTML='<div class="pledge"><p>One attempt: CSE '+d.cycle+'. No fallback.</p><p class="sm">I will show up every day and do the work in front of me. The rank follows the work.</p>'+
+'<button class="hold'+(signed?' done':'')+'" id="hold" aria-label="'+(signed?'Signed':'Press and hold to sign')+'"><i></i><span>'+(signed?'✓ Signed':'Press and hold to sign')+'</span></button>'+
+'<div class="sig"><span>'+(signed?'Signed on <b>'+fmtD(signed)+'</b>':'Hold for about one second')+'</span><span>Nikhil</span></div></div>'+
+(whyBox?'<label class="lb" for="why">Why I\'m doing this</label><p class="hint" style="margin:0 0 8px">Write it to yourself on the night before Prelims. It shows on Countdown every day.</p><textarea id="why" rows="4" placeholder="In your own words."></textarea><div class="chips" id="chips"></div><p class="wc" id="wc"></p>':'');
+const h=el.querySelector('#hold'),bar=h.querySelector('i');let t0=0,raf=0;
+const stop=()=>{cancelAnimationFrame(raf);if(!d.pledge){bar.style.transition='width .2s';bar.style.width='0'}};
+const tick=()=>{const p=Math.min(1,(performance.now()-t0)/1000);bar.style.width=p*100+'%';if(p<1)raf=requestAnimationFrame(tick);else{d.pledge=Date.now();try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}E.pledge(el,d,redraw,whyBox);redraw&&redraw()}};
+const start=e=>{if(d.pledge)return;e.preventDefault();bar.style.transition='none';t0=performance.now();raf=requestAnimationFrame(tick)};
+h.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(ev=>h.addEventListener(ev,stop));
+h.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)start(e)});h.addEventListener('keyup',stop);
+h.addEventListener('contextmenu',e=>e.preventDefault());
+if(!whyBox)return;
+const ta=el.querySelector('#why'),wc=el.querySelector('#wc');ta.value=d.why??WHY;
+const upd=()=>{d.why=ta.value;const n=ta.value.trim()?ta.value.trim().split(/\s+/).length:0;wc.textContent=n?n+' words · saved on this device':'Two or three lines is enough.';redraw&&redraw()};
+ta.addEventListener('input',upd);upd();
+el.querySelector('#chips').innerHTML=['I want to become…','My family…','The district I want to serve…','Ten years from now…'].map(s=>'<button class="chip" type="button">'+esc(s)+'</button>').join('');
+el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const s=c.textContent.replace('…',' ');ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+s;ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);upd()})};
+
+E.optionals=(el,d,redraw)=>{
+const n=d.optionals.length,locked=!!d.lockedOn;
+el.innerHTML='<div class="opts">'+d.optionals.map(id=>{const o=optInfo(id);return '<div class="ocard" style="--c:'+o.c+'"><span class="sw"></span><span><b>'+esc(o.short)+'</b><small>'+esc(o.sub)+'</small></span>'+(n>1||!locked?'<button class="x" data-rm="'+id+'" aria-label="Remove '+esc(o.short)+'">Remove</button>':'')+'</div>'}).join('')+
+(n<2&&!locked?'<button class="add" id="addo">+ Add '+(n?'a second Optional to compare':'an Optional')+'</button>':'')+'</div>'+
+(n===2?'<div class="lock"><div class="d">'+daysTo(lockTs(d))+'<small>days</small></div><p><b>Lock one in by '+fmtD(lockTs(d))+'</b>A week before the CSE '+d.cycle+' form closes. Oct to Dec '+(d.cycle-1)+' is a mock-paper test in both, so the choice rests on scores.</p></div>':
+locked?'<div class="note">Locked in on '+fmtD(d.lockedOn)+'. Its daily slot keeps 75 minutes.</div>':
+n===1?'<div class="note">One Optional, 75 minutes a day.</div>':'<div class="note warm">Pick at least one. You can compare two until the lock-in date.</div>');
+el.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{d.optionals=d.optionals.filter(x=>x!==b.dataset.rm);E.optionals(el,d,redraw);redraw&&redraw()});
+const a=el.querySelector('#addo');if(a)a.onclick=()=>pickList({title:'Add an Optional',items:OPTIONALS.map(o=>[o[0],o[1]]),sel:d.optionals,max:2,search:'Search 48 subjects',done:sel=>{d.optionals=sel;E.optionals(el,d,redraw);redraw&&redraw()}})};
+
+E.paperA=(el,d,redraw)=>{
+const ex=d.paperA==='Exempt',L=LANGS.find(l=>l[0]===d.paperA);
+el.innerHTML=(ex?'<div class="lang"><div><b>Exempt from Paper A</b><p class="hint" style="margin:2px 0 0">Only English (Paper B) is qualifying for you.</p></div></div>':
+'<div class="lang"><div><div class="nat" lang="'+(d.paperA==='Telugu'?'te':'')+'">'+esc(L?L[1]:d.paperA)+'</div><b>'+esc(d.paperA)+'</b></div><button class="link" id="chl">Change</button></div>')+
+'<div class="facts"><div><b>300</b><span>marks</span></div><div><b>75</b><span>to pass (25%)</span></div><div><b>0</b><span>added to rank</span></div></div>'+
+'<div class="note">Fail it and your GS and Optional papers aren\'t marked. Your plan adds one short '+(ex?'English':esc(d.paperA)+' and English')+' writing drill each week.</div>'+
+(ex?'<button class="link" id="chl">Choose a language instead</button>':'');
+el.querySelectorAll('#chl').forEach(b=>b.onclick=()=>pickList({title:'Paper A language',items:LANGS.map(l=>[l[0],l[0],l[1]]).concat([['Exempt','Exempt','NE states, Sikkim, some PwBD']]),sel:[d.paperA],max:1,search:'Search 22 languages',done:sel=>{if(sel[0])d.paperA=sel[0];E.paperA(el,d,redraw);redraw&&redraw()}}))};
+
+E.day=(el,d,redraw)=>{
+el.innerHTML='<div class="dayg"><div class="ctl"><div class="l">Study hours a day</div><div class="step"><button id="hm" aria-label="Fewer hours">−</button><b id="hv"></b><button id="hp" aria-label="More hours">+</button></div></div>'+
+'<div class="ctl"><div class="l">Wake up</div><div class="step"><button id="wm" aria-label="15 minutes earlier">−</button><b id="wv"></b><button id="wp" aria-label="15 minutes later">+</button></div></div></div>'+
+'<div class="ring"><svg viewBox="0 0 120 120" id="rg" role="img"></svg><div class="split" id="sp"></div></div>'+
+'<div class="tot"><div><b id="hl"></b><span>study hours to Prelims</span></div><div><b id="bd"></b><span>lights out, for 7½ h sleep</span></div></div><div id="dn"></div>';
+const draw=()=>{el.querySelector('#hv').innerHTML=d.hours+'<small>h</small>';el.querySelector('#wv').textContent=d.wake;
+const S=splitDay(d),tot=S.reduce((a,s)=>a+s[1],0);let a0=-Math.PI/2,arcs='';const R=48,C=60;
+S.forEach(s=>{const a1=a0+s[1]/tot*2*Math.PI-.04,lg=a1-a0>Math.PI?1:0;arcs+='<path d="M'+(C+R*Math.cos(a0)).toFixed(2)+' '+(C+R*Math.sin(a0)).toFixed(2)+'A'+R+' '+R+' 0 '+lg+' 1 '+(C+R*Math.cos(a1)).toFixed(2)+' '+(C+R*Math.sin(a1)).toFixed(2)+'" fill="none" stroke="'+s[2]+'" stroke-width="14"/>';a0=a1+.04});
+const rg=el.querySelector('#rg');rg.innerHTML=arcs+'<text x="60" y="58" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">'+d.hours+'h</text><text x="60" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="var(--mute)">from '+d.wake+'</text>';
+rg.setAttribute('aria-label','Day split: '+S.map(s=>s[0]+' '+hm(s[1])).join(', '));
+el.querySelector('#sp').innerHTML=S.map(s=>'<div><em style="--c:'+s[2]+'"></em>'+esc(s[0])+'<b>'+hm(s[1])+'</b></div>').join('');
+el.querySelector('#hl').textContent=fmtN(daysTo(CYCLES[d.cycle].pre)*d.hours);
+el.querySelector('#bd').textContent=toT(bedM(d));
+el.querySelector('#dn').innerHTML=d.hours>12?'<div class="note warm"><b>More than 12 a day rarely lasts 17 months.</b> Steady beats heroic. Try 9 to 10 and add a buffer day each week.</div>':d.hours<6?'<div class="note warm"><b>Under 6 a day leaves the Optionals squeezed.</b> GS gets only '+hm(splitDay(d)[1][1])+'.</div>':'';
+redraw&&redraw()};
+el.querySelector('#hm').onclick=()=>{d.hours=Math.max(4,d.hours-1);draw()};
+el.querySelector('#hp').onclick=()=>{d.hours=Math.min(14,d.hours+1);draw()};
+const mv=x=>{d.wake=toT(Math.min(9*60,Math.max(3*60+30,toM(d.wake)+x)));draw()};
+el.querySelector('#wm').onclick=()=>mv(-15);el.querySelector('#wp').onclick=()=>mv(15);draw()};
+
+E.level=(el,d,redraw)=>{
+const A=levelAreas(d);
+el.innerHTML='<div class="lvl">'+A.map(a=>'<div class="lv"><div class="w">'+esc(a[1])+'<small>'+esc(a[2])+'</small></div><div class="seg3" role="group" aria-label="'+esc(a[1])+'">'+LV.map((l,i)=>'<button data-a="'+a[0]+'" data-v="'+i+'" aria-pressed="'+((d.level[a[0]]??0)===i)+'">'+l+'</button>').join('')+'</div></div>').join('')+'</div><div class="lvout" id="lo"></div>'+
+'<div class="note">Rough is fine. Your first two weeks of quizzes adjust this, so a wrong guess costs nothing.</div>';
+const out=()=>{const c=levelSum(d);el.querySelector('#lo').innerHTML='<div><b>'+c[0]+'</b><span>start at Foundation (NCERT)</span></div><div><b>'+c[1]+'</b><span>skim Foundation, then Core</span></div><div><b>'+c[2]+'</b><span>Core, after a 10-question check</span></div>'};
+el.querySelectorAll('.seg3 button').forEach(b=>b.onclick=()=>{d.level[b.dataset.a]=+b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));out();redraw&&redraw()});out()};
+
+E.notif=(el,d,redraw,showPerm=true)=>{
+el.innerHTML='<div>'+NOTIF.map(n=>'<div class="nt"><div class="w">'+n[1]+'<i>'+n[2](d)+'</i><small>'+n[3]+'</small></div><button class="tg" role="switch" data-n="'+n[0]+'" aria-checked="'+!!d.notif[n[0]]+'" aria-label="'+n[1]+'"></button></div>').join('')+'</div>'+
+'<div class="note" id="cap"></div>'+(showPerm?'<div class="perm"><p>Android asks next. Quiet from '+toT(bedM(d))+' to '+d.wake+'.</p><button id="pm"></button></div>':'');
+const cap=()=>{const per=['morning','rev','close'].filter(k=>d.notif[k]).length;el.querySelector('#cap').innerHTML='<b>At most '+per+' a day.</b> No "you missed a day" messages, ever.'};
+el.querySelectorAll('.tg').forEach(t=>t.onclick=()=>{const k=t.dataset.n;d.notif[k]=d.notif[k]?0:1;t.setAttribute('aria-checked',!!d.notif[k]);cap();redraw&&redraw()});cap();
+const pm=el.querySelector('#pm');if(!pm)return;
+const ps=()=>{pm.textContent=d.perm==='granted'?'✓ Allowed':d.perm==='denied'?'Open Android settings':'Allow';pm.disabled=d.perm==='granted'};
+try{if('Notification' in window&&Notification.permission!=='default')d.perm=Notification.permission}catch(e){}
+pm.onclick=async()=>{try{if('Notification' in window){d.perm=await Notification.requestPermission()}else d.perm='granted'}catch(e){d.perm='granted'}ps();redraw&&redraw()};ps()};
+
+/* ---- list picker sheet ---- */
+const sh=$('sheet'),shc=$('shc');
+const pk=$('pick'),pkc=$('pkc');
+function pickList(o){let sel=o.sel.slice();
+pkc.innerHTML='<div class="shh"><h3>'+esc(o.title)+'</h3><span class="hint" style="margin:0">'+(o.max>1?'Up to '+o.max:'')+'</span></div><input class="srch" id="q" type="search" placeholder="'+esc(o.search)+'" aria-label="'+esc(o.search)+'"><div class="list" id="ls"></div><div class="shb"><button class="c" id="pcx">Cancel</button><button class="s" id="pok">Done</button></div>';
+const ls=$('ls');
+const draw=()=>{const q=$('q').value.trim().toLowerCase();
+ls.innerHTML=o.items.filter(i=>!q||(i[1]+' '+(i[2]||'')).toLowerCase().includes(q)).map(i=>{const on=sel.includes(i[0]),dis=!on&&o.max>1&&sel.length>=o.max;
+return '<button class="li" role="'+(o.max>1?'checkbox':'radio')+'" data-id="'+esc(i[0])+'" aria-checked="'+on+'"'+(dis?' aria-disabled="true"':'')+'><span class="bx">'+(on?'✓':'')+'</span>'+esc(i[1])+(i[2]?'<small>'+esc(i[2])+'</small>':'')+'</button>'}).join('')||'<p class="hint">No match.</p>';
+ls.querySelectorAll('.li').forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(sel.includes(id))sel=sel.filter(x=>x!==id);else if(o.max===1)sel=[id];else if(sel.length<o.max)sel.push(id);draw()})};
+$('q').oninput=draw;draw();
+$('pcx').onclick=()=>pk.close();$('pok').onclick=()=>{pk.close();o.done(sel)};
+pk.showModal()}
+
+/* ---- onboarding ---- */
+const STEPS=[
+{k:'Welcome',draw:el=>{el.innerHTML='<p class="k">UPSC Prepare</p><h1>One attempt. Let\'s set it up right.</h1><p class="hint">Seven short questions build your daily plan. Your answers are already filled in from what you\'ve decided, so most are one tap.</p>'+
+'<div class="sum">'+[['Target','CSE '+P.cycle],['Optionals',P.optionals.map(x=>optInfo(x).short).join(' + ')],['Paper A',P.paperA],['Day',P.hours+' h from '+P.wake]].map(r=>'<div class="r"><span>'+r[0]+'</span><b>'+esc(r[1])+'</b></div>').join('')+'</div><p class="foot">About 2 minutes.</p>'},cta:()=>'Start'},
+{k:'Target',q:'Which exam are you aiming for?',h:'Pick the year you sit Prelims.',ed:'cycle',cta:()=>'Aim for CSE '+P.cycle},
+{k:'Commitment',q:'Sign your pledge',h:'A promise about the daily work, which is yours to control.',ed:'pledge',cta:()=>P.pledge?'Continue':'Hold the button above to sign',ok:()=>!!P.pledge},
+{k:'Optional',q:'Your Optional subject',h:'Prepare two side by side, then keep the stronger one.',ed:'optionals',cta:()=>'Continue with '+P.optionals.map(x=>optInfo(x).short).join(' + '),ok:()=>P.optionals.length>0},
+{k:'Paper A',q:'Your Paper A language',h:'The qualifying Indian-language paper in Mains.',ed:'paperA',cta:()=>P.paperA==='Exempt'?'Continue':'Keep '+P.paperA},
+{k:'Your day',q:'How does your day run?',h:'Hours of real study, not hours at the desk.',ed:'day',cta:()=>P.hours+' hours from '+P.wake},
+{k:'Starting level',q:'Where are you starting from?',h:'One tap per area. Leave it on New if unsure.',ed:'level',cta:()=>'Continue'},
+{k:'Reminders',q:'When should the app nudge you?',h:'Each reminder is tied to a moment in your day.',ed:'notif',cta:()=>'Continue'},
+{k:'Done',draw:el=>{const c=levelSum(P),on=NOTIF.filter(n=>P.notif[n[0]]).length,two=P.optionals.length===2;
+el.innerHTML='<svg class="done-ic" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="none" stroke="var(--done)" stroke-width="6"/><path d="m26 43 11 11 22-24" fill="none" stroke="var(--done)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
+'<h1>Your plan is set.</h1><p class="hint">'+fmtN(daysTo(CYCLES[P.cycle].pre))+' days to Prelims. Day 1 starts with the first anchor theme.</p>'+
+'<div class="sum">'+[['Target','CSE '+P.cycle+' · one attempt'],['Optionals',P.optionals.map(x=>optInfo(x).short).join(' + ')+(two?' · lock by '+fmtD(lockTs(P)):'')],['Paper A',P.paperA],['Each day',P.hours+' h from '+P.wake+' · lights out '+toT(bedM(P))],['Start',c[0]+' Foundation · '+c[1]+' skim · '+c[2]+' Core'],['Reminders',on+' on']].map(r=>'<div class="r"><span>'+r[0]+'</span><b>'+esc(r[1])+'</b></div>').join('')+'</div>'+
+'<blockquote class="quote">'+esc(WHY.trim())+'</blockquote><button class="link" id="tost">Review everything in Settings</button>';$('tost').onclick=()=>show('st')},cta:()=>"Open today's plan"}];
+let si=0;
+function obDraw(){const s=STEPS[si],el=$('stage');
+$('segs').innerHTML=STEPS.map((_,j)=>'<i class="'+(j===0||j<si||si===STEPS.length-1?'on':j===si?'cur':'')+'"></i>').join('');
+$('stn').textContent=si===0?'':si===STEPS.length-1?'Done':si+' of '+(STEPS.length-2);
+$('back').style.visibility=si?'visible':'hidden';
+$('later').hidden=si===STEPS.length-1;
+if(s.draw)s.draw(el);
+else{el.innerHTML='<p class="k">'+s.k+'</p><h1>'+s.q+'</h1><p class="hint">'+s.h+'</p><div id="ed"></div>';E[s.ed]($('ed'),P,cta)}
+cta();window.scrollTo(0,0);const h1=el.querySelector('h1');if(h1)h1.setAttribute('tabindex','-1')}
+function cta(){const s=STEPS[si],ok=s.ok?s.ok():true;$('next').textContent=s.cta();$('next').disabled=!ok;
+if(P.why!==undefined){saveWhy(P.why);delete P.why}persist()}
+$('next').onclick=()=>{if(si===STEPS.length-1){P.onboarded=P.onboarded||Date.now();persist();location.href='today-hub.html';return}
+si++;obDraw();const h=$('stage').querySelector('h1');h&&h.focus({preventScroll:true})};
+$('back').onclick=()=>{if(si>0){si--;obDraw()}};
+
+/* ---- settings ---- */
+const ROWS=()=>{const two=P.optionals.length===2,c=levelSum(P),on=NOTIF.filter(n=>P.notif[n[0]]).length;return[
+['Goal',[
+['cycle','Target cycle','Prelims '+CYCLES[P.cycle].date,'CSE '+P.cycle],
+['pledge','Pledge',P.pledge?'One attempt, no fallback':'Not signed yet',P.pledge?'Signed '+fmtD(P.pledge):'Sign'],
+['why','Why I\'m doing this','Shown on Countdown',WHY.trim()?WHY.trim().split(/\s+/).slice(0,4).join(' ')+'…':'Add']]],
+['Subjects',[
+['optionals','Optionals',two?'Comparing two':P.lockedOn?'Locked in':'One',P.optionals.map(x=>optInfo(x).short).join(' + ')],
+two?['lock','Lock in one Optional','Decide by '+fmtD(lockTs(P)),daysTo(lockTs(P))+' days']:null,
+['paperA','Paper A language','Qualifying, 25% to pass',P.paperA]].filter(Boolean)],
+['Your day',[
+['day','Study hours and wake time','Lights out '+toT(bedM(P)),P.hours+' h · '+P.wake]]],
+['Level',[
+['level','Starting level','Quizzes keep adjusting it',c[0]+' New · '+c[1]+' Some · '+c[2]+' Strong']]],
+['Reminders',[
+['notif','Reminders','Quiet '+toT(bedM(P))+' to '+P.wake,on+' on']]]]};
+const TITLES={cycle:'Target cycle',pledge:'Pledge',why:'Why I\'m doing this',optionals:'Optionals',paperA:'Paper A language',day:'Your day',level:'Starting level',notif:'Reminders'};
+function stDraw(){const dl=daysTo(CYCLES[P.cycle].pre);
+$('who-t').textContent='CSE '+P.cycle+' · one attempt';$('who-s').textContent=fmtN(dl)+' days to Prelims · '+P.optionals.map(x=>optInfo(x).short).join(' + ');
+$('groups').innerHTML=ROWS().map(g=>'<section class="grp"><h2>'+g[0]+'</h2><div class="rows">'+g[1].map(r=>'<button class="srow" data-e="'+r[0]+'"><span class="w">'+esc(r[1])+'<small>'+esc(r[2])+'</small></span><span class="v">'+esc(r[3])+'</span>'+chev+'</button>').join('')+'</div></section>').join('')+
+'<section class="grp"><h2>Appearance</h2><div class="rows"><div class="srow t"><span class="w">Theme</span><div class="seg3 th" role="group" aria-label="Theme">'+[['system','Phone'],['light','Light'],['dark','Dark']].map(t=>'<button data-th="'+t[0]+'" aria-pressed="'+(P.theme===t[0])+'">'+t[1]+'</button>').join('')+'</div></div></div></section>'+
+'<section class="grp"><h2>Data</h2><div class="rows"><button class="srow" data-x="export"><span class="w">Export my data<small>Pledge, answers, cards, progress as one file</small></span><span class="v"></span>'+chev+'</button><button class="srow" data-x="rerun"><span class="w">Run setup again<small>Your answers stay filled in</small></span><span class="v"></span>'+chev+'</button><button class="srow" data-x="reset"><span class="w">Clear setup answers<small>Study progress and cards are kept</small></span><span class="v"></span>'+chev+'</button></div><p class="foot">Everything is stored on this phone only.</p></section>';
+$('groups').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>edit(b.dataset.e));
+$('groups').querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{const old=clone(P);P.theme=b.dataset.th;applyTheme();persist();stDraw();toast('Theme saved',old)});
+$('groups').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>dataAct(b.dataset.x))}
+
+function edit(k){
+if(k==='lock')return lockIn();
+const d=clone(P);d.why=WHY;
+shc.innerHTML='<div class="shh"><h3>'+TITLES[k]+'</h3></div><div id="se"></div><div class="shb"><button class="c" id="cx">Cancel</button><button class="s" id="ok">Save</button></div>';
+const ok=$('ok'),se=$('se');
+const re=()=>{if(k==='cycle'){const ch=d.cycle!==P.cycle;ok.textContent=ch?'Move plan to CSE '+d.cycle:'Save';ok.dataset.confirm=ch?'1':''}
+if(k==='optionals')ok.disabled=!d.optionals.length};
+if(k==='why'){se.innerHTML='<p class="hint" style="margin:0 0 8px">Written to yourself on the night before Prelims.</p><textarea id="wy" rows="6"></textarea>';$('wy').value=WHY;$('wy').oninput=()=>d.why=$('wy').value}
+else if(k==='pledge'){E.pledge(se,d,re,false);if(P.pledge)se.insertAdjacentHTML('beforeend','<p class="foot">Signed once. It stays.</p>')}
+else E[k](se,d,re,false);
+re();
+$('cx').onclick=()=>sh.close();
+ok.onclick=()=>{if(ok.dataset.confirm==='1'){ok.dataset.confirm='2';ok.textContent='Tap again to confirm';return}
+const old=clone(P),oldWhy=WHY;const w=d.why;delete d.why;P=d;if(w!==undefined&&w!==WHY)saveWhy(w);persist();sh.close();stDraw();toast(TITLES[k]+' saved',old,oldWhy)};
+if(!sh.open)sh.showModal()}
+
+function lockIn(){let pick=null;
+shc.innerHTML='<div class="shh"><h3>Lock in one Optional</h3></div><p class="hint">The other stops getting a daily slot. Its notes and cards stay for GS.</p><div class="opts" role="radiogroup">'+P.optionals.map(id=>{const o=optInfo(id);return '<button class="opt" role="radio" data-id="'+id+'" aria-checked="false" style="--band:'+o.c+'"><span class="dot"></span><span><b style="color:'+o.c+'">'+esc(o.short)+'</b><small>Mock scores: after Oct '+(P.cycle-1)+'</small></span></button>'}).join('')+'</div><div class="shb"><button class="c" id="cx">Not yet</button><button class="s" id="ok" disabled>Lock in</button></div>';
+shc.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{pick=b.dataset.id;shc.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-checked',x===b));$('ok').disabled=false;$('ok').textContent='Lock in '+optInfo(pick).short});
+$('cx').onclick=()=>sh.close();
+$('ok').onclick=()=>{const old=clone(P);P.optionals=[pick];P.lockedOn=Date.now();persist();sh.close();stDraw();toast(optInfo(pick).short+' locked in',old)};
+sh.showModal()}
+
+function dataAct(x){
+if(x==='rerun'){show('ob');si=1;obDraw();return}
+if(x==='export'){const out={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(upsc|hub|learn)-/.test(k))out[k]=localStorage.getItem(k)}}catch(e){}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));a.download='upsc-prepare-backup.json';a.click();toast('Backup file made');return}
+if(x==='reset'){shc.innerHTML='<div class="shh"><h3>Clear setup answers?</h3></div><p class="hint">Your pledge, reason and answers go back to the defaults. Study progress, cards and coverage stay.</p><div class="shb"><button class="c" id="cx">Keep</button><button class="s" id="ok">Clear answers</button></div>';
+$('cx').onclick=()=>sh.close();$('ok').onclick=()=>{const old=clone(P),ow=WHY;P=clone(DEF);saveWhy('');persist();sh.close();stDraw();toast('Setup answers cleared',old,ow)};sh.showModal()}}
+
+let tt;function toast(msg,old,oldWhy){$('tmsg').textContent=msg;const u=$('tundo');u.hidden=!old;
+u.onclick=()=>{P=old;if(oldWhy!==undefined)saveWhy(oldWhy);persist();applyTheme();stDraw();$('toast').classList.remove('on')};
+$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),5000)}
+
+/* ---- view switch ---- */
+function show(v){$('ob').hidden=v!=='ob';$('st').hidden=v!=='st';$('v-ob').setAttribute('aria-pressed',v==='ob');$('v-st').setAttribute('aria-pressed',v==='st');
+if(v==='st')stDraw();else obDraw();history.replaceState(null,'',v==='st'?'#settings':'#setup');window.scrollTo(0,0)}
+$('v-ob').onclick=()=>{si=0;show('ob')};$('v-st').onclick=()=>show('st');
+show(location.hash==='#settings'?'st':'ob');
+}
+</script>
+</body>
+</html>
