@@ -70,6 +70,18 @@ export default function Practice() {
         ))}
       </View>
 
+      <Pressable onPress={() => router.push('/pyq')} accessibilityRole="button">
+        <Row style={{ marginTop: space.lg, padding: space.lg, borderRadius: radius.md, borderWidth: 1, borderColor: p.line }}>
+          <View style={{ flex: 1 }}>
+            <T v="h3">Past papers</T>
+            <T v="small">Every real Prelims and Mains question, by year, paper and topic</T>
+          </View>
+          <T v="h3" color={p.band}>
+            ›
+          </T>
+        </Row>
+      </Pressable>
+
       <Pressable onPress={() => router.push('/interview')} accessibilityRole="button">
         <Row style={{ marginTop: space.lg, padding: space.lg, borderRadius: radius.md, borderWidth: 1, borderStyle: 'dashed', borderColor: p.line }}>
           <View style={{ flex: 1 }}>

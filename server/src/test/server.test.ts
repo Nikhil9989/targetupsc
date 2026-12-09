@@ -76,3 +76,13 @@ test('ping checks the app key without calling Claude', async () => {
     assert.equal((await r.json()).ok, true);
   });
 });
+
+test('PYQ build tools validate before any AI call', async () => {
+  await withServer(async (base) => {
+    const h = { 'x-app-key': 'test-key' };
+    const bad = await fetch(base + '/v1/pyq/page', { method: 'POST', headers: h, body: JSON.stringify({ stage: 'prelims', year: 2025, paper: 'GS1', page: 3 }) });
+    assert.equal(bad.status, 400);
+    const tooMany = await fetch(base + '/v1/pyq/tag', { method: 'POST', headers: h, body: JSON.stringify({ stage: 'mains', year: 2025, paper: 'GS2', syllabus: [{ id: 'x', title: 'y' }], questions: Array.from({ length: 26 }, (_, i) => ({ id: String(i), q: 'q' })) }) });
+    assert.equal(tooMany.status, 400);
+  });
+});
