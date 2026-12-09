@@ -4,7 +4,11 @@ jobs:
   teachmebetter-contract:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout can't fetch from this repository (it uses SHA-256 object ids), so clone directly.
+      - name: Clone
+        env:
+          TOKEN: ${{ github.token }}
+        run: git clone --depth 1 --branch "${{ github.head_ref || github.ref_name }}" "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" .
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
