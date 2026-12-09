@@ -8,6 +8,7 @@ import { addCard, deckPaperOfTopic, getDeck } from '@/core/deck';
 import { useProfile } from '@/core/profile';
 import { today as todayPlan } from '@/core/schedule';
 import { dkey, isoDay } from '@/core/time';
+import { GovtSources } from '@/components/govt-sources';
 import { IeFeed } from '@/components/ie-feed';
 import { NewsRevise } from '@/components/news-revise';
 import { logStory } from '@/content/reading';
@@ -26,7 +27,7 @@ export default function News() {
   const [live, setLive] = useKV<Story[] | null>('ca-live-' + dkey(), null);
   const [ca, setCa] = useKV<{ read: string[]; card: string[] }>('hub-ca-' + dkey(), { read: [], card: [] });
   const [mainsQ, setMainsQ] = useKV<string[]>('ca-mains', []);
-  const [view, setView] = useState<'day' | 'ie' | 'revise' | 'month'>('day');
+  const [view, setView] = useState<'day' | 'ie' | 'govt' | 'revise' | 'month'>('day');
   const [cur, setCur] = useState<number | null>(null);
   const [mi, setMi] = useState(MONTHS.length - 1);
   const [fil, setFil] = useState<string | null>(null);
@@ -61,9 +62,10 @@ export default function News() {
 
   return (
     <Screen back="Today" title="Current affairs">
-      <Row style={{ marginTop: space.lg }}>
+      <Row style={{ marginTop: space.lg, flexWrap: 'wrap' }}>
         <Chip label="Today’s five" selected={view === 'day'} onPress={() => setView('day')} />
         <Chip label="Indian Express" selected={view === 'ie'} onPress={() => setView('ie')} />
+        <Chip label="Govt" selected={view === 'govt'} onPress={() => setView('govt')} />
         <Chip label="Revise" selected={view === 'revise'} onPress={() => setView('revise')} />
         <Chip label="Month" selected={view === 'month'} onPress={() => setView('month')} />
       </Row>
@@ -125,6 +127,8 @@ export default function News() {
         </>
       ) : view === 'ie' ? (
         <IeFeed />
+      ) : view === 'govt' ? (
+        <GovtSources />
       ) : view === 'revise' ? (
         <NewsRevise todayAnchor={plan.anchor.id} />
       ) : (

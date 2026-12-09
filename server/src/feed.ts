@@ -26,6 +26,17 @@ export const FEEDS: { id: string; name: string; url: string }[] = [
   { id: 'technology', name: 'Technology', url: 'https://indianexpress.com/section/technology/feed/' },
 ];
 
+/** Government sources with a feed. PIB: all national press releases in English (pib.gov.in/ViewRss.aspx). */
+export const GOVT_FEEDS: { id: string; name: string; url: string }[] = [{ id: 'pib', name: 'PIB', url: 'https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3' }];
+
+/** Links whose query string names the page (PIB: ?PRID=…) keep it; others drop tracking parameters. */
+export const linkKey = (link: string) => {
+  const [base, q = ''] = link.split('#')[0].split('?');
+  const keep = new URLSearchParams(q);
+  const id = keep.get('PRID') ?? keep.get('prid');
+  return id ? `${base}?PRID=${id}` : base;
+};
+
 export interface RssItem {
   title: string;
   link: string;
@@ -86,11 +97,13 @@ const SIGNAL =
 export function prefilter(items: RssItem[]) {
   const seen = new Set<string>();
   return items.filter((it) => {
-    const key = it.link.split('?')[0];
+    const key = linkKey(it.link);
     if (seen.has(key)) return false;
     seen.add(key);
     if (SKIP.test(it.link)) return false;
     if (it.feed === 'upsc' || it.feed === 'explained') return true;
+    if (it.feed === 'pib' && /\b(greet|condol|wishes|felicitat|pays tribute|interacts? with|calls on)/i.test(it.title)) return false; // courtesy releases
+    if (it.feed === 'pib') return true;
     return SIGNAL.test(it.title + ' ' + it.summary + ' ' + it.categories.join(' '));
   });
 }
@@ -173,22 +186,29 @@ export const setFetcher = (f: Fetcher | null) => {
 const feedCache = new Map<string, { at: number; p: Promise<{ items: FeedItem[]; fetchedAt: string; tagger: string; failed: string[] }> }>();
 const HOUR = 3600_000;
 
-export async function readFeeds(ids?: string[]) {
-  const list = FEEDS.filter((f) => !ids?.length || ids.includes(f.id));
+export async function readFeeds(ids?: string[], from = FEEDS, label = 'Indian Express') {
+  const list = from.filter((f) => !ids?.length || ids.includes(f.id));
   const res = await Promise.allSettled(list.map(async (f) => parseRss(await fetcher(f.url), f.id)));
   const failed = list.filter((_, i) => res[i].status === 'rejected').map((f) => f.id);
   const items = res.flatMap((r) => (r.status === 'fulfilled' ? r.value : []));
-  if (!items.length) throw new Error('Could not read the Indian Express feeds right now.');
+  if (!items.length) throw new Error(`Could not read the ${label} feeds right now.`);
   return { items, failed };
 }
 
 const aiReady = () => !!process.env.ANTHROPIC_API_KEY || !!process.env.ANTHROPIC_AUTH_TOKEN;
 
-export function feed(input: z.infer<typeof FeedInput>) {
-  const key = [input.optionals.join(','), (input.feeds ?? []).join(','), input.limit].join('|');
+const IE = { feeds: FEEDS, label: 'Indian Express', who: 'Indian Express headlines' };
+const GOVT = { feeds: GOVT_FEEDS, label: 'PIB', who: 'Press Information Bureau (PIB) releases, the government’s own announcements of schemes, decisions, reports, MoUs and data,' };
+type Source = typeof IE;
+
+export const feed = (input: z.infer<typeof FeedInput>) => cachedFeed(input, IE);
+export const govtFeed = (input: z.infer<typeof FeedInput>) => cachedFeed(input, GOVT);
+
+function cachedFeed(input: z.infer<typeof FeedInput>, src: Source) {
+  const key = [src.label, input.optionals.join(','), (input.feeds ?? []).join(','), input.limit].join('|');
   const hit = feedCache.get(key);
   if (hit && Date.now() - hit.at < HOUR) return hit.p;
-  const p = buildFeed(input).catch((e) => {
+  const p = buildFeed(input, src).catch((e) => {
     feedCache.delete(key);
     throw e;
   });
@@ -196,14 +216,14 @@ export function feed(input: z.infer<typeof FeedInput>) {
   return p;
 }
 
-async function buildFeed(input: z.infer<typeof FeedInput>) {
-  const { items, failed } = await readFeeds(input.feeds);
+async function buildFeed(input: z.infer<typeof FeedInput>, src: Source) {
+  const { items, failed } = await readFeeds(input.feeds, src.feeds, src.label);
   const cand = prefilter(items)
     .sort((a, b) => (b.published > a.published ? 1 : -1))
     .slice(0, 45);
-  const name = (id: string) => FEEDS.find((f) => f.id === id)?.name ?? id;
+  const name = (id: string) => src.feeds.find((f) => f.id === id)?.name ?? id;
   const base = (it: RssItem): FeedItem => ({
-    id: 'ie-' + hash(it.link.split('?')[0]),
+    id: (it.feed === 'pib' ? 'pib-' : 'ie-') + hash(linkKey(it.link)),
     title: it.title,
     link: it.link,
     published: it.published,
@@ -212,7 +232,7 @@ async function buildFeed(input: z.infer<typeof FeedInput>) {
     feedName: name(it.feed),
     papers: [],
     topicIds: [],
-    relevance: it.feed === 'upsc' || it.feed === 'explained' ? 4 : 3,
+    relevance: it.feed === 'upsc' || it.feed === 'explained' || it.feed === 'pib' ? 4 : 3,
     why: '',
   });
 
@@ -222,7 +242,7 @@ async function buildFeed(input: z.infer<typeof FeedInput>) {
         effort: 'low',
         schema: Tagged,
         system:
-          'You sort Indian Express headlines for a UPSC CSE 2028 aspirant. For each numbered item decide if it is worth reading for the exam, rate relevance 1 to 5 (5: a scheme, judgment, report, bill, treaty or concept the exam asks about), and tag it with up to 3 syllabus topic IDs, only from the list given. Keep sport, crime, celebrity and local incidents out unless they raise a syllabus issue.' +
+          `You sort ${src.who} for a UPSC CSE 2028 aspirant.` + ' For each numbered item decide if it is worth reading for the exam, rate relevance 1 to 5 (5: a scheme, judgment, report, bill, treaty or concept the exam asks about), and tag it with up to 3 syllabus topic IDs, only from the list given. Keep sport, crime, celebrity and local incidents out unless they raise a syllabus issue.' +
           (input.optionals.length ? ` Optionals: ${input.optionals.join(' and ')}.` : ''),
         user: JSON.stringify({ syllabus: input.syllabus, items: cand.map((it, n) => ({ n, title: it.title, teaser: it.summary.slice(0, 240), section: name(it.feed) })) }),
       });
@@ -273,7 +293,7 @@ export const MapInput = z.object({
 
 const DIMS = ['Economy', 'Society', 'Polity', 'Federal', 'Global', 'Environment', 'Ethics', 'Data'] as const;
 
-const ArticleMap = z.object({
+export const ArticleMap = z.object({
   gist: z.string().describe('What happened, 2 or 3 sentences, in your own words (never copy the article’s sentences)'),
   chain: z
     .array(z.object({ step: z.enum(['News', 'Concept', 'Syllabus', 'Asked as']), text: z.string() }))
@@ -330,6 +350,11 @@ export async function mapArticle(input: z.infer<typeof MapInput>) {
       article: text || '(only the teaser is available) ' + (input.teaser ?? ''),
     }),
   });
+  return tidyMap(res, input, text.length < 200);
+}
+
+/** Keep only ids from the lists sent and well-formed drills. */
+export function tidyMap(res: ArticleMapResult, input: { syllabus: { id: string }[]; anchors: { id: string }[] }, partial: boolean) {
   const ids = new Set(input.syllabus.map((t) => t.id));
   const anchorIds = new Set(input.anchors.map((a) => a.id));
   return {
@@ -337,6 +362,6 @@ export async function mapArticle(input: z.infer<typeof MapInput>) {
     mapping: res.mapping.slice(0, 5).map((m) => ({ ...m, topicId: ids.has(m.topicId) ? m.topicId : '' })),
     anchorIds: res.anchorIds.filter((a) => anchorIds.has(a)).slice(0, 2),
     prelimsDrills: res.prelimsDrills.filter((d) => d.options.length === 4 && d.answer >= 0 && d.answer < 4).slice(0, 5),
-    partial: text.length < 200,
+    partial,
   };
 }
