@@ -10,6 +10,7 @@ It is being built one screen at a time. Each screen starts as a mobile-first HTM
 | --- | --- | --- |
 | Home: countdown and full CSE 2028 cycle | Prototype | [prototype/screens/home-countdown.html](prototype/screens/home-countdown.html) |
 | Today hub: next block, revision cards, day plan, quiz, concentric learning, current affairs, two Optionals (PSIR and Statistics) with a lock-in date | Prototype | [prototype/screens/today-hub.html](prototype/screens/today-hub.html) |
+| Syllabus coverage map: every topic as a square, anchor themes lighting up the papers they reach, gap sweep and depth queue | Prototype | [prototype/screens/syllabus-map.html](prototype/screens/syllabus-map.html) |
 
 Open a prototype in any browser, or on your phone, to try it.
 
@@ -17,7 +18,8 @@ Open a prototype in any browser, or on your phone, to try it.
 
 ```
 prototype/screens/   one self-contained HTML file per screen (no build step)
-docs/                exam dates and design rules shared by every screen
+syllabus/            the concentric syllabus map (JSON) and the script that builds it
+docs/                exam dates, design rules and the readable syllabus map
 android/             the Android app (added when the stack is chosen)
 ```
 
@@ -25,3 +27,4 @@ android/             the Android app (added when the stack is chosen)
 
 - [docs/exam-cycle.md](docs/exam-cycle.md): official and estimated CSE dates, with sources
 - [docs/design-principles.md](docs/design-principles.md): the psychology rules every screen follows
+- [docs/syllabus-map.md](docs/syllabus-map.md): the official syllabus split into 303 topics, 71 anchor themes, gap sweep and depth queue (data in [syllabus/syllabus-map.json](syllabus/syllabus-map.json), edit [syllabus/build_map.py](syllabus/build_map.py))
