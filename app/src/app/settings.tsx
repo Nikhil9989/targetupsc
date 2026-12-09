@@ -2,10 +2,12 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, Share, TextInput, View } from 'react-native';
 
-import { AiError, aiConfigured, getAiServer, ping, setAiServer } from '@/ai/client';
+import { aiConfigured, getAiServer, ping, pingError, pingMessage, setAiServer } from '@/ai/client';
 import { CloudBackupSection } from '@/components/cloud-backup';
 import { RemindersSection } from '@/components/reminders';
 import { Box, Button, Chip, Row, Screen, Section, T } from '@/components/ui';
+import { getDeck, reviewLoad, setDeckMaxGap } from '@/core/deck';
+import { getMaxGap, MAX_GAP_CHOICES } from '@/core/fsrs';
 import { useProfile } from '@/core/profile';
 import { getSync, OUTBOX_KEY, parseLink, setLink, syncStudio, type SyncState } from '@/content/studio';
 import { exportAll, useKV } from '@/data/kv';
@@ -55,11 +57,11 @@ export default function Settings() {
         </Row>
       </Section>
 
-      <Section title="Claude (AI)" hint="Grading your explanations, the tutor and card making go through your own small server, so the API key never sits on this phone.">
+      <Section title="Claude (AI)" hint="Runs on your PC with your own Claude sign-in. Set it up by running server\pc\setup.ps1 on the PC and scanning the QR code it shows; or type the address and key here.">
         <T v="label">Server address</T>
-        <TextInput value={ai.url} onChangeText={(url) => setAi({ ...ai, url })} placeholder="https://targetupsc-server.vercel.app" placeholderTextColor={p.mute} autoCapitalize="none" autoCorrect={false} style={input} />
+        <TextInput value={ai.url} onChangeText={(url) => setAi({ ...ai, url })} placeholder="https://your-pc.your-tailnet.ts.net" placeholderTextColor={p.mute} autoCapitalize="none" autoCorrect={false} style={input} />
         <T v="label">App key</T>
-        <TextInput value={ai.key} onChangeText={(key) => setAi({ ...ai, key })} placeholder="APP_KEY from Vercel → targetupsc-server → Environment Variables" placeholderTextColor={p.mute} autoCapitalize="none" autoCorrect={false} secureTextEntry style={input} />
+        <TextInput value={ai.key} onChangeText={(key) => setAi({ ...ai, key })} placeholder="APP_KEY from server\.env on the PC" placeholderTextColor={p.mute} autoCapitalize="none" autoCorrect={false} secureTextEntry style={input} />
         <Row>
           <Button
             small
@@ -68,10 +70,9 @@ export default function Settings() {
               setAiServer(ai);
               setStatus('Testing…');
               try {
-                const h = await ping();
-                setStatus(h.ai ? `Connected · ${h.model}` : 'Server up, but it has no Claude key');
+                setStatus(pingMessage(await ping()));
               } catch (e) {
-                setStatus(e instanceof AiError && e.status === 401 ? 'Wrong app key' : e instanceof Error ? e.message : 'Could not reach the server');
+                setStatus(pingError(e));
               }
             }}
           />
@@ -80,6 +81,8 @@ export default function Settings() {
       </Section>
 
       <RemindersSection />
+
+      <RevisionGapSection />
 
       <CloudBackupSection />
 
@@ -109,6 +112,32 @@ export default function Settings() {
         </Pressable>
       </Section>
     </Screen>
+  );
+}
+
+/** How far apart a card's reviews may grow. Shows the cost of each choice before it is picked. */
+function RevisionGapSection() {
+  const [cap, setCap] = useState(getMaxGap());
+  const deck = getDeck();
+  return (
+    <Section title="Revision cards" hint="The longest a card can go between reviews. Shorter keeps everything fresher but means more reviews each day.">
+      <Row style={{ flexWrap: 'wrap', marginTop: 6 }}>
+        {MAX_GAP_CHOICES.map((d) => (
+          <Chip
+            key={d}
+            label={`${d} days`}
+            selected={cap === d}
+            onPress={() => {
+              setDeckMaxGap(d);
+              setCap(d);
+            }}
+          />
+        ))}
+      </Row>
+      <T v="small">
+        At {cap} days: about {reviewLoad(deck, cap)} reviews a day with your {deck.length} cards. Every card comes back at least every {cap} days, so nothing goes stale before an exam.
+      </T>
+    </Section>
   );
 }
 

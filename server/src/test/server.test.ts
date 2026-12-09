@@ -116,3 +116,23 @@ test('Ethics breakdown validates the case text before any AI call', async () => 
     assert.equal(long.status, 400);
   });
 });
+
+test('an `ant auth login` sign-in counts as Claude credentials', async () => {
+  const { aiReady, aiSource, detectLogin } = await import('../auth.js');
+  const saved = { k: process.env.ANTHROPIC_API_KEY, t: process.env.ANTHROPIC_AUTH_TOKEN, p: process.env.ANTHROPIC_PROFILE };
+  delete process.env.ANTHROPIC_API_KEY;
+  delete process.env.ANTHROPIC_AUTH_TOKEN;
+  delete process.env.ANTHROPIC_PROFILE;
+  try {
+    assert.equal(await detectLogin((cb) => cb('Credentials\n  Profile  default  (active)\n')), true);
+    assert.equal(aiReady(), true);
+    assert.equal(aiSource(), 'ant-login');
+    assert.equal(await detectLogin((cb) => cb('Credentials\n  (none)\n')), false);
+    assert.equal(aiReady(), false);
+    assert.equal(await detectLogin((cb) => cb(null)), false);
+  } finally {
+    if (saved.k !== undefined) process.env.ANTHROPIC_API_KEY = saved.k;
+    if (saved.t !== undefined) process.env.ANTHROPIC_AUTH_TOKEN = saved.t;
+    if (saved.p !== undefined) process.env.ANTHROPIC_PROFILE = saved.p;
+  }
+});
