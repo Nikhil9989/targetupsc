@@ -5,6 +5,7 @@ import { Box, Button, Chip, LinkRow, Row, Screen, Section, T } from '@/component
 import { getCov, markDepth, markLinked } from '@/core/coverage';
 import { anchor, ncertChapter, paper, paperShort, RINGS, topic } from '@/content/syllabus';
 import { sectionsForTopic } from '@/content/packs';
+import { notesForTopic } from '@/content/reading';
 import { useKV } from '@/data/kv';
 import { fonts, paperColor, radius, space, usePalette } from '@/theme/tokens';
 
@@ -17,6 +18,7 @@ export default function TopicPage() {
   const t = topic(String(id));
   const [cov] = useKV('syl-cov', getCov());
   useKV('tmb-packs', {});
+  useKV('news-notes', {});
   const [notes, setNotes] = useKV<Record<string, string>>('lib-notes', {});
   if (!t) {
     return (
@@ -29,6 +31,7 @@ export default function TopicPage() {
   }
   const c = cov[t.id];
   const lectures = sectionsForTopic(t.id);
+  const reading = notesForTopic(t.id);
   const pc = paperColor(p, t.paper);
   return (
     <Screen back="Back" title={t.id}>
@@ -118,6 +121,24 @@ export default function TopicPage() {
           ))
         ) : (
           <T v="small">Nothing yet. Lectures and PDFs you process in Studio show up here after a sync.</T>
+        )}
+      </Section>
+
+      <Section title="In the news" hint="Articles you mapped to this topic: the current examples for your answers.">
+        {reading.length ? (
+          reading.slice(0, 12).map((n) => {
+            const m = n.map?.mapping.find((x) => x.topicId === t.id);
+            return (
+              <LinkRow
+                key={n.id}
+                label={n.title}
+                hint={`${n.date} · ${n.src}${m ? ' · ' + m.how : ''}`}
+                onPress={() => (n.url ? router.push({ pathname: '/reader', params: { url: n.url, title: n.title } }) : undefined)}
+              />
+            );
+          })
+        ) : (
+          <T v="small">Nothing yet. Map an Indian Express article in Current affairs and it is linked here.</T>
         )}
       </Section>
     </Screen>

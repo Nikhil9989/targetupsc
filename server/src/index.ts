@@ -11,6 +11,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import { z } from 'zod';
 
 import { AnswerInput, CardsInput, Declined, GradeInput, InterviewInput, MODEL, NewsInput, TutorInput, gradeExplanation, interviewFeedback, makeCards, news, reviewAnswer, tutor } from './claude.js';
+import { FeedInput, MapInput, feed, mapArticle } from './feed.js';
 
 const APP_KEY = process.env.APP_KEY || '';
 const PORT = +(process.env.PORT || 8787);
@@ -27,9 +28,11 @@ const routes: Record<string, Handler> = {
   '/v1/answer/review': (b) => reviewAnswer(AnswerInput.parse(b)),
   '/v1/news': (b) => news(NewsInput.parse(b)),
   '/v1/interview/feedback': (b) => interviewFeedback(InterviewInput.parse(b)),
+  '/v1/feed/indianexpress': (b) => feed(FeedInput.parse(b)),
+  '/v1/article/map': (b) => mapArticle(MapInput.parse(b)),
 };
 /** Page photos make answer reviews large; everything else stays small. */
-const MAX_BODY: Record<string, number> = { '/v1/answer/review': 8_000_000 };
+const MAX_BODY: Record<string, number> = { '/v1/answer/review': 8_000_000, '/v1/article/map': 400_000 };
 
 function send(res: ServerResponse, status: number, data: unknown) {
   res.writeHead(status, {

@@ -79,6 +79,14 @@ export default function Settings() {
 
       <StudioSection />
 
+      <Section title="Indian Express" hint="Your subscription, inside the app. Sign in once in the reader and it stays signed in on this phone. Only your notes and the links are saved, never the articles.">
+        <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: '/reader', params: { url: 'https://indianexpress.com/' } })}>
+          <T v="h3" color={p.band}>
+            Open the paper and sign in
+          </T>
+        </Pressable>
+      </Section>
+
       <Section title="Setup">
         <Pressable accessibilityRole="button" onPress={() => router.push('/onboarding')}>
           <T v="h3" color={p.band}>

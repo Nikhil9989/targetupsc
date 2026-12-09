@@ -142,3 +142,49 @@ export interface InterviewFeedback {
   answers: { notes: string[] }[];
 }
 export const interviewFeedback = (input: { profile: string; log: { q: string; a: string; fu: boolean }[] }) => call<InterviewFeedback>('/v1/interview/feedback', input, 120_000);
+
+/* ---------- Indian Express: RSS feed and "Map this article" ---------- */
+
+export interface FeedItem {
+  id: string;
+  title: string;
+  link: string;
+  published: string;
+  summary: string;
+  feed: string;
+  feedName: string;
+  papers: string[];
+  topicIds: string[];
+  relevance: number;
+  why: string;
+}
+export const fetchIeFeed = (input: { syllabus: { id: string; title: string }[]; optionals: string[] }) =>
+  call<{ items: FeedItem[]; fetchedAt: string; tagger: 'claude' | 'keywords'; failed: string[] }>('/v1/feed/indianexpress', input, 120_000);
+
+export type Dim = 'Economy' | 'Society' | 'Polity' | 'Federal' | 'Global' | 'Environment' | 'Ethics' | 'Data';
+export interface ArticleMap {
+  gist: string;
+  chain: { step: 'News' | 'Concept' | 'Syllabus' | 'Asked as'; text: string }[];
+  mapping: { paper: string; subject: string; topicId: string; how: string }[];
+  anchorIds: string[];
+  staticConcept: { title: string; explain: string };
+  keyFacts: { label: string; fact: string }[];
+  keyTerms: { term: string; meaning: string }[];
+  prelimsDrills: { q: string; options: string[]; answer: number; why: string }[];
+  mainsQuestions: { q: string; paper: string; marks: number; directive: string; angles: { dim: Dim; point: string }[]; intro: string; wayForward: string }[];
+  cards: { q: string; a: string }[];
+  essayHook: string;
+  revisit: string;
+  partial?: boolean;
+}
+/** The article text goes to the server for this one call only; it is not stored anywhere. */
+export const mapArticle = (input: {
+  url: string;
+  title: string;
+  text: string;
+  teaser?: string;
+  syllabus: { id: string; title: string }[];
+  anchors: { id: string; title: string }[];
+  todayAnchor?: string;
+  optionals: string[];
+}) => call<ArticleMap>('/v1/article/map', input, 180_000);
