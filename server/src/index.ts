@@ -15,7 +15,7 @@ import { EthicsInput, ethicsBreakdown } from './ethics.js';
 import { LessonInput, writeLesson } from './lesson.js';
 import { PageInput, TagInput, readPage, tagQuestions } from './pyq.js';
 import { GetInput, PutInput, VaultInput, deleteVault, getBackup, listBackups, putBackup } from './backup.js';
-import { AnswerInput, CardsInput, Declined, GradeInput, InterviewInput, MODEL, NewsInput, TutorInput, gradeExplanation, interviewFeedback, makeCards, news, reviewAnswer, tutor } from './claude.js';
+import { AnswerInput, CardsInput, Declined, GradeInput, InterviewInput, MODEL, NewsInput, RoundInput, TutorInput, gradeExplanation, interviewFeedback, makeCards, news, reviewAnswer, roundQuestions, tutor } from './claude.js';
 import { FeedInput, MapInput, feed, govtFeed, mapArticle } from './feed.js';
 import { GovtInput, mapGovt } from './govt.js';
 
@@ -34,6 +34,7 @@ const routes: Record<string, Handler> = {
   '/v1/answer/review': (b) => reviewAnswer(AnswerInput.parse(b)),
   '/v1/news': (b) => news(NewsInput.parse(b)),
   '/v1/interview/feedback': (b) => interviewFeedback(InterviewInput.parse(b)),
+  '/v1/round': (b) => roundQuestions(RoundInput.parse(b)),
   '/v1/ethics/breakdown': (b) => ethicsBreakdown(EthicsInput.parse(b)),
   '/v1/feed/indianexpress': (b) => feed(FeedInput.parse(b)),
   '/v1/article/map': (b) => mapArticle(MapInput.parse(b)),

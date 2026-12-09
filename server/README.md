@@ -12,6 +12,7 @@ A small Node server that holds the Claude API key, so the key never ships inside
 | `POST /v1/feed/indianexpress` | Indian Express RSS feeds (UPSC Essentials, Explained, Opinion, India, World, Business, Political Pulse, Technology), sport and entertainment dropped, each story tagged with syllabus topic IDs and papers by Claude (keywords when no key is set); cached an hour |
 | `POST /v1/article/map` | Maps the article open in the in-app reader: the chain news → concept → syllabus → how it is asked, the article against each subject and topic ID, static concept, key facts and terms, Prelims drills, likely Mains questions with angles, cards. The article text is used for this call only and never stored |
 | `POST /v1/interview/feedback` | Mock interview board feedback on UPSC's seven qualities |
+| `POST /v1/round` | Fresh Prelims MCQs and Mains outline questions for a cumulative revision round (daily, monthly, quarterly, yearly) or a drill, on the topics studied in that window |
 | `GET /health` | Is it up, which model |
 
 Model: `claude-opus-5-5` (set `CLAUDE_MODEL` to change), structured outputs, server-side fallback when a request is declined.

@@ -165,6 +165,13 @@ export interface InterviewFeedback {
 }
 export const interviewFeedback = (input: { profile: string; log: { q: string; a: string; fu: boolean }[] }) => call<InterviewFeedback>('/v1/interview/feedback', input, 120_000);
 
+export interface RoundQuestions {
+  mcq: { topicId: string; type: string; question: string; statements: string[]; tail: string; options: string[]; answer: number; explanation: string }[];
+  mains: { topicId: string; question: string; directive: string; points: string[] }[];
+}
+export const roundQuestions = (input: { kind: string; topics: { id: string; title: string }[]; notes?: string[]; mcq: number; mains: number; avoid?: string[] }) =>
+  call<RoundQuestions>('/v1/round', input, 150_000);
+
 /* ---------- Indian Express: RSS feed and "Map this article" ---------- */
 
 export interface FeedItem {

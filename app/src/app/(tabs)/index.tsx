@@ -24,7 +24,7 @@ const ACT: Record<NonNullable<Block['act']>, Href> = {
   ncert: '/learn',
   learn: '/learn',
   news: '/news',
-  quiz: '/quiz',
+  quiz: '/round', // the end-of-day quiz: today's cumulative round
   depth: '/learn',
   sweep: '/syllabus',
   optional: '/learn',
@@ -168,7 +168,7 @@ export default function Today() {
         </View>
         <Row style={{ marginTop: space.lg }} gap={space.sm}>
           <Counter n={due} label="Cards to revise" onPress={() => router.push('/revise')} doneWhenZero />
-          <Counter n={Math.max(0, 5 - qDone)} label="Quiz questions" onPress={() => router.push('/quiz')} doneWhenZero />
+          <Counter n={Math.max(0, 5 - qDone)} label="Quiz questions" onPress={() => router.push('/round')} doneWhenZero />
           <Counter n={Math.max(0, 5 - caState.read.length)} label="News to read" onPress={() => router.push('/news')} doneWhenZero />
         </Row>
         <Row style={{ marginTop: space.md, justifyContent: 'space-between' }}>

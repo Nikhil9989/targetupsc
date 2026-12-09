@@ -66,6 +66,8 @@ test('hall flow: checklist, shade one, hand in, results and cards', async () => 
   await fireEvent.press(screen.getByText('Hand in'));
   expect(screen.getByText('Qualifying')).toBeTruthy();
   expect(load<unknown[]>('mock-history', []).length).toBe(1);
+  expect(load<{ src: string }[]>('q-attempts', []).every((a) => a.src === 'mock')).toBe(true);
+  expect(load<unknown[]>('q-attempts', []).length).toBeGreaterThan(0);
   // the 7 blanks become cards
   expect(getDeck().filter((c) => c.id.startsWith('pyq-c-')).length).toBe(7);
 });

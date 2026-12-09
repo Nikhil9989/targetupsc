@@ -41,3 +41,4 @@ Set up the server in `server/` (see its README), then in the app open Settings â
 2. Learn module with explain-in-your-own-words graded by Claude, library and notes, syllabus map, Teach Me Better tutor.
 3. Quiz and PYQs, mock series with exam hall, answer writing, current affairs.
 4. Progress review, onboarding, light day, interview prep, Studio Wi-Fi sync.
+5. Revision rounds (end-of-day quiz, monthly, quarterly, yearly) and the Prelims and Mains review with drills and a weekly subject mix.

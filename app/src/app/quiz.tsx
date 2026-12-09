@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { QuestionBody } from '@/components/question';
 import { Bar, Box, Button, Chip, Row, Screen, Section, T, Why } from '@/components/ui';
+import { attemptsOf, logAttempts } from '@/core/attempts';
 import { addCard, deckPaperOfTopic } from '@/core/deck';
 import { today } from '@/core/schedule';
 import { dkey, now } from '@/core/time';
@@ -26,14 +27,28 @@ export default function Quiz() {
     if (mode.k === 'csat') return BANK.filter((q) => q.p === 'CSAT');
     return [...BANK].sort(() => Math.random() - 0.5).slice(0, 10);
   }, [mode, t.anchor.id, t.anchor.topics]);
-  const [i, setI] = useState(0);
+  const [i, setIdx] = useState(0);
   const [ans, setAns] = useState<Record<string, Answer>>({});
+  // seconds on each question, for the review's pace check
+  const secs = useRef<Record<string, number>>({});
+  const shown = useRef(now());
+  const bank = () => {
+    const id = qs[i]?.id;
+    if (id) secs.current[id] = (secs.current[id] ?? 0) + (now() - shown.current) / 1000;
+    shown.current = now();
+  };
+  const setI = (n: number) => {
+    bank();
+    setIdx(n);
+  };
   const [done, setDone] = useState(false);
   const [history] = useKV<{ at: number; mode: string; marks: number; max: number }[]>('quiz-history', []);
 
   const reset = (m: Mode | null) => {
     setMode(m);
-    setI(0);
+    setIdx(0);
+    secs.current = {};
+    shown.current = now();
     setAns({});
     setDone(false);
   };
@@ -100,7 +115,9 @@ export default function Quiz() {
   const setA = (patch: Partial<Answer>) => setAns({ ...ans, [q.id]: { ...a, ...patch } });
 
   const finish = () => {
+    bank();
     const s = score(qs, ans);
+    logAttempts(attemptsOf(qs, ans, 'quiz', secs.current));
     // misses, blanks and lucky guesses become cards (hypercorrection)
     for (const x of qs) {
       const y = ans[x.id];

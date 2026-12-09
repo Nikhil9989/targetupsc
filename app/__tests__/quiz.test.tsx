@@ -52,4 +52,8 @@ test('a year set: answer wrong, finish, the miss becomes a card and history is s
   await fireEvent.press(screen.getByText('Finish and see results'));
   expect(load<unknown[]>('quiz-history', []).length).toBe(1);
   expect(getDeck().some((c) => c.id === `pyq-${set[0].id}`)).toBe(true);
+  // every question is logged for the review, the first as wrong
+  const log = load<{ qid: string; res: string; src: string }[]>('q-attempts', []);
+  expect(log).toHaveLength(set.length);
+  expect(log[0]).toMatchObject({ qid: set[0].id, res: 'wrong', src: 'quiz' });
 });

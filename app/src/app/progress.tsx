@@ -2,9 +2,11 @@ import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 
-import { Bar, Box, Button, Chip, Row, Screen, Section, Sheet, T, Why } from '@/components/ui';
+import { GapCard } from '@/components/gap-card';
+import { Bar, Box, Button, Chip, LinkRow, Row, Screen, Section, Sheet, T, Why } from '@/components/ui';
 import { coverageByPaper, getCov, markLinked, sweepPicks } from '@/core/coverage';
 import { PRELIMS } from '@/core/exam';
+import { mainsReview, prelimsReview } from '@/core/gaps';
 import { useProfile } from '@/core/profile';
 import { COMMIT_KEY, deckHealth, mondayOf, OBSTACLES, optionalEvidence, weekStats, type Commit } from '@/core/progress';
 import { today as todayOf } from '@/core/schedule';
@@ -54,9 +56,15 @@ export default function Progress() {
   const lockDays = dayNoOfIso(profile.lockIn) - dayNo();
   const preDays = Math.round((PRELIMS - now()) / DAY);
   const low = byPaper.filter((b) => b.total).sort((a, b) => a.linked / a.total - b.linked / b.total)[0];
+  // the review's biggest gap in each exam stage feeds the Look step and the weekly focus
+  const pre = useMemo(() => prelimsReview(), []);
+  const mains = useMemo(() => mainsReview(), []);
+  const topGaps = [pre.gaps.find((g) => !g.early), mains.gaps.find((g) => !g.early)].filter((g): g is NonNullable<typeof g> => !!g);
   const FOCUS: [string, string, string][] = [
     ['catch', behind > 0 ? `Catch up ${behind} theme${behind === 1 ? '' : 's'}` : 'Keep the theme pace', behind > 0 ? 'Add one theme on Saturdays until you are back on plan' : 'One theme a day, Monday to Saturday'],
-    ['gap', `Close ${low ? paperShort(low.paper.id) : 'paper'} gaps`, low ? `Lowest coverage: ${Math.round((low.linked / low.total) * 100)}%` : ''],
+    topGaps[0]
+      ? ['gap', `Fix: ${topGaps[0].label}`, topGaps[0].why]
+      : ['gap', `Close ${low ? paperShort(low.paper.id) : 'paper'} gaps`, low ? `Lowest coverage: ${Math.round((low.linked / low.total) * 100)}%` : ''],
     ['ans', 'Seven answers, one a day', 'The habit that moves Mains marks most'],
   ];
   const steps = { look: true, sweep: sweep.every((id) => st.sw.includes(id) || cov[id]?.l != null), reflect: !!(st.win.trim() && st.obs.length && (opts.length < 2 || (st.int.psir && st.int.stat))), commit: commit?.week === mon + 7 };
@@ -147,6 +155,11 @@ export default function Progress() {
 
       <Trend title="Study days" vals={W.map((w) => w.days)} max={7} fmt={(v) => String(v)} hint="Light days count. Aim for six." />
       <Trend title="Quiz and mock accuracy" vals={W.map((w) => w.quiz)} max={100} fmt={(v) => `${v}%`} hint="Share of marks, negatives included." />
+      <Section title="Where marks are lost" hint="From every quiz, round, mock and reviewed answer.">
+        {topGaps.length ? topGaps.map((g) => <GapCard key={g.id} g={g} />) : <T v="body">No clear gap yet. The evening rounds build the picture.</T>}
+        <LinkRow label="Prelims and Mains review" hint="Subjects, question types, skills, pace · this week’s plan mix" href="/review" />
+      </Section>
+
       <Trend title="Answers" vals={W.map((w) => (w.ans != null ? +w.ans.toFixed(1) : null))} max={7} fmt={(v) => v.toFixed(1)} hint={`Rubric marks out of 10; toppers’ band 4.5 to 5.5 · ${cur.ansN} this week`} />
       <Trend title="Cards recalled on time" vals={W.map((w) => w.ret)} max={100} fmt={(v) => `${v}%`} hint={`${deck.size} cards · ${deck.leeches} stubborn · ${deck.dueTomorrow} due by tomorrow`} />
 

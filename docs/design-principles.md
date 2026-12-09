@@ -158,6 +158,37 @@ It does two jobs: show where the aspirant stands, and run a short weekly ritual 
 
 Still no red: behind and misses are amber. Optional colours stay violet (PSIR) and teal (Statistics).
 
+## Revision rounds (end-of-day quiz to yearly round)
+
+App: `app/src/app/round.tsx`, logic in `app/src/core/rounds.ts`. Opened from the Today hub's evening Quiz block and quiz counter, and from Practice.
+
+Four rounds widen like the syllabus rings: **daily** (the end-of-day quiz), **monthly** (due on the month's last day), **quarterly** (last three days of a quarter) and **yearly** (last week of December). A closed window's round stays due for a few grace days if it was missed, but only if something was studied in it. Each round covers what was studied in its window: topics reached (`syl-cov`), themes closed, questions answered, and cards made (cards now carry a `born` day), news cards included.
+
+| Element | Principle | Reasoning |
+| --- | --- | --- |
+| One round on top: the widest one due, else tonight's | Default effect, Hick's law | On the 31st the monthly round is the pick; on other days the evening quiz. Nothing to decide. |
+| The ladder: Daily, Monthly, Quarterly, Yearly, indented like rings | Spiral curriculum, spacing effect, cumulative review | Each fact is tested again as it starts to fade, at a wider and wider interval. A not-yet-due round can still be taken: it covers the window so far. |
+| Three parts: Prelims MCQs (negative marking, strike-outs, confidence), card recall, a 3-minute Mains outline | Testing effect, generation effect | Recognition, recall and production are different strengths; each round trains all three. |
+| Past misses drawn about four times as often as new questions | Error correction, hypercorrection | The questions you got wrong are the ones that come back. |
+| Two repair questions from the weakest topics in each daily round | Interleaving | Weak spots get daily contact without a separate session. |
+| Outline checked against key points, auto-ticked from your words, tap to correct | Feedback specificity, metacognition | Seeing exactly which point was missing teaches structure faster than a score. Anchor questions without key points use four generic checks (opening, dimensions, example, way forward). |
+| Misses go back into the FSRS deck: wrong or lucky MCQs become cards, a missed recall card is rated Again, a missed outline point becomes an outline card | Spacing effect | Every round feeds the spacing that follows it, so repetition is built in rather than scheduled by hand. |
+| Never empty | Friction removal | With little logged yet, earlier questions come round again and the evening quiz tops up with PYQs. With the Claude server set up, a short round is topped up with fresh questions on its own topics (`/v1/round`), kept for later monthly and yearly rounds. |
+
+## Prelims and Mains review (where marks are lost)
+
+App: `app/src/app/review.tsx`, logic in `app/src/core/gaps.ts`, plan changes in `app/src/core/mix.ts`. Opened from Progress (new "Where marks are lost" section), the rounds screen and round results. Every Prelims question answered anywhere (quiz, mock hall, rounds, drills) is now logged per question in `q-attempts` with topic, question type, result, confidence, options struck and seconds taken.
+
+| Element | Principle | Reasoning |
+| --- | --- | --- |
+| One number: marks left on the table per 10 questions (Mains: average out of 10) | Loss aversion, visual hierarchy | A gap framed as marks you are leaving behind feels worth closing. |
+| "Fix first": three gaps at most, biggest loss first, each with one-tap fixes (Drill, Teach me, Read, Write one) | Hick's law, implementation intentions | A review that ends in a list of thirty weaknesses ends in nothing. Each card says what to do next. |
+| Gaps by topic, subject, question type (statement-based, "how many", match, direct, CSAT data, comprehension, reasoning, numeracy), skill (elimination, sure-but-wrong, blind guessing) and pace | Metacognition | Prelims is lost to technique as much as to facts. Mains gaps are by rubric row (opening, structure, examples, way forward, word limit and time), by answer type and by topic. |
+| Compared with your own average (a black line on each bar); small samples marked "Early signal" and listed last | Self-referenced feedback, certainty | Never compared with other people; never a verdict on three answers. |
+| Amber, never red | Yerkes–Dodson, growth framing | Same rule as everywhere else. |
+| This week's plan leans in | Dynamic subject composition, fresh-start effect | Set each Monday from data before Monday, then fixed for the week. The weaker Optional gets up to 15 of the 150 daily Optional minutes; the depth slot repairs the weakest topics on Tuesday, Thursday and Saturday ("Repair: …" on Today); two repair questions join each evening round. Small, predictable steps, never a plan that shifts under you mid-week. |
+| The top gap becomes a weekly focus option in the Sunday commit | Goal shielding, commitment | The review feeds the one thing you commit to next week. |
+
 ## Screen: First-run setup and Settings
 
 Prototype: `prototype/screens/onboarding-settings.html` (`#first-run` or `#app-settings`; `#settings` is avoided because claude.ai reserves it). Answers are stored in `localStorage` as `upsc-profile`; the written reason shares `upsc-why` with the Countdown screen, so it's written once and shown there every day.
