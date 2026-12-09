@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hub Concepts</title>
+<meta name="claude:search" content="Three phone mock-ups of a study app's home screen, shown side by side to compare. Orbit draws the day as a ring around today's theme; Stories shows one full-screen next step with a segmented progress bar and swipeable cards; Constellation draws today's theme as a network of exam papers above a day strip. Similar to a design exploration board or app concept comparison.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE design review board: calm, sparse, the phones do the talking
+   IDEA three printed phone mock-ups pinned side by side on a studio wall
+   PICTURE three live phone screens of the same day, each a different idea
+   COLOUR white ground, chakra blue, saffron only for now, violet PSIR, teal Statistics, green done
+   TYPE Archivo for figures, Source Sans 3 for the few words
+   LAYOUT wide: three phones in a row; phone: one phone per swipe with prev/next */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5fb,#0b1024);--ink:light-dark(#121629,#eef0fa);--mute:light-dark(#585e78,#a6acc8);--line:light-dark(#e3e5ef,#232a4a);--band:#1b2a8c;--sun:#ff8a1f;--done:#1f9d6b;--psir:#5a3fb0;--stat:#0b6f80;--gs:#4c5fd6;--soft:#eef0fa}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,44px) max(4vw,12px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(28px,3.4vw,40px)/1.05 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 22px;max-width:62ch}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.slot{display:flex;flex-direction:column;align-items:center;gap:12px}
+.cap{width:min(360px,100%)}
+.cap h2{font:700 20px/1.2 Archivo,sans-serif;margin:0}
+.cap p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.cap .pr{font-size:13px;margin-top:6px}
+.ph{width:min(360px,100%);height:740px;border-radius:38px;background:#fff;color:#121629;box-shadow:0 0 0 8px #11152a,0 24px 50px rgba(10,14,40,.25);overflow:hidden auto;position:relative;scrollbar-width:none;font-size:15px}
+.ph::-webkit-scrollbar{display:none}
+.sb{display:flex;justify-content:space-between;padding:12px 22px 0;font:700 12px Archivo,sans-serif}
+.nav{display:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+/* shared bits */
+.pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:99px;font:700 13px Archivo,sans-serif}
+.ic{width:20px;height:20px;flex:none}
+.tabs{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #e3e5ef;padding:6px 8px 14px}
+.tabs span{display:grid;justify-items:center;gap:2px;font:600 11px "Source Sans 3",sans-serif;color:#8a8fa8}
+.tabs span.on{color:var(--band)}
+/* 1 Orbit */
+.o-top{display:flex;justify-content:space-between;align-items:center;padding:10px 20px 0}
+.o-top b{font:700 18px Archivo,sans-serif}
+.o-ring{display:block;width:100%;height:auto;margin-top:4px}
+.o-ring text{font-family:Archivo,sans-serif}
+.o-c3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 18px}
+.o-c3 div{display:grid;justify-items:center;gap:2px;padding:10px 0;border-radius:16px;background:var(--soft);font-size:12px;color:#585e78}
+.o-c3 svg{width:46px;height:46px}
+.o-c3 b{font:800 18px Archivo,sans-serif;color:#121629}
+.o-web{display:flex;flex-wrap:wrap;gap:6px;padding:16px 18px 0}
+.o-web span{padding:4px 10px;border-radius:99px;font:700 12px Archivo,sans-serif;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)}
+.o-cov{padding:16px 18px 18px}
+.o-cov .h{display:flex;justify-content:space-between;font:700 13px Archivo,sans-serif;color:#585e78;margin-bottom:6px}
+.sq{display:grid;grid-template-columns:repeat(19,1fr);gap:3px}
+.sq i{aspect-ratio:1;border-radius:2px;background:#e8eaf4}
+.sq i.l{background:#8e9df5}.sq i.t{background:var(--sun)}
+/* 2 Stories */
+.s-hero{background:var(--band);color:#fff;padding:0 20px 24px;border-radius:0 0 30px 30px}
+.s-seg{display:flex;gap:3px;padding:14px 0 18px}
+.s-seg i{flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.25)}
+.s-seg i.d{background:#7ee0b4}.s-seg i.n{background:var(--sun)}
+.s-k{font:600 13px "Source Sans 3",sans-serif;color:#ffd2a8;display:flex;justify-content:space-between}
+.s-t{font:800 64px/.95 Archivo,sans-serif;letter-spacing:-.04em;margin:10px 0 4px}
+.s-h{font:700 28px/1.05 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+.s-fan{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:20px}
+.s-fan i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 12px Archivo,sans-serif;font-style:normal;background:color-mix(in srgb,var(--c) 70%,#1b2a8c);color:#fff;box-shadow:0 0 0 2px #1b2a8c}
+.s-fan i+i{margin-left:-8px}
+.s-go{display:flex;gap:10px}
+.s-go span{flex:1;display:grid;place-items:center;min-height:54px;border-radius:16px;font:700 17px Archivo,sans-serif;background:var(--sun);color:#1b1205}
+.s-go span.g{flex:0 0 54px;background:rgba(255,255,255,.14);color:#fff}
+.s-car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 20px 6px;scrollbar-width:none}
+.s-car::-webkit-scrollbar{display:none}
+.s-card{flex:0 0 140px;scroll-snap-align:start;border-radius:20px;padding:14px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;background:var(--c);color:#fff}
+.s-card b{font:800 40px/1 Archivo,sans-serif}
+.s-card span{font:700 15px Archivo,sans-serif}
+.s-card small{font-size:12px;opacity:.85}
+.stackv{position:relative;height:44px}
+.stackv i{position:absolute;left:0;width:56px;height:38px;border-radius:7px;background:#fff;opacity:.9}
+.s-next{padding:14px 20px 18px}
+.s-next .r{display:grid;grid-template-columns:3.2em 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #e3e5ef}
+.s-next .r b{font:700 14px Archivo,sans-serif}
+.s-next .r em{font-style:normal;width:10px;height:10px;border-radius:50%;background:var(--c)}
+/* 3 Constellation */
+.c-strip{padding:8px 18px 0}
+.c-day{display:flex;height:26px;border-radius:8px;overflow:hidden;gap:2px;position:relative}
+.c-day i{background:var(--c);opacity:.85}
+.c-day i.d{background:var(--done)}
+.c-day .nowm{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--sun);border-radius:2px;box-shadow:0 0 0 2px #fff}
+.c-hrs{display:flex;justify-content:space-between;font:600 11px Archivo,sans-serif;color:#8a8fa8;margin-top:3px}
+.c-net{display:block;width:100%;height:auto}
+.c-net text{font-family:Archivo,sans-serif}
+.c-sheet{margin:0 12px;border-radius:22px;background:var(--band);color:#fff;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.c-sheet small{color:#ffd2a8;font-weight:600}
+.c-sheet b{font:700 19px/1.15 Archivo,sans-serif;grid-column:1}
+.c-sheet span{grid-row:1/3;grid-column:2;width:52px;height:52px;border-radius:50%;background:var(--sun);display:grid;place-items:center;color:#1b1205}
+.c-heat{padding:16px 18px 18px}
+.c-heat .r{display:grid;grid-template-columns:4.6em 1fr 2.4em;gap:8px;align-items:center;font:700 12px Archivo,sans-serif;color:#585e78;padding:3px 0}
+.c-heat .bar{height:8px;border-radius:9px;background:#e8eaf4;overflow:hidden;display:flex}
+.c-heat .bar i{background:var(--c)}
+.c-heat .bar i.t{background:var(--sun)}
+.c-heat .r span:last-child{text-align:right}
+.c-mini{display:flex;gap:8px;padding:0 18px 16px}
+.c-mini div{flex:1;border:1px solid #e3e5ef;border-radius:14px;padding:8px 10px;font-size:12px;color:#585e78}
+.c-mini b{display:block;font:800 20px Archivo,sans-serif;color:#121629}
+.pick{max-width:1240px;margin:30px auto 0;padding:16px 18px;border-radius:16px;background:light-dark(#fff,#121a36);border:1px solid var(--line);font-size:15px}
+.pick b{font-family:Archivo,sans-serif}
+@media(max-width:1060px){
+.row{grid-template-columns:repeat(3,100%);overflow-x:auto;scroll-snap-type:x mandatory;gap:0;scrollbar-width:none;padding:8px 0 16px}
+.row::-webkit-scrollbar{display:none}
+.slot{scroll-snap-align:center;padding:0 8px}
+.nav{display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:14px}
+.nav button{min-width:44px;min-height:44px;border-radius:99px;border:1px solid var(--line);background:light-dark(#fff,#121a36);font:700 15px Archivo,sans-serif;padding:0 14px}
+.nav button[aria-current=true]{background:var(--band);color:#fff;border-color:transparent}
+}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:pl 2s ease-in-out infinite}@keyframes pl{50%{opacity:.45}}}
+</style>
+</head>
+<body>
+<main class="band">
+<div class="wrap">
+<h1>Three ways to show the same day</h1>
+<p class="lead">Same data in each: today's anchor, eight blocks, revision, quiz, news and syllabus coverage. Words cut to labels; numbers, shapes and colour carry the rest.</p>
+<div class="nav" id="nav"><button data-g="0" aria-current="true">Orbit</button><button data-g="1">Stories</button><button data-g="2">Constellation</button></div>
+<div class="row" id="row">
+
+<div class="slot">
+<div class="ph" aria-label="Orbit concept">
+<div class="sb"><span id="clk1">7:53</span><span>●●●</span></div>
+<div class="o-top"><b id="d1">Wed 9 Dec</b><span class="pill" style="background:#eef0fa;color:#1b2a8c"><b id="dl1">530</b>d to Prelims</span></div>
+<svg class="o-ring" id="ring" viewBox="0 0 320 300" role="img" aria-label="Today's blocks around a clock"></svg>
+<div class="o-c3" id="c3"></div>
+<div class="o-web" id="web1"></div>
+<div class="o-cov"><div class="h"><span>Syllabus</span><span id="cv1"></span></div><div class="sq" id="sq"></div></div>
+<div class="tabs" id="tb1"></div>
+</div>
+<div class="cap"><h2>1 · Orbit</h2><p>Your day is a clock face. Each block is an arc, and today's anchor sits in the centre.</p><p class="pr">Picture superiority · goal-gradient · chunking</p></div>
+</div>
+
+<div class="slot">
+<div class="ph" aria-label="Stories concept">
+<div class="s-hero">
+<div class="sb" style="padding:12px 0 0;color:#fff"><span id="clk2">7:53</span><span>●●●</span></div>
+<div class="s-seg" id="seg"></div>
+<div class="s-k"><span>Now · Anchor</span><span>2 of 8</span></div>
+<div class="s-t">07:00</div>
+<div class="s-h">The monsoon</div>
+<div class="s-fan" id="fan"></div>
+<div class="s-go"><span>▶ Start</span><span class="g">✓</span></div>
+</div>
+<div class="s-car" id="car"></div>
+<div class="s-next" id="nxt"></div>
+<div class="tabs" id="tb2"></div>
+</div>
+<div class="cap"><h2>2 · Stories</h2><p>One step fills the screen. The bar at the top shows the whole day, story-style. Everything else is a swipe away.</p><p class="pr">One decision at a time · Hick's law · implementation intention</p></div>
+</div>
+
+<div class="slot">
+<div class="ph" aria-label="Constellation concept">
+<div class="sb"><span id="clk3">7:53</span><span>●●●</span></div>
+<div class="c-strip"><div class="c-day" id="cday"></div><div class="c-hrs"><span>6</span><span>9</span><span>12</span><span>15</span><span>18</span><span>21</span></div></div>
+<svg class="c-net" id="net" viewBox="0 0 340 300" role="img" aria-label="Today's anchor linked to each paper"></svg>
+<div class="c-sheet"><small>Now · 07:00–09:30</small><b>Anchor: the monsoon</b><span>▶</span></div>
+<div class="c-heat" id="heat"></div>
+<div class="c-mini" id="mini"></div>
+<div class="tabs" id="tb3"></div>
+</div>
+<div class="cap"><h2>3 · Constellation</h2><p>Today's theme as a web of papers. You see the big picture first and the clock second.</p><p class="pr">Schema building · concentric learning · Zeigarnik</p></div>
+</div>
+
+</div>
+<div class="pick"><b>What stays the same in all three:</b> the same blocks, revision, quiz, Optional lock-in and Sunday sweep. Only the look changes. Pick one, or mix parts, and I'll rebuild the full hub in that style.</div>
+</div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const IST=330*60000,DAY=86400000,now=new Date(Date.now()+IST);
+const hm=now.getUTCHours()*60+now.getUTCMinutes();
+const clk=now.getUTCHours()+':'+String(now.getUTCMinutes()).padStart(2,'0');
+['clk1','clk2','clk3'].forEach(k=>$(k).textContent=clk);
+$('d1').textContent=now.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+$('dl1').textContent=Math.ceil((Date.UTC(2028,4,21,4)-Date.now())/DAY);
+const C={gs:'#4c5fd6',psir:'#5a3fb0',stat:'#0b6f80',anc:'#1b2a8c',rec:'#8e9df5',out:'#3b4bb8'};
+const B=[['06:00','06:45','Revise','rec'],['07:00','09:30','Monsoon','anc'],['10:00','11:15','PSIR','psir'],['11:30','12:45','Stats','stat'],['14:00','15:00','News','gs'],['15:30','17:00','Depth','gs'],['17:15','18:00','Close','out'],['20:00','20:30','Quiz','gs']];
+const m=t=>{const[a,b]=t.split(':');return a*60+ +b};
+const nowI=B.findIndex(b=>m(b[1])>hm);
+const st=i=>i<nowI||nowI<0?'d':i===nowI?'n':'';
+const SAT=[['GS I',2,'#4c5fd6'],['GS II',1,'#4c5fd6'],['GS III',2,'#4c5fd6'],['GS IV',1,'#4c5fd6'],['PSIR',1,'#5a3fb0'],['Stats',1,'#0b6f80'],['Essay',1,'#6b7088']];
+const ico={home:'<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>',learn:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',prac:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/>',time:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/>'};
+const tabs='<span class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+ico.home+'</svg>Today</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+ico.learn+'</svg>Learn</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+ico.prac+'</svg>Practice</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+ico.time+'</svg>Countdown</span>';
+['tb1','tb2','tb3'].forEach(k=>$(k).innerHTML=tabs);
+
+/* 1 Orbit */
+(()=>{const cx=160,cy=150,R=112,T0=330,T1=1290,A0=120,SP=300;
+const ang=t=>(A0+(t-T0)/(T1-T0)*SP)*Math.PI/180;
+const pt=(t,r)=>[cx+r*Math.cos(ang(t)),cy+r*Math.sin(ang(t))];
+const arc=(a,b,r)=>{const p=pt(a,r),q=pt(b,r),lg=(b-a)/(T1-T0)*SP>180?1:0;return'M'+p[0].toFixed(1)+' '+p[1].toFixed(1)+' A'+r+' '+r+' 0 '+lg+' 1 '+q[0].toFixed(1)+' '+q[1].toFixed(1)};
+let g='<path d="'+arc(T0,T1,R)+'" fill="none" stroke="#eef0fa" stroke-width="22" stroke-linecap="round"/>';
+B.forEach((b,i)=>{const s=st(i);g+='<path d="'+arc(m(b[0])+4,m(b[1])-4,R)+'" fill="none" stroke="'+(s==='d'?'#1f9d6b':s==='n'?'#ff8a1f':C[b[3]])+'" stroke-width="22" stroke-linecap="butt"'+(s===''?' opacity=".8"':'')+'/>'});
+[6,9,12,15,18,21].forEach(h=>{const p=pt(h*60,R+24);g+='<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+4).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#8a8fa8">'+h+'</text>'});
+const tn=Math.min(Math.max(hm,T0),T1),np=pt(tn,R);g+='<circle cx="'+np[0].toFixed(1)+'" cy="'+np[1].toFixed(1)+'" r="9" fill="#fff" stroke="#121629" stroke-width="3"/>';
+const b=B[nowI<0?7:nowI];
+g+='<text x="'+cx+'" y="'+(cy-34)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#8a5a00">NOW · '+b[0]+'</text>';
+g+='<text x="'+cx+'" y="'+(cy-6)+'" text-anchor="middle" font-size="26" font-weight="800" fill="#121629">'+(b[3]==='anc'?'The monsoon':b[2])+'</text>';
+g+='<text x="'+cx+'" y="'+(cy+14)+'" text-anchor="middle" font-size="12" font-weight="500" fill="#585e78">'+(b[3]==='anc'?'Anchor · 7 papers':b[0]+'–'+b[1])+'</text>';
+g+='<circle cx="'+cx+'" cy="'+(cy+48)+'" r="22" fill="#ff8a1f"/><path d="M'+(cx-6)+' '+(cy+38)+' l15 10 -15 10z" fill="#1b1205"/>';
+g+='<text x="'+cx+'" y="'+(cy+126)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#585e78">'+(nowI<0?8:nowI)+' of 8 done</text>';
+$('ring').innerHTML=g})();
+const donut=(v,t,c)=>{const r=18,C2=2*Math.PI*r;return'<svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="'+r+'" fill="none" stroke="#dfe2f0" stroke-width="5"/><circle cx="23" cy="23" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+(C2*v/t).toFixed(1)+' '+C2.toFixed(1)+'" transform="rotate(-90 23 23)"/></svg>'};
+$('c3').innerHTML=[['6','Revise',6,6,'#1b2a8c'],['0/5','Quiz',0.2,5,'#4c5fd6'],['0/5','News',0.2,5,'#4c5fd6']].map(x=>'<div>'+donut(x[2],x[3],x[4])+'<b>'+x[0]+'</b>'+x[1]+'</div>').join('');
+$('web1').innerHTML=SAT.map(s=>'<span style="--c:'+s[2]+'">'+s[0]+' ·'+s[1]+'</span>').join('');
+const todayIdx=new Set([3,9,11,16,20,27,30,31,38,45,49,51,58,66,69,75,83,86,88,90]);
+$('sq').innerHTML=Array.from({length:91},(_,i)=>'<i class="'+(todayIdx.has(i)?'t':'')+'"></i>').join('');
+$('cv1').textContent='0/91 · +20 today';
+
+/* 2 Stories */
+$('seg').innerHTML=B.map((b,i)=>'<i class="'+st(i)+'"></i>').join('');
+$('fan').innerHTML=SAT.map(s=>'<i style="--c:'+s[2]+'">'+({'GS I':'I','GS II':'II','GS III':'III','GS IV':'IV','PSIR':'P','Stats':'S','Essay':'E'})[s[0]]+'</i>').join('');
+const cards=[['#1b2a8c','6','Revise','due now','stack'],['#4c5fd6','5','Quiz','4 min'],['#5a3fb0','412','days','to pick Optional'],['#0b6f80','5','News','today'],['#3b4bb8','6','Sun sweep','gaps']];
+$('car').innerHTML=cards.map(c=>'<div class="s-card" style="--c:'+c[0]+'">'+(c[4]?'<div class="stackv"><i style="top:0;left:10px;opacity:.35"></i><i style="top:3px;left:5px;opacity:.6"></i><i style="top:6px"></i></div>':'<div></div>')+'<div><b>'+c[1]+'</b><br><span>'+c[2]+'</span><br><small>'+c[3]+'</small></div></div>').join('');
+$('nxt').innerHTML=B.slice(Math.max(nowI,0)+1,Math.max(nowI,0)+4).map(b=>'<div class="r"><b>'+b[0]+'</b><span>'+b[2]+'</span><em style="--c:'+C[b[3]]+'"></em></div>').join('');
+
+/* 3 Constellation */
+(()=>{const span=1290-330;let h='';let last=330;
+B.forEach((b,i)=>{const a=m(b[0]),e=m(b[1]);if(a>last)h+='<i style="flex:'+(a-last)+';background:#f1f2f8;opacity:1"></i>';h+='<i class="'+(st(i)==='d'?'d':'')+'" style="flex:'+(e-a)+';--c:'+(st(i)==='n'?'#ff8a1f':C[b[3]])+'"></i>';last=e});
+h+='<i style="flex:'+(1290-last)+';background:#f1f2f8;opacity:1"></i>';
+h+='<div class="nowm" style="left:calc('+((Math.min(Math.max(hm,330),1290)-330)/span*100).toFixed(1)+'% - 1px)"></div>';$('cday').innerHTML=h})();
+(()=>{const cx=170,cy=150;let g='';const N=SAT.length;
+const pos=SAT.map((s,i)=>{const a=i/N*2*Math.PI-Math.PI/2;return[cx+Math.cos(a)*112,cy+Math.sin(a)*104]});
+pos.forEach((p,i)=>{g+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="'+SAT[i][2]+'" stroke-width="'+(1+SAT[i][1]*1.5)+'" stroke-opacity=".45"/>'});
+for(let i=0;i<N;i++){const p=pos[i],q=pos[(i+1)%N];g+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" stroke="#c9cee6" stroke-width="1" stroke-dasharray="3 4"/>'}
+pos.forEach((p,i)=>{const r=15+SAT[i][1]*5;g+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+r+'" fill="#fff" stroke="'+SAT[i][2]+'" stroke-width="3"/><text x="'+p[0].toFixed(1)+'" y="'+(p[1]+4).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="800" fill="'+SAT[i][2]+'">'+SAT[i][0]+'</text>'});
+g+='<circle cx="'+cx+'" cy="'+cy+'" r="54" fill="#1b2a8c"/><circle cx="'+cx+'" cy="'+cy+'" r="62" fill="none" stroke="#ff8a1f" stroke-width="2" class="pulse"/>';
+g+='<text x="'+cx+'" y="'+(cy-2)+'" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">Monsoon</text><text x="'+cx+'" y="'+(cy+16)+'" text-anchor="middle" font-size="11" font-weight="600" fill="#ffd2a8">9 angles</text>';
+$('net').innerHTML=g})();
+const P=[['GS I',12,0,3],['GS II',14,0,3],['GS III',14,0,5],['GS IV',8,0,2],['PSIR',22,0,2],['Stats',16,0,3],['Essay',5,0,2]];
+$('heat').innerHTML=P.map(p=>{const c=p[0]==='PSIR'?'#5a3fb0':p[0]==='Stats'?'#0b6f80':'#4c5fd6';return'<div class="r"><span style="color:'+c+'">'+p[0]+'</span><div class="bar"><i style="--c:'+c+';flex:'+p[2]+'"></i><i class="t" style="flex:'+p[3]+'"></i><i style="flex:'+(p[1]-p[2]-p[3])+';background:transparent"></i></div><span>'+p[2]+'/'+p[1]+'</span></div>'}).join('');
+$('mini').innerHTML='<div><b>6</b>to revise</div><div><b>5</b>quiz</div><div><b>6</b>Sun gaps</div>';
+
+/* carousel nav */
+const row=$('row'),nb=[...$('nav').children];
+nb.forEach(b=>b.addEventListener('click',()=>{row.scrollTo({left:row.clientWidth*+b.dataset.g,behavior:'smooth'})}));
+row.addEventListener('scroll',()=>{const i=Math.round(row.scrollLeft/row.clientWidth);nb.forEach((b,j)=>b.setAttribute('aria-current',i===j))},{passive:true});
+document.addEventListener('keydown',e=>{if(getComputedStyle($('nav')).display==='none')return;const i=Math.round(row.scrollLeft/row.clientWidth);if(e.key==='ArrowRight')row.scrollTo({left:row.clientWidth*Math.min(2,i+1),behavior:'smooth'});if(e.key==='ArrowLeft')row.scrollTo({left:row.clientWidth*Math.max(0,i-1),behavior:'smooth'})});
+}
+</script>
+</body>
+</html>
