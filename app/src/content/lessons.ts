@@ -2,11 +2,13 @@
  * What a Learn session teaches for one anchor theme. A01 (the monsoon) carries the hand-written content
  * from the learn-anchor prototype; every other anchor gets a lesson built from the syllabus map
  * (papers, topics, NCERT chapters, the depth topic), with Claude grading explanations against the topic.
- * When the materials pipeline writes more lessons, add them to WRITTEN.
+ * A lesson pack from TeachMeBetter Studio (synced into tmb-lessons) wins over both: Studio writes it from the
+ * lectures and documents Nikhil tagged with the theme's topics.
  */
 import { anchor as anchorById, ANCHORS, DEPTH_QUEUE, ncertChapter, topic, type Anchor } from './syllabus';
 
 import a01 from './lessons/A01.json';
+import { fromLessonPack, getLessonPacks } from './lesson-packs';
 
 export interface Rx {
   re: RegExp;
@@ -38,6 +40,8 @@ export interface Angle {
 export interface Lesson {
   anchor: Anchor;
   written: boolean;
+  /** Set when the lesson came from a Studio lesson pack, written from Nikhil's own material. */
+  studio?: { rev: number; sections: number; missing: number; updatedAt: string };
   answerQ: string;
   guess?: { k: string; t: string; e: string }[];
   chain?: { e: string; t: string; s: string; k?: string }[];
@@ -154,9 +158,15 @@ const WRITTEN: Record<string, () => Lesson> = { A01: writtenA01 };
 const cache = new Map<string, Lesson>();
 
 export function lessonFor(anchorId: string): Lesson {
-  if (!cache.has(anchorId)) {
-    const a = anchorById(anchorId) ?? ANCHORS[0];
-    cache.set(anchorId, WRITTEN[a.id] ? WRITTEN[a.id]() : builtLesson(a));
+  const a = anchorById(anchorId) ?? ANCHORS[0];
+  const pack = getLessonPacks()[a.id];
+  const key = pack ? `${a.id}@${pack.rev}` : a.id;
+  if (!cache.has(key)) {
+    const base = WRITTEN[a.id] ? WRITTEN[a.id]() : builtLesson(a);
+    cache.set(key, pack ? fromLessonPack(base, pack) : base);
   }
-  return cache.get(anchorId)!;
+  return cache.get(key)!;
 }
+
+/** Is tomorrow's (or any) theme ready: a Studio lesson, or the hand-written one. */
+export const lessonSource = (anchorId: string): 'studio' | 'written' | 'outline' => (getLessonPacks()[anchorId] ? 'studio' : WRITTEN[anchorId] ? 'written' : 'outline');

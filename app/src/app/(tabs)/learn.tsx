@@ -89,7 +89,13 @@ export default function Learn() {
         </Pressable>
       </Row>
       <T v="h1">{L.anchor.title}</T>
-      {!L.written ? <T v="small">Built from the syllabus map. Claude grades your explanations when a server is set up in Settings.</T> : null}
+      {L.studio ? (
+        <T v="small">
+          Written from your material: {L.studio.sections} section{L.studio.sections === 1 ? '' : 's'} from Studio{L.studio.missing ? `, ${L.studio.missing} topic${L.studio.missing === 1 ? '' : 's'} from textbook knowledge` : ''}.
+        </T>
+      ) : !L.written ? (
+        <T v="small">Built from the syllabus map. Claude grades your explanations when a server is set up in Settings. Prepare it in Studio the evening before for a full lesson.</T>
+      ) : null}
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: space.md }}>
         {STEPS.map((s, i) => (

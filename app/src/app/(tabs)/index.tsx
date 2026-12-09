@@ -12,6 +12,7 @@ import { getDeck, queue, DECK_KEY } from '@/core/deck';
 import { PRELIMS } from '@/core/exam';
 import { useProfile } from '@/core/profile';
 import { dayPlan, today as todayInfo, type Block } from '@/core/schedule';
+import { dayReady, readyLine } from '@/core/prepare';
 import { DAY, dkey, fmt, greeting, hm, now, nowMinutes, dayNo, isoDay } from '@/core/time';
 import { paperShort, topic } from '@/content/syllabus';
 import { useKV } from '@/data/kv';
@@ -26,6 +27,7 @@ const ACT: Record<NonNullable<Block['act']>, Href> = {
   depth: '/learn',
   sweep: '/syllabus',
   optional: '/learn',
+  prepare: '/prepare',
 };
 
 /** Screen 2, the Today hub: what do I do right now? */
@@ -39,6 +41,9 @@ export default function Today() {
   }, []);
   const t = useMemo(() => todayInfo(tick), [tick]);
   const plan = useMemo(() => dayPlan(t, profile, isoDay(tick)), [t, profile, tick]);
+  const [packsKV] = useKV('tmb-packs', {});
+  const [lessonsKV] = useKV('tmb-lessons', {});
+  const tmr = useMemo(() => dayReady(1, tick), [tick, packsKV, lessonsKV]); // eslint-disable-line react-hooks/exhaustive-deps
   const [done, setDone] = useKV<number[]>('hub-plan-' + dkey(tick), []);
   const [days] = useKV<Record<string, string>>('study-days', {});
   const yest = yesterday(tick, days as never);
@@ -206,6 +211,12 @@ export default function Today() {
             <Button style={{ marginTop: space.md }} label={`Learn ${t.anchor.title.toLowerCase()}`} onPress={() => router.push('/learn')} />
           </>
         )}
+      </Section>
+
+      <Section title="Tomorrow" hint="Get it ready this evening, while you revise. Learn opens on it tomorrow.">
+        <Box tone={tmr.ready ? 'done' : 'soft'}>
+          <LinkRow label={readyLine(tmr)} hint={tmr.ready ? 'Ready. Open to look ahead or add more' : 'Prepare tomorrow · evening block'} href="/prepare" right={tmr.ready ? '✓' : undefined} />
+        </Box>
       </Section>
 
       <Section title="Syllabus covered" hint="Every topic, by paper. Saffron is what today’s theme adds.">

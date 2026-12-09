@@ -1,11 +1,12 @@
 /**
  * TeachMeBetter Studio sync over home Wi-Fi. Studio serves packs on its phone link,
- * http://<computer>:<port>/phone/#k=<key>, at /phone/api/upsc/{manifest,packs/<id>,overrides} with the key in
+ * http://<computer>:<port>/phone/#k=<key>, at /phone/api/upsc/{manifest,packs/<id>,lessons/<anchor>,overrides} with the key in
  * x-tmb-key. Card rewrites waiting in tmb-outbox go first, then changed packs come down. Engine owns content,
  * app owns progress. Contract: contracts/teachmebetter (major PACK_MAJOR).
  */
 import { checkPack, getPacks, PACK_MAJOR, type Pack } from '@/content/packs';
 import { load, save } from '@/data/kv';
+import { checkLesson, getLessonPacks, LESSONS_KEY, type LessonPack } from '@/content/lesson-packs';
 
 export interface SyncState {
   link: string;
@@ -63,7 +64,7 @@ export async function syncStudio(fetchImpl: typeof fetch = fetch): Promise<{ got
       await call('overrides', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ edits: out }) });
       save(OUTBOX_KEY, []);
     }
-    const m = await call<{ contract: string; packs: { sourceId: string; updatedAt: string }[]; deleted: { sourceId: string }[] }>('manifest' + (st.last ? '?since=' + encodeURIComponent(st.last) : ''));
+    const m = await call<{ contract: string; packs: { sourceId: string; updatedAt: string }[]; deleted: { sourceId: string }[]; lessons?: { anchorId: string; rev: number; updatedAt: string }[] }>('manifest' + (st.last ? '?since=' + encodeURIComponent(st.last) : ''));
     if (+String(m.contract).split('.')[0] !== PACK_MAJOR) throw new Error(`Studio sends pack format ${m.contract}; this app reads ${PACK_MAJOR}.x. Update the app first.`);
     const packs: Record<string, Pack> = { ...getPacks() };
     const fresh = new Set<string>();
@@ -81,6 +82,18 @@ export async function syncStudio(fetchImpl: typeof fetch = fetch): Promise<{ got
     for (const d of m.deleted ?? []) delete packs[d.sourceId];
     if (!st.last) for (const k of Object.keys(packs)) if (k.startsWith('sample-') && !fresh.has(k)) delete packs[k];
     save('tmb-packs', packs);
+    // Lesson packs (contract 1.2.0+): one Learn lesson per theme, written from your material.
+    const lessons: Record<string, LessonPack> = { ...getLessonPacks() };
+    for (const e of m.lessons ?? []) {
+      if ((lessons[e.anchorId]?.rev ?? 0) >= e.rev) continue;
+      const l = await call<LessonPack>('lessons/' + encodeURIComponent(e.anchorId));
+      const bad = checkLesson(l);
+      if (bad) throw new Error(`Lesson ${e.anchorId}: ${bad}`);
+      lessons[e.anchorId] = l;
+      got++;
+      if (e.updatedAt > last) last = e.updatedAt;
+    }
+    save(LESSONS_KEY, lessons);
     const n = Object.keys(packs).length;
     save(SYNC_KEY, { ...st, last: last || new Date(0).toISOString(), at: Date.now(), packs: n, err: '' });
     return { got, n, sent: out.length };
