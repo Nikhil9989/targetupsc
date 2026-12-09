@@ -17,9 +17,11 @@ export class Declined extends Error {}
  * One structured call. Server-side fallbacks ("default") re-run a request a safety classifier declines
  * on a suitable model inside the same call; a refusal that survives the chain is reported, not guessed at.
  */
+type UserContent = string | Anthropic.Beta.BetaContentBlockParam[];
+
 async function structured<S extends z.ZodType>(opts: {
   system: string;
-  user: string;
+  user: UserContent;
   schema: S;
   effort?: 'low' | 'medium' | 'high';
   maxTokens?: number;
@@ -139,5 +141,140 @@ export function makeCards(input: z.infer<typeof CardsInput>) {
       'Write spaced-repetition cards for a UPSC aspirant: one fact, date, definition or cause per card, question on the front, a short precise answer on the back. ' +
       'Only facts you are sure of. No trick questions.',
     user: JSON.stringify(input),
+  });
+}
+
+/* ---------- Mains answer review (typed text or photographed pages) ---------- */
+
+export const AnswerInput = z.object({
+  question: z.string().min(1).max(1200),
+  paper: z.string().max(40),
+  kind: z.enum(['gs', 'eth', 'essay', 'psir', 'stat', 'tel']),
+  marks: z.number().min(1).max(250),
+  words: z.number().min(0).max(3000),
+  directive: z.string().max(60).optional(),
+  rubric: z.array(z.tuple([z.string().max(60), z.string().max(300)])).length(6),
+  points: z.array(z.string().max(300)).max(12).default([]),
+  text: z.string().max(20000).optional(),
+  pages: z.array(z.object({ mediaType: z.enum(['image/jpeg', 'image/png', 'image/webp']), data: z.string().max(1_500_000) })).max(6).default([]),
+  minutesUsed: z.number().min(0).max(300).optional(),
+  minutesAllowed: z.number().min(0).max(300).optional(),
+});
+
+const AnswerReview = z.object({
+  transcript: z.string().describe('For photographed pages, your reading of the handwriting; for typed answers, an empty string'),
+  wordCount: z.number().int(),
+  rows: z
+    .array(z.object({ score: z.number().int().describe('0 missing, 1 partly there, 2 done well'), why: z.string().describe('One sentence, quoting the answer where possible'), tryThis: z.string().describe('One concrete rewrite line for this row, empty if score is 2') }))
+    .describe('Exactly six rows, in the order of the rubric given'),
+  covered: z.array(z.boolean()).describe('One entry per expected point, in order: did the answer cover it'),
+  extraPoints: z.array(z.string()).describe('Good points the answer made that were not in the expected list'),
+  oneFix: z.string().describe('The single most valuable thing to change next time'),
+  modelOutline: z.array(z.string()).describe('A strong answer as 4 to 7 one-line points'),
+});
+export type AnswerReviewResult = z.infer<typeof AnswerReview>;
+
+export function reviewAnswer(input: z.infer<typeof AnswerInput>) {
+  if (!input.text?.trim() && !input.pages.length) throw new z.ZodError([{ code: 'custom', path: ['text'], message: 'Send the answer text or page photos', input: undefined }]);
+  const brief = {
+    paper: input.paper,
+    question: input.question,
+    directive: input.directive,
+    marks: input.marks,
+    wordLimit: input.words || null,
+    time: input.minutesAllowed ? { allowed: input.minutesAllowed, used: input.minutesUsed } : null,
+    rubric: input.rubric.map(([name, what]) => ({ name, what })),
+    expectedPoints: input.points,
+    answer: input.text?.trim() || '(see the photographed pages)',
+  };
+  const content: Anthropic.Beta.BetaContentBlockParam[] = [
+    ...input.pages.map((p) => ({ type: 'image' as const, source: { type: 'base64' as const, media_type: p.mediaType, data: p.data } })),
+    { type: 'text', text: JSON.stringify(brief) },
+  ];
+  return structured({
+    effort: 'high',
+    schema: AnswerReview,
+    system: [
+      'You are an experienced UPSC Civil Services Mains examiner reviewing one practice answer.',
+      'Score each of the six rubric rows 0, 1 or 2, strictly and fairly, the way a real examiner would; most answers earn 1s.',
+      input.kind === 'tel' ? 'The answer is in Telugu (qualifying Paper A). Read and judge it in Telugu, and write your feedback in plain English.' : '',
+      input.pages.length ? 'The answer is handwritten on the photographed pages, in order. Transcribe what you can read; mark words you cannot read as [?]. Do not penalise handwriting unless it is unreadable.' : '',
+      'Quote the answer when you explain a score. Never invent quotes. Be specific and warm: mistakes are how answers improve. Indian English, plain words.',
+    ]
+      .filter(Boolean)
+      .join(' '),
+    user: content,
+  });
+}
+
+/* ---------- Current affairs: today's five, from a live web search ---------- */
+
+export const NewsInput = z.object({
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  papers: z.array(z.string().max(20)).max(12).default(['GS1', 'GS2', 'GS3', 'GS4']),
+  optionals: z.array(z.string().max(30)).max(2).default([]),
+  syllabus: z.array(z.object({ id: z.string().max(20), title: z.string().max(120) })).max(400).default([]),
+});
+
+const Story = z.object({
+  title: z.string(),
+  source: z.string().describe('Publisher name'),
+  url: z.string(),
+  paper: z.string().describe('GS1, GS2, GS3, GS4, PSIR or STAT'),
+  topicIds: z.array(z.string()).describe('Matching syllabus topic IDs from the list given, at most 3'),
+  what: z.string().describe('What happened, in 2 or 3 plain sentences'),
+  why: z.string().describe('Why it matters for UPSC: the static syllabus link, in 1 or 2 sentences'),
+  prelimsFact: z.string().describe('One fact Prelims could test'),
+  mainsQuestion: z.string().describe('A Mains-style question this story feeds'),
+  card: z.object({ q: z.string(), a: z.string() }).describe('One recall card'),
+});
+const News = z.object({ stories: z.array(Story).describe('Exactly five stories') });
+export type NewsResult = z.infer<typeof News>;
+
+const newsCache = new Map<string, Promise<NewsResult>>();
+
+/**
+ * Two steps: a web search turn gathers sources (search results carry citations, which structured output
+ * cannot return in the same call), then a structured turn writes the five stories from those notes.
+ */
+export function news(input: z.infer<typeof NewsInput>) {
+  const key = input.date + '|' + input.optionals.join(',');
+  let p = newsCache.get(key);
+  if (!p) {
+    p = gatherNews(input).catch((e) => {
+      newsCache.delete(key);
+      throw e;
+    });
+    newsCache.set(key, p);
+    if (newsCache.size > 20) newsCache.delete(newsCache.keys().next().value!);
+  }
+  return p;
+}
+
+async function gatherNews(input: z.infer<typeof NewsInput>): Promise<NewsResult> {
+  const ask = `Find the five most UPSC-relevant Indian and international news stories from the 48 hours before ${input.date} (India time). Favour The Hindu, Indian Express, PIB, Down To Earth, Mint and official sources. Cover government schemes, polity and judgments, economy, environment, science, international relations${input.optionals.length ? ', and anything useful for ' + input.optionals.join(' and ') : ''}. For each story give: headline, publisher, URL, date, and the key facts with numbers.`;
+  const messages: Anthropic.Beta.BetaMessageParam[] = [{ role: 'user', content: ask }];
+  let notes = '';
+  for (let turn = 0; turn < 4; turn++) {
+    const res = await claude().beta.messages.create({
+      model: MODEL,
+      max_tokens: 8000,
+      betas: ['server-side-fallback-2026-07-01'],
+      fallbacks: 'default',
+      output_config: { effort: 'low' },
+      tools: [{ type: 'web_search_20260318', name: 'web_search', max_uses: 8 }],
+      messages,
+    });
+    if (res.stop_reason === 'refusal') throw new Declined('Claude declined this request.');
+    notes += res.content.map((b) => (b.type === 'text' ? b.text : '')).join('');
+    if (res.stop_reason !== 'pause_turn') break;
+    messages.push({ role: 'assistant', content: res.content });
+  }
+  if (!notes.trim()) throw new Error('The news search came back empty.');
+  return structured({
+    effort: 'low',
+    schema: News,
+    system: 'You turn news notes into five UPSC current-affairs stories for an aspirant preparing for CSE 2028. Use only facts and URLs present in the notes. Match each story to syllabus topic IDs from the list given; leave topicIds empty if none fit. Plain Indian English.',
+    user: JSON.stringify({ date: input.date, papers: input.papers, syllabus: input.syllabus, notes }),
   });
 }

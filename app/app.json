@@ -41,6 +41,14 @@
             "usesCleartextTraffic": true
           }
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "The camera photographs your handwritten answer pages so they can be reviewed.",
+          "photosPermission": "Pick photos of your handwritten answer pages to have them reviewed.",
+          "microphonePermission": false
+        }
       ]
     ],
     "experiments": {

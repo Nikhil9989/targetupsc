@@ -10,7 +10,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 
 import { z } from 'zod';
 
-import { CardsInput, Declined, GradeInput, MODEL, TutorInput, gradeExplanation, makeCards, tutor } from './claude.js';
+import { AnswerInput, CardsInput, Declined, GradeInput, MODEL, NewsInput, TutorInput, gradeExplanation, makeCards, news, reviewAnswer, tutor } from './claude.js';
 
 const APP_KEY = process.env.APP_KEY || '';
 const PORT = +(process.env.PORT || 8787);
@@ -24,7 +24,11 @@ const routes: Record<string, Handler> = {
   '/v1/explain/grade': (b) => gradeExplanation(GradeInput.parse(b)),
   '/v1/tutor': (b) => tutor(TutorInput.parse(b)),
   '/v1/cards': (b) => makeCards(CardsInput.parse(b)),
+  '/v1/answer/review': (b) => reviewAnswer(AnswerInput.parse(b)),
+  '/v1/news': (b) => news(NewsInput.parse(b)),
 };
+/** Page photos make answer reviews large; everything else stays small. */
+const MAX_BODY: Record<string, number> = { '/v1/answer/review': 8_000_000 };
 
 function send(res: ServerResponse, status: number, data: unknown) {
   res.writeHead(status, {
@@ -62,7 +66,7 @@ export function handler(req: IncomingMessage, res: ServerResponse) {
     }
     if (++used > DAILY_LIMIT) return send(res, 429, { error: `Daily limit of ${DAILY_LIMIT} AI calls reached` });
     try {
-      send(res, 200, await route(await readJson(req)));
+      send(res, 200, await route(await readJson(req, MAX_BODY[url])));
     } catch (e) {
       if (e instanceof z.ZodError) return send(res, 400, { error: 'Bad request', issues: e.issues.slice(0, 5) });
       if (e instanceof Declined) return send(res, 422, { error: e.message });

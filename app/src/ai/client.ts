@@ -96,3 +96,41 @@ export function noteAiCall(kind: string) {
   const log = load<{ t: number; k: string }[]>('ai-log', []);
   save('ai-log', [...log.slice(-500), { t: Date.now(), k: kind }]);
 }
+
+export interface AnswerReview {
+  transcript: string;
+  wordCount: number;
+  rows: { score: number; why: string; tryThis: string }[];
+  covered: boolean[];
+  extraPoints: string[];
+  oneFix: string;
+  modelOutline: string[];
+}
+export const reviewAnswer = (input: {
+  question: string;
+  paper: string;
+  kind: string;
+  marks: number;
+  words: number;
+  directive?: string;
+  rubric: [string, string][];
+  points: string[];
+  text?: string;
+  pages?: { mediaType: 'image/jpeg' | 'image/png' | 'image/webp'; data: string }[];
+  minutesUsed?: number;
+  minutesAllowed?: number;
+}) => call<AnswerReview>('/v1/answer/review', input, 180_000);
+
+export interface NewsStory {
+  title: string;
+  source: string;
+  url: string;
+  paper: string;
+  topicIds: string[];
+  what: string;
+  why: string;
+  prelimsFact: string;
+  mainsQuestion: string;
+  card: { q: string; a: string };
+}
+export const fetchNews = (input: { date: string; optionals: string[]; syllabus: { id: string; title: string }[] }) => call<{ stories: NewsStory[] }>('/v1/news', input, 240_000);

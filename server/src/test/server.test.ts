@@ -31,3 +31,18 @@ test('bad input is rejected before any AI call', async () => {
     assert.equal(r.status, 400);
   });
 });
+
+test('answer review needs text or pages', async () => {
+  await withServer(async (base) => {
+    const body = { question: 'Q', paper: 'GS III', kind: 'gs', marks: 10, words: 150, rubric: Array.from({ length: 6 }, (_, i) => ['r' + i, 'what']), points: [] };
+    const r = await fetch(base + '/v1/answer/review', { method: 'POST', headers: { 'x-app-key': 'test-key' }, body: JSON.stringify(body) });
+    assert.equal(r.status, 400);
+  });
+});
+
+test('news needs an ISO date', async () => {
+  await withServer(async (base) => {
+    const r = await fetch(base + '/v1/news', { method: 'POST', headers: { 'x-app-key': 'test-key' }, body: JSON.stringify({ date: '9 Dec' }) });
+    assert.equal(r.status, 400);
+  });
+});
