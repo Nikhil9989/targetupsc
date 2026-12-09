@@ -14,8 +14,10 @@ import { PRELIMS } from '@/core/exam';
 import { useProfile } from '@/core/profile';
 import { dayPlan, today as todayInfo, type Block } from '@/core/schedule';
 import { dayReady, readyLine } from '@/core/prepare';
-import { DAY, dkey, fmt, greeting, hm, now, nowMinutes, dayNo, isoDay } from '@/core/time';
+import { DAY, dkey, fmt, greeting, hm, now, nowMinutes, dayNo, isoDay, plural } from '@/core/time';
 import { paperShort, topic } from '@/content/syllabus';
+import { materialCards, materialOn } from '@/content/reading';
+import { getSync, parseLink, SYNC_KEY } from '@/content/studio';
 import { useKV } from '@/data/kv';
 import { fonts, paperColor, radius, space, usePalette } from '@/theme/tokens';
 
@@ -54,6 +56,10 @@ export default function Today() {
   const [qDone] = useKV<number>('hub-qday-' + dkey(tick), 0);
   const [caState] = useKV<{ read: string[] }>('hub-ca-' + dkey(tick), { read: [] });
   const [cov] = useKV('syl-cov', getCov());
+  const [notesKV] = useKV('news-notes', {});
+  const [studioSync] = useKV(SYNC_KEY, getSync());
+  const mat = useMemo(() => materialOn(isoDay(tick)), [tick, notesKV]); // eslint-disable-line react-hooks/exhaustive-deps
+  const matCards = useMemo(() => materialCards(mat, dayNo(tick), deck), [mat, deck, tick]);
   const [sel, setSel] = useState(-1);
   const [webPaper, setWebPaper] = useState<string | null>(null);
   const [listOpen, setListOpen] = useState(false);
@@ -171,6 +177,20 @@ export default function Today() {
           <Counter n={Math.max(0, 5 - qDone)} label="Quiz questions" onPress={() => router.push('/round')} doneWhenZero />
           <Counter n={Math.max(0, 5 - caState.read.length)} label="News to read" onPress={() => router.push('/news')} doneWhenZero />
         </Row>
+        {mat.length || parseLink(studioSync.link) ? (
+          <View style={{ marginTop: space.md }}>
+            <LinkRow
+              label="📡 Today’s material"
+              hint={
+                mat.length
+                  ? `${plural(mat.filter((n) => n.kind === 'video').length, 'video')} · ${plural(mat.filter((n) => n.kind !== 'video').length, 'article')} · ${plural(matCards.length, 'card')}, made on your PC`
+                  : 'Nothing in yet. Studio makes it from your YouTube channels and websites.'
+              }
+              right={mat.length ? String(mat.length) : undefined}
+              href="/material"
+            />
+          </View>
+        ) : null}
         <Row style={{ marginTop: space.md, justifyContent: 'space-between' }}>
           <Pressable onPress={() => router.push('/light-day')} accessibilityRole="link">
             <T v="small" color={p.band} style={{ fontFamily: fonts.bodyBold }}>

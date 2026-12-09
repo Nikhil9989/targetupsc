@@ -30,9 +30,26 @@ export interface NewsNote {
   map?: ArticleMap;
   cardIds: string[];
   savedAt: number;
-  /** Set when the note came from Studio (captured in Chrome on the PC): Studio's rev of it. */
+  /** Set when the note came from Studio (captured in Chrome on the PC, or from a followed source): Studio's rev of it. */
   studio?: number;
+  /** From Studio's daily sources (contract 1.4.0): a video or an article, the source, a video's length and key moments. */
+  kind?: 'article' | 'video';
+  sourceId?: string;
+  minutes?: number;
+  moments?: Moment[];
 }
+export interface Moment {
+  t: number;
+  label: string;
+}
+
+/** A YouTube video id from a youtu.be or youtube.com link. */
+export const videoIdOf = (url?: string) => url?.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/)([\w-]{6,})/)?.[1];
+/** Opens the video at a moment. */
+export const watchUrl = (url: string, t = 0) => {
+  const id = videoIdOf(url);
+  return id ? `https://youtu.be/${id}${t > 0 ? `?t=${Math.floor(t)}` : ''}` : url;
+};
 
 export const getNotes = () => load<Record<string, NewsNote>>(NOTES_KEY, {});
 export const noteByUrl = (url: string) => Object.values(getNotes()).find((n) => n.url && canon(n.url) === canon(url));
@@ -125,6 +142,11 @@ export interface StudioNewsNote {
   papers: string[];
   anchors: string[];
   map: ArticleMap | null;
+  /** Since 1.4.0, for notes from followed sources. */
+  kind?: 'article' | 'video';
+  sourceId?: string;
+  minutes?: number;
+  moments?: Moment[];
 }
 
 /** How many Prelims drills from a Studio note join the deck (all its cards do); the rest stay on the note. */
@@ -143,11 +165,16 @@ export function importStudioNote(n: StudioNewsNote, today = dayNo()): boolean {
   if (old && (old.studio ?? 0) >= n.rev) return false;
   const map = { ...n.map, partial: false } as ArticleMap;
   const note = saveArticle(
-    { url: n.url, title: n.title, map, keepCards: map.cards.map((_, i) => i), keepDrills: map.prelimsDrills.slice(0, STUDIO_DRILLS).map((_, i) => i), src: n.src || 'Indian Express' },
+    { url: n.url, title: n.title, map, keepCards: map.cards.map((_, i) => i), keepDrills: map.prelimsDrills.slice(0, STUDIO_DRILLS).map((_, i) => i), src: n.src || (n.kind === 'video' ? 'YouTube' : 'Indian Express') },
     today,
   );
   if (note.id !== n.id) return false; // never: Studio uses the same id as this app
-  save(NOTES_KEY, { ...getNotes(), [n.id]: { ...note, date: old?.date ?? (/^\d{4}-\d{2}-\d{2}$/.test(n.date) ? n.date : note.date), studio: n.rev } });
+  const extra: Partial<NewsNote> = {};
+  if (n.kind === 'video' || n.kind === 'article') extra.kind = n.kind;
+  if (typeof n.sourceId === 'string') extra.sourceId = n.sourceId;
+  if (typeof n.minutes === 'number') extra.minutes = n.minutes;
+  if (Array.isArray(n.moments)) extra.moments = n.moments.filter((m) => typeof m?.t === 'number' && typeof m.label === 'string').slice(0, 20);
+  save(NOTES_KEY, { ...getNotes(), [n.id]: { ...note, ...extra, date: old?.date ?? (/^\d{4}-\d{2}-\d{2}$/.test(n.date) ? n.date : note.date), studio: n.rev } });
   return true;
 }
 
@@ -189,6 +216,20 @@ export const notesForTopic = (topicId: string) =>
   Object.values(getNotes())
     .filter((n) => n.topics.includes(topicId) || n.map?.mapping.some((m) => m.topicId === topicId))
     .sort((a, b) => (a.date < b.date ? 1 : -1));
+
+/* ---------- The day's material (Studio's sources and captures, by the day they came in) ---------- */
+
+/** Notes Studio made for a day (India time), videos and articles, newest first. */
+export const materialOn = (iso = isoDay()) =>
+  Object.values(getNotes())
+    .filter((n) => n.studio !== undefined && n.date === iso && n.map)
+    .sort((a, b) => b.savedAt - a.savedAt);
+
+/** The day's cards to revise: due ones first, then the rest of that day's cards (a second look the same evening). */
+export function materialCards(notes: NewsNote[], today = dayNo(), deck: Card[] = getDeck()) {
+  const cs = cardsOf(notes, deck);
+  return [...cs.filter((c) => (c.due ?? today) <= today), ...cs.filter((c) => (c.due ?? today) > today)];
+}
 
 /* ---------- Revision: today, this month, this year ---------- */
 

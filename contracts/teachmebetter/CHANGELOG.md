@@ -4,6 +4,14 @@ The pack is what the UPSC app (Nikhil9989/targetupsc) reads from TeachMeBetter. 
 a **minor** version adds optional fields (old apps keep working), a **major** version changes or removes
 something (the app must be updated first). See INTEGRATION.md for the update steps.
 
+## 1.4.0
+2026-12-09. Daily sources (module `sources`). News notes can now also come from websites and YouTube channels the
+learner follows, which Studio checks every few hours. `upsc-news-note` gains optional `kind` (`"article"` or
+`"video"`), `sourceId`, `minutes` (a video's length) and `moments` (`[{t, label}]`, seconds into a video). `src` names
+the source (e.g. `YouTube · <channel>`, `Press Information Bureau`). A video's `url` is `https://youtu.be/<id>`, and
+its id is still `ie-<hash>` of the link, so apps on 1.3.x import these notes unchanged. Packs and lessons are
+unchanged apart from the version.
+
 ## 1.3.0
 2026-12-09. Indian Express capture (module `news`). New `contracts/upsc-news-note.schema.json` and
 `contracts/sample-news.json`. `GET upsc/news?since=<time>` returns `{notes, deleted, at}`: articles read in Chrome and

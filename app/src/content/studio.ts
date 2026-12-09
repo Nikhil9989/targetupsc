@@ -102,7 +102,8 @@ export async function syncStudio(fetchImpl: typeof fetch = fetch): Promise<{ got
       if (e.updatedAt > last) last = e.updatedAt;
     }
     save(LESSONS_KEY, lessons);
-    // Indian Express articles captured in Chrome and mapped by Studio (contract 1.3.0+). An older Studio, or
+    // News notes: Indian Express articles captured in Chrome (contract 1.3.0+) and, since 1.4.0, notes Studio made from
+    // the YouTube channels and websites you follow (kind, moments; same call). An older Studio, or
     // its capture module switched off, answers 404: nothing to do.
     let news = 0;
     let newsAt = st.newsAt;

@@ -5,13 +5,13 @@
  */
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { Linking, Pressable, View } from 'react-native';
 
 import { ArticleMapView } from '@/components/article-map';
 import { Bar, Box, Button, Chip, Row, Section, Sheet, T } from '@/components/ui';
 import { rate, type Card } from '@/core/deck';
 import { fmt, isoDay, plural } from '@/core/time';
-import { cardsOf, coverage, notesIn, reviewSet, type NewsNote, type Period } from '@/content/reading';
+import { cardsOf, coverage, notesIn, reviewSet, watchUrl, type NewsNote, type Period } from '@/content/reading';
 import { topic } from '@/content/syllabus';
 import { useKV } from '@/data/kv';
 import { fonts, space, usePalette } from '@/theme/tokens';
@@ -90,7 +90,7 @@ export function NewsRevise({ todayAnchor }: { todayAnchor?: string }) {
         </Section>
       ) : (
         <Box tone="soft" style={{ marginTop: space.lg }}>
-          <T v="small">Nothing saved {per === 'day' ? 'today' : per === 'month' ? 'this month' : 'this year'} yet. Map an Indian Express article, or make a card from today’s five, and it lands here.</T>
+          <T v="small">Nothing saved {per === 'day' ? 'today' : per === 'month' ? 'this month' : 'this year'} yet. Map an Indian Express article, make a card from today’s five, or let Studio make notes from your followed sources, and it lands here.</T>
         </Box>
       )}
 
@@ -142,7 +142,15 @@ export function NewsRevise({ todayAnchor }: { todayAnchor?: string }) {
       <Sheet open={!!open} onClose={() => setOpen(null)} title={open?.title}>
         {open?.map ? (
           <>
-            {open.url ? <Button small kind="ghost" label="Open the article" onPress={() => (setOpen(null), router.push({ pathname: '/reader', params: { url: open.url!, title: open.title } }))} style={{ alignSelf: 'flex-start', marginBottom: space.sm }} /> : null}
+            {open.url ? (
+              <Button
+                small
+                kind="ghost"
+                label={open.kind === 'video' ? 'Watch on YouTube' : 'Open the article'}
+                onPress={() => (setOpen(null), open.kind === 'video' ? Linking.openURL(watchUrl(open.url!)) : router.push({ pathname: '/reader', params: { url: open.url!, title: open.title } }))}
+                style={{ alignSelf: 'flex-start', marginBottom: space.sm }}
+              />
+            ) : null}
             <ArticleMapView map={open.map} todayAnchor={todayAnchor} />
           </>
         ) : null}

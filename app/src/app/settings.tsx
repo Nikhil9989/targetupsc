@@ -183,7 +183,7 @@ function StudioSection() {
     }
   };
   return (
-    <Section title="TeachMeBetter Studio" hint="Lectures, PDFs and the Indian Express articles you read on your computer. On the computer open Studio → 📱 Phone, switch it on and copy the link (the https …/studio one works away from home too). Syncs by itself when you open the app.">
+    <Section title="TeachMeBetter Studio" hint="Lectures, PDFs, the Indian Express articles you read on your computer, and notes from the YouTube channels and websites you follow (📡 Daily sources). On the computer open Studio → 📱 Phone, switch it on and copy the link (the https …/studio one works away from home too). Syncs by itself when you open the app.">
       <TextInput
         value={link}
         onChangeText={setL}
