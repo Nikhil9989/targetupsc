@@ -3,6 +3,7 @@
  * and app-written CSAT items, from the quiz prototype. More PYQs go into practice/quiz.json.
  */
 import data from './practice/quiz.json';
+import { prelimsQuestions } from './pyq';
 
 export interface Question {
   id: string;
@@ -14,13 +15,21 @@ export interface Question {
   tbl?: { h: string[]; r: (string | number)[][] };
   tail?: string;
   roman?: number;
+  /** PYQ bank: who supplied the answer (UPSC's key, or Claude until a key is applied). */
+  by?: 'official' | 'claude';
   o: string[];
   a: number;
   x: string;
 }
 
 export const MARKING = data.MK as Record<'GS' | 'CSAT', { r: number; w: number; pace: number; full: string }>;
-export const BANK = data.QB as unknown as Question[];
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 90);
+/** Hand-made questions first, then the full PYQ bank (scripts/pyq), without repeats. */
+export const BANK: Question[] = (() => {
+  const own = data.QB as unknown as Question[];
+  const seen = new Set(own.map((q) => q.src + '|' + norm(q.q)));
+  return [...own, ...prelimsQuestions().filter((q) => !seen.has(q.src + '|' + norm(q.q)))];
+})();
 const ANCHOR_SETS: Record<string, string[]> = { [data.ANCHOR.id]: data.ANCHOR.ids };
 
 export const isPyq = (q: Question) => /^\d{4}$/.test(q.src);

@@ -19,7 +19,7 @@ export class Declined extends Error {}
  */
 type UserContent = string | Anthropic.Beta.BetaContentBlockParam[];
 
-async function structured<S extends z.ZodType>(opts: {
+export async function structured<S extends z.ZodType>(opts: {
   system: string;
   user: UserContent;
   schema: S;

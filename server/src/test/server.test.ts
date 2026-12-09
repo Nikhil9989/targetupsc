@@ -56,3 +56,63 @@ test('round questions need at least one topic and sane counts', async () => {
     assert.equal(many.status, 400);
   });
 });
+
+test('routes arrive the same direct or through the Vercel rewrite', async () => {
+  const { routePath } = await import('../index.js');
+  assert.equal(routePath('/v1/tutor'), '/v1/tutor');
+  assert.equal(routePath('/api?p=/v1/tutor'), '/v1/tutor');
+  assert.equal(routePath('/api?p=%2Fhealth'), '/health');
+  assert.equal(routePath('/api/v1/cards'), '/v1/cards');
+  assert.equal(routePath('/health?x=1'), '/health');
+  await withServer(async (base) => {
+    const h = await fetch(base + '/api?p=/health');
+    assert.equal(h.status, 200);
+  });
+});
+
+test('app key check is exact', async () => {
+  const { keyOk } = await import('../index.js');
+  assert.equal(keyOk('test-key'), true);
+  assert.equal(keyOk('test-ke'), false);
+  assert.equal(keyOk(undefined), false);
+  assert.equal(keyOk('x', ''), false);
+});
+
+test('ping checks the app key without calling Claude', async () => {
+  await withServer(async (base) => {
+    assert.equal((await fetch(base + '/v1/ping', { method: 'POST' })).status, 401);
+    const r = await fetch(base + '/v1/ping', { method: 'POST', headers: { 'x-app-key': 'test-key' } });
+    assert.equal(r.status, 200);
+    assert.equal((await r.json()).ok, true);
+  });
+});
+
+test('PYQ build tools validate before any AI call', async () => {
+  await withServer(async (base) => {
+    const h = { 'x-app-key': 'test-key' };
+    const bad = await fetch(base + '/v1/pyq/page', { method: 'POST', headers: h, body: JSON.stringify({ stage: 'prelims', year: 2025, paper: 'GS1', page: 3 }) });
+    assert.equal(bad.status, 400);
+    const tooMany = await fetch(base + '/v1/pyq/tag', { method: 'POST', headers: h, body: JSON.stringify({ stage: 'mains', year: 2025, paper: 'GS2', syllabus: [{ id: 'x', title: 'y' }], questions: Array.from({ length: 26 }, (_, i) => ({ id: String(i), q: 'q' })) }) });
+    assert.equal(tooMany.status, 400);
+  });
+});
+
+test('Lesson writer validates before any AI call', async () => {
+  await withServer(async (base) => {
+    const h = { 'x-app-key': 'test-key' };
+    const noTopics = await fetch(base + '/v1/lesson/write', { method: 'POST', headers: h, body: JSON.stringify({ anchor: { id: 'A02', cluster: 'c', title: 't', question: 'q' }, topics: [], ncert: [], depthId: 'x', depthSrc: '', exemplar: '{}' }) });
+    assert.equal(noTopics.status, 400);
+    const badId = await fetch(base + '/v1/lesson/write', { method: 'POST', headers: h, body: JSON.stringify({ anchor: { id: 'Z9', cluster: 'c', title: 't', question: 'q' }, topics: [{ id: 'GS1.GEO.01', paper: 'GS1', title: 'x' }], ncert: [], depthId: 'x', depthSrc: '', exemplar: '{}' }) });
+    assert.equal(badId.status, 400);
+  });
+});
+
+test('Ethics breakdown validates the case text before any AI call', async () => {
+  await withServer(async (base) => {
+    const h = { 'x-app-key': 'test-key' };
+    const short = await fetch(base + '/v1/ethics/breakdown', { method: 'POST', headers: h, body: JSON.stringify({ text: 'too short' }) });
+    assert.equal(short.status, 400);
+    const long = await fetch(base + '/v1/ethics/breakdown', { method: 'POST', headers: h, body: JSON.stringify({ text: 'x'.repeat(6001) }) });
+    assert.equal(long.status, 400);
+  });
+});

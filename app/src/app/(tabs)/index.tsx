@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { Orbit } from '@/components/orbit';
+import { RemindersOffer } from '@/components/reminders';
 import { ThemeWeb } from '@/components/theme-web';
 import { Bar, Box, Button, Chip, LinkRow, Row, Screen, Section, Sheet, T, Why } from '@/components/ui';
 import { coverageByPaper, getCov } from '@/core/coverage';
@@ -278,6 +279,7 @@ export default function Today() {
           </Row>
         ))}
       </Sheet>
+      <RemindersOffer />
     </Screen>
   );
 }
