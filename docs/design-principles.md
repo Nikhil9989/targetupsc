@@ -74,7 +74,7 @@ Still no red: missed answers are amber with an explanation. The NCERT list follo
 
 ## Screen: First-run setup and Settings
 
-Prototype: `prototype/screens/onboarding-settings.html` (`#setup` for the first run, `#settings` for settings). Answers are stored in `localStorage` as `upsc-profile`; the written reason shares `upsc-why` with the Countdown screen, so it's written once and shown there every day.
+Prototype: `prototype/screens/onboarding-settings.html` (`#first-run` or `#app-settings`; `#settings` is avoided because claude.ai reserves it). Answers are stored in `localStorage` as `upsc-profile`; the written reason shares `upsc-why` with the Countdown screen, so it's written once and shown there every day.
 
 First run: Welcome, then seven one-question steps (Target, Pledge and reason, Optional, Paper A, Your day, Starting level, Reminders), then a summary. Every answer is prefilled with decisions already made (CSE 2028, PSIR + Statistics until 25 Jan 2028, Telugu, 8 hours a day), so most steps are one confirming tap.
 

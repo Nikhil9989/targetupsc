@@ -473,7 +473,8 @@ sh.showModal()}
 function dataAct(x){
 if(x==='rerun'){show('ob');si=1;obDraw();return}
 if(x==='export'){const out={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(upsc|hub|learn)-/.test(k))out[k]=localStorage.getItem(k)}}catch(e){}
-const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));a.download='upsc-prepare-backup.json';a.click();toast('Backup file made');return}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));a.download='upsc-prepare-backup.json';try{a.click()}catch(e){}
+const js=JSON.stringify(out);(navigator.clipboard?navigator.clipboard.writeText(js):Promise.reject()).then(()=>toast('Backup saved and copied'),()=>toast('Backup file saved'));return}
 if(x==='reset'){shc.innerHTML='<div class="shh"><h3>Clear setup answers?</h3></div><p class="hint">Your pledge, reason and answers go back to the defaults. Study progress, cards and coverage stay.</p><div class="shb"><button class="c" id="cx">Keep</button><button class="s" id="ok">Clear answers</button></div>';
 $('cx').onclick=()=>sh.close();$('ok').onclick=()=>{const old=clone(P),ow=WHY;P=clone(DEF);saveWhy('');persist();sh.close();stDraw();toast('Setup answers cleared',old,ow)};sh.showModal()}}
 
@@ -483,9 +484,10 @@ $('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').cla
 
 /* ---- view switch ---- */
 function show(v){$('ob').hidden=v!=='ob';$('st').hidden=v!=='st';$('v-ob').setAttribute('aria-pressed',v==='ob');$('v-st').setAttribute('aria-pressed',v==='st');
-if(v==='st')stDraw();else obDraw();history.replaceState(null,'',v==='st'?'#settings':'#setup');window.scrollTo(0,0)}
+if(v==='st')stDraw();else obDraw();history.replaceState(null,'',v==='st'?'#app-settings':'#first-run');window.scrollTo(0,0)}
 $('v-ob').onclick=()=>{si=0;show('ob')};$('v-st').onclick=()=>show('st');
-show(location.hash==='#settings'?'st':'ob');
+show(location.hash==='#app-settings'?'st':'ob');
+window.addEventListener('hashchange',()=>{const v=location.hash==='#app-settings'?'st':'ob';if(($('st').hidden?'ob':'st')!==v)show(v)});
 }
 </script>
 </body>
