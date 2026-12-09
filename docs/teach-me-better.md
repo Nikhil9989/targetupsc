@@ -26,7 +26,7 @@ It starts from a **default profile** and adapts from how you actually learn in t
 
 Placement keeps Hick's law intact: the topic page still offers three main actions, and Teach Me Better appears as a secondary link or at the moment a gap has just been shown (the point of highest motivation to close it). Deep link format: `teach-me-better.html?topic=GS1.GEO.04&from=explain|topic|quiz&piece=<id>`. The prototype takes `?from=`.
 
-The Learn and topic-page screens are in open pull requests (#10, #12). The buttons above will be added to those files once they merge, so this PR does not create conflicts.
+Wired in: `learn-anchor.html` (Explain step, under the gap buttons), `topic-page.html` (under the three actions, and under each explanation result with gaps) and `quiz-practice.html` (each missed question in the review).
 
 ## 3. Breaking a topic down
 

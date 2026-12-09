@@ -576,7 +576,7 @@ function drawRes(R,S,sent){
 
   $('s-sent').innerHTML=R.miss.length?'<div class="sent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>'+R.miss.length+' sent to revision cards for tomorrow'+(sent<R.miss.length?' ('+(R.miss.length-sent)+' already there)':'')+'</div>':'<div class="sent">Nothing to revise. Clean set.</div>';
   $('s-miss').innerHTML=R.miss.map(r=>{const q=r.q,why=r.res==='skip'?'Left blank':r.res==='wrong'?'Chose ('+LET[r.a.sel]+')':'Right, but a guess';
-    return '<details><summary><i>'+(r.i+1)+'</i><span>'+esc(q.q)+'</span><span class="tag">'+why+'</span></summary><div class="body">'+qBody(q)+'<p><b>Answer ('+LET[q.a]+') '+esc(q.o[q.a])+'.</b> '+esc(q.x)+'</p><p class="hint">'+(/^\d/.test(q.src)?'UPSC Prelims '+q.src:'App practice item')+' · '+q.t.join(', ')+'</p></div></details>'}).join('');
+    return '<details><summary><i>'+(r.i+1)+'</i><span>'+esc(q.q)+'</span><span class="tag">'+why+'</span></summary><div class="body">'+qBody(q)+'<p><b>Answer ('+LET[q.a]+') '+esc(q.o[q.a])+'.</b> '+esc(q.x)+'</p><p class="hint">'+(/^\d/.test(q.src)?'UPSC Prelims '+q.src:'App practice item')+' · '+q.t.join(', ')+'</p><a class="lnk" href="teach-me-better.html?from=quiz">✦ Why? Teach me this piece</a></div></details>'}).join('');
   $('s-retry').hidden=!R.miss.length;
   $('s-retry').onclick=()=>start(R.miss.map(r=>r.q.id),'topic','Retry misses');
   show('res');
