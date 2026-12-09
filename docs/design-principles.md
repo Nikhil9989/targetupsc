@@ -71,3 +71,36 @@ This is where the day's anchor theme is actually studied. It walks one theme thr
 | Ring pill (Ring 1 · Foundation) opens the four rings | Spiral curriculum (Bruner) | Each theme comes round four times, deeper each time. |
 
 Still no red: missed answers are amber with an explanation. The NCERT list follows the NCERT track (anchors[].ncert_all, with the ncert_daily chapters marked "reread this morning" so the hub and this screen agree).
+
+## Light day (bad day mode)
+
+Prototype: `prototype/screens/light-day.html`, with the hub's sample day (anchor A01, the monsoon). Opened from a "Low on energy?" switch on the Today hub.
+
+On a low-energy day, one tap swaps the full plan for a 30-minute minimum. The day still counts as a study day, and the next morning returns to the normal plan. The aim is "never zero": in a two-year, single-attempt prep, the danger is not one weak day but the week of avoidance that follows it. The in-app name is **Light day**, not "bad day", so the label itself carries no judgement.
+
+| Element | Principle | Reasoning |
+| --- | --- | --- |
+| One button to switch, one link to switch back | Fogg behaviour model, autonomy (self-determination theory) | When motivation is low, the action must get easier, not the pep talk louder. The switch is one tap and fully reversible, so choosing it never feels like a trap. |
+| "What's low?" chips: Sleep, Energy, Mood, Health, Time (optional) | Affect labelling | Naming a feeling lowers its intensity. The choice also tailors the closing advice (early night, refuel, be kind to yourself, see a doctor, busy day handled). |
+| Four small tasks in a fixed order: due cards (12 min), one NCERT section (10), one news story (5), say it in your own words (3) | Behavioural momentum, foot-in-the-door, two-minute rule | Easiest first: recognising cards needs the least energy, and each finished piece makes the next one likelier. "Two minutes is enough to begin" lowers the start cost. |
+| A 30-minute ring in four segments, the next one saffron | Goal-gradient, chunking | A small, closed goal that visibly fills. The header changes from "Start with the first" to "One left". |
+| "Say it in your own words" kept even on a light day, with a model answer and three self-check ticks | Generation effect, Feynman technique | The app's core habit survives the bad day. Three lines is small enough to do tired. |
+| The NCERT section ends with one recall question | Testing effect | Even a short reread becomes retrieval, not passive reading. |
+| "Counts as a study day", and the week dot fills in the same green as a full day | Abstinence-violation effect, identity-based habits | "I broke it" is what turns one bad day into a lost week. A light day is a kept day, so the weekly count and the self-image of "someone who shows up" stay intact. |
+| "Paused, not missed": the day's theme moves to Sunday's gap sweep | Avoiding backlog dread | Missed work carried into tomorrow as debt makes tomorrow harder to start. Parking it in the existing sweep slot keeps the coverage promise without a pile-up. |
+| "Day counted" with an explicit "Stop here. Rest is part of the plan." | Stopping cues, effort-recovery model, self-compassion (Neff) | A clear end prevents guilt-driven overwork that leads to a worse next day. Self-compassion after a setback raises the motivation to improve (Breines and Chen, 2012). |
+| "Second wind? Add one 25-minute block" as a quiet link | Autonomy, no moving goalposts | More is welcome but never asked for. If the minimum grew whenever it was met, it would stop feeling achievable. |
+| Tomorrow's first block shown with a time, and an "I'll start at 06:00" commit button | Implementation intentions, fresh-start effect | Deciding when and what before closing makes the return automatic. |
+| Welcome-back card the next morning: "Yesterday counted. Today is a fresh start." First block: revision | Fresh-start effect, never miss twice | The first message after a low day is about today, not yesterday. The easiest block comes first. |
+| Light days cluster: a note when this would be the third in seven days, and "Yesterday was light too" after one | Resolute compassion, signal detection | Kind but not blind. Repeated light days point to sleep, health or an overfull plan; the note links to lightening the daily plan in Settings rather than pushing harder. |
+| "Unwell? Rest today instead" | Health first, honest records | Illness gets a real rest day: logged as rest (dashed dot), not counted as study, not shamed. One link brings back the 30 minutes if he feels better. |
+
+Still no red, no streak, and the words "missed", "failed" and "broken" never appear.
+
+Shared data (localStorage, same conventions as the hub):
+
+- `light-<date>` (date as `Y-M-D` in IST, unpadded, like the hub): `{on, rest, low[], done[], commit, extra, words, chk[], newsCard}`, plus `light-<date>-q`, the ids of the cards chosen for the day (up to 10 due cards).
+- `study-days`: `{ "<date>": "full" | "light" | "rest" }`. A new shared log of what kind of day each date was. The light day writes `light` once all four tasks are done, or `rest`. The hub and the progress review can read it for weekly counts; the hub should write `full` when a normal day ends.
+- Revision ratings and the optional news card update the shared `hub-deck` with the hub's interval rule.
+
+To wire into the hub: a "Low on energy?" link under the day ring opens this screen; on the morning after a `light` or `rest` day, the hub shows the welcome-back card (view `back` here) above the ring.
