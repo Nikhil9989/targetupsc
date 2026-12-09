@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
-import { getAiServer, parsePair, setAiServer } from '@/ai/client';
+import { getAiServer, parsePair, parsePairLink, setAiServer } from '@/ai/client';
 import Pair from '@/app/pair';
 import { addCard, capDue, ensureDeck, getDeck, reviewLoad, setDeckMaxGap, type Card } from '@/core/deck';
 import * as FSRS from '@/core/fsrs';
@@ -33,6 +33,15 @@ describe('pairing with the PC', () => {
     expect(parsePair('https://evil.example.com@desk.ts.net', KEY)).toBeNull();
     expect(parsePair('https://desk.tail1234.ts.net', 'short')).toBeNull();
     expect(parsePair('https://desk.tail1234.ts.net', undefined)).toBeNull();
+  });
+
+  test('the whole pairing link can be pasted (app link or the PC page)', () => {
+    const want = { url: 'https://desk.tail1234.ts.net', key: KEY };
+    expect(parsePairLink(` targetupsc://pair?u=https%3A%2F%2Fdesk.tail1234.ts.net&k=${KEY} `)).toEqual(want);
+    expect(parsePairLink(`https://desk.tail1234.ts.net/pair#u=https%3A%2F%2Fdesk.tail1234.ts.net&k=${KEY}`)).toEqual(want);
+    expect(parsePairLink('https://desk.tail1234.ts.net')).toBeNull();
+    expect(parsePairLink('targetupsc://pair?u=http%3A%2F%2Fdesk.ts.net&k=' + KEY)).toBeNull();
+    expect(parsePairLink('targetupsc://pair?u=%E0%A4%A&k=' + KEY)).toBeNull();
   });
 
   test('a scanned code asks first, then saves and tests the connection', async () => {

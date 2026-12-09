@@ -136,3 +136,15 @@ test('an `ant auth login` sign-in counts as Claude credentials', async () => {
     if (saved.p !== undefined) process.env.ANTHROPIC_PROFILE = saved.p;
   }
 });
+
+test('the pairing page is served without the app key and carries no secret', async () => {
+  await withServer(async (base) => {
+    const r = await fetch(base + '/pair');
+    assert.equal(r.status, 200);
+    assert.match(r.headers.get('content-type') ?? '', /text\/html/);
+    const html = await r.text();
+    assert.match(html, /intent:\/\/pair\?/);
+    assert.match(html, /package=com\.nikhil9989\.targetupsc/);
+    assert.doesNotMatch(html, /test-key/);
+  });
+});
