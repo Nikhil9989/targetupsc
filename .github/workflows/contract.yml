@@ -14,3 +14,10 @@ jobs:
           python-version: "3.12"
       - name: Check the TeachMeBetter content pack contract
         run: python3 scripts/check_contract.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check the shared FSRS scheduler
+        run: |
+          python3 scripts/sync_fsrs.py --check
+          node scripts/test_fsrs.mjs

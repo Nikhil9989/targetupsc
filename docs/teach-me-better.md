@@ -96,7 +96,7 @@ Used until a subject family has about ten signals:
 | Switched analogy domain, opened a hidden format | Explanation card | Interest in that domain or format | Weak | Immediate |
 | Reading time per block, scroll depth | Card | Where attention ends, so chunk size | Weak, noisy | Immediate |
 | **Own-words score after Teach Me Better** | Learn · Explain and topic page | Real understanding, in your words | **Strongest** | Same day |
-| **Card lapses** on cards made from that piece | Revision deck (SM-2) | Whether it lasted | **Strongest** | 7–30 days |
+| **Card lapses** on cards made from that piece | Revision deck (FSRS) | Whether it lasted | **Strongest** | 7–30 days |
 | Quiz and PYQ accuracy on the piece | Quiz screen | Transfer to exam questions | Strong | Days |
 | Answer-writing rubric "used a number or example" | Answer screen | Whether examples stuck | Medium | Days |
 | Time of day, session length | Hub | Whether shorter chunks help late at night | Context only | Ongoing |
