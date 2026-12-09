@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPSC Mock Test Series</title>
+<meta name="claude:search" content="Full mock test series screen of a UPSC Civil Services study app for CSE 2028. A dated schedule of Prelims GS, CSAT, Optional and Mains mock tests laid out from December 2026 to August 2028, an exam hall simulation with strict timing, a question booklet and an OMR answer sheet, and detailed analysis: score against recent cutoffs, an estimated rank band, guessing, OMR transfer errors, pacing, and Mains paper-wise marks. Similar to a test series or exam simulator app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm invigilator; exact, never alarming
+   IDEA rehearse the exam until exam day feels like a repeat: same hours, same sheet, same rules
+   PICTURE a dated series on one track; a hall with a booklet and an OMR sheet; a scorecard read against real cutoffs
+   COLOUR white ground, chakra blue, saffron for the next action and the clock, green right, amber missed, no red
+   TYPE Archivo for figures and labels, Source Sans 3 for question text
+   LAYOUT phone first, one column, sticky action bar; wide screens centre the column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1024);--ink:light-dark(#121629,#eef0fa);--mute:light-dark(#585e78,#a6acc8);--line:light-dark(#e3e5ef,#232a4a);--soft:light-dark(#f2f3fa,#141c3a);--band:light-dark(#1b2a8c,#8fa0ff);--bandbg:#1b2a8c;--sun:#ff8a1f;--est:light-dark(#8a5a00,#ffc27a);--done:light-dark(#1f9d6b,#3cc98f);--gs:light-dark(#4c5fd6,#7d8ff0);--csat:light-dark(#8a5a00,#ffc27a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;padding-bottom:100px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default;opacity:.45}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.wrap{max-width:620px;margin:0 auto;padding:14px max(4vw,16px) 0}
+.top{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center}
+.back{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--ink);text-decoration:none;font-size:22px;border:0}
+.top h1{font:800 22px/1.1 Archivo,sans-serif;margin:0;letter-spacing:-.01em}
+.top small{display:block;font:400 13px "Source Sans 3",sans-serif;color:var(--mute);margin-top:2px}
+.pill{min-height:40px;padding:0 12px;border-radius:99px;border:0;background:var(--soft);color:var(--band);font:700 14px Archivo,sans-serif;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+.pill.warn{background:color-mix(in srgb,var(--sun) 18%,transparent);color:var(--est)}
+.kick{font:700 12px Archivo,sans-serif;letter-spacing:.04em;color:var(--est);text-transform:uppercase}
+h2{font:800 clamp(20px,5.4vw,24px)/1.15 Archivo,sans-serif;margin:22px 0 2px;letter-spacing:-.015em}
+h3{font:700 17px/1.25 Archivo,sans-serif;margin:0}
+.hint{font-size:14px;color:var(--mute);margin:2px 0 10px}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font:700 11.5px Archivo,sans-serif;background:var(--soft);color:var(--mute);white-space:nowrap}
+.tag.y{background:color-mix(in srgb,var(--band) 12%,transparent);color:var(--band)}
+.tag.c{background:color-mix(in srgb,var(--sun) 14%,transparent);color:var(--est)}
+[hidden]{display:none!important}
+/* home */
+.hero{margin-top:16px;border-radius:22px;background:var(--bandbg);color:#fff;padding:18px;display:grid;gap:10px}
+.hero .k{font:700 12px Archivo,sans-serif;color:#ffd2a8;letter-spacing:.04em;text-transform:uppercase}
+.hero h3{font:800 26px/1.1 Archivo,sans-serif;color:#fff}
+.hero .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font:600 14px "Source Sans 3",sans-serif;color:#d8ddff}
+.hero .ids{display:flex;flex-wrap:wrap;gap:5px}
+.hero .ids span{font:700 11px Archivo,sans-serif;padding:2px 7px;border-radius:7px;background:rgba(255,255,255,.12);color:#e6e9ff}
+.go{min-height:54px;border-radius:16px;border:0;background:var(--sun);color:#1b1205;font:800 17px Archivo,sans-serif;padding:0 18px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.tiles button{border:1.5px solid var(--line);background:none;border-radius:18px;padding:12px 8px;min-height:108px;display:grid;justify-items:center;align-content:center;gap:4px;text-align:center}
+.tiles svg{width:28px;height:28px;color:var(--band)}
+.tiles b{font:800 15px Archivo,sans-serif}
+.tiles small{font-size:12.5px;color:var(--mute);line-height:1.2}
+.ev{margin-top:10px;border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:10px;width:100%;background:none;text-align:left}
+.ev .row{display:grid;grid-template-columns:92px minmax(0,1fr) 62px;gap:10px;align-items:center}
+.ev .dots{display:flex;gap:5px}
+.ev .dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--band)}
+.ev .dots i.x{border-color:var(--line);background:linear-gradient(45deg,transparent 45%,var(--mute) 45%,var(--mute) 55%,transparent 55%)}
+.ev .row span{font-size:14px;color:var(--mute);line-height:1.25}
+.ev .row b{font:800 16px Archivo,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.ev .row b.p{color:var(--done)}
+.hist{display:flex;align-items:flex-end;gap:6px;height:64px;margin-top:6px}
+.hist div{flex:1;display:grid;gap:3px;justify-items:center;height:100%;align-content:end}
+.hist i{width:100%;max-width:34px;border-radius:6px 6px 2px 2px;background:var(--gs)}
+.hist small{font:700 10.5px Archivo,sans-serif;color:var(--mute)}
+.empty{border:1.5px dashed var(--line);border-radius:16px;padding:14px;color:var(--mute);font-size:14px;margin-top:6px}
+.lnk{border:0;background:none;padding:0;min-height:40px;font:600 14px "Source Sans 3",sans-serif;color:var(--band);text-decoration:underline;text-underline-offset:3px}
+/* run */
+.pips{display:flex;gap:3px;margin-top:12px}
+.pips i{flex:1;height:6px;border-radius:9px;background:var(--soft)}
+.pips i.a{background:var(--band)}.pips i.ok{background:var(--done)}.pips i.no{background:var(--est)}.pips i.c{background:var(--sun)}
+.pips i.m{box-shadow:0 0 0 1.5px var(--sun)}
+.pace{height:3px;border-radius:9px;background:var(--soft);margin-top:6px;overflow:hidden}
+.pace i{display:block;height:100%;width:0;background:var(--band);transition:width .9s linear}
+.pace.over i{background:var(--sun)}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px}
+.qtext{font:600 18px/1.4 "Source Sans 3",sans-serif;margin:10px 0 0}
+.stm{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.stm li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:6px;font-size:16px;line-height:1.4}
+.stm li b{font:700 14px Archivo,sans-serif;color:var(--mute);padding-top:2px}
+.qtail{margin:8px 0 0;font-weight:600}
+table.dt{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}
+.dt td,.dt th{padding:6px 6px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.dt th{font:700 12px Archivo,sans-serif;color:var(--mute)}.dt td:first-child,.dt th:first-child{text-align:left}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) 48px;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.opt .pk{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;text-align:left;border:0;background:none;padding:10px 12px;min-height:54px}
+.opt .pk i{font:800 14px Archivo,sans-serif;font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--band)}
+.opt .pk span{line-height:1.3}
+.opt button:disabled{opacity:1;cursor:default}
+.opt .cut{border:0;border-left:1px solid var(--line);background:none;color:var(--mute);font-size:18px;display:grid;place-items:center}
+.opt.sel{border-color:var(--band);background:color-mix(in srgb,var(--band) 8%,transparent)}
+.opt.sel .pk i{background:var(--band);color:#fff}
+.opt.cutx .pk span{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mute)}
+.opt.cutx .pk i{opacity:.45}
+.opt.cutx .cut{color:var(--ink);background:var(--soft)}
+.opt.ok{border-color:var(--done);background:color-mix(in srgb,var(--done) 12%,transparent)}
+.opt.ok .pk i{background:var(--done);color:#fff}
+.opt.no{border-color:var(--est);background:color-mix(in srgb,var(--sun) 10%,transparent)}
+.opt.no .pk i{background:var(--est);color:#fff}
+.conf{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px;align-items:center;margin-top:12px}
+.conf>span{font:700 13px Archivo,sans-serif;color:var(--mute);padding-right:4px}
+.conf button{min-height:42px;border-radius:12px;border:1.5px solid var(--line);background:none;font:700 14px Archivo,sans-serif}
+.conf button[aria-pressed=true]{border-color:var(--band);background:color-mix(in srgb,var(--band) 12%,transparent);color:var(--band)}
+.fb{margin-top:12px;border-radius:16px;padding:12px 14px;background:var(--soft);line-height:1.45}
+.fb b{font-family:Archivo,sans-serif}
+.fb.ok b{color:var(--done)}.fb.no b{color:var(--est)}
+.fb small{display:block;color:var(--mute);margin-top:4px;font-size:13px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom))}
+.bar .in{max-width:620px;margin:0 auto;display:flex;gap:8px}.bar .in .p{flex:1}
+.btn{min-height:52px;border-radius:14px;border:1px solid var(--line);background:none;font:700 15px Archivo,sans-serif;padding:0 14px;white-space:nowrap}
+.btn.p{background:var(--sun);border-color:var(--sun);color:#1b1205}
+.btn[aria-pressed=true]{border-color:var(--sun);color:var(--est);background:color-mix(in srgb,var(--sun) 10%,transparent)}
+/* results */
+.score{margin-top:14px;border-radius:22px;background:var(--bandbg);color:#fff;padding:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.score svg{width:112px;height:112px;display:block}
+.score .big{font:800 40px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.score .big small{font-size:18px;color:#c9d0ff;font-weight:700}
+.score .l{font:600 14px "Source Sans 3",sans-serif;color:#d8ddff;margin-top:4px}
+.score .neg{margin-top:8px;display:inline-block;padding:3px 10px;border-radius:99px;background:rgba(255,138,31,.2);color:#ffd2a8;font:700 13px Archivo,sans-serif}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.trio div{border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.trio b{display:block;font:800 24px Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.trio span{font-size:13px;color:var(--mute)}
+.card{border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:10px}
+.gt{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.gt td,.gt th{padding:8px 4px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.gt th{font:700 12px Archivo,sans-serif;color:var(--mute);border-top:0}
+.gt td:first-child,.gt th:first-child{text-align:left}
+.gt td:first-child b{font:700 15px Archivo,sans-serif;display:block}
+.gt td:first-child small{color:var(--mute);font-size:12.5px}
+.gt .p{color:var(--done);font-weight:700}.gt .n{color:var(--est);font-weight:700}
+.verdict{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-weight:600;line-height:1.35}
+.cutbar{display:flex;height:14px;border-radius:9px;overflow:hidden;background:var(--soft);margin:10px 0 6px}
+.cutbar i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute)}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tp{display:grid;grid-template-columns:minmax(0,1fr) 92px 40px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.tp:first-of-type{border-top:0}
+.tp b{font:700 12px Archivo,sans-serif;color:var(--band)}
+.tp span{display:block;font-size:14px;line-height:1.25}
+.tp .m{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;display:flex}
+.tp .m i{display:block;height:100%}
+.tp em{font:700 13px Archivo,sans-serif;font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.tbars{display:flex;align-items:flex-end;gap:4px;height:84px;position:relative;margin-top:8px}
+.tbars i{flex:1;border-radius:4px 4px 1px 1px;background:var(--gs);min-height:3px}
+.tbars i.o{background:var(--sun)}
+.tbars .ln{position:absolute;left:0;right:0;border-top:1.5px dashed var(--mute)}
+.tbars .ln span{position:absolute;right:0;top:-18px;font:700 11px Archivo,sans-serif;color:var(--mute);background:var(--bg);padding-left:4px}
+.miss{display:grid;gap:0}
+.miss details{border-top:1px solid var(--line);padding:4px 0}
+.miss summary{list-style:none;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;cursor:pointer;min-height:48px}
+.miss summary::-webkit-details-marker{display:none}
+.miss summary i{font:800 13px Archivo,sans-serif;font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--sun) 16%,transparent);color:var(--est)}
+.miss summary span{line-height:1.3;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.miss .body{padding:4px 0 10px 44px;font-size:15px;line-height:1.45}
+.miss .body p{margin:4px 0}
+.sent{display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--done) 12%,transparent);color:var(--done);font:700 14px Archivo,sans-serif}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:14px}
+/* sheet */
+dialog{border:0;padding:0;width:min(560px,100%);max-height:88vh;margin:auto auto 0;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(5,8,30,.55)}
+@media(min-width:700px){dialog{margin:auto;border-radius:22px}}
+.shc{padding:18px 18px 22px;overflow:auto;max-height:88vh}
+.shh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.shh h3{font-size:20px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:20px}
+.list{display:grid;gap:8px;margin-top:8px}
+.list>button,.sec>button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;border:1.5px solid var(--line);border-radius:14px;background:none;padding:12px 14px;min-height:60px;width:100%}
+.list b,.sec b{font:700 16px Archivo,sans-serif;display:block}
+.list small,.sec small{color:var(--mute);font-size:13.5px}
+.list em,.sec em{font:800 15px Archivo,sans-serif;font-style:normal;color:var(--band);white-space:nowrap}
+.sec{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.sec:first-child{border-top:0;margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips button{border:1px solid var(--line);border-radius:10px;background:none;padding:6px 10px;min-height:40px;text-align:left;font-size:13.5px;line-height:1.2}
+.chips button b{display:block;font:700 11.5px Archivo,sans-serif;color:var(--band)}
+.years{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.years button{min-height:62px;border-radius:14px;border:1.5px solid var(--line);background:none;display:grid;place-items:center;gap:0;padding:6px}
+.years b{font:800 17px Archivo,sans-serif}
+.years small{font-size:12px;color:var(--mute)}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin-top:10px}
+.pal button{height:46px;border-radius:12px;border:1.5px solid var(--line);background:none;font:800 15px Archivo,sans-serif}
+.pal button.a{background:var(--band);border-color:var(--band);color:#fff}
+.pal button.m{border-color:var(--sun);box-shadow:inset 0 0 0 2px var(--sun)}
+.pal button.c{outline:2px solid var(--sun);outline-offset:2px}
+.math{font-size:15px;line-height:1.5}
+.math table{width:100%;border-collapse:collapse;margin:8px 0}
+.math td,.math th{padding:7px 4px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.math th{font:700 12px Archivo,sans-serif;color:var(--mute);border-top:0}
+.math td:first-child,.math th:first-child{text-align:left}
+.foot{font-size:12.5px;color:var(--mute);margin:20px 0 0;line-height:1.4}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ---------- mock series additions ---------- */
+:root{--psir:light-dark(#5a3fb0,#a08af0);--stat:light-dark(#0b6f80,#4fc3d4);--mains:light-dark(#1b2a8c,#8fa0ff)}
+.hero .when{font:800 15px Archivo,sans-serif;color:#fff}
+.hero .x2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.hero .ghost{min-height:54px;border-radius:16px;border:1.5px solid rgba(255,255,255,.35);background:none;color:#fff;font:700 15px Archivo,sans-serif;padding:0 14px}
+.track{margin-top:10px;border:1px solid var(--line);border-radius:18px;padding:14px 14px 10px;width:100%;background:none;text-align:left;display:block}
+.track svg{width:100%;height:auto;display:block;overflow:visible}
+.track .sum{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:13px;color:var(--mute)}
+.track .sum i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.cutstrip{border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:10px}
+.cutstrip svg{width:100%;height:auto;display:block;overflow:visible}
+.cutstrip .f{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);margin-top:4px}
+.sched{display:grid;gap:0;margin-top:6px}
+.sched .ph{font:700 12px Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--est);margin:14px 0 2px}
+.sched .it{display:grid;grid-template-columns:52px 12px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
+.sched .it.past{opacity:.5}
+.sched .it.nx{background:color-mix(in srgb,var(--sun) 9%,transparent);border-radius:10px;padding:8px 6px;margin:0 -6px}
+.sched .dt2{font:800 15px/1.1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.sched .dt2 small{display:block;font:700 11px Archivo,sans-serif;color:var(--mute)}
+.sched .dot{width:12px;height:12px;border-radius:50%;margin-top:4px}
+.sched b{font:700 15px Archivo,sans-serif;display:block}
+.sched span{font-size:13.5px;color:var(--mute);line-height:1.3;display:block}
+/* hall check */
+.ck{display:grid;gap:8px;margin-top:10px}
+.ck button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;text-align:left;border:1.5px solid var(--line);border-radius:14px;background:none;padding:12px 14px;min-height:60px}
+.ck button i{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;color:#fff;font-weight:800}
+.ck button[aria-pressed=true]{border-color:var(--done)}
+.ck button[aria-pressed=true] i{background:var(--done);border-color:var(--done)}
+.ck b{font:700 15.5px Archivo,sans-serif;display:block}
+.ck small{color:var(--mute);font-size:13.5px}
+.rules{margin-top:10px;border-radius:18px;background:var(--soft);padding:14px 16px}
+.rules ol{margin:6px 0 0;padding-left:20px;display:grid;gap:5px;font-size:15px;line-height:1.35}
+.fix{margin-top:10px;border:1.5px solid var(--sun);border-radius:16px;padding:12px 14px}
+.fix ul{margin:6px 0 0;padding-left:18px;font-size:15px;line-height:1.4}
+.seal{margin-top:16px;border-radius:22px;background:var(--bandbg);color:#fff;padding:22px 18px;text-align:center}
+.seal .big{font:800 56px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.seal p{margin:6px 0 0;color:#d8ddff}
+/* hall */
+.hallbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.clock{display:flex;align-items:center;gap:10px}
+.clock .t{font:800 26px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.clock .t.low{color:var(--est)}
+.clock .lab{font-size:13px;color:var(--mute);line-height:1.2}
+.clock .sp{flex:1}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:14px;padding:4px;margin-top:10px}
+.seg button{min-height:42px;border-radius:11px;border:0;background:none;font:700 15px Archivo,sans-serif;color:var(--mute)}
+.seg button[aria-selected=true]{background:var(--bg);color:var(--band);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg button small{font:600 12px "Source Sans 3",sans-serif;margin-left:4px}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;background:var(--bandbg);color:#fff;border-radius:14px;padding:10px 16px;font:700 15px Archivo,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+.bk-tick{font:700 13px Archivo,sans-serif;color:var(--mute);margin-top:10px}
+.omr{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 16px}
+.omr .r{display:grid;grid-template-columns:30px repeat(4,26px);gap:6px;align-items:center;padding:3px 0}
+.omr .r b{font:700 13px Archivo,sans-serif;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.omr .r button{width:26px;height:26px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--band) 55%,transparent);background:none;font:700 11px Archivo,sans-serif;color:var(--band);padding:0;position:relative}
+.omr .r button.f{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.omr .r button.h::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px dashed var(--mute)}
+.omr .r.multi b{color:var(--est)}
+.omr-key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-top:8px}
+.omrhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:12px}
+.omrhead b{font:800 16px Archivo,sans-serif}
+.series{display:flex;gap:6px;align-items:center;font:700 13px Archivo,sans-serif;color:var(--mute)}
+.series i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:11px}
+.series i.f{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* analysis */
+.band{margin-top:10px;border-radius:18px;border:1.5px solid var(--band);padding:14px 16px}
+.band .n{font:800 26px/1.1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.band .s{font-size:14px;color:var(--mute);margin-top:2px}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart text{font-family:Archivo,sans-serif}
+.stat4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.stat4 div{border:1px solid var(--line);border-radius:14px;padding:8px 4px;text-align:center}
+.stat4 b{display:block;font:800 20px Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.stat4 span{font-size:12px;color:var(--mute)}
+.whatif{display:grid;gap:6px;margin-top:8px}
+.whatif div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.whatif div:first-child{border-top:0}
+.whatif b{font:800 16px Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.fixes{display:grid;gap:8px;margin-top:8px}
+.fixes label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;border:1.5px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;font-size:15px;line-height:1.35}
+.fixes input{width:20px;height:20px;accent-color:#ff8a1f;margin:1px 0 0}
+.fixes label:has(input:checked){border-color:var(--sun);background:color-mix(in srgb,var(--sun) 8%,transparent)}
+.pp{display:grid;grid-template-columns:72px minmax(0,1fr) 54px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.pp:first-child{border-top:0}
+.pp b{font:700 14px Archivo,sans-serif}
+.pp .m{height:12px;border-radius:6px;background:var(--soft);position:relative}
+.pp .m i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.pp .m s{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--mute)}
+.pp em{font:800 15px Archivo,sans-serif;font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.qual{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.qual div{border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.qual b{font:800 18px Archivo,sans-serif;display:block}
+.qual span{font-size:13px;color:var(--mute)}
+.qual .ok{color:var(--done);font:700 13px Archivo,sans-serif}
+.rub{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.rub th,.rub td{padding:7px 3px;border-top:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
+.rub th{font:700 11.5px Archivo,sans-serif;color:var(--mute);border-top:0}
+.rub td:first-child,.rub th:first-child{text-align:left}
+.rub td.lo{color:var(--est);font-weight:700}
+.rd{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;border:2px solid var(--band)}.rd.r2{background:var(--band)}.rd.r1{background:linear-gradient(90deg,var(--band) 50%,transparent 50%)}.rd.r0{border-color:var(--est)}
+.mq{display:grid;gap:0;margin-top:8px}
+.mq button{display:grid;grid-template-columns:34px minmax(0,1fr) 48px;gap:10px;align-items:center;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:8px 0;min-height:52px;width:100%}
+.mq button i{font:800 13px Archivo,sans-serif;font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--band)}
+.mq button.cur{background:color-mix(in srgb,var(--sun) 9%,transparent);border-radius:10px}
+.mq button.cur i{background:var(--sun);color:#1b1205}
+.mq button.dn i{background:var(--done);color:#fff}
+.mq span{font-size:14.5px;line-height:1.3}
+.mq em{font:700 13px Archivo,sans-serif;font-style:normal;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.mq em.o{color:var(--est)}
+.cur-q{margin-top:12px;border-radius:18px;background:var(--soft);padding:14px 16px}
+.cur-q .qtext{margin:6px 0 0}
+.budget{height:8px;border-radius:9px;background:var(--bg);margin-top:10px;overflow:hidden}
+.budget i{display:block;height:100%;background:var(--band);width:0}
+.budget.over i{background:var(--sun)}
+.upl{margin-top:12px;border:1.5px dashed var(--line);border-radius:16px;padding:14px;display:grid;gap:8px;justify-items:start}
+.vs2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.vs2 div{border-radius:14px;padding:12px;border:1.5px solid var(--line)}
+.vs2 b{font:800 26px Archivo,sans-serif;display:block;font-variant-numeric:tabular-nums}
+.vs2 span{font-size:13px;color:var(--mute)}
+.tblview{margin-top:6px}
+.tblview summary{cursor:pointer;font:600 14px "Source Sans 3",sans-serif;color:var(--band);min-height:36px;display:flex;align-items:center}
+</style>
+</head>
+<body>
+
+<!-- ===== HOME ===== -->
+<main class="wrap" id="v-home">
+  <div class="top">
+    <a class="back" href="today-hub.html" aria-label="Back to Today">&#8249;</a>
+    <div><h1>Mock tests</h1><small>Prelims · CSAT · Mains · CSE 2028</small></div>
+    <span class="pill" id="h-days" title="Days to Prelims 2028 (estimated date)">— days</span>
+  </div>
+
+  <section class="hero" aria-labelledby="nx-t">
+    <div class="k" id="nx-k">Next mock</div>
+    <h3 id="nx-t">Diagnostic</h3>
+    <div class="when" id="nx-when"></div>
+    <div class="meta" id="nx-meta"></div>
+    <div class="x2"><button class="go" id="go-gs">Enter the exam hall</button><button class="ghost" id="go-sched">Series</button></div>
+  </section>
+
+  <h2>The series</h2>
+  <p class="hint">Every mock, dated, up to Mains 2028. Tap for the full list.</p>
+  <button class="track" id="track" aria-label="Open the full mock schedule"></button>
+
+  <div class="tiles" role="group" aria-label="Sit a paper now">
+    <button id="t-gs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="1.6"/><circle cx="15" cy="9" r="1.6" fill="currentColor"/><circle cx="9" cy="15" r="1.6" fill="currentColor"/><circle cx="15" cy="15" r="1.6"/></svg><b>GS I</b><small>OMR hall</small></button>
+    <button id="t-csat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>CSAT</b><small>qualifying, 33%</small></button>
+    <button id="t-mains"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><b>Mains</b><small>3 h, write on paper</small></button>
+  </div>
+
+  <h2>The line to beat</h2>
+  <p class="hint">General category Prelims cutoffs, GS I out of 200.</p>
+  <button class="cutstrip" id="cut-home" style="width:100%;background:none;text-align:left" aria-label="Open the cutoff table"></button>
+
+  <h2>Sample results</h2>
+  <p class="hint">What the analysis looks like after a paper.</p>
+  <div class="row2" style="margin-top:6px">
+    <button class="btn" id="demo-pre">Prelims mock</button>
+    <button class="btn" id="demo-mains">Mains mock</button>
+  </div>
+
+  <p class="foot">Prototype paper: the hall uses 14 real UPSC Prelims GS questions (2013 to 2020, answers checked against published keys) at full-paper pace, 72 seconds each; full mocks hold 100. CSAT items are written for the app. CSE 2028 dates are estimates from the 2025 to 2027 pattern until UPSC publishes its 2028 calendar.</p>
+</main>
+
+<!-- ===== HALL CHECK ===== -->
+<main class="wrap" id="v-check" hidden>
+  <div class="top">
+    <button class="back" id="c-back" aria-label="Back">&#8249;</button>
+    <div><h1 id="c-title">GS Paper I</h1><small id="c-sub">14 questions · 17 min · OMR</small></div>
+    <span class="pill warn" id="c-real">9:30 AM</span>
+  </div>
+  <div id="c-fix"></div>
+  <h2>Before you sit</h2>
+  <p class="hint">The same four steps every time, like exam day.</p>
+  <div class="ck" id="c-list"></div>
+  <div class="rules">
+    <span class="kick">Hall rules</span>
+    <ol id="c-rules"></ol>
+  </div>
+  <div class="bar" id="c-bar"><div class="in"><button class="btn p" id="c-go" disabled>Tick all four to enter</button></div></div>
+</main>
+
+<!-- ===== SEAL (reading time) ===== -->
+<main class="wrap" id="v-seal" hidden>
+  <div class="seal">
+    <span class="kick" style="color:#ffd2a8">Booklet sealed</span>
+    <div class="big" id="seal-n">0:15</div>
+    <p>Fill your booklet series on the OMR while you wait.</p>
+  </div>
+  <div class="omrhead"><b>Booklet series</b><span class="hint" style="margin:0">Shade one</span></div>
+  <div class="series" id="seal-series" role="group" aria-label="Booklet series"></div>
+  <p class="hint" style="margin-top:12px">Paper opens automatically. The clock then runs without pause.</p>
+</main>
+
+<!-- ===== HALL ===== -->
+<main class="wrap" id="v-hall" hidden>
+  <div class="hallbar">
+    <div class="clock">
+      <div><div class="t" id="h-clock" aria-live="off">17:00</div><div class="lab" id="h-lab">left · GS Paper I</div></div>
+      <div class="sp"></div>
+      <span class="pill" id="h-count">0 / 14 bubbled</span>
+    </div>
+    <div class="pace" id="h-pace" aria-hidden="true"><i></i></div>
+    <div class="seg" role="tablist">
+      <button role="tab" id="tab-bk" aria-selected="true">Booklet <small id="tab-bk-n">0 ticked</small></button>
+      <button role="tab" id="tab-omr" aria-selected="false">OMR sheet <small id="tab-omr-n">0 shaded</small></button>
+    </div>
+  </div>
+  <section id="h-book">
+    <div class="pips" id="h-pips" aria-hidden="true"></div>
+    <div class="qmeta" id="h-meta"></div>
+    <div id="h-q"></div>
+    <div class="opts" id="h-opts" role="group" aria-label="Options"></div>
+    <div class="conf" id="h-conf">
+      <span>How sure?</span>
+      <button data-cf="sure">Sure</button><button data-cf="half">50:50</button><button data-cf="guess">Guess</button>
+    </div>
+    <p class="bk-tick" id="h-bk">Booklet ticks are pencil marks. Only the OMR sheet is marked.</p>
+  </section>
+  <section id="h-omr" hidden>
+    <div class="omrhead"><b>Answer sheet</b><span class="series" id="omr-series"></span></div>
+    <div class="omr" id="omr"></div>
+    <div class="omr-key"><span>● shaded, final</span><span>◌ dashed ring = your booklet tick</span><span>Two shaded = marked wrong</span></div>
+  </section>
+  <div class="bar" id="h-bar"><div class="in">
+    <button class="btn" id="hb-prev">Prev</button>
+    <button class="btn" id="hb-hand">Hand in</button>
+    <button class="btn p" id="hb-next">Next</button>
+  </div></div>
+</main>
+
+<!-- ===== PRELIMS ANALYSIS ===== -->
+<main class="wrap" id="v-res" hidden>
+  <div class="top">
+    <button class="back" id="s-home" aria-label="Back to mock tests">&#8249;</button>
+    <div><h1>Mock analysis</h1><small id="s-sub">GS Paper I</small></div>
+    <span class="pill" id="s-used">0:00</span>
+  </div>
+  <section class="score" id="s-score"></section>
+  <div class="stat4" id="s-stat"></div>
+
+  <h2>Against real cutoffs</h2>
+  <p class="hint">Your score, scaled to 200, beside seven years of cutoffs.</p>
+  <div class="card chart" id="s-cut"></div>
+
+  <h2>Estimated rank band</h2>
+  <p class="hint">A range, not a rank. One mock is never the exam.</p>
+  <div class="band" id="s-band"></div>
+
+  <h2>Across your mocks</h2>
+  <p class="hint" id="s-trend-h">Scaled score per mock. The shaded band is the cutoff range.</p>
+  <div class="card chart" id="s-trend"></div>
+
+  <h2>Attempts</h2>
+  <p class="hint">The same answers, played three ways.</p>
+  <div class="card" id="s-what"></div>
+
+  <h2>Guessing</h2>
+  <p class="hint">Marks earned by how sure you were.</p>
+  <div class="card" id="s-guess"></div>
+
+  <h2>OMR transfer</h2>
+  <p class="hint">Booklet ticks that did not reach the sheet as marked.</p>
+  <div class="card" id="s-omr"></div>
+
+  <h2>Pace</h2>
+  <p class="hint">Questions ticked over the paper. Dashed line is exam pace.</p>
+  <div class="card chart" id="s-pace"></div>
+
+  <h2>By section</h2>
+  <p class="hint">Weak sections set the next mock's revision.</p>
+  <div class="card" id="s-topic"></div>
+
+  <h2>Misses to revise</h2>
+  <p class="hint">Wrong, blank, and right-but-guessed.</p>
+  <div id="s-sent"></div>
+  <div class="miss" id="s-miss"></div>
+
+  <h2>Fix before the next mock</h2>
+  <p class="hint">Pick up to three. They open your next hall check.</p>
+  <div class="fixes" id="s-fixes"></div>
+  <div class="row2"><button class="btn" id="s-sched">Series</button><button class="btn p" id="s-done">Save and close</button></div>
+</main>
+
+<!-- ===== MAINS HALL ===== -->
+<main class="wrap" id="v-mains" hidden>
+  <div class="hallbar">
+    <div class="clock">
+      <button class="back" id="m-quit" aria-label="Leave the hall">&#215;</button>
+      <div><div class="t" id="m-clock">3:00:00</div><div class="lab">left · GS Paper I · 250 marks</div></div>
+      <div class="sp"></div>
+      <span class="pill" id="m-count">0 / 20</span>
+    </div>
+    <div class="pace" id="m-pace" aria-hidden="true"><i></i></div>
+  </div>
+  <section class="cur-q" id="m-cur"></section>
+  <h2>Question paper</h2>
+  <p class="hint">Write in your own answer booklet. Tap a question when you start it.</p>
+  <div class="mq" id="m-list"></div>
+  <div class="upl" id="m-upl" hidden>
+    <b style="font:800 17px Archivo">Pens down</b>
+    <span class="hint" style="margin:0">Photograph each page in order. The AI marks each answer against the UPSC demand of the question.</span>
+    <label class="btn" style="display:inline-flex;align-items:center">Add page photos<input type="file" accept="image/*" capture="environment" multiple id="m-file" hidden></label>
+    <span class="hint" id="m-files" style="margin:0">No pages yet</span>
+  </div>
+  <div class="bar"><div class="in">
+    <button class="btn" id="mb-hand">Pens down</button>
+    <button class="btn p" id="mb-next">Next question</button>
+  </div></div>
+</main>
+
+<!-- ===== MAINS ANALYSIS ===== -->
+<main class="wrap" id="v-mres" hidden>
+  <div class="top">
+    <button class="back" id="ms-home" aria-label="Back to mock tests">&#8249;</button>
+    <div><h1>Mains mock</h1><small>Full simulation 1 · sample</small></div>
+    <span class="pill">7 papers</span>
+  </div>
+  <section class="score" id="ms-score"></section>
+  <h2>Against real cutoffs</h2>
+  <p class="hint">Written total out of 1,750, beside seven years of Mains cutoffs.</p>
+  <div class="card chart" id="ms-cut"></div>
+  <h2>Estimated rank band</h2>
+  <p class="hint">Written marks only. The interview adds up to 275.</p>
+  <div class="band" id="ms-band"></div>
+  <h2>By paper</h2>
+  <p class="hint">Dashed line: the share of marks the latest cutoff needs.</p>
+  <div class="card" id="ms-papers"></div>
+  <h2>Qualifying papers</h2>
+  <p class="hint">Need 25% each. Not added to the total.</p>
+  <div class="qual" id="ms-qual"></div>
+  <h2>Weakest paper, answer by answer</h2>
+  <p class="hint" id="ms-rub-h">GS III. AI marks with the five checks the app teaches.</p>
+  <div class="card" id="ms-rub"></div>
+  <h2>Optional test phase</h2>
+  <p class="hint">Oct to Dec 2027 mocks in both. Evidence for the lock-in on 25 Jan 2028.</p>
+  <div class="card" id="ms-opt"></div>
+  <div class="row2"><button class="btn" id="ms-sched">Series</button><button class="btn p" id="ms-done">Done</button></div>
+</main>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="sh"><div class="shc" id="shc"></div></dialog>
+
+<script>
+/* ---------- marking: UPSC Prelims ----------
+   GS Paper I: 100 Q, 200 marks, 2 h -> +2, wrong -0.66, pace 72 s. Counts for merit.
+   CSAT (Paper II): 80 Q, 200 marks, 2 h -> +2.5, wrong -0.83, pace 90 s. Qualifying at 33% (66.67).
+   More than one bubble on a question = a wrong answer (penalised). */
+const MK={GS:{r:2,w:2/3,pace:72,full:'100 Q in 2 h'},CSAT:{r:2.5,w:2.5/3,pace:90,full:'80 Q in 2 h'}};
+
+const TOPIC={
+ 'GS1.GEO.03':'Earthquakes, tsunamis, volcanoes, cyclones','GS1.GEO.04':'Atmosphere: heat budget, pressure, winds','GS1.GEO.05':'Climate systems: El Nino, La Nina, IOD','GS1.GEO.07':'Indian monsoon: mechanism and variability','GS1.GEO.08':'Physiography of India','GS1.GEO.09':'Drainage systems and river basins','GS1.GEO.16':'Mapping: straits, borders, places',
+ 'GS2.CON.02':'Preamble, salient features','GS2.CON.03':'Fundamental Rights','GS1.MOD.08':'Gandhian phase: NCM, CDM, Quit India','GS3.ECO.05':'Money, banking, monetary policy','PRE.SCI.04':'Plant and animal biology, genetics',
+ 'CSAT.SK.01':'Reading comprehension','CSAT.SK.03':'Logical reasoning','CSAT.SK.05':'Mental ability: series, coding','CSAT.SK.06':'Number system and arithmetic','CSAT.SK.07':'Time, work; profit and loss','CSAT.SK.08':'Permutation, combination, probability','CSAT.SK.09':'Data interpretation'};
+const SEC={'GS1.GEO':'Geography','GS2.CON':'Constitution','GS1.MOD':'Modern India','GS3.ECO':'Economy','PRE.SCI':'Science','CSAT.SK':'CSAT skills'};
+
+const RAIN={h:['Month','Normal (mm)','Actual (mm)'],r:[['June',165,132],['July',290,319],['August',260,221],['September',170,187]]};
+
+/* src = exam year for a real PYQ, 'Practice' for an app-written item */
+const QB=[
+ {id:'p17-iod',src:'2017',p:'GS',t:['GS1.GEO.05','GS1.GEO.07'],q:'With reference to ‘Indian Ocean Dipole (IOD)’ sometimes mentioned in the news while forecasting Indian monsoon, which of the following statements is/are correct?',st:['IOD phenomenon is characterised by a difference in sea surface temperature between tropical Western Indian Ocean and tropical Eastern Pacific Ocean.','An IOD phenomenon can influence an El Nino’s impact on the monsoon.'],tail:'Select the correct answer using the code given below:',o:['1 only','2 only','Both 1 and 2','Neither 1 nor 2'],a:1,x:'The IOD compares two poles inside the Indian Ocean (the western Arabian Sea and the sea south of Indonesia), not the Pacific. A positive IOD can offset El Nino and save a monsoon, as in 1997.'},
+ {id:'p20-omt',src:'2020',p:'GS',t:['GS1.GEO.07'],q:'With reference to Ocean Mean Temperature (OMT), which of the following statements is/are correct?',st:['OMT is measured up to a depth of 26°C isotherm which is 129 meters in the south-western Indian Ocean during January–March.','OMT collected during January–March can be used in assessing whether the amount of rainfall in monsoon will be less or more than a certain long-term mean.'],tail:'Select the correct answer using the code given below:',o:['1 only','2 only','Both 1 and 2','Neither 1 nor 2'],a:1,x:'In January to March the 26°C isotherm there sits at about 59 m, not 129 m. OMT from those months does help predict whether monsoon rain will be above or below the long-term mean.'},
+ {id:'p13-range',src:'2013',p:'GS',t:['GS1.GEO.04'],q:'The annual range of temperature in the interior of the continents is high as compared to coastal areas. What is/are the reason/reasons?',st:['Thermal difference between land and water','Variation in altitude between continents and oceans','Presence of strong winds in the interior','Heavy rains in the interior as compared to coasts'],tail:'Select the correct answer using the codes given below:',o:['1 only','1 and 2 only','2 and 3 only','1, 2, 3 and 4'],a:0,x:'Land heats and cools far faster than water (lower specific heat), so interiors swing more between summer and winter. Altitude, winds and rain are not the cause.'},
+ {id:'pr-break',src:'Practice',p:'GS',t:['GS1.GEO.07'],q:'Which one of the following best explains a ‘break’ in the south-west monsoon over most of India?',o:['The monsoon trough shifts north to the foothills of the Himalayas','The Inter-Tropical Convergence Zone moves south of the equator','The Tibetan plateau suddenly cools','The Somali jet becomes stronger than usual'],a:0,x:'In a break the monsoon trough moves to the Himalayan foothills. Rain falls there and in the north-east while most of India stays dry for days. (NCERT Class XI, India: Physical Environment, Climate.)'},
+ {id:'p15-cyc',src:'2015',p:'GS',t:['GS1.GEO.03'],q:'In the South Atlantic and South-Eastern Pacific regions in tropical latitudes, cyclone does not originate. What is the reason?',o:['Sea surface temperatures are low','Inter-Tropical Convergence Zone seldom occurs','Coriolis force is too weak','Absence of land in those regions'],a:1,x:'The ITCZ seldom forms over these waters, so there is no zone of converging, rising air to start a tropical cyclone.'},
+ {id:'p17-teesta',src:'2017',p:'GS',t:['GS1.GEO.09'],q:'With reference to river Teesta, consider the following statements:',st:['The source of river Teesta is the same as that of Brahmaputra but it flows through Sikkim.','River Rangeet originates in Sikkim and it is a tributary of river Teesta.','River Teesta flows into Bay of Bengal on the border of India and Bangladesh.'],tail:'Which of the statements given above is/are correct?',o:['1 and 3 only','2 only','2 and 3 only','1, 2 and 3'],a:1,x:'The Teesta rises in a Sikkim glacier, not with the Brahmaputra, and it joins the Brahmaputra (Jamuna) in Bangladesh rather than the sea. The Rangeet rises in West Sikkim and joins the Teesta.'},
+ {id:'p17-chandi',src:'2017',p:'GS',t:['GS1.GEO.08'],q:'At one of the places in India, if you stand on the seashore and watch the sea, you will find that the sea water recedes from the shore line a few kilometres and comes back to the shore, twice a day, and you can actually walk on the sea floor when the water recedes. This unique phenomenon is seen at',o:['Bhavnagar','Bheemunipatnam','Chandipur','Nagapattinam'],a:2,x:'At Chandipur in Balasore, Odisha, the sea pulls back several kilometres at low tide, twice a day.'},
+ {id:'p17-med',src:'2017',p:'GS',t:['GS1.GEO.16'],q:'Mediterranean Sea is a border of which of the following countries?',st:['Jordan','Iraq','Lebanon','Syria'],tail:'Select the correct answer using the code given below:',o:['1, 2 and 3 only','2 and 3 only','3 and 4 only','1, 3 and 4 only'],a:2,x:'Lebanon and Syria have Mediterranean coasts. Jordan reaches only the Gulf of Aqaba (Red Sea), and Iraq only the Persian Gulf.'},
+ {id:'p17-nico',src:'2017',p:'GS',t:['GS1.GEO.16'],q:'Which one of the following is geographically closest to Great Nicobar?',o:['Sumatra','Borneo','Java','Sri Lanka'],a:0,x:'Indira Point on Great Nicobar is under 200 km from the northern tip of Sumatra, Indonesia.'},
+ {id:'p17-pre',src:'2017',p:'GS',t:['GS2.CON.02'],q:'Which one of the following objectives is not embodied in the Preamble to the Constitution of India?',o:['Liberty of thought','Economic liberty','Liberty of expression','Liberty of belief'],a:1,x:'The Preamble promises liberty of thought, expression, belief, faith and worship. Economic justice is there; economic liberty is not.'},
+ {id:'p20-art17',src:'2020',p:'GS',t:['GS2.CON.03'],q:'Which one of the following categories of Fundamental Rights incorporates protection against untouchability as a form of discrimination?',o:['Right against Exploitation','Right to Freedom','Right to Constitutional Remedies','Right to Equality'],a:3,x:'Article 17 abolishes untouchability, and it sits in the Right to Equality (Articles 14 to 18).'},
+ {id:'p15-salt',src:'2015',p:'GS',t:['GS1.MOD.08'],q:'Who of the following organized a march on the Tanjore coast to break the Salt Law in April 1930?',o:['V. O. Chidambaram Pillai','C. Rajagopalachari','K. Kamaraj','Annie Besant'],a:1,x:'C. Rajagopalachari led the march from Trichinopoly to Vedaranyam on the Tanjore coast in April 1930.'},
+ {id:'p20-m1',src:'2020',p:'GS',t:['GS3.ECO.05'],q:'If you withdraw ₹1,00,000 in cash from your Demand Deposit Account at your bank, the immediate effect on aggregate money supply in the economy will be',o:['to reduce it by ₹1,00,000','to increase it by ₹1,00,000','to increase it by more than ₹1,00,000','to leave it unchanged'],a:3,x:'Cash with the public and demand deposits are both part of money supply. Withdrawing swaps one for the other, so the total does not change.'},
+ {id:'p14-evo',src:'2014',p:'GS',t:['PRE.SCI.04','GS1.GEO.01'],q:'Which of the following phenomena might have influenced the evolution of organisms?',st:['Continental drift','Glacial cycles'],tail:'Select the correct answer using the code given below.',o:['1 only','2 only','Both 1 and 2','Neither 1 nor 2'],a:2,x:'Continental drift isolated populations and glacial cycles reshaped climates and habitats. Both drive the formation of new species.'},
+ /* CSAT practice items written for the app (not past papers) */
+ {id:'c-rain1',src:'Practice',p:'CSAT',t:['CSAT.SK.09'],q:'Monsoon rainfall in a state, June to September:',tbl:RAIN,tail:'In how many months was rainfall at least 10% below normal?',o:['1','2','3','4'],a:1,x:'June is 20% below (132 of 165) and August about 15% below (221 of 260). July and September are both about 10% above.'},
+ {id:'c-rain2',src:'Practice',p:'CSAT',t:['CSAT.SK.09'],q:'Monsoon rainfall in a state, June to September:',tbl:RAIN,tail:'The departure of the season’s total rainfall from normal is closest to',o:['−1%','−3%','−5%','+3%'],a:1,x:'Normal 885 mm, actual 859 mm. The gap of 26 mm is about 2.9% below normal.'},
+ {id:'c-rc',src:'Practice',p:'CSAT',t:['CSAT.SK.01'],q:'Passage: A good monsoon is no longer a guarantee of a good harvest. Where groundwater is pumped without limit, a wet year only postpones the crisis; where water is stored and shared, even a weak year can be managed.',tail:'Which one of the following is the most logical inference from the passage?',o:['Monsoon rainfall has no effect on harvests','How water is managed matters as much as how much rain falls','Groundwater pumping should be banned','Weak monsoons always lead to a crisis'],a:1,x:'The passage contrasts places with the same rain but different water management. (a) and (d) overstate it, and (c) is a policy the passage never proposes.'},
+ {id:'c-pl',src:'Practice',p:'CSAT',t:['CSAT.SK.06'],q:'A shopkeeper marks an article 25% above its cost price and then allows a discount of 10% on the marked price. What is the profit percentage?',o:['10%','12.5%','13.5%','15%'],a:1,x:'1.25 × 0.90 = 1.125 of cost, so the profit is 12.5%.'},
+ {id:'c-work',src:'Practice',p:'CSAT',t:['CSAT.SK.07'],q:'A can finish a piece of work in 12 days and B in 18 days. Working together, in how many days will they finish it?',o:['6','7.2','7.5','8'],a:1,x:'Together they do 1/12 + 1/18 = 5/36 of the work a day, so 36/5 = 7.2 days.'},
+ {id:'c-syl',src:'Practice',p:'CSAT',t:['CSAT.SK.03'],q:'Statements: All rivers in the list are perennial. Some perennial rivers are snow-fed.',st:['Some rivers in the list are snow-fed.','All snow-fed rivers are perennial.'],tail:'Which of the conclusions given above follow(s) from the statements?',o:['Only I','Only II','Both I and II','Neither I nor II'],a:3,x:'The snow-fed perennial rivers may all lie outside the list, so I does not follow. Nothing is said about every snow-fed river, so II does not follow either.',roman:1},
+ {id:'c-code',src:'Practice',p:'CSAT',t:['CSAT.SK.05'],q:'In a certain code, MONSOON is written as NPOTPPO. How is RAIN written in that code?',o:['SBJO','SBIO','QZHM','SAJO'],a:0,x:'Each letter moves one place forward: R to S, A to B, I to J, N to O.'},
+ {id:'c-dice',src:'Practice',p:'CSAT',t:['CSAT.SK.08'],q:'Two fair dice are thrown together. What is the probability that the sum of the numbers is 7?',o:['1/6','1/12','5/36','7/36'],a:0,x:'Six of the 36 outcomes give 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). 6/36 = 1/6.'}
+];
+const byId=Object.fromEntries(QB.map(q=>[q.id,q]));
+
+/* ---------- published cutoffs, General category (UPSC; compiled at forumias.com, checked Dec 2026) ----------
+   pre: GS I out of 200. mains: written, out of 1750. fin: written + interview, out of 2025. */
+const CUT={y:[2019,2020,2021,2022,2023,2024,2025],pre:[98,92.51,87.54,88.22,75.41,87.98,92.66],mains:[751,736,745,748,741,729,739],fin:[961,944,953,960,953,947,963]};
+
+/* ---------- rank model (an estimate, not data) ----------
+   About 14,000 to 15,000 clear Prelims each year and about 2,700 to 2,900 are called for interview.
+   The curves put the latest cutoffs at those ranks and widen log-linearly around them.
+   A band is read from score -8 to +8 (Prelims) or -30 to +30 (Mains): one mock differs from the real paper by that much. */
+const RANK_PRE=[[150,40],[140,120],[130,350],[120,1100],[110,3200],[100,7500],[92.7,14500],[85,24000],[75,45000],[60,100000],[40,220000],[20,420000],[0,600000]];
+const RANK_MAINS=[[1000,5],[930,60],[880,200],[830,550],[790,1200],[760,1900],[739,2800],[700,4800],[650,7500],[550,11000],[400,14500]];
+function rankAt(cv,s){for(let i=0;i<cv.length-1;i++){const [s1,r1]=cv[i],[s2,r2]=cv[i+1];if(s<=s1&&s>=s2){const t=(s1-s)/(s1-s2);return Math.exp(Math.log(r1)+t*(Math.log(r2)-Math.log(r1)))}}return s>cv[0][0]?cv[0][1]:cv[cv.length-1][1]}
+const roundRank=r=>r<100?Math.max(1,Math.round(r/5)*5):r<1000?Math.round(r/50)*50:r<10000?Math.round(r/500)*500:Math.round(r/1000)*1000;
+const inr=n=>n.toLocaleString('en-IN');
+
+/* ---------- the series: every mock, dated (IST). Kinds: pre, dry, opt, mains, exam, lock ---------- */
+const KIND={pre:['Prelims','var(--band)'],dry:['Live dry run','var(--sun)'],opt:['Optional','var(--psir)'],mains:['Mains','var(--stat)'],exam:['Exam','var(--done)'],lock:['Milestone','var(--est)']};
+const SCH=[];const add=(d,k,n,x,ph)=>SCH.push({d,k,n,x,ph});
+add('2026-12-13','pre','Diagnostic: GS I + CSAT','Baseline, the day before Round 1. A low score is expected and useful.','Foundation year');
+[['2027-01-31',1],['2027-02-28',2],['2027-03-28',3],['2027-04-25',4]].forEach(([d,n])=>add(d,'pre','Monthly mock '+n+': GS I + CSAT','Full length, real timings. Covers the anchors studied so far.','Foundation year'));
+add('2027-05-23','dry','CSE 2027 Prelims, live','Sit the real 2027 paper at home on its exam day, 9:30 and 2:30.','Foundation year');
+[['2027-06-27',5],['2027-07-25',6],['2027-09-26',8]].forEach(([d,n])=>add(d,'pre','Monthly mock '+n+': GS I + CSAT','Full length, real timings.','Foundation year'));
+add('2027-08-21','dry','CSE 2027 Mains GS I, live','The real GS I paper, 3 hours, on its likely day. Marked by the AI.','Foundation year');
+add('2027-08-29','pre','Monthly mock 7: GS I + CSAT','Full length, real timings.','Foundation year');
+[['2027-10-02','PSIR Paper I'],['2027-10-16','Statistics Paper I'],['2027-10-30','PSIR Paper II'],['2027-11-13','Statistics Paper II'],['2027-11-27','PSIR, both papers'],['2027-12-11','Statistics, both papers']].forEach(([d,n])=>add(d,'opt',n,'3 hours, 250 marks, AI-marked. Scores feed the Optional lock-in.','Optional test phase'));
+[['2027-10-31',9],['2027-11-28',10],['2027-12-26',11]].forEach(([d,n])=>add(d,'pre','Monthly mock '+n+': GS I + CSAT','Full length, real timings.','Optional test phase'));
+add('2028-01-09','pre','Series mock 1: GS I + CSAT','Fortnightly from here.','Prelims run-in');
+add('2028-01-23','pre','Series mock 2: GS I + CSAT','','Prelims run-in');
+add('2028-01-25','lock','Lock in your Optional','PSIR or Statistics, from the test phase scores.','Prelims run-in');
+add('2028-02-06','pre','Series mock 3: GS I + CSAT','','Prelims run-in');
+add('2028-02-20','pre','Series mock 4: GS I + CSAT','','Prelims run-in');
+['2028-03-05','2028-03-12','2028-03-19','2028-03-26','2028-04-02','2028-04-09','2028-04-16','2028-04-23','2028-04-30'].forEach((d,i)=>add(d,'pre','Series mock '+(5+i)+': GS I + CSAT',i===0?'Weekly, every Sunday, from here.':'','Prelims run-in'));
+add('2028-05-03','pre','Series mock 14: GS I + CSAT','Twice a week in May.','Prelims run-in');
+add('2028-05-07','pre','Series mock 15: GS I + CSAT','','Prelims run-in');
+add('2028-05-10','pre','Series mock 16: GS I + CSAT','','Prelims run-in');
+add('2028-05-14','dry','Dress rehearsal: GS I + CSAT','Exactly exam day, one week early: travel time, food, 9:30 start.','Prelims run-in');
+add('2028-05-21','exam','CSE 2028 Prelims (estimated)','The real one.','Prelims run-in');
+[['2028-06-04','Essay'],['2028-06-11','GS Paper I'],['2028-06-18','GS Paper II'],['2028-06-25','GS Paper III'],['2028-07-02','GS Paper IV, Ethics'],['2028-07-09','Optional, both papers']].forEach(([d,n])=>add(d,'mains','Mains mock: '+n,'3 hours, AI-marked against the cutoff pace.','Mains'));
+add('2028-07-14','mains','Full Mains simulation 1','Fri Essay · Sat GS I + II · Sun GS III + IV · next weekend Telugu, English, Optional I + II.','Mains');
+add('2028-07-28','mains','Full Mains simulation 2','Same order as the real Mains, three weeks out.','Mains');
+add('2028-08-18','exam','CSE 2028 Mains (estimated)','Starts with the Essay.','Mains');
+
+/* ---------- Mains sample paper: GS I, app-written questions (not past papers) ---------- */
+const MQ=[
+ 'Explain how a positive Indian Ocean Dipole can offset an El Niño year for the Indian monsoon.',
+ 'How does Sangam literature help reconstruct the society of early South India?',
+ '“The Rowlatt Satyagraha was the first all-India mass movement.” Comment.',
+ 'Why do the west-flowing rivers of peninsular India form estuaries, not deltas?',
+ 'Examine the effects of urban heat islands on Indian cities.',
+ 'Assess how nineteenth-century tribal revolts shaped anti-colonial feeling.',
+ 'Why is the IT industry concentrated in a few Indian cities?',
+ 'How has urbanisation changed the joint family in India?',
+ 'Discuss the contribution of the Bhakti movement to regional languages.',
+ 'Explain the formation of the Himalayas through plate tectonics.',
+ 'Evaluate the monsoon’s role in India’s farm economy and suggest ways to reduce its risk.',
+ 'Discuss the main features of Mughal architecture with examples.',
+ 'Critically examine the role of the Moderates in the early Indian National Congress.',
+ 'Explain the causes and consequences of falling groundwater in north-west India.',
+ '“Communalism in India is a product of both history and politics.” Discuss.',
+ 'Examine the factors behind the location of the iron and steel industry in India.',
+ 'How did the Partition of Bengal (1905) change the freedom struggle?',
+ 'Discuss the effects of globalisation on women’s work in India.',
+ 'Discuss the spread of mangroves in India and their role in coastal protection.',
+ 'Analyse the challenge regionalism poses to national integration.'];
+const MQM=i=>i<10?10:15, MQW=i=>i<10?150:250, MQB=i=>i<10?7*60:11*60;   /* marks, words, budget: 10 x 7 min + 10 x 11 min = 180 min */
+
+/* ---------- helpers and storage (keys shared with the hub and quiz) ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const IST=330*60000,DAY=86400000;
+const dayNo=()=>Math.floor((Date.now()+IST)/DAY);
+const dNo=s=>Math.floor(Date.parse(s+'T00:00:00Z')/DAY);
+const LET='abcd';
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const fmtD=s=>{const d=new Date(s+'T00:00:00Z');return WD[d.getUTCDay()]+' '+d.getUTCDate()+' '+MON[d.getUTCMonth()]+' '+d.getUTCFullYear()};
+const f2=n=>(n<0?'−':'')+Math.abs(n).toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1');
+const sgn=n=>(n>0?'+':'')+f2(n);
+const mmss=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x};
+const sh=$('sh'),shc=$('shc');
+const head=t=>'<div class="shh"><h3>'+t+'</h3><button class="x" data-close aria-label="Close">×</button></div>';
+sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('[data-close]'))sh.close()});
+const VIEWS=['home','check','seal','hall','res','mains','mres'];
+function ask(t,msg,ok,cb){shc.innerHTML=head(t)+'<p class="math">'+msg+'</p><div class="row2"><button class="btn" data-close>Cancel</button><button class="btn p" id="ask-ok">'+ok+'</button></div>';sh.showModal();$('ask-ok').onclick=()=>{sh.close();cb()}}
+function show(v){VIEWS.forEach(k=>$('v-'+k).hidden=k!==v);scrollTo(0,0)}
+let toastT;function toast(t,ms){const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,ms||3200)}
+function qBody(q){
+  let h='<p class="qtext">'+esc(q.q)+'</p>';
+  if(q.tbl)h+='<table class="dt"><tr>'+q.tbl.h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+q.tbl.r.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>';
+  if(q.st)h+='<ol class="stm">'+q.st.map((s,i)=>'<li><b>'+(q.roman?['I','II','III','IV'][i]:i+1)+'.</b><span>'+esc(s)+'</span></li>').join('')+'</ol>';
+  if(q.tail)h+='<p class="qtail">'+esc(q.tail)+'</p>';
+  return h;
+}
+
+/* ---------- home ---------- */
+const PRE28='2028-05-21';
+function nextMock(){const t=dayNo();return SCH.filter(m=>m.k!=='lock'&&dNo(m.d)>=t).sort((a,b)=>a.d<b.d?-1:1)[0]}
+function drawHome(){
+  const t=dayNo();
+  $('h-days').textContent=inr(dNo(PRE28)-t)+' days';
+  const nx=nextMock();
+  if(nx){const dd=dNo(nx.d)-t;
+    $('nx-k').textContent=dd===0?'Mock today':'Next mock · in '+dd+' day'+(dd===1?'':'s');
+    $('nx-t').textContent=nx.n;
+    $('nx-when').textContent=fmtD(nx.d)+(nx.k==='pre'||nx.k==='dry'?' · 9:30 AM and 2:30 PM':nx.k==='exam'?'':' · 9:00 AM');
+    $('nx-meta').innerHTML=nx.x?'<span>'+esc(nx.x)+'</span>':'';}
+  drawTrack();
+  $('cut-home').innerHTML=cutStrip(CUT.pre,null,60,110,'');
+}
+function drawTrack(){
+  const a=dNo('2026-12-01'),b=dNo("2028-09-01"),W=340,x=d=>(dNo(d)-a)/(b-a)*W,t=dayNo();
+  const rows={pre:18,dry:18,opt:40,mains:40,exam:18,lock:40};
+  let s='<svg viewBox="-8 0 356 86" role="img" aria-label="Mock series from December 2026 to August 2028">';
+  [['2027-01-01','2027'],['2028-01-01','2028']].forEach(([d,l])=>s+='<line x1="'+x(d)+'" x2="'+x(d)+'" y1="4" y2="58" stroke="var(--line)" stroke-width="1"/><text x="'+(x(d)+4)+'" y="12" font-size="11" font-weight="700" fill="var(--mute)">'+l+'</text>');
+  s+='<line x1="0" x2="'+W+'" y1="18" y2="18" stroke="var(--line)" stroke-width="2"/><line x1="0" x2="'+W+'" y1="40" y2="40" stroke="var(--line)" stroke-width="2"/>';
+  const tx=Math.max(0,Math.min(W,x(new Date(Date.now()+IST).toISOString().slice(0,10))));
+  s+='<line x1="'+tx+'" x2="'+tx+'" y1="6" y2="52" stroke="var(--sun)" stroke-width="2"/><text x="'+tx+'" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="var(--est)">today</text>';
+  SCH.forEach(m=>{const cx=x(m.d),cy=rows[m.k],past=dNo(m.d)<t;
+    if(m.k==='exam')s+='<g><title>'+esc(m.n)+' · '+fmtD(m.d)+'</title><rect x="'+(cx-6)+'" y="'+(cy-6)+'" width="12" height="12" rx="2" transform="rotate(45 '+cx+' '+cy+')" fill="var(--done)" stroke="var(--bg)" stroke-width="2"/></g>';
+    else if(m.k==='lock')s+='<g><title>'+esc(m.n)+' · '+fmtD(m.d)+'</title><line x1="'+cx+'" x2="'+cx+'" y1="'+(cy-8)+'" y2="'+(cy+8)+'" stroke="var(--est)" stroke-width="3" stroke-linecap="round"/></g>';
+    else s+='<g><title>'+esc(m.n)+' · '+fmtD(m.d)+'</title><circle cx="'+cx+'" cy="'+cy+'" r="'+(m.k==='dry'?6:4.5)+'" fill="'+KIND[m.k][1]+'" stroke="var(--bg)" stroke-width="2" opacity="'+(past?.4:1)+'"/></g>';});
+  s+='<text x="'+x('2028-05-21')+'" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="var(--mute)">Prelims</text><text x="'+x('2028-08-18')+'" y="82" text-anchor="end" font-size="11" font-weight="700" fill="var(--mute)">Mains</text>';
+  s+='</svg>';
+  const c=k=>SCH.filter(m=>m.k===k).length;
+  s+='<div class="sum"><span><i style="background:var(--band)"></i>'+c('pre')+' Prelims</span><span><i style="background:var(--sun)"></i>'+c('dry')+' live dry runs</span><span><i style="background:var(--psir)"></i>'+c('opt')+' Optional</span><span><i style="background:var(--stat)"></i>'+c('mains')+' Mains</span></div>';
+  $('track').innerHTML=s;
+}
+function cutStrip(vals,you,lo,hi,unit){
+  const W=340,x=v=>(v-lo)/(hi-lo)*W;
+  let s='<svg viewBox="-14 0 368 '+(you!=null?92:64)+'" role="img" aria-label="Cutoffs from '+CUT.y[0]+' to '+CUT.y[6]+'">';
+  const mn=Math.min(...vals),mx=Math.max(...vals);
+  s+='<rect x="'+x(mn)+'" y="18" width="'+(x(mx)-x(mn))+'" height="20" rx="4" fill="color-mix(in srgb,var(--band) 10%,transparent)"/>';
+  s+='<line x1="0" x2="'+W+'" y1="28" y2="28" stroke="var(--line)" stroke-width="2"/>';
+  for(let v=Math.ceil(lo/10)*10;v<=hi;v+=(hi-lo>=200?50:10))s+='<text x="'+x(v)+'" y="56" text-anchor="middle" font-size="11" fill="var(--mute)">'+v+'</text>';
+  vals.forEach((v,i)=>{const last=i===vals.length-1;s+='<g><title>'+CUT.y[i]+': '+v+'</title><line x1="'+x(v)+'" x2="'+x(v)+'" y1="20" y2="36" stroke="var(--band)" stroke-width="'+(last?3:2)+'" opacity="'+(last?1:.55)+'"/></g>'});
+  const li=vals.length-1;s+='<text x="'+x(vals[li])+'" y="13" text-anchor="middle" font-size="11" font-weight="800" fill="var(--band)">'+CUT.y[li]+': '+vals[li]+'</text>';
+  if(you!=null){const yx=Math.max(0,Math.min(W,x(you)));
+    s+='<g><title>You: '+f2(you)+'</title><circle cx="'+yx+'" cy="28" r="8" fill="var(--sun)" stroke="var(--bg)" stroke-width="2"/><text x="'+yx+'" y="80" text-anchor="middle" font-size="13" font-weight="800" fill="var(--est)">You '+f2(you)+unit+'</text></g>';}
+  s+='</svg>';
+  if(you==null)s+='<div class="f"><span>Lowest '+mn+' ('+CUT.y[vals.indexOf(mn)]+')</span><span>Highest '+mx+' ('+CUT.y[vals.indexOf(mx)]+')</span></div>';
+  return s;
+}
+function cutTable(){
+  sh.querySelector('.shc').innerHTML=head('Cutoffs, General category')+
+    '<p class="hint">Prelims is GS Paper I alone (CSAT only has to reach 33%). Mains is the written total out of 1,750. Final adds the interview, out of 2,025.</p>'+
+    '<div class="math"><table><tr><th>Year</th><th>Prelims</th><th>Mains</th><th>Final</th></tr>'+CUT.y.map((y,i)=>'<tr><td>'+y+'</td><td>'+CUT.pre[i]+'</td><td>'+CUT.mains[i]+'</td><td>'+CUT.fin[i]+'</td></tr>').reverse().join('')+'</table></div>'+
+    '<p class="foot">Source: UPSC cutoff notices, as compiled by ForumIAS (checked Dec 2026). Update each year when UPSC publishes the new marks.</p>';
+  sh.showModal();
+}
+function schedSheet(){
+  const t=dayNo(),nx=nextMock();let ph='',h='';
+  SCH.slice().sort((a,b)=>a.d<b.d?-1:1).forEach(m=>{
+    if(m.ph!==ph){ph=m.ph;h+='<div class="ph">'+esc(ph)+'</div>'}
+    const d=new Date(m.d+'T00:00:00Z');
+    h+='<div class="it'+(dNo(m.d)<t?' past':'')+(m===nx?' nx':'')+'"><div class="dt2">'+d.getUTCDate()+' '+MON[d.getUTCMonth()]+'<small>'+WD[d.getUTCDay()]+' '+d.getUTCFullYear()+'</small></div><i class="dot" style="background:'+KIND[m.k][1]+'"></i><div><b>'+esc(m.n)+'</b>'+(m.x?'<span>'+esc(m.x)+'</span>':'')+'</div></div>'});
+  shc.innerHTML=head('Mock series to CSE 2028')+'<p class="hint">Monthly while learning, fortnightly from January 2028, weekly from March, twice a week in May. Every Prelims mock is GS I at 9:30 and CSAT at 2:30.</p><div class="sched">'+h+'</div>';
+  sh.showModal();
+}
+$('go-sched').addEventListener('click',schedSheet);$('track').addEventListener('click',schedSheet);
+$('s-sched').addEventListener('click',schedSheet);$('ms-sched').addEventListener('click',schedSheet);
+$('cut-home').addEventListener('click',cutTable);
+
+/* ---------- hall check (pre-performance routine) ---------- */
+const PAPER={
+ GS:{name:'GS Paper I',ids:['p17-iod','p20-omt','p13-range','pr-break','p15-cyc','p17-teesta','p17-chandi','p17-med','p17-nico','p17-pre','p20-art17','p15-salt','p20-m1','p14-evo'],real:'9:30 AM',full:'Full mock: 100 questions, 2 hours'},
+ CSAT:{name:'CSAT, Paper II',ids:['c-rain1','c-rain2','c-rc','c-pl','c-work','c-syl','c-code','c-dice'],real:'2:30 PM',full:'Full mock: 80 questions, 2 hours'}};
+const CHECK=[['Phone in another room','Or on airplane mode, face down, out of reach.'],['Black ball pen and rough sheet','Do rough work on paper, as in the hall.'],['Water, washroom done','No breaks once the paper opens.'],['Start at the real time','Mocks on mock days start at {real}, to train your body clock.']];
+let P=null;
+function openCheck(paper){
+  const p=PAPER[paper],n=p.ids.length,sec=n*MK[paper].pace;
+  P={paper,ids:p.ids,dur:sec};
+  $('c-title').textContent=p.name;
+  $('c-sub').textContent=n+' questions · '+Math.round(sec/60)+' min · OMR · '+p.full.split(': ')[1].split(',')[0]+' in a full mock';
+  $('c-real').textContent=p.real;
+  const fx=load('mock-fixes',[]);
+  $('c-fix').innerHTML=fx.length?'<div class="fix"><span class="kick">You said you would fix</span><ul>'+fx.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul></div>':'';
+  $('c-list').innerHTML=CHECK.map(([b,s],i)=>'<button aria-pressed="false" data-i="'+i+'"><i>✓</i><div><b>'+b+'</b><small>'+s.replace('{real}',p.real)+'</small></div></button>').join('');
+  $('c-rules').innerHTML=['The clock runs without pause from the moment the paper opens.','Tick answers in the booklet, then shade the OMR sheet. Only the sheet is marked.','A shaded bubble cannot be erased. Two shaded on one question count as wrong.','Wrong answers cost a third of the marks: '+(paper==='GS'?'−0.66':'−0.83')+'. Blank costs nothing.','Bells at 30 and 10 minutes left'+(n<40?' (scaled to this short paper)':'')+'. At zero the sheet is collected.'].map(r=>'<li>'+r+'</li>').join('');
+  updCheck();show('check');
+}
+function updCheck(){const all=[...$('c-list').querySelectorAll('button')].every(b=>b.getAttribute('aria-pressed')==='true');$('c-go').disabled=!all;$('c-go').textContent=all?'Enter the hall':'Tick all four to enter'}
+$('c-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');updCheck()});
+$('c-back').addEventListener('click',()=>{drawHome();show('home')});
+$('go-gs').addEventListener('click',()=>{const nx=nextMock();if(nx&&nx.k==='mains')startMains();else openCheck('GS')});
+$('t-gs').addEventListener('click',()=>openCheck('GS'));
+$('t-csat').addEventListener('click',()=>openCheck('CSAT'));
+$('t-mains').addEventListener('click',startMains);
+
+/* ---------- seal: 15 s reading time, booklet series on OMR ---------- */
+let H=null,tick=null,sealT=null;
+$('c-go').addEventListener('click',()=>{
+  try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+  H={paper:P.paper,ids:P.ids,dur:P.dur,t0:0,i:0,view:'bk',series:null,leaves:0,bells:{},omrTime:0,omrT0:0,
+     book:P.ids.map(()=>({tick:-1,cut:[],cf:null,time:0,at:null})),omr:P.ids.map(()=>[]),omrAt:P.ids.map(()=>null)};
+  $('seal-series').innerHTML='ABCD'.split('').map(s=>'<button class="btn" style="min-height:48px;min-width:56px" data-s="'+s+'">'+s+'</button>').join('');
+  let n=15;$('seal-n').textContent='0:'+String(n).padStart(2,'0');show('seal');
+  sealT=setInterval(()=>{n--;$('seal-n').textContent='0:'+String(Math.max(0,n)).padStart(2,'0');if(n<=0){clearInterval(sealT);openPaper()}},1000);
+});
+$('seal-series').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||H.series)return;H.series=b.dataset.s;b.classList.add('p');[...$('seal-series').children].forEach(x=>x.disabled=x!==b)});
+
+/* ---------- hall ---------- */
+function openPaper(){H.t0=Date.now();H.qT=Date.now();drawHall();show('hall');tick=setInterval(onTick,500);onTick();toast('Paper open. '+mmss(H.dur)+' on the clock.')}
+const left=()=>H.dur-(Date.now()-H.t0)/1000;
+function onTick(){
+  const l=left(),el=$('h-clock');el.textContent=mmss(l);
+  const scale=H.dur/7200;            /* bells at 30 and 10 min of a 2-hour paper, scaled */
+  el.classList.toggle('low',l<=600*scale);
+  $('h-pace').querySelector('i').style.width=Math.min(100,(1-l/H.dur)*100)+'%';
+  [[1800,'30'],[600,'10']].forEach(([s,lbl])=>{if(!H.bells[lbl]&&l<=s*scale){H.bells[lbl]=1;toast('Bell: '+(scale<1?Math.round(s*scale/60)+' min left (the '+lbl+'-minute bell)':lbl+' minutes left')+'. Shade your sheet.',4500)}});
+  if(l<=0)collect(true);
+}
+document.addEventListener('visibilitychange',()=>{if(H&&tick&&document.hidden)H.leaves++});
+function bank(){const a=H.book[H.i];a.time+=(Date.now()-H.qT)/1000;H.qT=Date.now()}
+function drawHall(){
+  const q=byId[H.ids[H.i]],a=H.book[H.i],n=H.ids.length;
+  $('h-lab').textContent='left · '+PAPER[H.paper].name;
+  const ticked=H.book.filter(b=>b.tick>=0).length,shaded=H.omr.filter(o=>o.length).length;
+  $('tab-bk-n').textContent=ticked+' ticked';$('tab-omr-n').textContent=shaded+' shaded';
+  $('h-count').textContent=shaded+' / '+n+' on sheet';
+  $('h-pips').innerHTML=H.ids.map((_,i)=>'<i class="'+(i===H.i?'a':H.book[i].tick>=0?'c':'')+'"></i>').join('');
+  $('h-meta').innerHTML='<span class="tag y">Q '+(H.i+1)+' of '+n+'</span><span class="tag">'+esc(/^\d/.test(q.src)?'UPSC '+q.src:'Practice')+'</span>';
+  $('h-q').innerHTML=qBody(q);
+  $('h-opts').innerHTML=q.o.map((o,j)=>'<div class="opt'+(a.tick===j?' sel':'')+(a.cut.includes(j)?' cutx':'')+'"><button class="pk" data-j="'+j+'"><i>'+LET[j]+'</i><span>'+esc(o)+'</span></button><button class="cut" data-c="'+j+'" aria-label="Strike out option '+LET[j]+'">✕</button></div>').join('');
+  [...$('h-conf').querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed',a.cf===b.dataset.cf?'true':'false'));
+  $('h-conf').hidden=a.tick<0;
+  $('hb-prev').disabled=H.view==='omr'||H.i===0;
+  $('hb-next').textContent=H.view==='omr'?'Back to booklet':H.i===n-1?'Go to OMR':'Next';
+  if(H.view==='omr')drawOmr();
+}
+function drawOmr(){
+  $('omr-series').innerHTML='Series '+'ABCD'.split('').map(s=>'<i class="'+(H.series===s?'f':'')+'">'+s+'</i>').join('');
+  $('omr').innerHTML=H.ids.map((_,i)=>{const f=H.omr[i],t=H.book[i].tick;
+    return '<div class="r'+(f.length>1?' multi':'')+'"><b>'+(i+1)+'</b>'+[0,1,2,3].map(j=>'<button data-q="'+i+'" data-j="'+j+'" class="'+(f.includes(j)?'f':'')+(t===j&&!f.length?' h':'')+'" aria-label="Question '+(i+1)+' option '+LET[j]+(f.includes(j)?', shaded':'')+'">'+LET[j]+'</button>').join('')+'</div>'}).join('');
+}
+function setView(v){if(H.view==='omr'&&v!=='omr')H.omrTime+=(Date.now()-H.omrT0)/1000;if(v==='omr'&&H.view!=='omr')H.omrT0=Date.now();
+  H.view=v;$('h-book').hidden=v!=='bk';$('h-omr').hidden=v!=='omr';$('tab-bk').setAttribute('aria-selected',v==='bk');$('tab-omr').setAttribute('aria-selected',v==='omr');drawHall();scrollTo(0,0)}
+$('tab-bk').addEventListener('click',()=>setView('bk'));$('tab-omr').addEventListener('click',()=>{bank();setView('omr')});
+$('h-opts').addEventListener('click',e=>{const a=H.book[H.i];const pk=e.target.closest('[data-j]'),ct=e.target.closest('[data-c]');
+  if(pk){const j=+pk.dataset.j;a.tick=a.tick===j?-1:j;if(a.tick>=0&&a.at==null)a.at=(Date.now()-H.t0)/1000;if(a.cut.includes(j))a.cut=a.cut.filter(x=>x!==j)}
+  if(ct){const j=+ct.dataset.c;a.cut=a.cut.includes(j)?a.cut.filter(x=>x!==j):a.cut.concat(j);if(a.tick===j)a.tick=-1}
+  drawHall()});
+$('h-conf').addEventListener('click',e=>{const b=e.target.closest('[data-cf]');if(!b)return;const a=H.book[H.i];a.cf=a.cf===b.dataset.cf?null:b.dataset.cf;drawHall()});
+$('omr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.q,j=+b.dataset.j,f=H.omr[i];
+  if(f.includes(j)){toast('Shaded bubbles cannot be erased.');return}
+  const go=()=>{f.push(j);if(H.omrAt[i]==null)H.omrAt[i]=(Date.now()-H.t0)/1000;drawHall()};
+  if(f.length)ask('Shade a second bubble?','Question '+(i+1)+' already has ('+LET[f[0]]+') shaded. Two bubbles make it wrong, and neither can be erased.','Shade anyway',go);else go()});
+$('hb-prev').addEventListener('click',()=>{bank();H.i=Math.max(0,H.i-1);drawHall();scrollTo(0,0)});
+$('hb-next').addEventListener('click',()=>{bank();if(H.view==='omr'){setView('bk');return}if(H.i===H.ids.length-1){setView('omr');return}H.i++;drawHall();scrollTo(0,0)});
+$('hb-hand').addEventListener('click',()=>{
+  const n=H.ids.length,shaded=H.omr.filter(o=>o.length).length,un=H.book.filter((b,i)=>b.tick>=0&&!H.omr[i].length).length;
+  shc.innerHTML=head('Hand in the sheet?')+'<p class="math">'+mmss(left())+' still on the clock. '+shaded+' of '+n+' questions shaded.'+(un?' <b>'+un+' booklet tick'+(un>1?'s are':' is')+' not on the sheet</b>; they will score nothing.':'')+'</p><div class="row2"><button class="btn" data-close>Keep writing</button><button class="btn p" id="hand-ok">Hand in</button></div>';
+  sh.showModal();$('hand-ok').onclick=()=>{sh.close();collect(false)}});
+function collect(timeUp){
+  if(!H||!tick)return;bank();if(H.view==='omr')H.omrTime+=(Date.now()-H.omrT0)/1000;clearInterval(tick);tick=null;
+  try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}
+  H.used=Math.min(H.dur,(Date.now()-H.t0)/1000);H.timeUp=timeUp;
+  const R=analyse(H);const sent=sendCards(R);
+  const hist=load('mock-history',[]);hist.push({d:dayNo(),paper:H.paper,scaled:R.scaled,net:R.net,max:R.max});save('mock-history',hist.slice(-60));
+  const wk=load('quiz-weak',{});R.rows.forEach(r=>r.q.t.forEach(t=>{const o=wk[t]||{r:0,n:0};o.n++;if(r.res==='right')o.r++;wk[t]=o}));save('quiz-weak',wk);
+  if(timeUp)toast('Time. Pens down, the sheet is collected.',4000);
+  drawRes(R,H,sent,false);
+}
+
+/* ---------- analysis ---------- */
+function analyse(H){
+  const rows=H.ids.map((id,i)=>{const q=byId[id],b=H.book[i],f=H.omr[i],m=MK[H.paper];
+    const sel=f.length===1?f[0]:-1;
+    const res=!f.length?'skip':f.length>1?'multi':sel===q.a?'right':'wrong';
+    const cf=f.length?(b.cf||'sure'):null;
+    const xfer=b.tick>=0&&!f.length?'lost':b.tick>=0&&f.length===1&&f[0]!==b.tick?'diff':f.length>1?'multi':null;
+    return {q,b,i,res,cf,m,xfer,net:res==='right'?m.r:res==='skip'?0:-m.w,omrAt:H.omrAt[i]}});
+  const net=rows.reduce((s,r)=>s+r.net,0),max=rows.reduce((s,r)=>s+r.m.r,0);
+  const lost=rows.filter(r=>r.res==='wrong'||r.res==='multi').reduce((s,r)=>s+r.m.w,0);
+  const B={sure:{n:0,r:0,w:0,net:0},half:{n:0,r:0,w:0,net:0},guess:{n:0,r:0,w:0,net:0}};
+  rows.forEach(r=>{if(!r.cf)return;const b=B[r.cf];b.n++;if(r.res==='right')b.r++;else b.w++;b.net+=r.net});
+  /* the booklet, had it been transferred perfectly */
+  const bookNet=rows.reduce((s,r)=>s+(r.b.tick<0?0:r.b.tick===r.q.a?r.m.r:-r.m.w),0);
+  const noGuess=rows.reduce((s,r)=>s+(r.cf==='guess'?0:r.net),0);
+  const miss=rows.filter(r=>r.res!=='right'||r.cf==='guess');
+  const late=rows.filter(r=>r.omrAt!=null&&r.omrAt>H.dur*(1-600/7200)).length;
+  return {rows,net,max,lost,B,bookNet,noGuess,miss,late,scaled:net/max*200};
+}
+function sendCards(R){
+  const deck=load('hub-deck',[]);let n=0;
+  R.miss.forEach(r=>{const q=r.q,id='pyq-'+q.id;
+    const st=q.st?' '+q.st.map((s,i)=>(q.roman?['I','II','III','IV'][i]:i+1)+'. '+s).join(' '):'';
+    if(!deck.some(c=>c.id===id)){deck.push({id,sj:(/^\d/.test(q.src)?'PYQ '+q.src:'Practice')+' · '+q.t[0],topics:q.t,q:q.q+st+(q.tail&&!q.st?' '+q.tail:''),a:'('+LET[q.a]+') '+q.o[q.a]+'. '+q.x,iv:0,due:dayNo()+1,src:'quiz'});n++}});
+  save('hub-deck',deck);return n;
+}
+function ring(p){const r=46,c=2*Math.PI*r,v=Math.max(0,Math.min(1,p));
+  return '<svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="'+r+'" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="12"/><circle cx="56" cy="56" r="'+r+'" fill="none" stroke="#ff8a1f" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+(c*v)+' '+c+'" transform="rotate(-90 56 56)"/><text x="56" y="62" text-anchor="middle" fill="#fff" font-family="Archivo" font-weight="800" font-size="20">'+Math.round(v*100)+'%</text></svg>'}
+function drawRes(R,H,sent,sample){
+  const n=R.rows.length,c=k=>R.rows.filter(r=>r.res===k).length,gs=H.paper==='GS';
+  $('s-sub').textContent=PAPER[H.paper].name+' · '+n+' questions'+(sample?' · sample':'');
+  $('s-used').textContent=mmss(H.used)+' / '+mmss(H.dur);
+  const sc=R.scaled;
+  $('s-score').innerHTML=ring(Math.max(0,R.net)/R.max)+'<div><div class="big">'+f2(sc)+' <small>/ 200</small></div><div class="l">scaled from '+f2(R.net)+' of '+f2(R.max)+(gs?'':' · 66.67 needed to qualify')+'</div>'+(R.lost?'<span class="neg">Negatives cost −'+f2(R.lost)+'</span>':'<span class="neg">No marks lost to negatives</span>')+'</div>';
+  $('s-stat').innerHTML='<div><b>'+(n-c('skip'))+'</b><span>attempted</span></div><div><b style="color:var(--done)">'+c('right')+'</b><span>right</span></div><div><b style="color:var(--est)">'+(c('wrong')+c('multi'))+'</b><span>wrong</span></div><div><b>'+Math.round(c('right')/Math.max(1,n-c('skip'))*100)+'%</b><span>accuracy</span></div>';
+
+  /* cutoffs */
+  if(gs){const cleared=CUT.pre.filter(v=>sc>=v).length,gap=sc-CUT.pre[6];
+    $('s-cut').innerHTML=cutStrip(CUT.pre,sc,Math.min(60,Math.floor(sc/10)*10),Math.max(110,Math.ceil(sc/10)*10),'')+
+      '<div class="verdict">'+(cleared===7?'Above all seven recent cutoffs.':cleared?'Above '+cleared+' of the last 7 cutoffs. '+f2(Math.abs(gap))+(gap>=0?' above':' short of')+' 2025.':'Below all seven recent cutoffs, '+f2(-gap)+' short of 2025.')+' Aim to clear the highest ('+Math.max(...CUT.pre)+') by a margin.</div><button class="lnk" id="cut-tbl">Cutoff table</button>';
+    $('cut-tbl').onclick=cutTable;
+    const lo=roundRank(rankAt(RANK_PRE,sc+8)),hi=roundRank(rankAt(RANK_PRE,sc-8));
+    $('s-band').innerHTML='<div class="n">'+inr(lo)+' to '+inr(hi)+'</div><div class="s">Estimated all-India rank among Prelims candidates. About 14,000 to 15,000 clear Prelims.</div><div class="verdict">'+(hi<=14500?'Inside the qualifying range even on a bad day.':lo<=14500?'On the line: a good day clears, a bad day does not. Widen the margin.':'Outside the qualifying range for now. Each mock is a step, not a verdict.')+'</div><button class="lnk" id="rk-how">How this is estimated</button>';
+    $('rk-how').onclick=()=>{shc.innerHTML=head('How the rank band works')+'<div class="math"><p>This app has no thousands of test-takers to rank you against, so it does not pretend to. It uses two known facts: how many clear Prelims each year (about 14,000 to 15,000) and where the cutoffs fell. A curve puts the latest cutoff at that rank and widens around it.</p><p>Your score is read 8 marks either side, because one mock can differ from the real paper by that much. The band narrows as your mock scores steady.</p><table><tr><th>Score / 200</th><th>Est. rank</th></tr>'+[130,120,110,100,92.7,85,75].map(s=>'<tr><td>'+s+'</td><td>~'+inr(roundRank(rankAt(RANK_PRE,s)))+'</td></tr>').join('')+'</table></div>';sh.showModal()};
+  }else{
+    const pass=sc>=200/3;
+    $('s-cut').innerHTML='<div class="verdict">'+(pass?'Qualified: '+f2(sc)+' against 66.67 needed. CSAT is pass or fail; it adds nothing to rank.':'Not yet qualifying: '+f2(sc)+' against 66.67 needed. CSAT alone can end the attempt, so it gets a weekly slot until you clear it every time.')+'</div>';
+    $('s-band').innerHTML='<div class="n">'+(pass?'Qualified':'Below 33%')+'</div><div class="s">CSAT has no rank. Only GS Paper I decides who clears Prelims.</div>';
+  }
+
+  /* trend: real history if any, else a labelled sample */
+  const real=load('mock-history',[]).filter(h=>h.paper===H.paper);
+  const pts=sample||real.length<2?[58,66,71,69,79,84,sc].map((v,i)=>({v,l:'M'+(i+1)})):real.slice(-10).map((h,i)=>({v:h.scaled,l:'M'+(i+1)}));
+  $('s-trend-h').textContent=(sample||real.length<2?'Sample trend (your own fills in after two mocks). ':'')+(gs?'Shaded band: the 2019 to 2025 cutoffs.':'Dashed line: 66.67 to qualify.');
+  $('s-trend').innerHTML=trendChart(pts,gs);
+
+  /* what if */
+  $('s-what').innerHTML='<div class="whatif"><div><span>As shaded on the sheet</span><b>'+f2(R.net)+'</b></div><div><span>If every booklet tick had reached the sheet</span><b>'+f2(R.bookNet)+'</b></div><div><span>If blind guesses had been left blank</span><b>'+f2(R.noGuess)+'</b></div></div><div class="verdict">'+
+    (R.bookNet>R.net?'Transfer cost you '+f2(R.bookNet-R.net)+'. Shade in blocks of ten, not all at the end.':R.noGuess>R.net?'Blind guesses cost '+f2(R.noGuess-R.net)+'. Guess only after cutting two options.':'Your attempts were well judged this time.')+'</div>';
+
+  /* guessing (from the quiz screen) */
+  const L={sure:['Sure','knew it'],half:['50:50','cut to two'],guess:['Guess','no idea']},B=R.B;
+  $('s-guess').innerHTML='<table class="gt"><tr><th></th><th>Tried</th><th>Right</th><th>Net</th></tr>'+Object.keys(L).map(k=>'<tr><td><b>'+L[k][0]+'</b><small>'+L[k][1]+'</small></td><td>'+B[k].n+'</td><td>'+B[k].r+'</td><td class="'+(B[k].net>0?'p':B[k].net<0?'n':'')+'">'+(B[k].n?sgn(B[k].net):'–')+'</td></tr>').join('')+'</table><div class="verdict">'+verdict(R)+'</div>';
+
+  /* OMR */
+  const lostX=R.rows.filter(r=>r.xfer==='lost'),diffX=R.rows.filter(r=>r.xfer==='diff'),multiX=R.rows.filter(r=>r.xfer==='multi');
+  $('s-omr').innerHTML='<div class="stat4" style="margin-top:0"><div><b>'+lostX.length+'</b><span>not shaded</span></div><div><b>'+diffX.length+'</b><span>wrong bubble</span></div><div><b>'+multiX.length+'</b><span>two bubbles</span></div><div><b>'+R.late+'</b><span>last 10 min</span></div></div>'+
+    '<div class="verdict">'+(lostX.length+diffX.length+multiX.length===0?(R.late>n/3?'Sheet clean, but '+R.late+' shaded in the last ten minutes. In a 100-question paper that is where marks vanish.':'Sheet clean. Your transfer habit holds.'):'Transfer slips on Q '+lostX.concat(diffX,multiX).map(r=>r.i+1).sort((a,b)=>a-b).join(', ')+'. Shade every ten questions and check the number before you fill.')+(H.leaves?' You left the hall screen '+H.leaves+' time'+(H.leaves>1?'s':'')+'.':'')+'</div>';
+
+  /* pace */
+  $('s-pace').innerHTML=paceChart(R,H);
+
+  /* sections */
+  const SECN={'GS1.GEO':'Geography','GS2.CON':'Polity','GS1.MOD':'Modern India','GS3.ECO':'Economy','PRE.SCI':'Science','CSAT.SK':'CSAT skills'};
+  const T={};R.rows.forEach(r=>{const s=r.q.t[0].split('.').slice(0,2).join('.');const o=T[s]||{r:0,w:0,s:0};o[r.res==='right'?'r':r.res==='skip'?'s':'w']++;T[s]=o});
+  $('s-topic').innerHTML=Object.entries(T).sort((a,b)=>a[1].r/(a[1].r+a[1].w+a[1].s)-b[1].r/(b[1].r+b[1].w+b[1].s)).map(([s,o])=>{const t=o.r+o.w+o.s;
+    return '<div class="tp"><div><b>'+s+'</b><span>'+(SECN[s]||s)+'</span></div><div class="m" title="'+o.r+' right, '+o.w+' wrong, '+o.s+' blank"><i style="width:'+o.r/t*100+'%;background:var(--done)"></i><i style="width:'+o.w/t*100+'%;background:var(--est)"></i></div><em>'+o.r+'/'+t+'</em></div>'}).join('')+
+    '<div class="leg" style="margin-top:8px"><span><i style="background:var(--done)"></i>Right</span><span><i style="background:var(--est)"></i>Wrong</span><span><i style="background:var(--soft);outline:1px solid var(--line)"></i>Blank</span></div>';
+
+  /* misses */
+  $('s-sent').innerHTML=R.miss.length?'<div class="sent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>'+(sample?R.miss.length+' would go to revision cards (sample, not saved)':R.miss.length+' sent to revision cards for tomorrow'+(sent<R.miss.length?' ('+(R.miss.length-sent)+' already there)':''))+'</div>':'<div class="sent">Nothing to revise. Clean paper.</div>';
+  $('s-miss').innerHTML=R.miss.map(r=>{const q=r.q,why=r.res==='skip'?'Blank':r.res==='multi'?'Two bubbles':r.res==='wrong'?'Shaded ('+LET[H.omr[r.i][0]]+')':'Right, a guess';
+    return '<details><summary><i>'+(r.i+1)+'</i><span>'+esc(q.q)+'</span><span class="tag">'+why+'</span></summary><div class="body">'+qBody(q)+'<p><b>Answer ('+LET[q.a]+') '+esc(q.o[q.a])+'.</b> '+esc(q.x)+'</p><p class="hint">'+(/^\d/.test(q.src)?'UPSC Prelims '+q.src:'App practice item')+' · '+q.t.join(', ')+'</p></div></details>'}).join('');
+
+  /* fixes: suggested from this paper */
+  const fx=[];
+  if(lostX.length+diffX.length+multiX.length||R.late>n/3)fx.push('Shade the OMR every ten questions');
+  if(R.B.guess.net<0)fx.push('No blind guesses: cut two options first');
+  if(R.B.sure.w)fx.push(R.B.sure.w>1?'Revise the '+R.B.sure.w+' “sure” answers that were wrong':'Revise the “sure” answer that was wrong');
+  const slow=R.rows.filter(r=>r.b.time>r.m.pace*1.6).length;if(slow)fx.push('Two-round method: skip any question past 90 seconds, return later');
+  const weak=Object.entries(T).sort((a,b)=>a[1].r/(a[1].r+a[1].w+a[1].s)-b[1].r/(b[1].r+b[1].w+b[1].s))[0];if(weak)fx.push('Quiz '+(SECN[weak[0]]||weak[0])+' three times before the next mock');
+  fx.push('Sleep by 11 PM the night before');
+  const prev=load('mock-fixes',[]);
+  $('s-fixes').innerHTML=fx.slice(0,5).map((f,i)=>'<label><input type="checkbox" value="'+esc(f)+'"'+(prev.includes(f)||(!prev.length&&i<2)?' checked':'')+'><span>'+esc(f)+'</span></label>').join('');
+  $('s-fixes').onchange=e=>{const on=[...$('s-fixes').querySelectorAll('input:checked')];if(on.length>3){e.target.checked=false;toast('Three at most. Fewer fixes get done.')}};
+  $('s-done').onclick=()=>{if(!sample)save('mock-fixes',[...$('s-fixes').querySelectorAll('input:checked')].map(x=>x.value));drawHome();show('home')};
+  show('res');
+}
+function verdict(R){
+  const B=R.B,parts=[];
+  if(B.half.n)parts.push(B.half.net>=0?'50:50 guesses earned '+sgn(B.half.net)+'. Keep taking them.':'50:50 guesses lost '+f2(B.half.net)+'. Check your cuts before trusting them.');
+  if(B.guess.n)parts.push(B.guess.net>0?'Blind guesses got lucky ('+sgn(B.guess.net)+'); they are now cards, because luck does not repeat.':'Blind guesses cost '+f2(B.guess.net)+'. Leave a question blank unless you can cut two.');
+  if(B.sure.w)parts.push(B.sure.w+' “sure” answer'+(B.sure.w>1?'s were':' was')+' wrong: these are the facts to fix first.');
+  return parts.join(' ')||'Tag how sure you are in the booklet to see where guessing helps.';
+}
+function trendChart(pts,gs){
+  const W=340,Hh=180,pl=30,pb=24,lo=40,hi=130,x=i=>pl+(pts.length<2?0:i/(pts.length-1)*(W-pl-10)),y=v=>Hh-pb-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(Hh-pb-10);
+  let s='<svg viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="Scaled score per mock">';
+  [40,70,100,130].forEach(v=>s+='<line x1="'+pl+'" x2="'+W+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)" stroke-width="1"/><text x="'+(pl-6)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="var(--mute)">'+v+'</text>');
+  if(gs){const mn=Math.min(...CUT.pre),mx=Math.max(...CUT.pre);s+='<rect x="'+pl+'" y="'+y(mx)+'" width="'+(W-pl)+'" height="'+(y(mn)-y(mx))+'" fill="color-mix(in srgb,var(--band) 10%,transparent)"/><text x="'+(pl+6)+'" y="'+(y(mx)-4)+'" font-size="11" font-weight="700" fill="var(--band)">cutoffs '+mn+'–'+mx+'</text>'}
+  else s+='<line x1="'+pl+'" x2="'+W+'" y1="'+y(66.67)+'" y2="'+y(66.67)+'" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="'+(pl+6)+'" y="'+(y(66.67)-4)+'" font-size="11" font-weight="700" fill="var(--mute)">66.67 to qualify</text>';
+  s+='<polyline fill="none" stroke="var(--band)" stroke-width="2" stroke-linejoin="round" points="'+pts.map((p,i)=>x(i)+','+y(p.v)).join(' ')+'"/>';
+  pts.forEach((p,i)=>{const last=i===pts.length-1;s+='<g><title>'+p.l+': '+f2(p.v)+'</title><circle cx="'+x(i)+'" cy="'+y(p.v)+'" r="14" fill="transparent"/><circle cx="'+x(i)+'" cy="'+y(p.v)+'" r="'+(last?6:4)+'" fill="'+(last?'var(--sun)':'var(--band)')+'" stroke="var(--bg)" stroke-width="2"/></g><text x="'+x(i)+'" y="'+(Hh-6)+'" text-anchor="middle" font-size="11" fill="var(--mute)">'+p.l+'</text>'});
+  const lp=pts[pts.length-1];s+='<text x="'+(x(pts.length-1)-10)+'" y="'+(y(lp.v)-12)+'" text-anchor="end" font-size="13" font-weight="800" fill="var(--est)">'+f2(lp.v)+'</text>';
+  return s+'</svg><details class="tblview"><summary>Show as table</summary><div class="math"><table><tr><th>Mock</th><th>Scaled / 200</th></tr>'+pts.map(p=>'<tr><td>'+p.l+'</td><td>'+f2(p.v)+'</td></tr>').join('')+'</table></div></details>';
+}
+function paceChart(R,H){
+  const n=R.rows.length,W=340,Hh=180,pl=30,pb=24,x=t=>pl+t/H.dur*(W-pl-10),y=k=>Hh-pb-k/n*(Hh-pb-10);
+  const ts=R.rows.map(r=>r.b.at).filter(t=>t!=null).sort((a,b)=>a-b);
+  let s='<svg viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="Questions ticked over time">';
+  [0,Math.round(n/2),n].forEach(k=>s+='<line x1="'+pl+'" x2="'+W+'" y1="'+y(k)+'" y2="'+y(k)+'" stroke="var(--line)" stroke-width="1"/><text x="'+(pl-6)+'" y="'+(y(k)+4)+'" text-anchor="end" font-size="11" fill="var(--mute)">'+k+'</text>');
+  [0,.25,.5,.75,1].forEach(f=>s+='<text x="'+x(f*H.dur)+'" y="'+(Hh-6)+'" text-anchor="middle" font-size="11" fill="var(--mute)">'+Math.round(f*H.dur/60)+'m</text>');
+  const paceEnd=Math.min(H.dur,n*R.rows[0].m.pace);
+  s+='<line x1="'+x(0)+'" y1="'+y(0)+'" x2="'+x(paceEnd)+'" y2="'+y(n)+'" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="5 4"/>';
+  let pts=[[0,0]];ts.forEach((t,k)=>{pts.push([t,k]);pts.push([t,k+1])});pts.push([H.used,ts.length]);
+  s+='<polyline fill="none" stroke="var(--band)" stroke-width="2" points="'+pts.map(p=>x(p[0])+','+y(p[1])).join(' ')+'"/>';
+  R.rows.forEach(r=>{if(r.omrAt!=null)s+='<g><title>Q'+(r.i+1)+' shaded at '+mmss(r.omrAt)+'</title><circle cx="'+x(r.omrAt)+'" cy="'+(Hh-pb)+'" r="4" fill="var(--sun)"/></g>'});
+  s+='</svg><div class="leg" style="margin-top:4px"><span><i style="background:var(--band)"></i>Ticked in booklet</span><span><i style="background:var(--sun);border-radius:50%"></i>Shaded on sheet</span><span>Dashed: exam pace</span></div>';
+  const half=ts.filter(t=>t<=H.dur/2).length;
+  s+='<div class="verdict">'+(half>=n*.6?'Strong first half: '+half+' of '+n+' ticked by half time, leaving time to return.':half>=n*.45?'Even pace: '+half+' of '+n+' by half time.':'Slow start: only '+half+' of '+n+' by half time. First round: answer only what you know, mark the rest.')+'</div>';
+  return s;
+}
+
+/* ---------- sample Prelims result ---------- */
+$('demo-pre').addEventListener('click',()=>{
+  const p=PAPER.GS,dur=p.ids.length*72;
+  /* per question: booklet tick, cuts, confidence, seconds, when ticked (s), omr bubbles, when shaded */
+  const plan=[[1,[0],'sure',60,60,[1],380],[2,[0,3],'half',80,140,[2],380],[0,[2,3],'sure',50,190,[0],380],[0,[2,3],'half',55,245,[0],380],[1,[],'sure',70,315,[1],700],[2,[0],'half',75,390,[2],700],
+    [1,[],'guess',40,430,[1],700],[2,[0,1],'sure',60,490,[2],700],[0,[],'sure',30,520,[0],900],[3,[],'sure',45,565,[3],900],[3,[],'sure',35,600,[],null],[2,[],'guess',90,690,[2],960],[3,[0,1],'half',85,775,[3],980],[2,[],'sure',60,835,[2],985]];
+  const S={paper:'GS',ids:p.ids,dur,used:dur-40,leaves:0,omrTime:200,series:'A',
+    book:plan.map(x=>({tick:x[0],cut:x[1],cf:x[2],time:x[3],at:x[4]})),omr:plan.map(x=>x[5]),omrAt:plan.map(x=>x[6])};
+  drawRes(analyse(S),S,0,true);
+});
+
+/* ---------- Mains hall ---------- */
+let M=null,mtick=null;
+function startMains(){
+  M={t0:Date.now(),dur:3*3600,i:0,qT:Date.now(),time:MQ.map(()=>0),done:MQ.map(()=>false),pages:0};
+  drawMains();show('mains');mtick=setInterval(mTick,1000);mTick();toast('GS Paper I open. 3 hours, 20 questions.');
+}
+function mTick(){
+  const l=M.dur-(Date.now()-M.t0)/1000;$('m-clock').textContent=mmss(l);$('m-clock').classList.toggle('low',l<=1800);
+  $('m-pace').querySelector('i').style.width=Math.min(100,(1-l/M.dur)*100)+'%';
+  const spent=M.time[M.i]+(Date.now()-M.qT)/1000,bud=MQB(M.i),bar=$('m-bud');
+  if(bar){bar.querySelector('i').style.width=Math.min(100,spent/bud*100)+'%';bar.classList.toggle('over',spent>bud);$('m-spent').textContent=mmss(spent)+' of '+mmss(bud)}
+  if(l<=0){mPens()}
+}
+function drawMains(){
+  const i=M.i;
+  $('m-count').textContent=M.done.filter(Boolean).length+' / 20';
+  $('m-cur').innerHTML='<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag y">Q '+(i+1)+' · '+MQM(i)+' marks</span><span class="tag">'+MQW(i)+' words</span><span class="tag c" id="m-spent"></span></div><p class="qtext">'+esc(MQ[i])+'</p><div class="budget" id="m-bud"><i></i></div>';
+  $('m-list').innerHTML=MQ.map((q,j)=>{const t=M.time[j];return '<button data-i="'+j+'" class="'+(j===i?'cur':M.done[j]?'dn':'')+'"><i>'+(j+1)+'</i><span>'+esc(q)+'</span><em class="'+(t>MQB(j)?'o':'')+'">'+(t?mmss(t):MQB(j)/60+'m')+'</em></button>'}).join('');
+  mTick();
+}
+function mBank(){M.time[M.i]+=(Date.now()-M.qT)/1000;M.qT=Date.now()}
+$('m-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mBank();M.i=+b.dataset.i;drawMains();scrollTo({top:0,behavior:'smooth'})});
+$('mb-next').addEventListener('click',()=>{if(!mtick){drawMres();return}mBank();M.done[M.i]=true;M.i=(M.i+1)%20;drawMains();scrollTo({top:0,behavior:'smooth'})});
+function mPens(){if(!mtick)return;mBank();clearInterval(mtick);mtick=null;$('m-upl').hidden=false;$('mb-next').textContent='Send for marking';$('mb-hand').hidden=true;toast('Pens down. Photograph your pages.');$('m-upl').scrollIntoView({behavior:'smooth'})}
+$('mb-hand').addEventListener('click',()=>ask('Pens down now?','The clock stops for good, as when the invigilator collects the booklet.','Pens down',mPens));
+$('m-file').addEventListener('change',e=>{M.pages+=e.target.files.length;$('m-files').textContent=M.pages+' page'+(M.pages===1?'':'s')+' added'});
+$('m-quit').addEventListener('click',()=>ask('Leave the hall?','This paper will not be saved.','Leave',()=>{clearInterval(mtick);mtick=null;drawHome();show('home')}));
+
+/* ---------- Mains analysis (sample marks; real ones come from the AI evaluator) ---------- */
+const MS={papers:[['Essay',250,118],['GS I',250,96],['GS II',250,102],['GS III',250,88],['GS IV',250,108],['Optional I',250,132],['Optional II',250,125]],
+  qual:[['Paper A · Telugu',300,168],['Paper B · English',300,214]],
+  rub:[/* q, marks, got, words, min, demand, structure, examples, dimensions, way forward (0-2) */
+    [1,10,4,140,6,2,1,1,1,1],[2,10,3.5,170,9,1,1,0,1,1],[3,10,4.5,150,7,2,2,1,1,1],[4,10,3,120,8,1,1,0,1,0],[5,10,4,155,7,2,1,1,1,1],
+    [11,15,6,250,12,2,1,1,2,1],[12,15,5,230,13,1,1,1,1,1],[13,15,7,260,11,2,2,1,2,1],[14,15,4.5,190,14,1,1,0,1,1],[15,15,6.5,240,11,2,1,2,1,1]],
+  opt:{psir:[118,124,127],stat:[129,131,138]}};
+function drawMres(){
+  const tot=MS.papers.reduce((s,p)=>s+p[2],0);
+  $('ms-score').innerHTML=ring(tot/1750)+'<div><div class="big">'+tot+' <small>/ 1,750</small></div><div class="l">written total, seven merit papers</div><span class="neg">'+(tot>=CUT.mains[6]?'+'+(tot-CUT.mains[6])+' over the 2025 cutoff':(CUT.mains[6]-tot)+' short of the 2025 cutoff')+'</span></div>';
+  const cleared=CUT.mains.filter(v=>tot>=v).length;
+  $('ms-cut').innerHTML=cutStrip(CUT.mains,tot,650,850,'')+'<div class="verdict">'+(cleared===7?'Above all 7 recent Mains cutoffs.':'Above '+cleared+' of the last 7 Mains cutoffs.')+' Toppers usually write 900+; the gap is mostly in GS.</div>';
+  const lo=roundRank(rankAt(RANK_MAINS,tot+30)),hi=roundRank(rankAt(RANK_MAINS,tot-30));
+  $('ms-band').innerHTML='<div class="n">'+inr(lo)+' to '+inr(hi)+'</div><div class="s">Estimated written rank. About 2,700 to 2,900 are called for interview.</div><div class="verdict">'+(hi<=2800?'Interview call likely on this showing.':'On the interview line. Ten more marks in each GS paper moves you well inside.')+'</div>';
+  const pace=CUT.mains[6]/1750;
+  $('ms-papers').innerHTML=MS.papers.map(([n,mx,g])=>'<div class="pp" title="'+n+': '+g+' of '+mx+'"><b>'+n+'</b><div class="m"><i style="width:'+g/mx*100+'%;background:'+(n.startsWith('Optional')?'var(--psir)':'var(--band)')+'"></i><s style="left:'+pace*100+'%"></s></div><em>'+g+'</em></div>').join('')+
+    '<div class="verdict">Cutoff pace is '+Math.round(pace*250)+' of 250 a paper. GS III ('+MS.papers[3][2]+') is the paper to lift first.</div>';
+  $('ms-qual').innerHTML=MS.qual.map(([n,mx,g])=>'<div><span>'+n+'</span><b>'+g+' / '+mx+'</b><span class="ok">✓ Qualified · need '+mx/4+'</span></div>').join('');
+  const nm=['Dmd','Str','Ex','Dim','Fwd'];
+  $('ms-rub').innerHTML='<table class="rub"><tr><th>Q</th><th>Marks</th><th>Words</th><th>Min</th>'+nm.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+MS.rub.map(r=>'<tr><td><b>'+r[0]+'</b></td><td>'+r[2]+'/'+r[1]+'</td><td class="'+(r[3]<(r[1]===10?135:225)?'lo':'')+'">'+r[3]+'</td><td class="'+(r[4]>(r[1]===10?7:11)?'lo':'')+'">'+r[4]+'</td>'+r.slice(5).map(v=>'<td>'+'<i class="rd r'+v+'" aria-label="'+['missed','partly','met'][v]+'"></i>'+'</td>').join('')+'</tr>').join('')+'</table>'+
+    '<div class="leg" style="margin-top:8px"><span>Dmd demand · Str structure · Ex examples, data · Dim dimensions · Fwd way forward</span></div><div class="leg" style="margin-top:4px"><span><i class="rd r2"></i> met</span><span><i class="rd r1"></i> partly</span><span><i class="rd r0"></i> missed</span><span>Amber: short or over time</span></div>'+
+    '<div class="verdict">Examples are the weakest check: 3 answers had no data, case or example. Answers 2, 12 and 14 ran over time, and 14 came up short. Each answer with a missed check goes to the answer-writing screen for a rewrite.</div>'+
+    '<p class="foot">Sample marks. Real marks come from the AI evaluator reading your page photos; aim for 4 of 10 and 6 of 15 as a steady base, which is near cutoff pace.</p>';
+  const av=a=>a.reduce((s,v)=>s+v,0)/a.length,ap=av(MS.opt.psir),as=av(MS.opt.stat);
+  $('ms-opt').innerHTML='<div class="vs2"><div style="border-color:var(--psir)"><span>PSIR · '+MS.opt.psir.length+' papers</span><b style="color:var(--psir)">'+Math.round(ap)+'</b><span>average of 250</span></div><div style="border-color:var(--stat)"><span>Statistics · '+MS.opt.stat.length+' papers</span><b style="color:var(--stat)">'+Math.round(as)+'</b><span>average of 250</span></div></div>'+
+    '<div class="verdict">Statistics leads by '+Math.round(as-ap)+' a paper and is still rising. Scores are one input; interest and the GS overlap are the other two on lock-in day.</div><p class="foot">Sample scores for the Oct to Dec 2027 test phase.</p>';
+  show('mres');
+}
+$('demo-mains').addEventListener('click',drawMres);
+$('ms-home').addEventListener('click',()=>{drawHome();show('home')});
+$('ms-done').addEventListener('click',()=>{drawHome();show('home')});
+$('s-home').addEventListener('click',()=>{drawHome();show('home')});
+
+drawHome();
+</script>
+</body>
+</html>
