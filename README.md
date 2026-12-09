@@ -29,3 +29,11 @@ android/             the Android app (added when the stack is chosen)
 - [docs/exam-cycle.md](docs/exam-cycle.md): official and estimated CSE dates, with sources
 - [docs/design-principles.md](docs/design-principles.md): the psychology rules every screen follows
 - [docs/syllabus-map.md](docs/syllabus-map.md): the official syllabus split into 303 topics, 71 anchor themes, gap sweep and depth queue (data in [syllabus/syllabus-map.json](syllabus/syllabus-map.json), edit [syllabus/build_map.py](syllabus/build_map.py))
+
+## TeachMeBetter Studio (desktop content engine)
+
+Lectures from live classes, subscriptions, YouTube and video files are processed on the desktop by
+[TeachMeBetter](https://github.com/Nikhil9989/teachmebetter), which tags them with this repo's syllabus topic IDs and
+exports content packs. The contract between the two repositories, and how both stay in step, is in
+[contracts/README.md](contracts/README.md).
+

@@ -94,7 +94,7 @@ Cards come from four sources, each with its own colour and shape: **Theme** (car
 | "Start all" and "Just 10" (only when more than 12 are due) | Hick's law, foot in the door, Zeigarnik | Two choices, never more. On a heavy day a small start beats skipping, and stopping halfway leaves a pull to finish. |
 | Recall first, then "Show answer" | Testing effect | Retrieving an answer strengthens memory far more than reading it again. |
 | Three ratings, each showing when the card comes back | Metacognition, informed choice, consistency with the hub | Seeing that "Easy" means "in 3 weeks" keeps ratings honest. Three buttons match the hub; four would add a choice without much gain (Hick's law). |
-| SM-2 scheduling with an ease per card (Again lowers it, Easy raises it, floor 1.3) | Spacing effect, forgetting curve | Each card returns just before it would be forgotten, a little later each time. Hard cards come back often; easy ones get out of the way. |
+| FSRS scheduling: each card has a memory strength and a difficulty, and returns when its recall chance falls to 90% | Spacing effect, forgetting curve, desirable difficulty | Each card returns just before it would be forgotten. Remembering a card you were close to forgetting grows the gap most. Hard cards come back often; easy ones get out of the way. The card back shows today's recall chance. |
 | A missed card comes back three cards later in the same session | Retrieval practice, hypercorrection | Fixing a miss while the answer is fresh, then testing it again, locks the correction in. |
 | Queue mixed so two cards from the same paper rarely sit together | Interleaving | Switching between GS, PSIR and Statistics feels harder but improves discrimination and long-term recall. |
 | Filters by paper and source, each chip showing its count; empty chips greyed | Autonomy, recognition over recall | The aspirant can clear only PSIR before the PSIR slot, or only quiz misses. Counts show the size of each slice before tapping. |
@@ -106,7 +106,7 @@ Cards come from four sources, each with its own colour and shape: **Theme** (car
 | End screen: tick, cards revised, first-try %, due tomorrow | Peak-end rule | Ending on a clear win makes the habit remembered well, and tomorrow's number sets up the next session. |
 | Each source has a shape as well as a colour | Accessibility | Colour is never the only cue. |
 
-Still no red: slips and stubborn cards use amber. Ratings: Again = SM-2 quality 1 (lapse, ease −0.2), Good = 4 (ease unchanged), Easy = 5 (ease +0.1, interval ×1.3). First intervals: Good 1 day then 6 days; Easy 4 days then 8 days; then interval × ease.
+Still no red: slips and stubborn cards use amber. Ratings: Again = FSRS 1 (lapse, back today), Good = 3, Easy = 4 (FSRS-6 default weights, whole days, longest gap 540 days). A new card rated Good comes back in 2 days, then about 11 days, 7 weeks, 5 months; Easy starts at 8 days. One scheduler (`prototype/shared/fsrs.js`) is copied into every screen that rates cards (hub, light day, revision deck); `scripts/sync_fsrs.py --check` and `node scripts/test_fsrs.mjs` run in CI. Old SM-2 cards convert on first load: stability = their interval, difficulty from their ease (the conversion Anki uses).
 
 ## Screen: Quiz and PYQ practice
 

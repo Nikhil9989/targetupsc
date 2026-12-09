@@ -441,7 +441,7 @@ const TITLES={cycle:'Target cycle',pledge:'Pledge',why:'Why I\'m doing this',opt
 function stDraw(){const dl=daysTo(CYCLES[P.cycle].pre);
 $('who-t').textContent='CSE '+P.cycle+' · one attempt';$('who-s').textContent=fmtN(dl)+' days to Prelims · '+P.optionals.map(x=>optInfo(x).short).join(' + ');
 $('groups').innerHTML=ROWS().map(g=>'<section class="grp"><h2>'+g[0]+'</h2><div class="rows">'+g[1].map(r=>'<button class="srow" data-e="'+r[0]+'"><span class="w">'+esc(r[1])+'<small>'+esc(r[2])+'</small></span><span class="v">'+esc(r[3])+'</span>'+chev+'</button>').join('')+'</div></section>').join('')+
-'<section class="grp"><h2>Appearance</h2><div class="rows"><div class="srow t"><span class="w">Theme</span><div class="seg3 th" role="group" aria-label="Theme">'+[['system','Phone'],['light','Light'],['dark','Dark']].map(t=>'<button data-th="'+t[0]+'" aria-pressed="'+(P.theme===t[0])+'">'+t[1]+'</button>').join('')+'</div></div></div></section>'+
+studioRow()+'<section class="grp"><h2>Appearance</h2><div class="rows"><div class="srow t"><span class="w">Theme</span><div class="seg3 th" role="group" aria-label="Theme">'+[['system','Phone'],['light','Light'],['dark','Dark']].map(t=>'<button data-th="'+t[0]+'" aria-pressed="'+(P.theme===t[0])+'">'+t[1]+'</button>').join('')+'</div></div></div></section>'+
 '<section class="grp"><h2>Data</h2><div class="rows"><button class="srow" data-x="export"><span class="w">Export my data<small>Pledge, answers, cards, progress as one file</small></span><span class="v"></span>'+chev+'</button><button class="srow" data-x="rerun"><span class="w">Run setup again<small>Your answers stay filled in</small></span><span class="v"></span>'+chev+'</button><button class="srow" data-x="reset"><span class="w">Clear setup answers<small>Study progress and cards are kept</small></span><span class="v"></span>'+chev+'</button></div><p class="foot">Everything is stored on this phone only.</p></section>';
 $('groups').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>edit(b.dataset.e));
 $('groups').querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{const old=clone(P);P.theme=b.dataset.th;applyTheme();persist();stDraw();toast('Theme saved',old)});
@@ -463,6 +463,43 @@ ok.onclick=()=>{if(ok.dataset.confirm==='1'){ok.dataset.confirm='2';ok.textConte
 const old=clone(P),oldWhy=WHY;const w=d.why;delete d.why;P=d;if(w!==undefined&&w!==WHY)saveWhy(w);persist();sh.close();stDraw();toast(TITLES[k]+' saved',old,oldWhy)};
 if(!sh.open)sh.showModal()}
 
+/* ---------- TeachMeBetter Studio: sync over home Wi-Fi ----------
+   Studio (the desktop engine) serves packs on its phone link: http://<computer>:<port>/phone/api/upsc/…, with the
+   pairing key in x-tmb-key. Format: contracts/teachmebetter, major PACK_MAJOR. Packs go to tmb-packs (read by the
+   revision deck Inbox and topic pages); card rewrites waiting in tmb-outbox are sent first. */
+const PACK_MAJOR=1;
+const syncState=()=>load('tmb-sync',{link:'',last:'',at:0,packs:0,err:''});
+function parseLink(t){try{const u=new URL(String(t).trim());const k=new URLSearchParams(u.hash.slice(1)).get('k');return k&&/^https?:$/.test(u.protocol)?{base:u.origin,key:k}:null}catch(e){return null}}
+async function studioSync(){
+const st=syncState(),p=parseLink(st.link);if(!p)throw new Error('Paste the pairing link from Studio first.');
+const call=(path,opt={})=>fetch(p.base+'/phone/api/upsc/'+path,{...opt,headers:{'x-tmb-key':p.key,...(opt.headers||{})}}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('Studio answered '+r.status));return j},e=>{throw new Error(location.protocol==='https:'&&p.base.startsWith('http:')?'This page is on https, so the browser blocks the plain-http link to your computer. Open the prototype file directly to try sync; the Android app has no such limit.':'Studio is not reachable. Is the computer on the same Wi-Fi, with Phone review switched on?')});
+const out=load('tmb-outbox',[]);
+if(out.length){await call('overrides',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({edits:out})});save('tmb-outbox',[])}
+const m=await call('manifest'+(st.last?'?since='+encodeURIComponent(st.last):''));
+if(+String(m.contract).split('.')[0]!==PACK_MAJOR)throw new Error('Studio sends pack format '+m.contract+'; this app reads '+PACK_MAJOR+'.x. Update the app first.');
+const packs=load('tmb-packs',{}),fresh=new Set();let got=0,last=st.last||'';
+for(const e of m.packs){packs[e.sourceId]=await call('packs/'+encodeURIComponent(e.sourceId));fresh.add(e.sourceId);got++;if(e.updatedAt>last)last=e.updatedAt}
+for(const d of m.deleted)delete packs[d.sourceId];
+if(!st.last)for(const k of Object.keys(packs))if(k.startsWith('sample-')&&!fresh.has(k))delete packs[k];
+if(!last)last=new Date(0).toISOString();
+save('tmb-packs',packs);
+const n=Object.keys(packs).length;save('tmb-sync',{...st,last,at:Date.now(),packs:n,err:''});
+return {got,n,sent:out.length}}
+const agoT=t=>{if(!t)return 'never';const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'};
+function studioRow(){const st=syncState(),ok=!!parseLink(st.link);
+return '<section class="grp"><h2>TeachMeBetter Studio</h2><div class="rows"><button class="srow" data-x="studio"><span class="w">'+(ok?'Sync with Studio':'Link Studio')+'<small>'+(ok?(st.err?esc(st.err):'Last sync '+agoT(st.at)+' · '+st.packs+' lectures and books'):'Lectures and PDFs from your computer, over home Wi-Fi')+'</small></span><span class="v">'+(ok?(st.err?'Check':'Linked'):'Off')+'</span>'+chev+'</button></div></section>'}
+function studioSheet(){const st=syncState();
+shc.innerHTML='<div class="shh"><h3>TeachMeBetter Studio</h3></div><p class="hint" style="margin:0 0 8px">On your computer, open Studio → 📱 Phone, switch it on and copy the link (or scan its QR code). Your notes, cards and PDFs come over home Wi-Fi; nothing goes through the internet.</p><textarea id="slink" rows="3" placeholder="http://192.168.1.20:4547/phone/#k=…"></textarea><p class="foot" id="smsg">'+(st.at?'Last sync '+agoT(st.at)+' · '+st.packs+' lectures and books':'')+'</p><div class="shb"><button class="c" id="cx">Close</button><button class="s" id="ok">Sync now</button></div>';
+$('slink').value=st.link;
+$('cx').onclick=()=>sh.close();
+$('ok').onclick=async()=>{const link=$('slink').value.trim();if(!parseLink(link)){$('smsg').textContent='That is not a Studio link. It ends with #k= and a key.';return}
+const cur=syncState();save('tmb-sync',{...cur,link,...(link!==cur.link?{last:''}:{})});
+$('ok').disabled=true;$('ok').textContent='Syncing…';
+try{const r=await studioSync();$('smsg').textContent=r.got?'Got '+r.got+' new or changed · '+r.n+' in all'+(r.sent?' · sent '+r.sent+' card edits':''):'Up to date · '+r.n+' lectures and books';toast('Studio synced')}
+catch(e){save('tmb-sync',{...syncState(),err:e.message});$('smsg').textContent=e.message}
+$('ok').disabled=false;$('ok').textContent='Sync now';stDraw()};
+if(!sh.open)sh.showModal()}
+
 function lockIn(){let pick=null;
 shc.innerHTML='<div class="shh"><h3>Lock in one Optional</h3></div><p class="hint">The other stops getting a daily slot. Its notes and cards stay for GS.</p><div class="opts" role="radiogroup">'+P.optionals.map(id=>{const o=optInfo(id);return '<button class="opt" role="radio" data-id="'+id+'" aria-checked="false" style="--band:'+o.c+'"><span class="dot"></span><span><b style="color:'+o.c+'">'+esc(o.short)+'</b><small>Mock scores: after Oct '+(P.cycle-1)+'</small></span></button>'}).join('')+'</div><div class="shb"><button class="c" id="cx">Not yet</button><button class="s" id="ok" disabled>Lock in</button></div>';
 shc.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{pick=b.dataset.id;shc.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-checked',x===b));$('ok').disabled=false;$('ok').textContent='Lock in '+optInfo(pick).short});
@@ -471,8 +508,9 @@ $('ok').onclick=()=>{const old=clone(P);P.optionals=[pick];P.lockedOn=Date.now()
 sh.showModal()}
 
 function dataAct(x){
+if(x==='studio')return studioSheet();
 if(x==='rerun'){show('ob');si=1;obDraw();return}
-if(x==='export'){const out={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(upsc|hub|learn)-/.test(k))out[k]=localStorage.getItem(k)}}catch(e){}
+if(x==='export'){const out={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(upsc|hub|learn|tmb)-/.test(k))out[k]=localStorage.getItem(k)}}catch(e){}
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));a.download='upsc-prepare-backup.json';try{a.click()}catch(e){}
 const js=JSON.stringify(out);(navigator.clipboard?navigator.clipboard.writeText(js):Promise.reject()).then(()=>toast('Backup saved and copied'),()=>toast('Backup file saved'));return}
 if(x==='reset'){shc.innerHTML='<div class="shh"><h3>Clear setup answers?</h3></div><p class="hint">Your pledge, reason and answers go back to the defaults. Study progress, cards and coverage stay.</p><div class="shb"><button class="c" id="cx">Keep</button><button class="s" id="ok">Clear answers</button></div>';

@@ -1,0 +1,489 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Nikhil9989/teachmebetter/contracts/upsc-content-pack.schema.json#1.1.0",
+  "title": "UPSC content pack 1.1.0",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "type": "string",
+      "description": "CONTRACT_VERSION of the engine that wrote the pack (semver)"
+    },
+    "sourceId": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "lecture",
+        "document"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "platform": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "course": {
+      "description": "Course id in the engine, when the lecture is in one",
+      "type": "string"
+    },
+    "durationSec": {
+      "type": "number"
+    },
+    "pages": {
+      "description": "Documents: number of pages (since 1.1.0)",
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "syllabusVersion": {
+      "type": "string",
+      "description": "Version of the syllabus map the tags were made against"
+    },
+    "rev": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991,
+      "description": "Goes up by one every time the content changes"
+    },
+    "updatedAt": {
+      "type": "string"
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Section number as written by the engine, e.g. \"000\""
+          },
+          "title": {
+            "type": "string"
+          },
+          "tagStatus": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "review",
+              "none",
+              "you",
+              "untagged"
+            ]
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Syllabus topic ID, e.g. GS1.GEO.04"
+                },
+                "conf": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "id",
+                "conf"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Topics this section teaches; [] when untagged or not UPSC material"
+          },
+          "at": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "start": {
+                    "type": "number",
+                    "description": "Lectures: seconds from the start of the recording. Documents: the page number"
+                  },
+                  "end": {
+                    "type": "number",
+                    "description": "Lectures: seconds from the start of the recording. Documents: the page number"
+                  }
+                },
+                "required": [
+                  "start",
+                  "end"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "pages": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "required": [
+                  "pages"
+                ],
+                "additionalProperties": false,
+                "description": "Documents: first and last page"
+              }
+            ]
+          },
+          "summary": {
+            "type": "string"
+          },
+          "keyIdeas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "One line per idea the section teaches: the checklist for explaining it in your own words"
+          },
+          "bullets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "number",
+                  "description": "Lectures: seconds from the start of the recording. Documents: the page number"
+                },
+                "kind": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text",
+                "at",
+                "kind"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "terms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "term": {
+                  "type": "string"
+                },
+                "meaning": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "number",
+                  "description": "Lectures: seconds from the start of the recording. Documents: the page number"
+                }
+              },
+              "required": [
+                "term",
+                "meaning",
+                "at"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "formulas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "latex": {
+                  "type": "string"
+                },
+                "meaning": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "number",
+                  "description": "Lectures: seconds from the start of the recording. Documents: the page number"
+                }
+              },
+              "required": [
+                "latex",
+                "meaning",
+                "at"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "visuals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "number",
+                  "description": "Lectures: seconds from the start of the recording. Documents: the page number"
+                },
+                "mermaid": {
+                  "type": "string"
+                },
+                "table": {
+                  "type": "object",
+                  "properties": {
+                    "headers": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "headers",
+                    "rows"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "kind",
+                "title",
+                "at",
+                "mermaid"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "emphasis": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "number",
+                  "description": "Lectures: seconds from the start of the recording. Documents: the page number"
+                }
+              },
+              "required": [
+                "text",
+                "at"
+              ],
+              "additionalProperties": false
+            },
+            "description": "What the teacher stressed"
+          },
+          "screens": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Asset ids of the screens this section was taught from"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "tagStatus",
+          "topics",
+          "at",
+          "summary",
+          "keyIdeas",
+          "bullets",
+          "terms",
+          "formulas",
+          "visuals",
+          "emphasis",
+          "screens"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Stable: the same card keeps its key across re-exports"
+          },
+          "section": {
+            "type": "string"
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "flashcard",
+              "term"
+            ]
+          },
+          "front": {
+            "type": "string"
+          },
+          "back": {
+            "type": "string"
+          },
+          "at": {
+            "type": "number",
+            "description": "Lectures: seconds from the start of the recording. Documents: the page number"
+          }
+        },
+        "required": [
+          "key",
+          "section",
+          "topics",
+          "kind",
+          "front",
+          "back"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "quiz": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "section": {
+            "type": "string"
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "question": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "answer": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "0-based index into options"
+          },
+          "why": {
+            "type": "string"
+          },
+          "at": {
+            "type": "number",
+            "description": "Lectures: seconds from the start of the recording. Documents: the page number"
+          }
+        },
+        "required": [
+          "key",
+          "section",
+          "topics",
+          "question",
+          "options",
+          "answer",
+          "why"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "removed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Card and quiz keys that earlier revs had and this one dropped"
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string",
+            "description": "Path inside the lecture folder"
+          },
+          "sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "file",
+          "sha256"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "contract",
+    "sourceId",
+    "kind",
+    "title",
+    "source",
+    "syllabusVersion",
+    "rev",
+    "updatedAt",
+    "sections",
+    "cards",
+    "quiz",
+    "removed",
+    "assets"
+  ],
+  "additionalProperties": false
+}

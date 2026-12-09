@@ -328,9 +328,46 @@ const firstRead=()=>{const c=curRound();return !c||c[0].startsWith('Anchor round
 let ncS=load('hub-ncert-'+dkey(),{read:[],cards:[]});
 
 let done=load('hub-plan-'+dkey(),[]);
+/* fsrs:begin. One spaced-repetition scheduler for every screen that touches hub-deck.
+   Master copy: prototype/shared/fsrs.js. scripts/sync_fsrs.py copies it into the screens; CI fails if a copy drifts.
+   FSRS-6 with its published default weights (open-spaced-repetition, ts-fsrs 6). Whole days, desired retention 90%.
+   Buttons: Again = 1, Good = 3, Easy = 4. Card fields: s stability (days), d difficulty (1-10), last (day of last review),
+   plus iv, due, reps, lapses, seen, which other screens already read. Old SM-2 cards (iv, ef) convert on first touch. */
+const FSRS=(()=>{
+const W=[0.212,1.2931,2.3065,8.2956,6.4133,0.8334,3.0194,0.001,1.8722,0.1666,0.796,1.4835,0.0614,0.2629,1.6483,0.6014,1.8729,0.5425,0.0912,0.0658,0.1542];
+const RETAIN=0.9,MAXIV=540,DECAY=-W[20],FACTOR=Math.pow(0.9,1/DECAY)-1;
+const cl=(x,a,b)=>Math.min(b,Math.max(a,x));
+const recall=(t,s)=>Math.pow(1+FACTOR*t/s,DECAY);
+const gap=s=>cl(Math.round(s/FACTOR*(Math.pow(RETAIN,1/DECAY)-1)),1,MAXIV);
+const d0=g=>W[4]-Math.exp((g-1)*W[5])+1;
+const nextD=(d,g)=>{const n=d+(-W[6]*(g-3))*(10-d)/9;return cl(W[7]*d0(4)+(1-W[7])*n,1,10)};
+const grade=r=>r===0?1:r===1?3:4;
+/* memory state after one answer: g 1-4, t days since the last review */
+function step(m,t,g){
+if(!m)return{s:W[g-1],d:cl(d0(g),1,10)};
+const {s,d}=m,r=recall(t,s);let n;
+if(t===0){const inc=Math.pow(s,-W[19])*Math.exp(W[17]*(g-3+W[18]));n=s*(g>=2?Math.max(inc,1):inc)}
+else if(g===1){const f=W[11]*Math.pow(d,-W[12])*(Math.pow(s+1,W[13])-1)*Math.exp((1-r)*W[14]);n=Math.min(s/Math.exp(W[17]*W[18]),f)}
+else n=s*(1+Math.exp(W[8])*(11-d)*Math.pow(s,-W[9])*(Math.exp((1-r)*W[10])-1)*(g===2?W[15]:1)*(g===4?W[16]:1));
+return{s:cl(n,0.001,36500),d:nextD(d,g)}}
+/* an SM-2 card (interval iv, ease ef) gets the FSRS state that predicts 90% recall at its current gap */
+function migrate(c){
+if(c.s>0||!(c.iv>0||c.reps>0||c.lapses>0))return c;
+const s=Math.max(c.iv||1,1),ef=c.ef||2.5;
+c.s=s;c.d=+cl(11-(ef-1)/(Math.exp(W[8])*Math.pow(s,-W[9])*(Math.exp((1-RETAIN)*W[10])-1)),1,10).toFixed(3);
+c.last=(c.due!=null?c.due:0)-(c.iv||0);c.seen=true;delete c.ef;return c}
+/* what one answer does to a card: r is the button, 0 Again, 1 Good, 2 Easy */
+function next(c,r,today){
+migrate(c);const g=grade(r),m=c.s>0?{s:c.s,d:c.d}:null;
+const n=step(m,m?Math.max(0,today-(c.last!=null?c.last:today)):0,g),iv=g===1?0:gap(n.s);
+return{s:+n.s.toFixed(4),d:+n.d.toFixed(3),last:today,iv,due:today+iv,reps:g===1?0:(c.reps||0)+1,lapses:(c.lapses||0)+(g===1&&c.seen?1:0),seen:true}}
+/* chance of recalling the card today, or null for a new card */
+const chance=(c,today)=>c.s>0?recall(Math.max(0,today-(c.last!=null?c.last:today)),c.s):null;
+return{next,migrate,chance,step,gap,W,RETAIN}})();
+/* fsrs:end */
 let deck=load('hub-deck',null);
 if(!deck){deck=SEED.map(c=>({...c,iv:0,due:dayNo()}))}else{SEED.forEach(c=>{if(!deck.some(d=>d.id===c.id))deck.push({...c,iv:0,due:dayNo()})})}
-save('hub-deck',deck);
+deck.forEach(c=>FSRS.migrate(c));save('hub-deck',deck);
 let caS=load('hub-ca-'+dkey(),{read:[],card:[]});
 let outs=load('hub-anchor-'+dkey(),[]);
 let cov=load('hub-cov',{});
@@ -415,7 +452,7 @@ const sh=$('sheet'),shc=$('shc');
 const head=t=>'<div class="shh"><h3>'+t+'</h3><button class="x" data-close aria-label="Close">×</button></div>';
 const pips=(t,d)=>'<div class="pips">'+Array.from({length:t},(_,i)=>'<i class="'+(i<d?'d':i===d?'c':'')+'"></i>').join('')+'</div>';
 let rq=[],rTot=0,rDone=0,qi=0,qs=0,qp=-1;
-const nextIv=(c,r)=>r===0?0:r===1?Math.max(1,Math.round((c.iv||1)*2.5)):Math.max(4,Math.round((c.iv||1)*4));
+const nextIv=(c,r)=>FSRS.next({...c},r,dayNo()).iv;
 const ivTxt=d=>d===0?'today':d===1?'tomorrow':'in '+d+' days';
 const more=(h,t)=>{const a=$('shmore');if(h){a.href=h;a.textContent=t+' \u203a';a.hidden=false}else a.hidden=true};
 function openRev(){more('revision-deck.html','Open the full deck');rq=dueCards().map(c=>c.id);rTot=rq.length;rDone=0;drawRev();sh.showModal()}
@@ -423,7 +460,7 @@ function drawRev(flip){if(!rq.length){shc.innerHTML=head('Revise')+'<div class="
 const c=deck.find(x=>x.id===rq[0]);
 shc.innerHTML=head('Revise')+pips(rTot,rDone)+'<div class="fc"><div class="sj">'+esc(c.sj)+'</div><div class="q">'+esc(c.q)+'</div>'+(flip?'<div class="a">'+esc(c.a)+'</div>':'<p style="color:var(--mute);margin:auto 0 0">Answer in your head first.</p>')+'</div>'+
 (flip?'<div class="rate">'+['Again','Good','Easy'].map((l,r)=>'<button data-r="'+r+'">'+l+'<small>'+ivTxt(nextIv(c,r))+'</small></button>').join('')+'</div>':'<div class="rate one"><button data-flip>Show answer</button></div>')}
-function rate(r){const c=deck.find(x=>x.id===rq[0]),iv=nextIv(c,r);c.iv=iv;c.due=dayNo()+iv;rq.shift();if(r===0)rq.push(c.id);else rDone++;save('hub-deck',deck);drawRev()}
+function rate(r){const c=deck.find(x=>x.id===rq[0]);Object.assign(c,FSRS.next(c,r,dayNo()));rq.shift();if(r===0)rq.push(c.id);else rDone++;save('hub-deck',deck);drawRev()}
 function openQuiz(){more('practice.html','More practice: PYQs, answers, mocks');qi=0;qs=0;qp=-1;drawQ();sh.showModal()}
 function drawQ(){if(qi>=QZ.length){qDone=qs;save('hub-qday-'+dkey(),qs);const b=Math.max(qs,load('hub-qbest',0));save('hub-qbest',b);shc.innerHTML=head('Quiz')+pips(5,5)+'<div class="fc"><div class="q">'+qs+' of 5 right</div><p>'+(qs===5?'Clean sweep.':'Misses are now revision cards for tomorrow.')+'</p></div>';return}
 const z=QZ[qi];shc.innerHTML=head('Quiz')+pips(5,qi)+'<div class="fc"><div class="sj">'+esc(z.sj)+' · '+(qi+1)+'/5</div><div class="q">'+esc(z.q)+'</div><div class="opts">'+z.o.map((o,i)=>'<button data-op="'+i+'" class="'+(qp<0?'':i===z.a?'ok':i===qp?'no':'')+'"'+(qp<0?'':' disabled')+'>'+esc(o)+'</button>').join('')+'</div>'+(qp<0?'':'<div class="exp"><b>'+(qp===z.a?'Right.':'Not quite.')+'</b> '+esc(z.x)+'</div><div class="rate one"><button data-next>'+(qi<4?'Next':'See score')+'</button></div>')+'</div>'}

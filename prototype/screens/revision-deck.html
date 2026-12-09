@@ -15,7 +15,7 @@
    TYPE Archivo for figures and labels, Source Sans 3 for card text
    LAYOUT phone: ring, filters, up next, health; wide: queue left, health right */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1024);--ink:light-dark(#121629,#eef0fa);--mute:light-dark(#585e78,#a6acc8);--line:light-dark(#e3e5ef,#232a4a);--soft:light-dark(#f2f3fa,#141c3a);--band:light-dark(#1b2a8c,#8fa0ff);--bandbg:#1b2a8c;--sun:#ff8a1f;--est:light-dark(#8a5a00,#ffc27a);--done:light-dark(#1f9d6b,#3cc98f);--gs:light-dark(#4c5fd6,#7d8ff0);--psir:light-dark(#5a3fb0,#b9a6ff);--stat:light-dark(#0b6f80,#5fd0dc);--es:light-dark(#6b7088,#a6acc8);--rec:light-dark(#8e9df5,#4559c9);
---s-theme:light-dark(#1b2a8c,#8fa0ff);--s-ncert:light-dark(#2f7fb8,#7cc0f0);--s-quiz:light-dark(#b0700f,#ffc27a);--s-news:light-dark(#6b7088,#a6acc8)}
+--s-theme:light-dark(#1b2a8c,#8fa0ff);--s-ncert:light-dark(#2f7fb8,#7cc0f0);--s-quiz:light-dark(#b0700f,#ffc27a);--s-news:light-dark(#6b7088,#a6acc8);--s-lecture:light-dark(#a3446b,#f29bbd)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -77,6 +77,12 @@ h2{font:700 20px/1.2 Archivo,sans-serif;margin:0}
 .it .q{font-size:15px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .tag{font:700 12px Archivo,sans-serif;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);white-space:nowrap}
 .late{font:600 12px "Source Sans 3",sans-serif;color:var(--est)}
+.ibx .it{grid-template-columns:26px minmax(0,1fr) auto}
+.ibx .a{font-size:13px;color:var(--mute);margin-top:2px}
+.ibx .kb{display:flex;gap:6px}
+.ibx .kb button{min-height:40px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:700 14px Archivo,sans-serif}
+.ibx .kb .k{background:var(--soft)}
+.ibx .from{font:600 12px "Source Sans 3",sans-serif;color:var(--mute);margin-top:2px}
 .more{font-size:14px;color:var(--mute);padding-top:8px;border-top:1px solid var(--line)}
 
 /* health */
@@ -170,6 +176,11 @@ label.l{display:block;font:700 13px Archivo,sans-serif;color:var(--mute);margin:
 <div class="flab">PAPER</div><div class="fl" id="fp" role="group" aria-label="Filter by paper"></div>
 <div class="flab">SOURCE</div><div class="fl" id="fs" role="group" aria-label="Filter by source"></div>
 </section>
+<section class="sec ibx" id="inboxsec" hidden>
+<div class="sh"><h2>Inbox</h2><b id="ninbox"></b></div>
+<p class="hint">New cards from your lectures and books. Keep the ones worth remembering; they join the deck as new cards.</p>
+<div id="inbox"></div>
+</section>
 <section class="sec">
 <div class="sh"><h2>Up next</h2><b id="qmix"></b></div>
 <p class="hint">Mixed across papers, so each card makes you switch.</p>
@@ -196,10 +207,11 @@ label.l{display:block;font:700 13px Archivo,sans-serif;color:var(--mute);margin:
 <li><b>One number on top.</b> Cards due today, inside a ring that fills as you go. One clear, finite target is easier to start (goal-gradient, Hick's law).</li>
 <li><b>Recall before you see the answer.</b> Trying to remember strengthens memory far more than rereading (testing effect).</li>
 <li><b>Each button shows when the card comes back.</b> You see the cost of "Easy" before you press it, which keeps ratings honest (metacognition, informed choice).</li>
-<li><b>Intervals that grow.</b> Each card returns just before you'd forget it, a little later each time (spacing effect, forgetting curve, SM-2).</li>
+<li><b>Intervals that grow.</b> Each card returns just before you'd forget it, a little later each time (spacing effect, forgetting curve; FSRS models each card's memory).</li>
 <li><b>Papers mixed in the queue.</b> Switching between subjects feels harder but sticks better (interleaving).</li>
 <li><b>"Just 10" on a heavy day.</b> A small start beats skipping; finishing ten often turns into finishing all (foot in the door, Zeigarnik).</li>
 <li><b>Ten new cards a day at most.</b> New cards create tomorrow's reviews; a cap keeps the load steady and the forecast flat (cognitive load).</li>
+<li><b>Lecture cards wait in an inbox.</b> A two-hour class can make dozens of cards; you keep the ones worth it, three at a time, instead of finding them all in tomorrow's queue (choice, chunking, cognitive load). Keep all is one tap for a lecture you trust (default effect).</li>
 <li><b>Stubborn cards in amber, with Rewrite.</b> A card missed again and again is usually badly written. Putting it in your own words fixes it (generation effect). No red.</li>
 </ul></details>
 </div>
@@ -211,6 +223,214 @@ label.l{display:block;font:700 13px Archivo,sans-serif;color:var(--mute);margin:
 <a href="home-countdown.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Countdown</a>
 </nav>
 <dialog id="sheet"><div class="shc" id="shc"></div></dialog>
+<!-- Sample content pack from TeachMeBetter Studio (copy of contracts/teachmebetter/sample-pack.json; checked by scripts/check_contract.py) -->
+<script type="application/json" id="tmb-sample-pack">
+{
+  "contract": "1.0.0",
+  "sourceId": "sample-monsoon",
+  "kind": "lecture",
+  "title": "Indian monsoon: mechanism and onset",
+  "source": {
+    "platform": "youtube.com",
+    "url": "https://www.youtube.com/watch?v=sample"
+  },
+  "durationSec": 1320,
+  "syllabusVersion": "1.1.0",
+  "sections": [
+    {
+      "id": "000",
+      "title": "The ITCZ shifts north",
+      "tagStatus": "you",
+      "topics": [
+        {
+          "id": "GS1.GEO.04",
+          "conf": 1
+        }
+      ],
+      "at": {
+        "start": 95,
+        "end": 660
+      },
+      "summary": "The rain belt (ITCZ) follows the zone of maximum heating and sits near 25°N in July. This is why the monsoon arrives when it does.",
+      "keyIdeas": [
+        "The rain belt (ITCZ) follows the zone of maximum heating and sits near 25°N in July."
+      ],
+      "bullets": [
+        {
+          "text": "The rain belt (ITCZ) follows the zone of maximum heating and sits near 25°N in July.",
+          "at": 95,
+          "kind": "core"
+        },
+        {
+          "text": "Teacher's example: the July position of the rain belt.",
+          "at": 95,
+          "kind": "example"
+        }
+      ],
+      "terms": [
+        {
+          "term": "ITCZ",
+          "meaning": "Inter-tropical convergence zone: the low-pressure belt where trade winds meet",
+          "at": 95
+        }
+      ],
+      "formulas": [],
+      "visuals": [
+        {
+          "kind": "flowchart",
+          "title": "The ITCZ shifts north: cause and effect",
+          "at": 95,
+          "mermaid": "flowchart LR\n  A[Land heats] --> B[Low pressure] --> C[Moist winds drawn in]"
+        }
+      ],
+      "emphasis": [
+        {
+          "text": "Frequently asked in Prelims",
+          "at": 95
+        }
+      ],
+      "screens": [
+        "F003"
+      ]
+    },
+    {
+      "id": "001",
+      "title": "Jet streams and the burst",
+      "tagStatus": "untagged",
+      "topics": [],
+      "at": {
+        "start": 660,
+        "end": 1320
+      },
+      "summary": "The subtropical westerly jet moves north of the Himalaya and the tropical easterly jet sets in, which triggers the burst. This is why the monsoon arrives when it does.",
+      "keyIdeas": [
+        "The subtropical westerly jet moves north of the Himalaya and the tropical easterly jet sets in, which triggers the burst."
+      ],
+      "bullets": [
+        {
+          "text": "The subtropical westerly jet moves north of the Himalaya and the tropical easterly jet sets in, which triggers the burst.",
+          "at": 660,
+          "kind": "core"
+        },
+        {
+          "text": "Teacher's example: the July position of the rain belt.",
+          "at": 660,
+          "kind": "example"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Burst of monsoon",
+          "meaning": "The sudden onset of heavy rain in early June",
+          "at": 660
+        }
+      ],
+      "formulas": [],
+      "visuals": [
+        {
+          "kind": "flowchart",
+          "title": "Jet streams and the burst: cause and effect",
+          "at": 660,
+          "mermaid": "flowchart LR\n  A[Land heats] --> B[Low pressure] --> C[Moist winds drawn in]"
+        }
+      ],
+      "emphasis": [
+        {
+          "text": "Frequently asked in Prelims",
+          "at": 660
+        }
+      ],
+      "screens": []
+    }
+  ],
+  "cards": [
+    {
+      "key": "sample-monsoon:000:fc:6e761d2f3c",
+      "section": "000",
+      "topics": [
+        "GS1.GEO.04"
+      ],
+      "kind": "flashcard",
+      "front": "Where is the ITCZ in July?",
+      "back": "About 25°N, over the Gangetic plain (the monsoon trough)",
+      "at": 95
+    },
+    {
+      "key": "sample-monsoon:000:term:085313a9a0",
+      "section": "000",
+      "topics": [
+        "GS1.GEO.04"
+      ],
+      "kind": "term",
+      "front": "ITCZ",
+      "back": "Inter-tropical convergence zone: the low-pressure belt where trade winds meet",
+      "at": 95
+    },
+    {
+      "key": "sample-monsoon:001:fc:e4d1f723a8",
+      "section": "001",
+      "topics": [],
+      "kind": "flashcard",
+      "front": "Which jet sets in at the monsoon burst?",
+      "back": "The tropical easterly jet",
+      "at": 660
+    },
+    {
+      "key": "sample-monsoon:001:term:adfee40d03",
+      "section": "001",
+      "topics": [],
+      "kind": "term",
+      "front": "Burst of monsoon",
+      "back": "The sudden onset of heavy rain in early June",
+      "at": 660
+    }
+  ],
+  "quiz": [
+    {
+      "key": "sample-monsoon:000:q:0e5b6d01c7",
+      "section": "000",
+      "topics": [
+        "GS1.GEO.04"
+      ],
+      "question": "In July the ITCZ lies roughly over:",
+      "options": [
+        "The Gangetic plain",
+        "Sri Lanka",
+        "The equator",
+        "Tibet"
+      ],
+      "answer": 0,
+      "why": "See the notes at this moment.",
+      "at": 95
+    },
+    {
+      "key": "sample-monsoon:001:q:b6f88f76c1",
+      "section": "001",
+      "topics": [],
+      "question": "The burst of the monsoon is linked to:",
+      "options": [
+        "The tropical easterly jet",
+        "The polar jet",
+        "El Niño only",
+        "Western disturbances"
+      ],
+      "answer": 0,
+      "why": "See the notes at this moment.",
+      "at": 660
+    }
+  ],
+  "assets": [
+    {
+      "id": "F003",
+      "file": "frames/F003.jpg",
+      "sha256": "228d5f3cfa5093b27e7465710e06e67a75f3cabc7b008f70064cc1c7832c6af1"
+    }
+  ],
+  "rev": 1,
+  "updatedAt": "2026-12-09T00:00:00.000Z",
+  "removed": []
+}
+</script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -231,10 +451,11 @@ const SRC={
 theme:{n:'Theme',c:'var(--s-theme)',ic:'<circle cx="8" cy="8" r="6" fill="currentColor"/>'},
 ncert:{n:'NCERT',c:'var(--s-ncert)',ic:'<rect x="2" y="2" width="12" height="12" rx="2" fill="currentColor"/>'},
 quiz:{n:'Quiz miss',c:'var(--s-quiz)',ic:'<path d="M8 1.5 14.5 14h-13z" fill="currentColor"/>'},
-news:{n:'News',c:'var(--s-news)',ic:'<path d="M8 1 15 8 8 15 1 8z" fill="currentColor"/>'}};
+news:{n:'News',c:'var(--s-news)',ic:'<path d="M8 1 15 8 8 15 1 8z" fill="currentColor"/>'},
+lecture:{n:'Lecture',c:'var(--s-lecture)',ic:'<path d="M2 3h12v10H2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 5.5 11 8l-4.5 2.5z" fill="currentColor"/>'}};
 const ico=(s,w=14)=>'<svg viewBox="0 0 16 16" width="'+w+'" height="'+w+'" style="color:'+SRC[s].c+'" aria-hidden="true">'+SRC[s].ic+'</svg>';
 
-/* Sample deck. State: [interval days, ease, successful reps in a row, lapses, due in days (negative = overdue)].
+/* Sample deck. State: [interval days, SM-2 ease, successful reps in a row, lapses, due in days (negative = overdue)]; converted to FSRS on load.
    Real cards come from the hub (theme close, NCERT reread, quiz misses, news) through the shared hub-deck store. */
 const SAMPLE=[
 ['r01','theme','GS2','Theme · federalism','Which Article lets the President set up an Inter-State Council?','Article 263. A permanent Council was set up in 1990 on the Sarkaria Commission’s advice.',[6,2.5,2,0,1]],
@@ -278,8 +499,45 @@ const SJP=[[/PSIR/,'PSIR'],[/Stat/,'STAT'],[/Polity|Governance|IR\b|Federal/,'GS
 const CAP={a1:'GS3',a2:'GS2',a3:'GS3',a4:'GS3',a5:'GS2'};
 const paperOf=c=>c.paper||CAP[c.id]||(c.topics&&c.topics[0]&&({GS1:'GS1',GS2:'GS2',GS3:'GS3',GS4:'GS4',PSIR1:'PSIR',PSIR2:'PSIR',STAT1:'STAT',STAT2:'STAT'})[c.topics[0].split('.')[0]])||(SJP.find(x=>x[0].test(c.sj||''))||[0,'PRE'])[1];
 const srcOf=c=>c.src||(c.nc||/^NCERT/.test(c.sj||'')||/^nc-/.test(c.id)?'ncert':/^qz/.test(c.id)?'quiz':c.sj==='News'||/^a\d$/.test(c.id)?'news':'theme');
-/* cards the hub has seen carry only iv; give them SM-2 fields */
-const norm=c=>{c.src=srcOf(c);c.paper=paperOf(c);if(c.ef==null)c.ef=2.5;if(c.reps==null)c.reps=c.iv>=6?2:c.iv>0?1:0;if(c.lapses==null)c.lapses=0;if(c.due==null)c.due=TODAY;return c};
+/* fsrs:begin. One spaced-repetition scheduler for every screen that touches hub-deck.
+   Master copy: prototype/shared/fsrs.js. scripts/sync_fsrs.py copies it into the screens; CI fails if a copy drifts.
+   FSRS-6 with its published default weights (open-spaced-repetition, ts-fsrs 6). Whole days, desired retention 90%.
+   Buttons: Again = 1, Good = 3, Easy = 4. Card fields: s stability (days), d difficulty (1-10), last (day of last review),
+   plus iv, due, reps, lapses, seen, which other screens already read. Old SM-2 cards (iv, ef) convert on first touch. */
+const FSRS=(()=>{
+const W=[0.212,1.2931,2.3065,8.2956,6.4133,0.8334,3.0194,0.001,1.8722,0.1666,0.796,1.4835,0.0614,0.2629,1.6483,0.6014,1.8729,0.5425,0.0912,0.0658,0.1542];
+const RETAIN=0.9,MAXIV=540,DECAY=-W[20],FACTOR=Math.pow(0.9,1/DECAY)-1;
+const cl=(x,a,b)=>Math.min(b,Math.max(a,x));
+const recall=(t,s)=>Math.pow(1+FACTOR*t/s,DECAY);
+const gap=s=>cl(Math.round(s/FACTOR*(Math.pow(RETAIN,1/DECAY)-1)),1,MAXIV);
+const d0=g=>W[4]-Math.exp((g-1)*W[5])+1;
+const nextD=(d,g)=>{const n=d+(-W[6]*(g-3))*(10-d)/9;return cl(W[7]*d0(4)+(1-W[7])*n,1,10)};
+const grade=r=>r===0?1:r===1?3:4;
+/* memory state after one answer: g 1-4, t days since the last review */
+function step(m,t,g){
+if(!m)return{s:W[g-1],d:cl(d0(g),1,10)};
+const {s,d}=m,r=recall(t,s);let n;
+if(t===0){const inc=Math.pow(s,-W[19])*Math.exp(W[17]*(g-3+W[18]));n=s*(g>=2?Math.max(inc,1):inc)}
+else if(g===1){const f=W[11]*Math.pow(d,-W[12])*(Math.pow(s+1,W[13])-1)*Math.exp((1-r)*W[14]);n=Math.min(s/Math.exp(W[17]*W[18]),f)}
+else n=s*(1+Math.exp(W[8])*(11-d)*Math.pow(s,-W[9])*(Math.exp((1-r)*W[10])-1)*(g===2?W[15]:1)*(g===4?W[16]:1));
+return{s:cl(n,0.001,36500),d:nextD(d,g)}}
+/* an SM-2 card (interval iv, ease ef) gets the FSRS state that predicts 90% recall at its current gap */
+function migrate(c){
+if(c.s>0||!(c.iv>0||c.reps>0||c.lapses>0))return c;
+const s=Math.max(c.iv||1,1),ef=c.ef||2.5;
+c.s=s;c.d=+cl(11-(ef-1)/(Math.exp(W[8])*Math.pow(s,-W[9])*(Math.exp((1-RETAIN)*W[10])-1)),1,10).toFixed(3);
+c.last=(c.due!=null?c.due:0)-(c.iv||0);c.seen=true;delete c.ef;return c}
+/* what one answer does to a card: r is the button, 0 Again, 1 Good, 2 Easy */
+function next(c,r,today){
+migrate(c);const g=grade(r),m=c.s>0?{s:c.s,d:c.d}:null;
+const n=step(m,m?Math.max(0,today-(c.last!=null?c.last:today)):0,g),iv=g===1?0:gap(n.s);
+return{s:+n.s.toFixed(4),d:+n.d.toFixed(3),last:today,iv,due:today+iv,reps:g===1?0:(c.reps||0)+1,lapses:(c.lapses||0)+(g===1&&c.seen?1:0),seen:true}}
+/* chance of recalling the card today, or null for a new card */
+const chance=(c,today)=>c.s>0?recall(Math.max(0,today-(c.last!=null?c.last:today)),c.s):null;
+return{next,migrate,chance,step,gap,W,RETAIN}})();
+/* fsrs:end */
+/* cards the hub has seen carry only iv; old cards carry SM-2 ease: both get an FSRS memory state */
+const norm=c=>{c.src=srcOf(c);c.paper=paperOf(c);if(c.reps==null)c.reps=c.iv>=6?2:c.iv>0?1:0;if(c.lapses==null)c.lapses=0;if(c.due==null)c.due=TODAY;FSRS.migrate(c);return c};
 
 let deck=load('hub-deck',[]);
 if(!load('rev-sample-v1',false)){
@@ -289,15 +547,38 @@ const log=[];let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
 for(let d=30;d>=1;d--){const n=8+Math.floor(rnd()*14);for(let i=0;i<n;i++)log.push([TODAY-d,rnd()<.87?1:0])}
 save('rev-log',log);save('rev-sample-v1',true)}
 deck.forEach(norm);save('hub-deck',deck);
+/* ---------- Cards from TeachMeBetter Studio (the desktop lecture engine) ----------
+   Packs follow contracts/teachmebetter (major PACK_MAJOR). They live in tmb-packs, keyed by sourceId; the
+   sync from the desktop will fill it, the sample below stands in until then. Cards wait in an inbox until
+   kept, so a long lecture never floods the daily deck; dropped cards (pack.removed) leave the deck.
+   Rewriting a lecture card (Rewrite) queues the change in tmb-outbox; the next Studio sync sends it back. */
+const PACK_MAJOR=1;
+const packs=load('tmb-packs',{});
+{const el=document.getElementById('tmb-sample-pack');if(el&&!load('tmb-sync',{}).last){const sp=JSON.parse(el.textContent);if(!packs[sp.sourceId])packs[sp.sourceId]=sp;save('tmb-packs',packs)}}
+const readable=Object.values(packs).filter(p=>+String(p.contract).split('.')[0]===PACK_MAJOR);
+let inbox=load('tmb-inbox',{kept:[],skipped:[]});
+{const gone=new Set(readable.flatMap(p=>p.removed||[]));const before=deck.length;deck=deck.filter(c=>!(c.src==='lecture'&&gone.has(c.key)));if(deck.length!==before)save('hub-deck',deck)}
+const TPAP={GS1:'GS1',GS2:'GS2',GS3:'GS3',GS4:'GS4',PSIR1:'PSIR',PSIR2:'PSIR',STAT1:'STAT',STAT2:'STAT'};
+const pending=()=>readable.flatMap(p=>p.cards.map(c=>({...c,pack:p}))).filter(c=>!inbox.kept.includes(c.key)&&!inbox.skipped.includes(c.key)&&!deck.some(d=>d.key===c.key));
+function keepCard(c){deck.push(norm({id:'tmb-'+c.key,key:c.key,src:'lecture',paper:TPAP[(c.topics[0]||'').split('.')[0]]||'PRE',sj:'Lecture · '+c.pack.title,q:c.front,a:c.back,topics:c.topics,iv:0,reps:0,lapses:0,due:TODAY,seen:false,from:{source:c.pack.sourceId,at:c.at}}));inbox.kept.push(c.key)}
+const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+function drawInbox(){
+const pend=pending(),box=$('inboxsec');box.hidden=!pend.length;if(!pend.length)return;
+$('ninbox').textContent=pend.length+' waiting';
+const show=pend.slice(0,3);
+$('inbox').innerHTML='<div class="stack">'+show.map((c,i)=>'<div class="it">'+ico('lecture',20)+'<div><div class="q">'+esc(c.front)+'</div><div class="a">'+esc(c.back)+'</div><div class="from">'+esc(c.pack.title)+(c.at!=null?' · '+(c.pack.kind==='document'?'p.'+c.at:mmss(c.at)):'')+(c.topics.length?' · '+esc(c.topics.join(', ')):' · not tagged yet')+'</div></div><div class="kb"><button class="k" data-keep="'+i+'">Keep</button><button data-skip="'+i+'" aria-label="Skip this card">Skip</button></div></div>').join('')+'</div>'+
+(pend.length>3?'<div class="more">'+(pend.length-3)+' more after these</div>':'')+
+'<div class="go"><button class="d" id="ib-all">Keep all '+pend.length+'</button></div>';
+$('inbox').querySelectorAll('[data-keep]').forEach(b=>b.onclick=()=>{keepCard(show[+b.dataset.keep]);saveInbox()});
+$('inbox').querySelectorAll('[data-skip]').forEach(b=>b.onclick=()=>{inbox.skipped.push(show[+b.dataset.skip].key);saveInbox()});
+$('ib-all').onclick=()=>{pend.forEach(keepCard);saveInbox()}}
+function saveInbox(){save('hub-deck',deck);save('tmb-inbox',inbox);render()}
 let log=load('rev-log',[]);
 let todayDone=load('rev-today-'+TODAY,{n:0,ok:0});
 
-/* SM-2, three buttons. Again = q1 (lapse), Good = q4, Easy = q5. Ease floor 1.3. */
-function sched(c,r){let ef=c.ef,reps=c.reps,iv=c.iv,lapses=c.lapses;
-if(r===0)return{ef:Math.max(1.3,ef-.2),reps:0,iv:0,lapses:c.seen?lapses+1:lapses,due:TODAY};
-const q=r===1?4:5;ef=Math.max(1.3,ef+.1-(5-q)*(.08+(5-q)*.02));reps++;
-iv=reps===1?(r===2?4:1):reps===2?(r===2?8:6):Math.round(Math.max(iv,1)*ef*(r===2?1.3:1));
-iv=Math.min(iv,540);return{ef:+ef.toFixed(2),reps,iv,lapses,due:TODAY+iv}}
+/* FSRS, three buttons: Again, Good, Easy. Returns the new fields without changing the card. */
+const sched=(c,r)=>FSRS.next({...c},r,TODAY);
+const pct=x=>Math.round(x*100)+'%';
 const ivTxt=d=>d===0?'again today':d===1?'tomorrow':d<14?d+' days':d<60?Math.round(d/7)+' weeks':d<365?Math.round(d/30)+' months':(d/365).toFixed(1)+' years';
 const stage=c=>!c.seen?'new':c.iv<1||c.reps===0?'learn':c.iv<21?'young':'mature';
 const isLeech=c=>c.lapses>=LEECH;
@@ -316,6 +597,7 @@ const newWaiting=()=>dueAll().filter(c=>!c.seen&&match(c)).length;
 {const d=nowIST();$('dateline').textContent=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})}
 
 function render(){
+drawInbox();
 const q=queue(),n=q.length,done=todayDone.n,tot=n+done;
 $('ndeck').textContent=deck.length;
 $('ndue').textContent=n;
@@ -398,7 +680,7 @@ shc.innerHTML=head('Revise',(S.done+1>S.tot?S.tot:S.done+1)+' / '+S.tot)+'<div c
 '<div class="card"><div class="meta">'+ico(c.src)+'<span class="tag" style="--c:'+SRC[c.src].c+'">'+SRC[c.src].n+'</span><span class="tag" style="--c:'+p[2]+'">'+p[1]+'</span>'+(!c.seen?'<span class="tag" style="--c:var(--mute)">New</span>':'')+(isLeech(c)?'<span class="tag" style="--c:var(--est)">Stubborn</span>':'')+'</div>'+
 '<div style="font:700 13px Archivo,sans-serif;color:var(--mute)">'+esc(c.sj||'')+'</div>'+
 '<div class="q">'+esc(c.q)+'</div>'+
-(S.flip?'<div class="a">'+esc(c.a)+'</div><div class="st">'+(c.seen?'Seen '+(c.reps+c.lapses)+'× · last gap '+ivTxt(c.iv).replace('again today','same day'):'First time')+'</div>':'<p class="p">Say the answer in your head first.</p>')+'</div>'+
+(S.flip?'<div class="a">'+esc(c.a)+'</div><div class="st">'+(c.seen?'Seen '+(c.reps+c.lapses)+'× · last gap '+ivTxt(c.iv).replace('again today','same day')+(FSRS.chance(c,TODAY)!=null?' · recall chance today '+pct(FSRS.chance(c,TODAY)):''):'First time')+'</div>':'<p class="p">Say the answer in your head first.</p>')+'</div>'+
 (S.flip?'<div class="rate">'+['Again','Good','Easy'].map((l,r)=>'<button class="r'+r+'" data-r="'+r+'">'+l+'<small>'+ivTxt(nx[r].iv)+'</small></button>').join('')+'</div>'
 :'<div class="rate one"><button data-flip>Show answer</button></div>')+
 '<div class="kb">Keys: space to show · 1 Again · 2 Good · 3 Easy</div>';
@@ -418,12 +700,11 @@ shc.innerHTML=head('Revise')+'<div class="end"><div class="ok">&#10003;</div><b>
 '<button class="wide" data-close>Done</button>';S=null;render()}
 function openRewrite(id){const c=deck.find(x=>x.id===id);
 shc.innerHTML=head('Rewrite in your words')+'<p class="hint">Make the question narrower and the answer shorter. One fact per card.</p><label class="l" for="rq">Question</label><textarea id="rq">'+esc(c.q)+'</textarea><label class="l" for="ra">Answer</label><textarea id="ra">'+esc(c.a)+'</textarea><button class="wide" id="rsave">Save and start fresh</button>';
-sh.showModal();$('rsave').onclick=()=>{c.q=$('rq').value.trim()||c.q;c.a=$('ra').value.trim()||c.a;c.lapses=0;c.reps=0;c.iv=0;c.ef=Math.max(c.ef,2.3);c.due=TODAY+1;save('hub-deck',deck);sh.close();render()}}
+sh.showModal();$('rsave').onclick=()=>{c.q=$('rq').value.trim()||c.q;c.a=$('ra').value.trim()||c.a;if(c.src==='lecture'&&c.key){const ob=load('tmb-outbox',[]).filter(x=>x.key!==c.key);ob.push({key:c.key,front:c.q,back:c.a});save('tmb-outbox',ob)}c.lapses=0;c.reps=0;c.iv=0;delete c.s;delete c.d;delete c.last;c.due=TODAY+1;save('hub-deck',deck);sh.close();render()}}
 function openHow(){
-const ex={ef:2.5,reps:2,iv:6,lapses:0,seen:true};
-shc.innerHTML=head('How intervals work')+'<p style="margin-top:0">Each card has an <b>ease</b> (starts at 2.5). Every Good multiplies the gap by the ease. Easy adds a bit more and raises the ease; Again sends the card back today and lowers it.</p>'+
-'<table class="ivs"><tr><th>A card rated Good each time</th><th>Comes back</th></tr>'+(()=>{let c={ef:2.5,reps:0,iv:0,lapses:0,seen:false},rows='',t=0;for(let i=1;i<=6;i++){c={...c,...sched(c,1)};t+=c.iv;rows+='<tr><td>Review '+i+'</td><td>'+ivTxt(c.iv)+'</td></tr>'}return rows})()+'</table>'+
-'<p class="hint" style="margin-top:10px">So one card needs about six reviews to stay for a year. New cards are capped at '+NEWCAP+' a day to keep that load steady.</p><button class="wide" data-close>Got it</button>';sh.showModal()}
+shc.innerHTML=head('How intervals work')+'<p style="margin-top:0">Each card tracks two things: how <b>strong</b> your memory of it is, and how <b>hard</b> it is for you. It comes back when your chance of recalling it drops to '+pct(FSRS.RETAIN)+'. Good grows the gap, most when you remembered a card you were close to forgetting. Easy grows it more; Again brings it back today and marks it harder.</p>'+
+'<table class="ivs"><tr><th>A card rated Good each time</th><th>Comes back</th></tr>'+(()=>{let c={reps:0,iv:0,lapses:0,seen:false},rows='',t=TODAY;for(let i=1;i<=6;i++){c={...c,...FSRS.next(c,1,t)};t=c.due;rows+='<tr><td>Review '+i+'</td><td>'+ivTxt(c.iv)+'</td></tr>'}return rows})()+'</table>'+
+'<p class="hint" style="margin-top:10px">So a card you keep getting right needs about '+(()=>{let c={reps:0,iv:0,lapses:0,seen:false},t=TODAY,n=0;while(c.iv<365&&n<20){c={...c,...FSRS.next(c,1,t)};t=c.due;n++}return n})()+' reviews to stay for a year. A card you keep missing comes back often until it sticks. New cards are capped at '+NEWCAP+' a day to keep that load steady.</p><button class="wide" data-close>Got it</button>';sh.showModal()}
 function openDeck(){
 const by={};deck.forEach(c=>{const k=c.paper;by[k]=by[k]||{n:0,m:0};by[k].n++;if(stage(c)==='mature')by[k].m++});
 shc.innerHTML=head('Deck by paper')+'<table class="ivs"><tr><th>Paper</th><th>Cards</th><th>Mature</th></tr>'+PAPERS.filter(p=>by[p[0]]).map(p=>'<tr><td><span class="tag" style="--c:'+p[2]+'">'+p[1]+'</span></td><td>'+by[p[0]].n+'</td><td>'+by[p[0]].m+'</td></tr>').join('')+'</table><button class="wide" data-close>Close</button>';sh.showModal()}
