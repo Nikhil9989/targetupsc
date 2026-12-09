@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPSC Light Day</title>
+<meta name="claude:search" content="Bad day mode for a UPSC Civil Services study app. One tap swaps a full study day for a 30-minute minimum of four small tasks (revision cards, one NCERT section, one news story, one explanation in your own words). The day still counts, the week strip shows it, and a welcome-back card sets up a normal day tomorrow. Similar to a low-energy or minimum-viable-day mode in a habit tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, warm and resolute; a friend who keeps you on course, never a judge
+   IDEA a lamp turned low but not off: the day shrinks to 30 minutes and still counts
+   PICTURE one small ring of four segments that fills; a week strip where a light day looks the same as a full one
+   COLOUR white ground, chakra blue, saffron for now, green for done, soft grey for rest, no red
+   TYPE Archivo for figures and labels, Source Sans 3 for the few lines of text
+   LAYOUT phone first, one column, sheets for each task; wide: same column, centred */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1024);--ink:light-dark(#121629,#eef0fa);--mute:light-dark(#585e78,#a6acc8);--line:light-dark(#e3e5ef,#232a4a);--soft:light-dark(#f2f3fa,#141c3a);--band:light-dark(#1b2a8c,#8fa0ff);--bandbg:#1b2a8c;--sun:#ff8a1f;--est:light-dark(#8a5a00,#ffc27a);--done:light-dark(#1f9d6b,#3cc98f);--gs:light-dark(#4c5fd6,#7d8ff0);--rec:light-dark(#8e9df5,#4559c9);--warm:light-dark(#fff6ec,#22190f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.band{padding:clamp(16px,3vw,36px) max(5vw,16px)}
+.wrap{max-width:560px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top h1{font:700 22px/1.1 Archivo,sans-serif;margin:0}
+.top small{display:block;font:400 14px "Source Sans 3",sans-serif;color:var(--mute);margin-top:2px}
+.back{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--ink);text-decoration:none;font-size:22px;flex:none}
+.mode{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:99px;background:var(--warm);color:var(--est);font:700 13px Archivo,sans-serif;white-space:nowrap}
+.mode::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun)}
+h2{font:800 clamp(26px,7vw,32px)/1.08 Archivo,sans-serif;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h3{font:700 18px/1.2 Archivo,sans-serif;margin:0}
+.hint{font-size:15px;color:var(--mute);margin:6px 0 0}
+.sec{margin-top:24px}
+.lbl{font:700 13px Archivo,sans-serif;color:var(--mute);letter-spacing:.02em;margin:0 0 8px}
+.hero{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:center;margin-top:18px}
+.ring{position:relative}
+.ring svg{display:block;width:100%;height:auto}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.ring .c b{font:800 30px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.ring .c span{font:600 12px "Source Sans 3",sans-serif;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:none;font:600 15px "Source Sans 3",sans-serif}
+.chips button[aria-pressed=true]{background:var(--bandbg);border-color:var(--bandbg);color:#fff}
+.tasks{display:grid;gap:8px}
+.task{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:64px;padding:10px 14px;border-radius:16px;border:1px solid var(--line);background:none;text-align:left}
+.task .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--band)}
+.task .ic svg{width:22px;height:22px}
+.task b{display:block;font:700 16px/1.2 Archivo,sans-serif}
+.task small{display:block;font-size:14px;color:var(--mute);line-height:1.3}
+.task .m{font:700 14px Archivo,sans-serif;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.task.next{border-color:var(--sun);box-shadow:0 0 0 1px var(--sun)}
+.task.next .m{color:var(--est)}
+.task.ok{background:color-mix(in srgb,var(--done) 10%,transparent);border-color:transparent}
+.task.ok .ic{background:var(--done);color:#fff}
+.task.ok .m{color:var(--done)}
+.task.pv{min-height:52px;cursor:default}
+.counts{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--done) 10%,transparent);font:600 15px "Source Sans 3",sans-serif}
+.counts i{width:26px;height:26px;border-radius:50%;background:var(--done);color:#fff;display:grid;place-items:center;font-style:normal;font-size:15px;flex:none}
+.cta{width:100%;min-height:56px;margin-top:18px;border-radius:16px;border:0;background:var(--sun);color:#1b1205;font:800 17px Archivo,sans-serif}
+.cta.b{background:var(--bandbg);color:#fff}
+.link{display:block;margin:12px auto 0;min-height:44px;border:0;background:none;color:var(--band);font:600 15px "Source Sans 3",sans-serif;text-decoration:underline;text-underline-offset:3px}
+.note{margin-top:16px;border-radius:16px;background:var(--warm);padding:12px 14px;font-size:15px;line-height:1.4}
+.note b{font:700 15px Archivo,sans-serif;color:var(--est);display:block;margin-bottom:2px}
+.note a{color:var(--band);font-weight:600}
+.paused{margin-top:14px;font-size:14px;color:var(--mute)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wk div{display:grid;justify-items:center;gap:4px;font:700 12px Archivo,sans-serif;color:var(--mute)}
+.wk i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:15px;background:var(--soft);color:transparent}
+.wk .full i,.wk .light i{background:var(--done);color:#fff}
+.wk .rest i{background:none;border:2px dashed var(--line);color:var(--mute)}
+.wk .today{color:var(--ink)}
+.wk .today i{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--sun)}
+.wk small{font:600 11px "Source Sans 3",sans-serif;height:14px}
+.big{display:grid;justify-items:center;text-align:center;margin-top:10px}
+.big .tick{width:84px;height:84px;border-radius:50%;background:var(--done);color:#fff;display:grid;place-items:center;font-size:42px;margin-bottom:12px}
+.big .tick.rest{background:var(--soft);color:var(--band)}
+.card{border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.card .k{font:700 13px Archivo,sans-serif;color:var(--est)}
+.card .t{font:700 18px/1.25 Archivo,sans-serif;margin:2px 0 4px}
+.card p{margin:0;font-size:15px;color:var(--mute)}
+.mini{min-height:44px;margin-top:10px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:none;font:700 15px Archivo,sans-serif}
+.mini[aria-pressed=true]{background:color-mix(in srgb,var(--done) 14%,transparent);border-color:transparent;color:var(--done)}
+dialog{border:0;padding:0;width:min(560px,100%);max-height:92vh;margin:auto auto 0;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(5,8,30,.55)}
+@media(min-width:700px){dialog{margin:auto;border-radius:22px}}
+.shc{padding:16px 18px 22px}
+.shh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.shh h3{font-size:20px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:22px;line-height:1;flex:none}
+.pips{display:flex;gap:4px;margin-bottom:12px}.pips i{flex:1;height:6px;border-radius:9px;background:var(--soft)}.pips i.d{background:var(--done)}.pips i.c{background:var(--sun)}
+.fc{border:1px solid var(--line);border-radius:16px;padding:18px 16px;min-height:190px;display:flex;flex-direction:column;gap:10px}
+.fc .sj{font:700 13px Archivo,sans-serif;color:var(--mute)}
+.fc .q{font:700 19px/1.3 Archivo,sans-serif}
+.fc .a{border-top:1px dashed var(--line);padding-top:10px}
+.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.rate.one{grid-template-columns:1fr}
+.rate button{min-height:54px;border-radius:12px;border:1px solid var(--line);background:none;font:700 15px Archivo,sans-serif}
+.rate button small{display:block;font:400 12px "Source Sans 3",sans-serif;color:var(--mute)}
+.src{font:600 13px "Source Sans 3",sans-serif;color:var(--mute);margin:0 0 8px}
+.pts{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.pts li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;font-size:16px;line-height:1.4}
+.pts li::before{content:attr(data-n);width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--band);display:grid;place-items:center;font:700 13px Archivo,sans-serif}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.tags span{padding:3px 10px;border-radius:99px;background:var(--soft);font:700 12px Archivo,sans-serif;color:var(--band)}
+textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);color:var(--ink);font:16px/1.45 "Source Sans 3",sans-serif;resize:vertical}
+.wc{display:flex;justify-content:space-between;font:600 13px "Source Sans 3",sans-serif;color:var(--mute);margin-top:6px}
+.model{margin-top:12px;border-radius:14px;background:var(--soft);padding:12px 14px;font-size:15px}
+.model b{font:700 13px Archivo,sans-serif;color:var(--done);display:block}
+.chk{display:grid;gap:6px;margin-top:10px}
+.chk button{display:flex;align-items:center;gap:10px;min-height:44px;border:0;background:none;padding:0;text-align:left;font-size:15px}
+.chk button::before{content:"";width:22px;height:22px;border-radius:6px;border:2px solid var(--line);flex:none}
+.chk button[aria-pressed=true]::before{background:var(--done);border-color:var(--done)}
+.why{margin-top:32px;border-top:1px solid var(--line);padding-top:8px}
+.why summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font:700 16px Archivo,sans-serif}
+.why ul{padding-left:18px;margin:4px 0 0;font-size:15px}.why li{margin-bottom:8px}
+.demo{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.demo button{min-height:40px;padding:0 12px;border-radius:10px;border:1px dashed var(--line);background:none;font:600 13px "Source Sans 3",sans-serif;color:var(--mute)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px 6px calc(4px + env(safe-area-inset-bottom));z-index:5}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;color:var(--mute);text-decoration:none;font-size:12px;font-weight:600}
+.tabbar svg{width:22px;height:22px}
+.tabbar a[aria-current]{color:var(--band)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.ring path.seg{transition:stroke .4s}.big .tick{animation:pop .5s ease-out}@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+<main class="band">
+<div class="wrap">
+<header class="top">
+<a class="back" href="today-hub.html" aria-label="Back to Today">&#8249;</a>
+<h1 style="flex:1">Today<small id="dateline"></small></h1>
+<span class="mode" id="modepill" hidden>Light day</span>
+</header>
+
+<!-- 1. Ask: the one-tap switch -->
+<section id="v-ask">
+<div class="hero">
+<div class="ring"><svg id="ring0" viewBox="0 0 132 132" aria-hidden="true"></svg><div class="c"><b>30</b><span>minutes</span></div></div>
+<div><h2>Low on energy today?</h2><p class="hint">Shrink the day. Keep the thread.</p></div>
+</div>
+<div class="sec">
+<p class="lbl">WHAT&rsquo;S LOW? <span style="font-weight:500">(optional)</span></p>
+<div class="chips" id="lows"></div>
+</div>
+<div class="sec">
+<p class="lbl">TODAY BECOMES</p>
+<div class="tasks" id="preview"></div>
+<div class="counts"><i>&#10003;</i>Counts as a study day</div>
+</div>
+<div id="pattern"></div>
+<button class="cta" id="go">Make it a light day</button>
+<button class="link" id="b-rest">Unwell? Rest today instead</button>
+</section>
+
+<!-- 2. Plan: the 30-minute minimum -->
+<section id="v-plan" hidden>
+<div class="hero">
+<div class="ring"><svg id="ring1" viewBox="0 0 132 132" role="img" aria-label="Minutes done"></svg><div class="c"><b id="mdone">0</b><span>of 30 min</span></div></div>
+<div><h2 id="ph">Start with the first.</h2><p class="hint" id="phint">Two minutes is enough to begin.</p></div>
+</div>
+<div class="sec tasks" id="plan"></div>
+<p class="paused" id="paused"></p>
+<button class="link" id="b-undo">Back to the full plan</button>
+</section>
+
+<!-- 3. Done -->
+<section id="v-done" hidden>
+<div class="big"><div class="tick">&#10003;</div><h2>Day counted.</h2><p class="hint" id="dsub"></p></div>
+<div class="sec"><p class="lbl">THIS WEEK</p><div class="wk" id="wk1"></div></div>
+<div class="note" id="care"></div>
+<div class="sec card">
+<div class="k" id="tmk"></div>
+<div class="t">Back to the full plan</div>
+<p id="tmp"></p>
+<button class="mini" id="b-commit" aria-pressed="false"></button>
+</div>
+<button class="link" id="b-extra">Second wind? Add one 25-minute block</button>
+<div id="extra"></div>
+<button class="link" id="b-tmr" style="color:var(--mute)">Preview tomorrow morning</button>
+</section>
+
+<!-- 4. Rest (unwell) -->
+<section id="v-rest" hidden>
+<div class="big"><div class="tick rest">&#9790;</div><h2>Rest day.</h2><p class="hint">Getting well is part of the plan.</p></div>
+<div class="sec"><p class="lbl">THIS WEEK</p><div class="wk" id="wk2"></div></div>
+<div class="note"><b>Look after yourself</b>Water, sleep, and a doctor if it lasts beyond two days. The plan waits.</div>
+<div class="sec card">
+<div class="k" id="tmk2"></div>
+<div class="t">Tomorrow starts light</div>
+<p id="tmp2"></p>
+</div>
+<button class="link" id="b-up">Feeling a bit better? Do the 30 minutes</button>
+</section>
+
+<!-- 5. Tomorrow's welcome (what the hub shows the next morning) -->
+<section id="v-back" hidden>
+<div class="big"><div class="tick" style="background:var(--bandbg)">&#9728;</div><h2>Welcome back.</h2><p class="hint" id="bsub"></p></div>
+<div class="sec"><p class="lbl">THIS WEEK</p><div class="wk" id="wk3"></div></div>
+<div class="sec card">
+<div class="k" id="bk"></div>
+<div class="t" id="bt"></div>
+<p id="bp"></p>
+</div>
+<a class="cta b" href="today-hub.html" style="display:grid;place-items:center;text-decoration:none" id="bgo">Start the day</a>
+<button class="link" id="b-again" style="color:var(--mute)">Back to today</button>
+</section>
+
+<details class="why"><summary>Why it looks like this</summary><ul>
+<li><b>One tap, easy to undo.</b> On a low day, every extra decision is a reason to stop. The switch is one button and can be reversed (Fogg behaviour model, autonomy).</li>
+<li><b>Name what&rsquo;s low.</b> Putting a feeling into a word takes some of its sting, and the closing advice fits what you picked (affect labelling).</li>
+<li><b>Thirty minutes in four small pieces, easiest first.</b> Recognising cards is easier than reading, so momentum builds before the harder step (behavioural momentum, foot-in-the-door).</li>
+<li><b>It counts, and it looks the same.</b> A light day fills the week dot in the same green as a full day. &ldquo;I broke it&rdquo; is what turns one bad day into a lost week (abstinence-violation effect).</li>
+<li><b>Paused, not missed.</b> The day&rsquo;s theme moves to Sunday&rsquo;s gap sweep, so nothing piles up as debt for tomorrow.</li>
+<li><b>A clear place to stop.</b> &ldquo;Stop here&rdquo; is said out loud. Rest on a low day is recovery, not slacking. A second wind is welcome but never asked for.</li>
+<li><b>Tomorrow is set before you close.</b> A time and a first block for the morning make the return automatic (implementation intentions, fresh-start effect).</li>
+<li><b>A gentle check when light days cluster.</b> Three in a week is a signal about sleep, health or the plan itself. Kind, but it doesn&rsquo;t look away.</li>
+</ul>
+<p class="lbl" style="margin-top:12px">PROTOTYPE CONTROLS</p>
+<div class="demo"><button id="d-two">Add 2 earlier light days</button><button id="d-reset">Reset today</button></div>
+</details>
+</div>
+</main>
+<nav class="tabbar" aria-label="Main">
+<a href="today-hub.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Today</a>
+<a href="learn-anchor.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Learn</a>
+<a href="quiz-practice.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg>Practice</a>
+<a href="home-countdown.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Countdown</a>
+</nav>
+<dialog id="sheet"><div class="shc" id="shc"></div></dialog>
+<script>
+{
+const $=id=>document.getElementById(id);
+const IST=330*60000,DAY=86400000;
+const nowIST=()=>new Date(Date.now()+IST);
+const keyOf=d=>d.getUTCFullYear()+'-'+(d.getUTCMonth()+1)+'-'+d.getUTCDate();
+const dkey=()=>keyOf(nowIST());
+const dayNo=()=>Math.floor((Date.now()+IST)/DAY);
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dfmt=(d,o)=>d.toLocaleDateString('en-IN',{...o,timeZone:'UTC'});
+
+/* Sample day: matches the hub (anchor A01, the monsoon). */
+const THEME='The monsoon';
+const FIRST={t:'06:00',w:'Revision',m:45};
+const LOWS=[['sleep','Sleep'],['energy','Energy'],['mood','Mood'],['health','Health'],['time','Time']];
+const CARE={
+sleep:['Early night','Lights out by 22:30. Tomorrow&rsquo;s first block is easier after sleep than after one more hour tonight.'],
+energy:['Refuel','Eat a proper meal, walk for ten minutes, sleep on time.'],
+mood:['Be kind to yourself','A short walk or a call with a friend helps more than scrolling. Low days come in every long prep.'],
+health:['Look after yourself','Water and rest. See a doctor if it lasts beyond two days.'],
+time:['Busy day, handled','Life happened and you still kept the thread. Tomorrow is unchanged.'],
+none:['Stop here','Rest is part of the plan. You showed up on a hard day, which is what a long prep is made of.']};
+const ICON={
+rev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>',
+ncert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>',
+news:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></svg>',
+words:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>'};
+const TASKS=[
+{id:'rev',m:12,w:'Revise due cards',d:n=>n+' cards, the ones due today'},
+{id:'ncert',m:10,w:'One NCERT section',d:()=>'The monsoon mechanism, Class XI'},
+{id:'news',m:5,w:'One news story',d:()=>'RBI policy and food prices'},
+{id:'words',m:3,w:'Say it in your own words',d:()=>'Three lines, to a friend'}];
+const SEED=[
+{id:'c1',sj:'Polity',q:'Which Article lets the President promulgate ordinances when Parliament is not in session?',a:'Article 123. Governors have the same power under Article 213.'},
+{id:'c2',sj:'PSIR · Theory',q:'Who wrote A Theory of Justice (1971), and what is the "veil of ignorance"?',a:'John Rawls. People choose principles of justice without knowing their own place in society, so the rules come out fair.'},
+{id:'c3',sj:'History',q:'When was the Indian National Congress founded, and who presided over its first session?',a:'December 1885, in Bombay. W. C. Bonnerjee presided.'},
+{id:'c4',sj:'Economy',q:'What does the RBI’s Monetary Policy Committee decide, and how many members does it have?',a:'It sets the policy repo rate. Six members: three from the RBI, three appointed by the Government.'},
+{id:'c5',sj:'PSIR · IR',q:'Which school of IR did Kenneth Waltz found with Theory of International Politics (1979)?',a:'Neorealism, or structural realism. State behaviour is shaped by the anarchic structure of the international system.'},
+{id:'c6',sj:'Geography',q:'Which is the longest river of peninsular India?',a:'The Godavari, about 1,465 km, rising at Trimbakeshwar in Maharashtra.'},
+{id:'c7',sj:'Statistics · Paper I',q:'What does the Central Limit Theorem say?',a:'For independent, identically distributed values with finite variance, the mean of a large sample is approximately normally distributed, whatever the shape of the original distribution.'}];
+const NC={src:'NCERT · India: Physical Environment (XI) · Climate',h:'How the monsoon works',
+pts:['In summer the land heats faster than the sea. A low forms over north-west India; the Indian Ocean stays relatively high.',
+'The ITCZ moves north. By July it sits over the Ganga plain as the monsoon trough.',
+'The westerly jet stream shifts north of the Himalaya, and an easterly jet sets in over the peninsula.',
+'A heated Tibetan plateau and the high pressure east of Madagascar both strengthen the flow.',
+'The monsoon reaches Kerala around 1 June and usually covers all of India by early July.'],
+q:'In July, where does the ITCZ sit, and what is it called there?',a:'Over the Ganga plain, around 20–25°N. There it is called the monsoon trough.'};
+const NEWS={id:'a1',h:'Monetary policy review: what a repo rate decision means for inflation and growth',tags:['GS III · Economy','Prelims'],
+pts:['The repo rate is what the RBI charges banks for short-term loans. A cut makes loans cheaper; a hike cools demand.',
+'The six-member Monetary Policy Committee targets 4% CPI inflation, within a band of 2% to 6%.',
+'Food is a large share of CPI, so a weak monsoon can push inflation up and delay rate cuts. That is today&rsquo;s theme again.'],
+card:{q:'What inflation target does the RBI’s MPC work to?',a:'4% CPI inflation, within a band of 2% to 6%.'}};
+const WORDS={q:'Why does a weak monsoon raise food prices?',a:'About half of India&rsquo;s farmland is rainfed. Less rain means a smaller kharif harvest, so less food reaches the market and prices rise.',
+chk:['Named the cause (rainfed farms)','Named the effect (smaller harvest)','Linked it to prices']};
+
+/* State */
+const K='light-'+dkey();
+let S=load(K,{on:false,rest:false,low:[],done:[],commit:false,extra:false,words:'',chk:[],ncq:false,newsCard:false});
+let LOG=load('study-days',{});
+let deck=load('hub-deck',null);
+if(!deck){deck=SEED.map(c=>({...c,iv:0,due:dayNo()}));save('hub-deck',deck)}
+const persist=()=>save(K,S);
+const due=()=>deck.filter(c=>c.due<=dayNo());
+let REVQ=load(K+'-q',null);
+if(!REVQ){REVQ=due().slice(0,10).map(c=>c.id);save(K+'-q',REVQ)}
+const revN=()=>Math.max(REVQ.length,1);
+
+/* Week (Mon to Sun, IST). Days before the app started show sample entries so the strip reads naturally. */
+const weekDays=(sh=0)=>{const t=nowIST(),dow=(t.getUTCDay()+6)%7,out=[];for(let i=0;i<7;i++){const d=new Date(t.getTime()+(i-dow)*DAY);out.push({d,k:keyOf(d),i,today:i===dow+sh,past:i<dow})}return out};
+const SAMPLE=(()=>{const o={};weekDays().forEach(w=>{if(w.past)o[w.k]='full'});return o})();
+const kind=k=>LOG[k]||SAMPLE[k]||null;
+function drawWeek(el,sh){
+$(el).innerHTML=weekDays(sh).map(w=>{const s=kind(w.k);return'<div class="'+(s||'')+(w.today?' today':'')+'"><span>'+dfmt(w.d,{weekday:'short'}).slice(0,2)+'</span><i>'+(s==='rest'?'&ndash;':s?'&#10003;':'')+'</i><small>'+(s==='light'?'light':s==='rest'?'rest':'')+'</small></div>'}).join('')}
+const weekCount=()=>weekDays().filter(w=>{const s=kind(w.k);return s==='full'||s==='light'}).length;
+const recentLight=()=>{let n=0;for(let i=1;i<=6;i++){const s=LOG[keyOf(new Date(nowIST().getTime()-i*DAY))];if(s==='light'||s==='rest')n++}return n};
+const yesterday=()=>LOG[keyOf(new Date(nowIST().getTime()-DAY))];
+
+/* Ring of four segments sized by minutes */
+function ring(el,lit){const cx=66,cy=66,r=54,C=2*Math.PI*r,gap=4;let off=0,g='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="var(--soft)" stroke-width="14"/>';
+const ni=TASKS.findIndex(t=>!S.done.includes(t.id));
+TASKS.forEach((t,i)=>{const len=t.m/30*C-gap,c=!lit?'var(--rec)':S.done.includes(t.id)?'var(--done)':i===ni?'var(--sun)':'var(--line)';
+g+='<circle class="seg" cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="14" stroke-dasharray="'+len.toFixed(1)+' '+(C-len).toFixed(1)+'" stroke-dashoffset="'+(-off).toFixed(1)+'" transform="rotate(-90 66 66)"/>';off+=t.m/30*C});
+$(el).innerHTML=g}
+
+/* Views */
+const V=['ask','plan','done','rest','back'];
+function show(v){V.forEach(x=>$('v-'+x).hidden=x!==v);$('modepill').hidden=!(S.on&&v!=='back');$('modepill').textContent=S.rest?'Rest day':'Light day';window.scrollTo(0,0);
+({ask:drawAsk,plan:drawPlan,done:drawDone,rest:drawRest,back:drawBack})[v]()}
+const route=()=>S.rest?'rest':!S.on?'ask':S.done.length===TASKS.length?'done':'plan';
+
+function drawAsk(){
+ring('ring0',false);
+$('lows').innerHTML=LOWS.map(([k,l])=>'<button data-low="'+k+'" aria-pressed="'+S.low.includes(k)+'">'+l+'</button>').join('');
+$('preview').innerHTML=TASKS.map(t=>'<div class="task pv"><span class="ic">'+ICON[t.id]+'</span><div><b>'+t.w+'</b><small>'+esc(t.d(revN()))+'</small></div><span class="m">'+t.m+' min</span></div>').join('');
+const n=recentLight(),y=yesterday();
+$('pattern').innerHTML=n>=2?'<div class="note"><b>This would be light day '+(n+1)+' this week</b>That&rsquo;s a signal worth reading, not a failing. Is it sleep, health, or a plan that&rsquo;s too full? <a href="onboarding-settings.html">Lighten the daily plan</a> if it keeps happening.</div>'
+:y==='light'||y==='rest'?'<div class="note"><b>Yesterday was light too</b>That&rsquo;s fine. Take today&rsquo;s 30 minutes, and tomorrow start with just the first full block.</div>':''}
+
+function drawPlan(){
+ring('ring1',true);
+const mins=TASKS.filter(t=>S.done.includes(t.id)).reduce((a,t)=>a+t.m,0);$('mdone').textContent=mins;
+const ni=TASKS.findIndex(t=>!S.done.includes(t.id));
+$('ph').textContent=mins===0?'Start with the first.':mins<15?'Good start.':S.done.length<3?'Over halfway.':'One left.';
+$('phint').textContent=S.done.length===0?'Two minutes is enough to begin.':'About '+(30-mins)+' minutes to go.';
+$('plan').innerHTML=TASKS.map((t,i)=>{const ok=S.done.includes(t.id);return'<button class="task'+(ok?' ok':i===ni?' next':'')+'" data-t="'+t.id+'"><span class="ic">'+(ok?'&#10003;':ICON[t.id])+'</span><div><b>'+t.w+'</b><small>'+esc(t.d(revN()))+'</small></div><span class="m">'+(ok?'Done':t.m+' min')+'</span></button>'}).join('');
+$('paused').textContent='Today’s full plan is paused, not missed. '+THEME+' moves to Sunday’s gap sweep.'}
+
+function tomorrowTxt(){const t=new Date(nowIST().getTime()+DAY);return{k:'TOMORROW · '+dfmt(t,{weekday:'short',day:'numeric',month:'short'}).toUpperCase(),t}}
+function drawDone(){
+const d=nowIST();$('dsub').textContent='Light day · 30 min · '+weekCount()+' study day'+(weekCount()===1?'':'s')+' this week';
+drawWeek('wk1');
+const pick=S.low.length?S.low[0]:'none',c=CARE[pick];
+$('care').innerHTML='<b>'+c[0]+'</b>'+c[1]+(pick!=='none'?' '+CARE.none[1].split('. ')[0]+'.':'');
+const tm=tomorrowTxt();$('tmk').textContent=tm.k;
+$('tmp').textContent='First block at '+FIRST.t+': '+FIRST.w+', '+FIRST.m+' min. The plan picks up where it paused.';
+$('b-commit').setAttribute('aria-pressed',S.commit);$('b-commit').innerHTML=S.commit?'&#10003; Set: '+FIRST.t+' tomorrow':'I&rsquo;ll start at '+FIRST.t;
+$('b-extra').hidden=S.extra;
+$('extra').innerHTML=S.extra?'<div class="sec card"><div class="k">EXTRA · 25 MIN · OPTIONAL</div><div class="t">'+THEME+': the opening question</div><p>Guess, then see the chain from rain to prices to votes. Stop whenever you like.</p><a class="mini" style="display:inline-grid;place-items:center;text-decoration:none;color:var(--band)" href="learn-anchor.html">Open the theme</a></div>':''}
+
+function drawRest(){drawWeek('wk2');const tm=tomorrowTxt();$('tmk2').textContent=tm.k;$('tmp2').textContent='A light day first (30 minutes) if you need it, then the full plan from the day after. Nothing piles up: '+THEME+' moves to Sunday’s sweep.'}
+
+function drawBack(){
+drawWeek('wk3',1);
+const was=S.rest?'Rest is done.':'Yesterday counted: 30 minutes, '+REVQ.length+' cards.';
+$('bsub').textContent=was+' Today is a fresh start.';
+$('bk').textContent='FIRST BLOCK · '+FIRST.t;$('bt').textContent=FIRST.w+', '+FIRST.m+' min';
+$('bp').textContent='The easiest way back in. Then the day runs as planned; Sunday’s sweep has '+THEME.toLowerCase()+' waiting.'}
+
+/* Switching */
+function setLog(v){if(v)LOG[dkey()]=v;else delete LOG[dkey()];save('study-days',LOG)}
+$('lows').addEventListener('click',e=>{const b=e.target.closest('[data-low]');if(!b)return;const k=b.dataset.low;S.low=S.low.includes(k)?S.low.filter(x=>x!==k):[...S.low,k];persist();drawAsk()});
+$('go').onclick=()=>{S.on=true;S.rest=false;S.at=Date.now();persist();show('plan')};
+$('b-undo').onclick=()=>{S.on=false;persist();if(S.done.length<TASKS.length)setLog(null);location.href='today-hub.html'};
+$('b-rest').onclick=()=>{S.rest=true;S.on=true;persist();setLog('rest');show('rest')};
+$('b-up').onclick=()=>{S.rest=false;persist();setLog(null);show(route())};
+$('b-commit').onclick=()=>{S.commit=!S.commit;persist();drawDone()};
+$('b-extra').onclick=()=>{S.extra=true;persist();drawDone()};
+$('b-tmr').onclick=()=>show('back');
+$('b-again').onclick=()=>show(route());
+$('d-two').onclick=()=>{for(let i=1;i<=2;i++)LOG[keyOf(new Date(nowIST().getTime()-i*DAY))]='light';save('study-days',LOG);show(route())};
+$('d-reset').onclick=()=>{localStorage.removeItem(K);localStorage.removeItem(K+'-q');setLog(null);location.reload()};
+
+function complete(id){if(!S.done.includes(id))S.done.push(id);persist();sh.close();
+if(S.done.length===TASKS.length){setLog('light');show('done')}else drawPlan()}
+
+/* Sheets */
+const sh=$('sheet'),shc=$('shc');
+const head=t=>'<div class="shh"><h3>'+t+'</h3><button class="x" data-close aria-label="Close">&times;</button></div>';
+const pips=(t,d)=>'<div class="pips">'+Array.from({length:t},(_,i)=>'<i class="'+(i<d?'d':i===d?'c':'')+'"></i>').join('')+'</div>';
+const nextIv=(c,r)=>r===0?0:r===1?Math.max(1,Math.round((c.iv||1)*2.5)):Math.max(4,Math.round((c.iv||1)*4));
+const ivTxt=d=>d===0?'today':d===1?'tomorrow':'in '+d+' days';
+let rq=[],rDone=0,flip=false;
+function openTask(id){
+if(id==='rev'){rq=REVQ.filter(x=>deck.some(c=>c.id===x&&c.due<=dayNo()));rDone=REVQ.length-rq.length;flip=false;drawRev()}
+else if(id==='ncert')drawNc(false);
+else if(id==='news')drawNews();
+else drawWords(false);
+if(!sh.open)sh.showModal()}
+function drawRev(){
+if(!rq.length){shc.innerHTML=head('Revise')+pips(REVQ.length||1,REVQ.length||1)+'<div class="fc"><div class="q">'+(REVQ.length?'All '+REVQ.length+' cards done.':'No cards due today.')+'</div><p style="margin:0;color:var(--mute)">Each one comes back just before you&rsquo;d forget it.</p></div><div class="rate one"><button data-ok="rev">Done</button></div>';return}
+const c=deck.find(x=>x.id===rq[0]);
+shc.innerHTML=head('Revise')+pips(REVQ.length,rDone)+'<div class="fc"><div class="sj">'+esc(c.sj)+'</div><div class="q">'+esc(c.q)+'</div>'+(flip?'<div class="a">'+esc(c.a)+'</div>':'')+'</div>'+
+(flip?'<div class="rate">'+['Again','Good','Easy'].map((l,r)=>'<button data-r="'+r+'">'+l+'<small>'+ivTxt(nextIv(c,r))+'</small></button>').join('')+'</div>':'<div class="rate one"><button data-flip>Show answer</button></div>')}
+function rate(r){const c=deck.find(x=>x.id===rq[0]),iv=nextIv(c,r);c.iv=iv;c.due=dayNo()+iv;rq.shift();if(r===0)rq.push(c.id);else rDone++;flip=false;save('hub-deck',deck);drawRev()}
+function drawNc(q){
+shc.innerHTML=head('One NCERT section')+'<p class="src">'+esc(NC.src)+'</p><h3 style="margin-bottom:10px">'+NC.h+'</h3><ol class="pts">'+NC.pts.map((p,i)=>'<li data-n="'+(i+1)+'">'+esc(p)+'</li>').join('')+'</ol>'+
+'<div class="fc" style="margin-top:14px;min-height:0"><div class="sj">ONE QUICK RECALL</div><div class="q" style="font-size:17px">'+esc(NC.q)+'</div>'+(q?'<div class="a">'+esc(NC.a)+'</div>':'')+'</div>'+
+'<div class="rate one"><button '+(q?'data-ok="ncert">Done':'data-ncq>Show answer')+'</button></div>'}
+function drawNews(){
+shc.innerHTML=head('One news story')+'<h3>'+esc(NEWS.h)+'</h3><div class="tags">'+NEWS.tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div><ol class="pts">'+NEWS.pts.map((p,i)=>'<li data-n="'+(i+1)+'">'+p+'</li>').join('')+'</ol>'+
+'<button class="mini" data-card aria-pressed="'+S.newsCard+'">'+(S.newsCard?'&#10003; Card added for tomorrow':'+ Make a card')+'</button>'+
+'<div class="rate one"><button data-ok="news">Done</button></div>'}
+const wcount=s=>(s.trim().match(/\S+/g)||[]).length;
+function drawWords(show){
+const n=wcount(S.words),ready=n>=15;
+shc.innerHTML=head('Say it in your own words')+'<p class="src">Explain it to a friend in two or three lines. No notes.</p><h3 style="margin-bottom:10px">'+WORDS.q+'</h3>'+
+'<textarea id="ta" placeholder="Because&hellip;" aria-label="Your explanation">'+esc(S.words)+'</textarea><div class="wc"><span id="wcn">'+n+' words</span><span>about 30 is plenty</span></div>'+
+(show?'<div class="model"><b>ONE GOOD VERSION</b>'+WORDS.a+'</div><div class="chk">'+WORDS.chk.map((c,i)=>'<button data-chk="'+i+'" aria-pressed="'+S.chk.includes(i)+'">'+c+'</button>').join('')+'</div><div class="rate one"><button data-ok="words">Done</button></div>'
+:'<div class="rate one"><button data-cmp'+(ready?'':' disabled style="opacity:.5"')+'>Compare</button></div>')}
+sh.addEventListener('input',e=>{if(e.target.id==='ta'){S.words=e.target.value;persist();const n=wcount(S.words);$('wcn').textContent=n+' words';const b=shc.querySelector('[data-cmp]');if(b){b.disabled=n<15;b.style.opacity=n<15?.5:1}}});
+sh.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+if('close' in d)sh.close();
+else if('flip' in d){flip=true;drawRev()}
+else if('r' in d)rate(+d.r);
+else if('ncq' in d)drawNc(true);
+else if('cmp' in d)drawWords(true);
+else if('chk' in d){const i=+d.chk;S.chk=S.chk.includes(i)?S.chk.filter(x=>x!==i):[...S.chk,i];persist();t.setAttribute('aria-pressed',S.chk.includes(i))}
+else if('card' in d){if(!S.newsCard){S.newsCard=true;persist();if(!deck.some(c=>c.id===NEWS.id)){deck.push({id:NEWS.id,sj:'News',q:NEWS.card.q,a:NEWS.card.a,iv:0,due:dayNo()+1});save('hub-deck',deck)}drawNews()}}
+else if('ok' in d)complete(d.ok)});
+sh.addEventListener('click',e=>{if(e.target===sh)sh.close()});
+$('plan').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)openTask(b.dataset.t)});
+
+$('dateline').textContent=dfmt(nowIST(),{weekday:'long',day:'numeric',month:'long'});
+show(route());
+}
+</script>
+</body>
+</html>
