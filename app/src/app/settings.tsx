@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, Share, TextInput, View } from 'react-native';
 
-import { aiConfigured, getAiServer, health, setAiServer } from '@/ai/client';
+import { AiError, aiConfigured, getAiServer, ping, setAiServer } from '@/ai/client';
 import { Box, Button, Chip, Row, Screen, Section, T } from '@/components/ui';
 import { useProfile } from '@/core/profile';
 import { getSync, OUTBOX_KEY, parseLink, setLink, syncStudio, type SyncState } from '@/content/studio';
@@ -55,9 +55,9 @@ export default function Settings() {
 
       <Section title="Claude (AI)" hint="Grading your explanations, the tutor and card making go through your own small server, so the API key never sits on this phone.">
         <T v="label">Server address</T>
-        <TextInput value={ai.url} onChangeText={(url) => setAi({ ...ai, url })} placeholder="https://your-server or http://192.168.x.x:8787" placeholderTextColor={p.mute} autoCapitalize="none" autoCorrect={false} style={input} />
+        <TextInput value={ai.url} onChangeText={(url) => setAi({ ...ai, url })} placeholder="https://targetupsc-server.vercel.app" placeholderTextColor={p.mute} autoCapitalize="none" autoCorrect={false} style={input} />
         <T v="label">App key</T>
-        <TextInput value={ai.key} onChangeText={(key) => setAi({ ...ai, key })} placeholder="The APP_KEY you set on the server" placeholderTextColor={p.mute} autoCapitalize="none" autoCorrect={false} secureTextEntry style={input} />
+        <TextInput value={ai.key} onChangeText={(key) => setAi({ ...ai, key })} placeholder="APP_KEY from Vercel → targetupsc-server → Environment Variables" placeholderTextColor={p.mute} autoCapitalize="none" autoCorrect={false} secureTextEntry style={input} />
         <Row>
           <Button
             small
@@ -66,10 +66,10 @@ export default function Settings() {
               setAiServer(ai);
               setStatus('Testing…');
               try {
-                const h = await health();
-                setStatus(h.ok ? (h.ai ? `Connected · ${h.model}` : 'Server up, but it has no Claude key') : 'Server answered, not ok');
-              } catch {
-                setStatus('Could not reach the server');
+                const h = await ping();
+                setStatus(h.ai ? `Connected · ${h.model}` : 'Server up, but it has no Claude key');
+              } catch (e) {
+                setStatus(e instanceof AiError && e.status === 401 ? 'Wrong app key' : e instanceof Error ? e.message : 'Could not reach the server');
               }
             }}
           />

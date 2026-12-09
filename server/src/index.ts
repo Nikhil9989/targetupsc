@@ -6,6 +6,7 @@
  * The phone sends APP_KEY in the x-app-key header. Run it on any small host, or on the desktop next to
  * TeachMeBetter Studio and reach it over Wi-Fi.
  */
+import { timingSafeEqual } from 'node:crypto';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 
 import { z } from 'zod';
@@ -52,12 +53,36 @@ async function readJson(req: IncomingMessage, max = 256_000): Promise<unknown> {
   return chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {};
 }
 
-export function handler(req: IncomingMessage, res: ServerResponse) {
-  (async () => {
+/** Constant-time check of the x-app-key header. */
+export function keyOk(sent: unknown, expected = APP_KEY): boolean {
+  if (!expected || typeof sent !== 'string') return false;
+  const a = Buffer.from(sent);
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
+/**
+ * The route the app asked for. On Vercel every path is rewritten to the one function at /api with the
+ * original path in ?p= (see vercel.json); run directly, the path is the URL's own.
+ */
+export function routePath(rawUrl: string | undefined): string {
+  const u = new URL(rawUrl || '/', 'http://local');
+  if (u.pathname === '/api' || u.pathname.startsWith('/api/')) {
+    const p = u.searchParams.get('p');
+    if (p) return p.startsWith('/') ? p : '/' + p;
+    return u.pathname.slice(4) || '/';
+  }
+  return u.pathname;
+}
+
+/** Returns a promise that settles once the response is sent, so serverless hosts keep the function alive until then. */
+export function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  return (async () => {
     if (req.method === 'OPTIONS') return send(res, 204, null);
-    const url = (req.url || '/').split('?')[0];
+    const url = routePath(req.url);
     if (url === '/health') return send(res, 200, { ok: true, model: MODEL, ai: !!process.env.ANTHROPIC_API_KEY || !!process.env.ANTHROPIC_AUTH_TOKEN });
-    if (!APP_KEY || req.headers['x-app-key'] !== APP_KEY) return send(res, 401, { error: 'Wrong or missing app key' });
+    if (!keyOk(req.headers['x-app-key'])) return send(res, 401, { error: 'Wrong or missing app key' });
+    if (url === '/v1/ping') return send(res, 200, { ok: true, model: MODEL, ai: !!process.env.ANTHROPIC_API_KEY || !!process.env.ANTHROPIC_AUTH_TOKEN });
     const route = routes[url];
     if (!route || req.method !== 'POST') return send(res, 404, { error: 'Not found' });
     const today = new Date().toISOString().slice(0, 10);
@@ -74,10 +99,13 @@ export function handler(req: IncomingMessage, res: ServerResponse) {
       console.error(e);
       send(res, 502, { error: e instanceof Error ? e.message : 'AI call failed' });
     }
-  })();
+  })().catch((e) => {
+    console.error(e);
+    if (!res.headersSent) send(res, 500, { error: 'Server error' });
+  });
 }
 
-if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()!)) {
+if (!process.env.VERCEL && process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()!)) {
   if (!APP_KEY) console.warn('APP_KEY is not set: every AI call will be refused. Set a long random string.');
   createServer(handler).listen(PORT, () => console.log(`targetupsc server on :${PORT}, model ${MODEL}`));
 }

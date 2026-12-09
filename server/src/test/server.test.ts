@@ -46,3 +46,33 @@ test('news needs an ISO date', async () => {
     assert.equal(r.status, 400);
   });
 });
+
+test('routes arrive the same direct or through the Vercel rewrite', async () => {
+  const { routePath } = await import('../index.js');
+  assert.equal(routePath('/v1/tutor'), '/v1/tutor');
+  assert.equal(routePath('/api?p=/v1/tutor'), '/v1/tutor');
+  assert.equal(routePath('/api?p=%2Fhealth'), '/health');
+  assert.equal(routePath('/api/v1/cards'), '/v1/cards');
+  assert.equal(routePath('/health?x=1'), '/health');
+  await withServer(async (base) => {
+    const h = await fetch(base + '/api?p=/health');
+    assert.equal(h.status, 200);
+  });
+});
+
+test('app key check is exact', async () => {
+  const { keyOk } = await import('../index.js');
+  assert.equal(keyOk('test-key'), true);
+  assert.equal(keyOk('test-ke'), false);
+  assert.equal(keyOk(undefined), false);
+  assert.equal(keyOk('x', ''), false);
+});
+
+test('ping checks the app key without calling Claude', async () => {
+  await withServer(async (base) => {
+    assert.equal((await fetch(base + '/v1/ping', { method: 'POST' })).status, 401);
+    const r = await fetch(base + '/v1/ping', { method: 'POST', headers: { 'x-app-key': 'test-key' } });
+    assert.equal(r.status, 200);
+    assert.equal((await r.json()).ok, true);
+  });
+});
