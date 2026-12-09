@@ -51,7 +51,7 @@ Visual system: Archivo (figures, headings) and Source Sans 3 (text). White groun
 
 Prototype: `prototype/screens/learn-anchor.html`, with sample content for anchor A01, the monsoon. Opened from the hub's theme block (Start) or the Learn tab.
 
-This is where the day's anchor theme is actually studied. It walks one theme through five steps, one step on screen at a time: **Ask, Papers, NCERT, Depth, Close**. A small syllabus map at the top lights up each topic as it is touched.
+This is where the day's anchor theme is actually studied. It walks one theme through six steps, one step on screen at a time: **Ask, Papers, NCERT, Explain, Depth, Close**. A small syllabus map at the top lights up each topic as it is touched.
 
 | Element | Principle | Reasoning |
 | --- | --- | --- |
@@ -63,9 +63,18 @@ This is where the day's anchor theme is actually studied. It walks one theme thr
 | One self-question per paper, answered before "Show" | Retrieval practice | A quick recall check beats rereading. CSAT gets a real data-interpretation item instead. |
 | Optional with no link today shown as a dashed "stretch" circle | Honest progress, transfer | The map does not link the monsoon to PSIR, so the PSIR circle is a stretch link that does not count toward coverage. |
 | NCERT chapters listed with class and minutes, then five NCERT fact cards | Foundation ring, testing effect | Reread the base, then test straight away. Missed cards go into tomorrow's revision deck (shared with the hub). |
+| **Explain step (signature feature):** after NCERT, explain three concepts (how it works, rain to prices, rain as data) to "a Class 10 student", with no notes | Feynman technique, self-explanation effect, protégé effect | Reading feels like understanding; explaining shows whether it is. The Class 10 frame matches Ring 1's "done when you can explain it to a Class 10 student". Each paper card that has a concept links straight to it. |
+| Understanding ring: three arcs for accuracy, completeness and links to other papers, total out of 15; the last try shows as a faint arc behind | Visible feedback, goal-gradient, growth framing | Three short scores say *what kind* of gap it is. The ghost arc from the last try makes improvement visible on the second attempt, so a retry feels like progress, not failure. |
+| Your words, marked: key ideas you used highlighted green, misconceptions amber | Feedback specificity, error correction (hypercorrection) | Feedback on your own sentences is clearer than a generic list. Misconceptions get a "Fix this" line with the correct idea. Still no red. |
+| "Ravi, Class 10, asks…": a student's follow-up question on the first missing idea | Curiosity, protégé effect | A question from someone you're teaching pulls the gap into view and invites a re-explanation, where a red cross would discourage. |
+| Re-explain the gaps; make gap cards; model explanation only after a try | Retrieval practice, generation effect, spacing | Second tries close gaps while they're fresh. Missing ideas become revision cards in the shared deck. The model explanation stays hidden until you've produced your own, so it can't replace the effort. |
+| Close: explain the whole theme just before the timed answer | Rehearsal, transfer | Saying the argument once in plain words warms up the answer. The Mains answer section itself is unchanged; it only has a link back to the explanation. |
+
+The check in the prototype is a mock: keyword and misconception patterns per concept. In the app, Claude grades the explanation against the same rubric (key ideas, misconceptions, links) and writes the student's follow-up question.
+
 | Depth slot: one topic, a 90-minute ring timer, three 30-minute checkpoints | Deep work, attention residue, goal-gradient | One dense topic (here the depth-flagged GS1.GEO.04) with no switching. Checkpoints split the 90 minutes into sub-goals. |
 | "Park a stray thought" | Zeigarnik offload | An unfinished task keeps pulling at attention. Writing it down releases it without leaving the screen. |
-| Close: mind map, pick 5 cards, timed 150-word answer | Generation effect, testing effect | Producing beats finishing the reading. The map is drawn on paper first, then each branch is checked by tapping. Cards are picked by the aspirant from eight suggestions, then join the revision deck. |
+| Close: mind map, pick 5 cards, explain the whole theme, timed 150-word answer | Generation effect, testing effect | Producing beats finishing the reading. The map is drawn on paper first, then each branch is checked by tapping. Cards are picked by the aspirant from eight suggestions, then join the revision deck. |
 | Answer with a 7-minute timer, word counter and four self-check ticks | Desirable difficulty, metacognition | Timed writing mirrors Mains. A short rubric (intro, two or more papers, one number or example, way forward) teaches what a good answer contains. |
 | Closing: the squares turn green and tomorrow's question appears | Peak-end rule, Zeigarnik | Ending on a visible win makes the session remembered well; an open question for tomorrow pulls you back. |
 | Ring pill (Ring 1 · Foundation) opens the four rings | Spiral curriculum (Bruner) | Each theme comes round four times, deeper each time. |
