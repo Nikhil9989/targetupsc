@@ -1,0 +1,47 @@
+# Contracts with other repositories
+
+## teachmebetter/ : the content pack from TeachMeBetter Studio
+
+[TeachMeBetter](https://github.com/Nikhil9989/teachmebetter) is the desktop content engine of this app. It records
+and processes lectures (live classes, subscriptions, YouTube, video files; PDFs later), tags every section with
+the topic IDs in `syllabus/syllabus-map.json`, and exports each lecture as a **content pack**. The app only reads
+packs; it never records or processes. The engine owns content, the app owns progress.
+
+| File | What it is |
+| --- | --- |
+| `upsc-content-pack.schema.json` | JSON Schema of a pack (generated in the engine from its Zod schema) |
+| `sample-pack.json` | A real pack made by the engine from a sample lecture |
+| `CHANGELOG.md` | Contract versions. Minor = optional fields added; major = anything else |
+
+These are **copies**. Never edit them here; change the engine, then sync.
+
+### How the two repositories stay linked
+
+- `python3 scripts/check_contract.py` (runs in CI on every push and pull request) fails when the contract's major
+  version is not the one the screens read (`READER_MAJOR`, and `PACK_MAJOR` in each screen), when the sample pack or a
+  pack embedded in a screen breaks the schema, or when a pack uses a topic ID missing from the syllabus map.
+- `scripts/sync-teachmebetter.sh ../teachmebetter` copies the engine's `contracts/` here and runs the same check with
+  `--engine`, which also fails if the engine's topic list was built from another version of the syllabus map.
+- The engine has the mirror-image test: its `contracts/` must match its code, and every version needs a changelog entry.
+
+### When the engine changes the pack format
+
+1. Minor version: run the sync script, commit. Screens keep working; use the new fields when useful.
+2. Major version: run the sync script (the check fails), update the screens that read packs (`revision-deck.html`,
+   `topic-page.html`, and later the React Native reader), bump `READER_MAJOR` and each `PACK_MAJOR`, commit, and only
+   then release the engine.
+
+### When this repo changes the syllabus map
+
+Bump `meta.version` in the map, then in the engine run `npm run upsc:topics -- ../targetupsc/syllabus/syllabus-map.json`
+and commit. Lectures tagged with the old map offer a re-tag upgrade there; your own corrections are kept.
+
+### Where packs are used in the prototypes
+
+- `revision-deck.html`: an **Inbox** of cards from lectures; Keep adds a card to the deck as a new card (source
+  "Lecture"), Skip drops it; cards a newer pack removes leave the deck.
+- `topic-page.html`: **From your lectures** at the top of Sources: sections tagged with the topic, with key ideas
+  (the checklist for Explain it), what the teacher stressed, and terms.
+
+Both read `localStorage["tmb-packs"]` (sourceId → pack) and seed it with an embedded sample pack until the desktop
+sync exists. Sync (phase 6 of the plan) will run over home Wi-Fi through the engine's paired phone link.

@@ -15,7 +15,7 @@
    TYPE Archivo for figures and labels, Source Sans 3 for card text
    LAYOUT phone: ring, filters, up next, health; wide: queue left, health right */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1024);--ink:light-dark(#121629,#eef0fa);--mute:light-dark(#585e78,#a6acc8);--line:light-dark(#e3e5ef,#232a4a);--soft:light-dark(#f2f3fa,#141c3a);--band:light-dark(#1b2a8c,#8fa0ff);--bandbg:#1b2a8c;--sun:#ff8a1f;--est:light-dark(#8a5a00,#ffc27a);--done:light-dark(#1f9d6b,#3cc98f);--gs:light-dark(#4c5fd6,#7d8ff0);--psir:light-dark(#5a3fb0,#b9a6ff);--stat:light-dark(#0b6f80,#5fd0dc);--es:light-dark(#6b7088,#a6acc8);--rec:light-dark(#8e9df5,#4559c9);
---s-theme:light-dark(#1b2a8c,#8fa0ff);--s-ncert:light-dark(#2f7fb8,#7cc0f0);--s-quiz:light-dark(#b0700f,#ffc27a);--s-news:light-dark(#6b7088,#a6acc8)}
+--s-theme:light-dark(#1b2a8c,#8fa0ff);--s-ncert:light-dark(#2f7fb8,#7cc0f0);--s-quiz:light-dark(#b0700f,#ffc27a);--s-news:light-dark(#6b7088,#a6acc8);--s-lecture:light-dark(#a3446b,#f29bbd)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -77,6 +77,12 @@ h2{font:700 20px/1.2 Archivo,sans-serif;margin:0}
 .it .q{font-size:15px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .tag{font:700 12px Archivo,sans-serif;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);white-space:nowrap}
 .late{font:600 12px "Source Sans 3",sans-serif;color:var(--est)}
+.ibx .it{grid-template-columns:26px minmax(0,1fr) auto}
+.ibx .a{font-size:13px;color:var(--mute);margin-top:2px}
+.ibx .kb{display:flex;gap:6px}
+.ibx .kb button{min-height:40px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:700 14px Archivo,sans-serif}
+.ibx .kb .k{background:var(--soft)}
+.ibx .from{font:600 12px "Source Sans 3",sans-serif;color:var(--mute);margin-top:2px}
 .more{font-size:14px;color:var(--mute);padding-top:8px;border-top:1px solid var(--line)}
 
 /* health */
@@ -170,6 +176,11 @@ label.l{display:block;font:700 13px Archivo,sans-serif;color:var(--mute);margin:
 <div class="flab">PAPER</div><div class="fl" id="fp" role="group" aria-label="Filter by paper"></div>
 <div class="flab">SOURCE</div><div class="fl" id="fs" role="group" aria-label="Filter by source"></div>
 </section>
+<section class="sec ibx" id="inboxsec" hidden>
+<div class="sh"><h2>Inbox</h2><b id="ninbox"></b></div>
+<p class="hint">New cards from your lectures. Keep the ones worth remembering; they join the deck as new cards.</p>
+<div id="inbox"></div>
+</section>
 <section class="sec">
 <div class="sh"><h2>Up next</h2><b id="qmix"></b></div>
 <p class="hint">Mixed across papers, so each card makes you switch.</p>
@@ -200,6 +211,7 @@ label.l{display:block;font:700 13px Archivo,sans-serif;color:var(--mute);margin:
 <li><b>Papers mixed in the queue.</b> Switching between subjects feels harder but sticks better (interleaving).</li>
 <li><b>"Just 10" on a heavy day.</b> A small start beats skipping; finishing ten often turns into finishing all (foot in the door, Zeigarnik).</li>
 <li><b>Ten new cards a day at most.</b> New cards create tomorrow's reviews; a cap keeps the load steady and the forecast flat (cognitive load).</li>
+<li><b>Lecture cards wait in an inbox.</b> A two-hour class can make dozens of cards; you keep the ones worth it, three at a time, instead of finding them all in tomorrow's queue (choice, chunking, cognitive load). Keep all is one tap for a lecture you trust (default effect).</li>
 <li><b>Stubborn cards in amber, with Rewrite.</b> A card missed again and again is usually badly written. Putting it in your own words fixes it (generation effect). No red.</li>
 </ul></details>
 </div>
@@ -211,6 +223,214 @@ label.l{display:block;font:700 13px Archivo,sans-serif;color:var(--mute);margin:
 <a href="home-countdown.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Countdown</a>
 </nav>
 <dialog id="sheet"><div class="shc" id="shc"></div></dialog>
+<!-- Sample content pack from TeachMeBetter Studio (copy of contracts/teachmebetter/sample-pack.json; checked by scripts/check_contract.py) -->
+<script type="application/json" id="tmb-sample-pack">
+{
+  "contract": "1.0.0",
+  "sourceId": "sample-monsoon",
+  "kind": "lecture",
+  "title": "Indian monsoon: mechanism and onset",
+  "source": {
+    "platform": "youtube.com",
+    "url": "https://www.youtube.com/watch?v=sample"
+  },
+  "durationSec": 1320,
+  "syllabusVersion": "1.1.0",
+  "sections": [
+    {
+      "id": "000",
+      "title": "The ITCZ shifts north",
+      "tagStatus": "you",
+      "topics": [
+        {
+          "id": "GS1.GEO.04",
+          "conf": 1
+        }
+      ],
+      "at": {
+        "start": 95,
+        "end": 660
+      },
+      "summary": "The rain belt (ITCZ) follows the zone of maximum heating and sits near 25°N in July. This is why the monsoon arrives when it does.",
+      "keyIdeas": [
+        "The rain belt (ITCZ) follows the zone of maximum heating and sits near 25°N in July."
+      ],
+      "bullets": [
+        {
+          "text": "The rain belt (ITCZ) follows the zone of maximum heating and sits near 25°N in July.",
+          "at": 95,
+          "kind": "core"
+        },
+        {
+          "text": "Teacher's example: the July position of the rain belt.",
+          "at": 95,
+          "kind": "example"
+        }
+      ],
+      "terms": [
+        {
+          "term": "ITCZ",
+          "meaning": "Inter-tropical convergence zone: the low-pressure belt where trade winds meet",
+          "at": 95
+        }
+      ],
+      "formulas": [],
+      "visuals": [
+        {
+          "kind": "flowchart",
+          "title": "The ITCZ shifts north: cause and effect",
+          "at": 95,
+          "mermaid": "flowchart LR\n  A[Land heats] --> B[Low pressure] --> C[Moist winds drawn in]"
+        }
+      ],
+      "emphasis": [
+        {
+          "text": "Frequently asked in Prelims",
+          "at": 95
+        }
+      ],
+      "screens": [
+        "F003"
+      ]
+    },
+    {
+      "id": "001",
+      "title": "Jet streams and the burst",
+      "tagStatus": "untagged",
+      "topics": [],
+      "at": {
+        "start": 660,
+        "end": 1320
+      },
+      "summary": "The subtropical westerly jet moves north of the Himalaya and the tropical easterly jet sets in, which triggers the burst. This is why the monsoon arrives when it does.",
+      "keyIdeas": [
+        "The subtropical westerly jet moves north of the Himalaya and the tropical easterly jet sets in, which triggers the burst."
+      ],
+      "bullets": [
+        {
+          "text": "The subtropical westerly jet moves north of the Himalaya and the tropical easterly jet sets in, which triggers the burst.",
+          "at": 660,
+          "kind": "core"
+        },
+        {
+          "text": "Teacher's example: the July position of the rain belt.",
+          "at": 660,
+          "kind": "example"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Burst of monsoon",
+          "meaning": "The sudden onset of heavy rain in early June",
+          "at": 660
+        }
+      ],
+      "formulas": [],
+      "visuals": [
+        {
+          "kind": "flowchart",
+          "title": "Jet streams and the burst: cause and effect",
+          "at": 660,
+          "mermaid": "flowchart LR\n  A[Land heats] --> B[Low pressure] --> C[Moist winds drawn in]"
+        }
+      ],
+      "emphasis": [
+        {
+          "text": "Frequently asked in Prelims",
+          "at": 660
+        }
+      ],
+      "screens": []
+    }
+  ],
+  "cards": [
+    {
+      "key": "sample-monsoon:000:fc:6e761d2f3c",
+      "section": "000",
+      "topics": [
+        "GS1.GEO.04"
+      ],
+      "kind": "flashcard",
+      "front": "Where is the ITCZ in July?",
+      "back": "About 25°N, over the Gangetic plain (the monsoon trough)",
+      "at": 95
+    },
+    {
+      "key": "sample-monsoon:000:term:085313a9a0",
+      "section": "000",
+      "topics": [
+        "GS1.GEO.04"
+      ],
+      "kind": "term",
+      "front": "ITCZ",
+      "back": "Inter-tropical convergence zone: the low-pressure belt where trade winds meet",
+      "at": 95
+    },
+    {
+      "key": "sample-monsoon:001:fc:e4d1f723a8",
+      "section": "001",
+      "topics": [],
+      "kind": "flashcard",
+      "front": "Which jet sets in at the monsoon burst?",
+      "back": "The tropical easterly jet",
+      "at": 660
+    },
+    {
+      "key": "sample-monsoon:001:term:adfee40d03",
+      "section": "001",
+      "topics": [],
+      "kind": "term",
+      "front": "Burst of monsoon",
+      "back": "The sudden onset of heavy rain in early June",
+      "at": 660
+    }
+  ],
+  "quiz": [
+    {
+      "key": "sample-monsoon:000:q:0e5b6d01c7",
+      "section": "000",
+      "topics": [
+        "GS1.GEO.04"
+      ],
+      "question": "In July the ITCZ lies roughly over:",
+      "options": [
+        "The Gangetic plain",
+        "Sri Lanka",
+        "The equator",
+        "Tibet"
+      ],
+      "answer": 0,
+      "why": "See the notes at this moment.",
+      "at": 95
+    },
+    {
+      "key": "sample-monsoon:001:q:b6f88f76c1",
+      "section": "001",
+      "topics": [],
+      "question": "The burst of the monsoon is linked to:",
+      "options": [
+        "The tropical easterly jet",
+        "The polar jet",
+        "El Niño only",
+        "Western disturbances"
+      ],
+      "answer": 0,
+      "why": "See the notes at this moment.",
+      "at": 660
+    }
+  ],
+  "assets": [
+    {
+      "id": "F003",
+      "file": "frames/F003.jpg",
+      "sha256": "228d5f3cfa5093b27e7465710e06e67a75f3cabc7b008f70064cc1c7832c6af1"
+    }
+  ],
+  "rev": 1,
+  "updatedAt": "2026-12-09T00:00:00.000Z",
+  "removed": []
+}
+</script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -231,7 +451,8 @@ const SRC={
 theme:{n:'Theme',c:'var(--s-theme)',ic:'<circle cx="8" cy="8" r="6" fill="currentColor"/>'},
 ncert:{n:'NCERT',c:'var(--s-ncert)',ic:'<rect x="2" y="2" width="12" height="12" rx="2" fill="currentColor"/>'},
 quiz:{n:'Quiz miss',c:'var(--s-quiz)',ic:'<path d="M8 1.5 14.5 14h-13z" fill="currentColor"/>'},
-news:{n:'News',c:'var(--s-news)',ic:'<path d="M8 1 15 8 8 15 1 8z" fill="currentColor"/>'}};
+news:{n:'News',c:'var(--s-news)',ic:'<path d="M8 1 15 8 8 15 1 8z" fill="currentColor"/>'},
+lecture:{n:'Lecture',c:'var(--s-lecture)',ic:'<path d="M2 3h12v10H2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 5.5 11 8l-4.5 2.5z" fill="currentColor"/>'}};
 const ico=(s,w=14)=>'<svg viewBox="0 0 16 16" width="'+w+'" height="'+w+'" style="color:'+SRC[s].c+'" aria-hidden="true">'+SRC[s].ic+'</svg>';
 
 /* Sample deck. State: [interval days, ease, successful reps in a row, lapses, due in days (negative = overdue)].
@@ -289,6 +510,31 @@ const log=[];let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
 for(let d=30;d>=1;d--){const n=8+Math.floor(rnd()*14);for(let i=0;i<n;i++)log.push([TODAY-d,rnd()<.87?1:0])}
 save('rev-log',log);save('rev-sample-v1',true)}
 deck.forEach(norm);save('hub-deck',deck);
+/* ---------- Cards from TeachMeBetter Studio (the desktop lecture engine) ----------
+   Packs follow contracts/teachmebetter (major PACK_MAJOR). They live in tmb-packs, keyed by sourceId; the
+   sync from the desktop will fill it, the sample below stands in until then. Cards wait in an inbox until
+   kept, so a long lecture never floods the daily deck; dropped cards (pack.removed) leave the deck. */
+const PACK_MAJOR=1;
+const packs=load('tmb-packs',{});
+{const el=document.getElementById('tmb-sample-pack');if(el){const sp=JSON.parse(el.textContent);if(!packs[sp.sourceId])packs[sp.sourceId]=sp;save('tmb-packs',packs)}}
+const readable=Object.values(packs).filter(p=>+String(p.contract).split('.')[0]===PACK_MAJOR);
+let inbox=load('tmb-inbox',{kept:[],skipped:[]});
+{const gone=new Set(readable.flatMap(p=>p.removed||[]));const before=deck.length;deck=deck.filter(c=>!(c.src==='lecture'&&gone.has(c.key)));if(deck.length!==before)save('hub-deck',deck)}
+const TPAP={GS1:'GS1',GS2:'GS2',GS3:'GS3',GS4:'GS4',PSIR1:'PSIR',PSIR2:'PSIR',STAT1:'STAT',STAT2:'STAT'};
+const pending=()=>readable.flatMap(p=>p.cards.map(c=>({...c,pack:p}))).filter(c=>!inbox.kept.includes(c.key)&&!inbox.skipped.includes(c.key)&&!deck.some(d=>d.key===c.key));
+function keepCard(c){deck.push(norm({id:'tmb-'+c.key,key:c.key,src:'lecture',paper:TPAP[(c.topics[0]||'').split('.')[0]]||'PRE',sj:'Lecture · '+c.pack.title,q:c.front,a:c.back,topics:c.topics,iv:0,ef:2.5,reps:0,lapses:0,due:TODAY,seen:false,from:{source:c.pack.sourceId,at:c.at}}));inbox.kept.push(c.key)}
+const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+function drawInbox(){
+const pend=pending(),box=$('inboxsec');box.hidden=!pend.length;if(!pend.length)return;
+$('ninbox').textContent=pend.length+' waiting';
+const show=pend.slice(0,3);
+$('inbox').innerHTML='<div class="stack">'+show.map((c,i)=>'<div class="it">'+ico('lecture',20)+'<div><div class="q">'+esc(c.front)+'</div><div class="a">'+esc(c.back)+'</div><div class="from">'+esc(c.pack.title)+(c.at!=null?' · '+mmss(c.at):'')+(c.topics.length?' · '+esc(c.topics.join(', ')):' · not tagged yet')+'</div></div><div class="kb"><button class="k" data-keep="'+i+'">Keep</button><button data-skip="'+i+'" aria-label="Skip this card">Skip</button></div></div>').join('')+'</div>'+
+(pend.length>3?'<div class="more">'+(pend.length-3)+' more after these</div>':'')+
+'<div class="go"><button class="d" id="ib-all">Keep all '+pend.length+'</button></div>';
+$('inbox').querySelectorAll('[data-keep]').forEach(b=>b.onclick=()=>{keepCard(show[+b.dataset.keep]);saveInbox()});
+$('inbox').querySelectorAll('[data-skip]').forEach(b=>b.onclick=()=>{inbox.skipped.push(show[+b.dataset.skip].key);saveInbox()});
+$('ib-all').onclick=()=>{pend.forEach(keepCard);saveInbox()}}
+function saveInbox(){save('hub-deck',deck);save('tmb-inbox',inbox);render()}
 let log=load('rev-log',[]);
 let todayDone=load('rev-today-'+TODAY,{n:0,ok:0});
 
@@ -316,6 +562,7 @@ const newWaiting=()=>dueAll().filter(c=>!c.seen&&match(c)).length;
 {const d=nowIST();$('dateline').textContent=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})}
 
 function render(){
+drawInbox();
 const q=queue(),n=q.length,done=todayDone.n,tot=n+done;
 $('ndeck').textContent=deck.length;
 $('ndue').textContent=n;

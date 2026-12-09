@@ -1,0 +1,205 @@
+{
+  "contract": "1.0.0",
+  "sourceId": "sample-monsoon",
+  "kind": "lecture",
+  "title": "Indian monsoon: mechanism and onset",
+  "source": {
+    "platform": "youtube.com",
+    "url": "https://www.youtube.com/watch?v=sample"
+  },
+  "durationSec": 1320,
+  "syllabusVersion": "1.1.0",
+  "sections": [
+    {
+      "id": "000",
+      "title": "The ITCZ shifts north",
+      "tagStatus": "you",
+      "topics": [
+        {
+          "id": "GS1.GEO.04",
+          "conf": 1
+        }
+      ],
+      "at": {
+        "start": 95,
+        "end": 660
+      },
+      "summary": "The rain belt (ITCZ) follows the zone of maximum heating and sits near 25°N in July. This is why the monsoon arrives when it does.",
+      "keyIdeas": [
+        "The rain belt (ITCZ) follows the zone of maximum heating and sits near 25°N in July."
+      ],
+      "bullets": [
+        {
+          "text": "The rain belt (ITCZ) follows the zone of maximum heating and sits near 25°N in July.",
+          "at": 95,
+          "kind": "core"
+        },
+        {
+          "text": "Teacher's example: the July position of the rain belt.",
+          "at": 95,
+          "kind": "example"
+        }
+      ],
+      "terms": [
+        {
+          "term": "ITCZ",
+          "meaning": "Inter-tropical convergence zone: the low-pressure belt where trade winds meet",
+          "at": 95
+        }
+      ],
+      "formulas": [],
+      "visuals": [
+        {
+          "kind": "flowchart",
+          "title": "The ITCZ shifts north: cause and effect",
+          "at": 95,
+          "mermaid": "flowchart LR\n  A[Land heats] --> B[Low pressure] --> C[Moist winds drawn in]"
+        }
+      ],
+      "emphasis": [
+        {
+          "text": "Frequently asked in Prelims",
+          "at": 95
+        }
+      ],
+      "screens": [
+        "F003"
+      ]
+    },
+    {
+      "id": "001",
+      "title": "Jet streams and the burst",
+      "tagStatus": "untagged",
+      "topics": [],
+      "at": {
+        "start": 660,
+        "end": 1320
+      },
+      "summary": "The subtropical westerly jet moves north of the Himalaya and the tropical easterly jet sets in, which triggers the burst. This is why the monsoon arrives when it does.",
+      "keyIdeas": [
+        "The subtropical westerly jet moves north of the Himalaya and the tropical easterly jet sets in, which triggers the burst."
+      ],
+      "bullets": [
+        {
+          "text": "The subtropical westerly jet moves north of the Himalaya and the tropical easterly jet sets in, which triggers the burst.",
+          "at": 660,
+          "kind": "core"
+        },
+        {
+          "text": "Teacher's example: the July position of the rain belt.",
+          "at": 660,
+          "kind": "example"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Burst of monsoon",
+          "meaning": "The sudden onset of heavy rain in early June",
+          "at": 660
+        }
+      ],
+      "formulas": [],
+      "visuals": [
+        {
+          "kind": "flowchart",
+          "title": "Jet streams and the burst: cause and effect",
+          "at": 660,
+          "mermaid": "flowchart LR\n  A[Land heats] --> B[Low pressure] --> C[Moist winds drawn in]"
+        }
+      ],
+      "emphasis": [
+        {
+          "text": "Frequently asked in Prelims",
+          "at": 660
+        }
+      ],
+      "screens": []
+    }
+  ],
+  "cards": [
+    {
+      "key": "sample-monsoon:000:fc:6e761d2f3c",
+      "section": "000",
+      "topics": [
+        "GS1.GEO.04"
+      ],
+      "kind": "flashcard",
+      "front": "Where is the ITCZ in July?",
+      "back": "About 25°N, over the Gangetic plain (the monsoon trough)",
+      "at": 95
+    },
+    {
+      "key": "sample-monsoon:000:term:085313a9a0",
+      "section": "000",
+      "topics": [
+        "GS1.GEO.04"
+      ],
+      "kind": "term",
+      "front": "ITCZ",
+      "back": "Inter-tropical convergence zone: the low-pressure belt where trade winds meet",
+      "at": 95
+    },
+    {
+      "key": "sample-monsoon:001:fc:e4d1f723a8",
+      "section": "001",
+      "topics": [],
+      "kind": "flashcard",
+      "front": "Which jet sets in at the monsoon burst?",
+      "back": "The tropical easterly jet",
+      "at": 660
+    },
+    {
+      "key": "sample-monsoon:001:term:adfee40d03",
+      "section": "001",
+      "topics": [],
+      "kind": "term",
+      "front": "Burst of monsoon",
+      "back": "The sudden onset of heavy rain in early June",
+      "at": 660
+    }
+  ],
+  "quiz": [
+    {
+      "key": "sample-monsoon:000:q:0e5b6d01c7",
+      "section": "000",
+      "topics": [
+        "GS1.GEO.04"
+      ],
+      "question": "In July the ITCZ lies roughly over:",
+      "options": [
+        "The Gangetic plain",
+        "Sri Lanka",
+        "The equator",
+        "Tibet"
+      ],
+      "answer": 0,
+      "why": "See the notes at this moment.",
+      "at": 95
+    },
+    {
+      "key": "sample-monsoon:001:q:b6f88f76c1",
+      "section": "001",
+      "topics": [],
+      "question": "The burst of the monsoon is linked to:",
+      "options": [
+        "The tropical easterly jet",
+        "The polar jet",
+        "El Niño only",
+        "Western disturbances"
+      ],
+      "answer": 0,
+      "why": "See the notes at this moment.",
+      "at": 660
+    }
+  ],
+  "assets": [
+    {
+      "id": "F003",
+      "file": "frames/F003.jpg",
+      "sha256": "228d5f3cfa5093b27e7465710e06e67a75f3cabc7b008f70064cc1c7832c6af1"
+    }
+  ],
+  "rev": 1,
+  "updatedAt": "2026-12-09T00:00:00.000Z",
+  "removed": []
+}
