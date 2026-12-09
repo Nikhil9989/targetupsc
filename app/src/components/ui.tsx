@@ -41,6 +41,7 @@ export function Screen({
   children,
   title,
   back,
+  onBack,
   right,
   scroll = true,
   pad = true,
@@ -48,6 +49,8 @@ export function Screen({
   children: ReactNode;
   title?: string;
   back?: string;
+  /** In-screen back (a step inside one route); shows ‹ Back. */
+  onBack?: () => void;
   right?: ReactNode;
   scroll?: boolean;
   pad?: boolean;
@@ -60,16 +63,16 @@ export function Screen({
   );
   return (
     <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: p.bg }}>
-      {(title || back) && (
+      {(title || back || onBack) && (
         <View style={[styles.header, { borderBottomColor: p.line }]}>
-          {back ? (
+          {back || onBack ? (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={'Back to ' + back}
+              accessibilityLabel={'Back' + (back ? ' to ' + back : '')}
               hitSlop={12}
-              onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}>
+              onPress={onBack ?? (() => (router.canGoBack() ? router.back() : router.replace('/')))}>
               <T v="h3" color={p.band}>
-                ‹ {back}
+                ‹ {back ?? 'Back'}
               </T>
             </Pressable>
           ) : (
