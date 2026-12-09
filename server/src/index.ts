@@ -82,6 +82,7 @@ export function handler(req: IncomingMessage, res: ServerResponse): Promise<void
     const url = routePath(req.url);
     if (url === '/health') return send(res, 200, { ok: true, model: MODEL, ai: !!process.env.ANTHROPIC_API_KEY || !!process.env.ANTHROPIC_AUTH_TOKEN });
     if (!keyOk(req.headers['x-app-key'])) return send(res, 401, { error: 'Wrong or missing app key' });
+    if (url === '/v1/ping') return send(res, 200, { ok: true, model: MODEL, ai: !!process.env.ANTHROPIC_API_KEY || !!process.env.ANTHROPIC_AUTH_TOKEN });
     const route = routes[url];
     if (!route || req.method !== 'POST') return send(res, 404, { error: 'Not found' });
     const today = new Date().toISOString().slice(0, 10);
