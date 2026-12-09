@@ -1,0 +1,83 @@
+/**
+ * targetupsc server: holds the Claude API key and answers the app's AI calls.
+ *
+ *   ANTHROPIC_API_KEY=...  APP_KEY=<a long random string>  PORT=8787  node dist/index.js
+ *
+ * The phone sends APP_KEY in the x-app-key header. Run it on any small host, or on the desktop next to
+ * TeachMeBetter Studio and reach it over Wi-Fi.
+ */
+import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
+
+import { z } from 'zod';
+
+import { AnswerInput, CardsInput, Declined, GradeInput, InterviewInput, MODEL, NewsInput, TutorInput, gradeExplanation, interviewFeedback, makeCards, news, reviewAnswer, tutor } from './claude.js';
+
+const APP_KEY = process.env.APP_KEY || '';
+const PORT = +(process.env.PORT || 8787);
+const DAILY_LIMIT = +(process.env.DAILY_LIMIT || 300);
+
+let day = '';
+let used = 0;
+
+type Handler = (body: unknown) => Promise<unknown>;
+const routes: Record<string, Handler> = {
+  '/v1/explain/grade': (b) => gradeExplanation(GradeInput.parse(b)),
+  '/v1/tutor': (b) => tutor(TutorInput.parse(b)),
+  '/v1/cards': (b) => makeCards(CardsInput.parse(b)),
+  '/v1/answer/review': (b) => reviewAnswer(AnswerInput.parse(b)),
+  '/v1/news': (b) => news(NewsInput.parse(b)),
+  '/v1/interview/feedback': (b) => interviewFeedback(InterviewInput.parse(b)),
+};
+/** Page photos make answer reviews large; everything else stays small. */
+const MAX_BODY: Record<string, number> = { '/v1/answer/review': 8_000_000 };
+
+function send(res: ServerResponse, status: number, data: unknown) {
+  res.writeHead(status, {
+    'content-type': 'application/json',
+    'access-control-allow-origin': '*',
+    'access-control-allow-headers': 'content-type, x-app-key',
+    'access-control-allow-methods': 'GET, POST, OPTIONS',
+  });
+  res.end(JSON.stringify(data));
+}
+
+async function readJson(req: IncomingMessage, max = 256_000): Promise<unknown> {
+  let size = 0;
+  const chunks: Buffer[] = [];
+  for await (const c of req) {
+    size += (c as Buffer).length;
+    if (size > max) throw new Error('Request too large');
+    chunks.push(c as Buffer);
+  }
+  return chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {};
+}
+
+export function handler(req: IncomingMessage, res: ServerResponse) {
+  (async () => {
+    if (req.method === 'OPTIONS') return send(res, 204, null);
+    const url = (req.url || '/').split('?')[0];
+    if (url === '/health') return send(res, 200, { ok: true, model: MODEL, ai: !!process.env.ANTHROPIC_API_KEY || !!process.env.ANTHROPIC_AUTH_TOKEN });
+    if (!APP_KEY || req.headers['x-app-key'] !== APP_KEY) return send(res, 401, { error: 'Wrong or missing app key' });
+    const route = routes[url];
+    if (!route || req.method !== 'POST') return send(res, 404, { error: 'Not found' });
+    const today = new Date().toISOString().slice(0, 10);
+    if (today !== day) {
+      day = today;
+      used = 0;
+    }
+    if (++used > DAILY_LIMIT) return send(res, 429, { error: `Daily limit of ${DAILY_LIMIT} AI calls reached` });
+    try {
+      send(res, 200, await route(await readJson(req, MAX_BODY[url])));
+    } catch (e) {
+      if (e instanceof z.ZodError) return send(res, 400, { error: 'Bad request', issues: e.issues.slice(0, 5) });
+      if (e instanceof Declined) return send(res, 422, { error: e.message });
+      console.error(e);
+      send(res, 502, { error: e instanceof Error ? e.message : 'AI call failed' });
+    }
+  })();
+}
+
+if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()!)) {
+  if (!APP_KEY) console.warn('APP_KEY is not set: every AI call will be refused. Set a long random string.');
+  createServer(handler).listen(PORT, () => console.log(`targetupsc server on :${PORT}, model ${MODEL}`));
+}

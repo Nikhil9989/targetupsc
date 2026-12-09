@@ -1,0 +1,153 @@
+import { router } from 'expo-router';
+import { useState } from 'react';
+import { Pressable, Share, TextInput, View } from 'react-native';
+
+import { aiConfigured, getAiServer, health, setAiServer } from '@/ai/client';
+import { Box, Button, Chip, Row, Screen, Section, T } from '@/components/ui';
+import { useProfile } from '@/core/profile';
+import { getSync, OUTBOX_KEY, parseLink, setLink, syncStudio, type SyncState } from '@/content/studio';
+import { exportAll, useKV } from '@/data/kv';
+import { fonts, radius, space, usePalette } from '@/theme/tokens';
+
+/** Settings: profile, Claude server, TeachMeBetter Studio Wi-Fi sync, backup. */
+export default function Settings() {
+  const p = usePalette();
+  const [profile, setProfile] = useProfile();
+  const [ai, setAi] = useState(getAiServer());
+  const [status, setStatus] = useState<string>(aiConfigured() ? 'Saved' : 'Not set up');
+  const input = { borderWidth: 1, borderColor: p.line, borderRadius: radius.sm, padding: space.md, fontFamily: fonts.body, fontSize: 16, color: p.ink, marginTop: 4, marginBottom: space.md };
+
+  return (
+    <Screen back="Today" title="Settings">
+      <Section title="You" hint="The plan is built around these.">
+        <Box tone="soft">
+          <Row style={{ justifyContent: 'space-between' }}>
+            <T v="body">Target</T>
+            <T v="h3">{profile.target}, one attempt</T>
+          </Row>
+          <Row style={{ justifyContent: 'space-between', marginTop: 8 }}>
+            <T v="body">Paper A language</T>
+            <T v="h3">{profile.paperA}</T>
+          </Row>
+          <Row style={{ justifyContent: 'space-between', marginTop: 8 }}>
+            <T v="body">Optional lock-in</T>
+            <T v="h3">{profile.lockIn}</T>
+          </Row>
+        </Box>
+        <T v="label" style={{ marginTop: space.lg }}>
+          Wake time
+        </T>
+        <Row style={{ flexWrap: 'wrap', marginTop: 6 }}>
+          {['04:30', '05:00', '05:30', '06:00', '06:30', '07:00'].map((w) => (
+            <Chip key={w} label={w} selected={profile.wake === w} onPress={() => setProfile({ wake: w })} />
+          ))}
+        </Row>
+        <T v="small">The day plan starts 30 minutes after you wake.</T>
+        <T v="label" style={{ marginTop: space.lg }}>
+          Optional
+        </T>
+        <Row style={{ flexWrap: 'wrap', marginTop: 6 }}>
+          <Chip label="Both until lock-in" selected={!profile.chosenOptional} onPress={() => setProfile({ chosenOptional: null })} />
+          <Chip label="PSIR" color={p.psir} selected={profile.chosenOptional === 'PSIR'} onPress={() => setProfile({ chosenOptional: 'PSIR' })} />
+          <Chip label="Statistics" color={p.stat} selected={profile.chosenOptional === 'Statistics'} onPress={() => setProfile({ chosenOptional: 'Statistics' })} />
+        </Row>
+      </Section>
+
+      <Section title="Claude (AI)" hint="Grading your explanations, the tutor and card making go through your own small server, so the API key never sits on this phone.">
+        <T v="label">Server address</T>
+        <TextInput value={ai.url} onChangeText={(url) => setAi({ ...ai, url })} placeholder="https://your-server or http://192.168.x.x:8787" placeholderTextColor={p.mute} autoCapitalize="none" autoCorrect={false} style={input} />
+        <T v="label">App key</T>
+        <TextInput value={ai.key} onChangeText={(key) => setAi({ ...ai, key })} placeholder="The APP_KEY you set on the server" placeholderTextColor={p.mute} autoCapitalize="none" autoCorrect={false} secureTextEntry style={input} />
+        <Row>
+          <Button
+            small
+            label="Save and test"
+            onPress={async () => {
+              setAiServer(ai);
+              setStatus('Testing…');
+              try {
+                const h = await health();
+                setStatus(h.ok ? (h.ai ? `Connected · ${h.model}` : 'Server up, but it has no Claude key') : 'Server answered, not ok');
+              } catch {
+                setStatus('Could not reach the server');
+              }
+            }}
+          />
+          <T v="small">{status}</T>
+        </Row>
+      </Section>
+
+      <StudioSection />
+
+      <Section title="Setup">
+        <Pressable accessibilityRole="button" onPress={() => router.push('/onboarding')}>
+          <T v="h3" color={p.band}>
+            Run first-time setup again
+          </T>
+        </Pressable>
+      </Section>
+
+      <Section title="Your data" hint="Everything is stored on this phone. Export a backup now and then.">
+        <Pressable accessibilityRole="button" onPress={() => Share.share({ message: JSON.stringify(exportAll()), title: 'UPSC Prepare backup' })}>
+          <T v="h3" color={p.band}>
+            Export a backup
+          </T>
+        </Pressable>
+      </Section>
+    </Screen>
+  );
+}
+
+const ago = (t: number) => {
+  if (!t) return 'never';
+  const m = Math.round((Date.now() - t) / 60000);
+  return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : `${Math.round(m / 60)} h ago`;
+};
+
+function StudioSection() {
+  const p = usePalette();
+  const [st] = useKV<SyncState>('tmb-sync', getSync());
+  const [outbox] = useKV<unknown[]>(OUTBOX_KEY, []);
+  const [link, setL] = useState(st.link);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState('');
+  const sync = async () => {
+    if (!parseLink(link)) return setMsg('That is not a Studio link. It ends with #k= and a key.');
+    setLink(link);
+    setBusy(true);
+    setMsg('Syncing…');
+    try {
+      const r = await syncStudio();
+      setMsg(r.got ? `Got ${r.got} new or changed · ${r.n} in all${r.sent ? ` · sent ${r.sent} card edits` : ''}` : `Up to date · ${r.n} lectures and books`);
+    } catch (e) {
+      setMsg(e instanceof Error ? e.message : 'Sync failed');
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <Section title="TeachMeBetter Studio" hint="Lectures and PDFs from your computer, over home Wi-Fi. On the computer open Studio → 📱 Phone, switch it on and copy the link.">
+      <TextInput
+        value={link}
+        onChangeText={setL}
+        autoCapitalize="none"
+        autoCorrect={false}
+        placeholder="http://192.168.1.20:4547/phone/#k=…"
+        placeholderTextColor={p.mute}
+        accessibilityLabel="Studio pairing link"
+        style={{ borderWidth: 1, borderColor: p.line, borderRadius: radius.sm, padding: space.md, fontFamily: fonts.body, fontSize: 15, color: p.ink }}
+      />
+      <Row style={{ marginTop: space.sm, alignItems: 'center' }}>
+        <Button small label={busy ? 'Syncing…' : 'Sync now'} disabled={busy || !link.trim()} onPress={sync} />
+        <T v="small" style={{ flex: 1 }}>
+          {msg || (st.err ? st.err : st.at ? `Last sync ${ago(st.at)} · ${st.packs} lectures and books` : 'Not linked yet')}
+        </T>
+      </Row>
+      {outbox.length ? (
+        <T v="small" style={{ marginTop: 4 }}>
+          {outbox.length} card rewrite{outbox.length === 1 ? '' : 's'} waiting to go to Studio.
+        </T>
+      ) : null}
+    </Section>
+  );
+}

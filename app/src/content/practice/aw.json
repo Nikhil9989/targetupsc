@@ -1,0 +1,1243 @@
+{
+ "RUB": {
+  "gs": [
+   [
+    "Directive word",
+    "Do exactly what the directive asks, and say your verdict plainly."
+   ],
+   [
+    "Intro",
+    "One line: a fact, a definition or the context. A number is best."
+   ],
+   [
+    "Body",
+    "Cover every side the question opens: causes, effects, both views. Use short headings."
+   ],
+   [
+    "Examples and data",
+    "One number, one named scheme, report or case per main point."
+   ],
+   [
+    "Way forward",
+    "Two or three concrete steps: a scheme, a body, a timeline."
+   ],
+   [
+    "Words and time",
+    "Within 10% of the word limit, inside the time."
+   ]
+  ],
+  "eth": [
+   [
+    "What is asked",
+    "Answer every part of the question, in order."
+   ],
+   [
+    "Stakeholders",
+    "Name each person or group affected, and what they stand to lose."
+   ],
+   [
+    "Ethical issues",
+    "Name the values in conflict: integrity vs loyalty, law vs compassion."
+   ],
+   [
+    "Options weighed",
+    "Two or three options, each with a merit and a flaw."
+   ],
+   [
+    "Your decision",
+    "Choose one, justify it with a value or thinker, and say what you do first."
+   ],
+   [
+    "Words and time",
+    "Within the word limit, inside the time."
+   ]
+  ],
+  "essay": [
+   [
+    "Reads the topic",
+    "Interpret the topic in your opening; agree, qualify or reframe it."
+   ],
+   [
+    "Opening",
+    "A story, a fact or a quote that leads to your thesis."
+   ],
+   [
+    "Many dimensions",
+    "Social, economic, political, ethical, historical, global."
+   ],
+   [
+    "Examples and stories",
+    "Real examples from India and abroad, not only data."
+   ],
+   [
+    "Conclusion",
+    "Come back to the opening and end with hope and a path."
+   ],
+   [
+    "Flow and length",
+    "One thread from start to end, 1,000 to 1,200 words."
+   ]
+  ],
+  "psir": [
+   [
+    "Directive word",
+    "Do what the directive asks and give your judgement."
+   ],
+   [
+    "Intro",
+    "Define the idea or place the thinker in one line."
+   ],
+   [
+    "Thinkers and theory",
+    "Quote or paraphrase two or three thinkers, with the school."
+   ],
+   [
+    "Examples",
+    "One Indian and one world example."
+   ],
+   [
+    "Critique and close",
+    "A critique, then a balanced conclusion."
+   ],
+   [
+    "Words and time",
+    "Within the word limit, inside the time."
+   ]
+  ],
+  "stat": [
+   [
+    "Method and assumptions",
+    "State the model, the assumptions and what is being found."
+   ],
+   [
+    "Clear steps",
+    "Every step written, nothing skipped, symbols defined."
+   ],
+   [
+    "Correct result",
+    "The final result is right and boxed."
+   ],
+   [
+    "Interpretation",
+    "Say what the result means in plain words."
+   ],
+   [
+    "Neat working",
+    "Clean layout; a diagram or table where it helps."
+   ],
+   [
+    "Time",
+    "Inside the time."
+   ]
+  ],
+  "tel": [
+   [
+    "Follows the task",
+    "Do the task asked: translate, summarise or write the essay."
+   ],
+   [
+    "Grammar and spelling",
+    "Correct vibhakti, verb endings and spelling."
+   ],
+   [
+    "Vocabulary",
+    "Plain, accurate Telugu words; no English where Telugu fits."
+   ],
+   [
+    "Structure",
+    "Short paragraphs with one idea each."
+   ],
+   [
+    "Meaning kept",
+    "Nothing added, nothing lost from the source."
+   ],
+   [
+    "Words and time",
+    "Close to the word limit, inside the time."
+   ]
+  ]
+ },
+ "ALLRUB": [
+  "Directive",
+  "Opening",
+  "Body",
+  "Evidence",
+  "Close",
+  "Length"
+ ],
+ "TY": {
+  "gs": {
+   "n": "GS",
+   "c": "var(--gs)",
+   "r": "gs"
+  },
+  "eth": {
+   "n": "Ethics",
+   "c": "var(--eth)",
+   "r": "eth"
+  },
+  "essay": {
+   "n": "Essay",
+   "c": "var(--es)",
+   "r": "essay"
+  },
+  "psir": {
+   "n": "PSIR",
+   "c": "var(--psir)",
+   "r": "psir"
+  },
+  "stat": {
+   "n": "Statistics",
+   "c": "var(--stat)",
+   "r": "stat"
+  },
+  "tel": {
+   "n": "Telugu",
+   "c": "var(--tel)",
+   "r": "tel"
+  }
+ },
+ "DIR": {
+  "How far": "Weigh both sides and give a verdict on how much: largely, partly or hardly.",
+  "Critically examine": "Look at it from every side, weaknesses included, then give a balanced judgement.",
+  "Critically analyse": "Break it into parts, test each against evidence, then give your judgement.",
+  "Discuss": "Bring out the different sides with reasons; end with a short conclusion.",
+  "Explain": "Make clear how or why, simply, with an example.",
+  "Comment": "Give your view on the main points, backed by evidence.",
+  "Case study": "Stakeholders, ethical issues, options with pros and cons, then your decision and why.",
+  "Derive": "Start from the definitions, show every step, state the result.",
+  "Essay": "Interpret the topic, explore many dimensions, keep one thread to the end.",
+  "అనువదించండి": "Translate: keep the meaning, not the English word order. Natural Telugu.",
+  "వ్యాసం రాయండి": "Write a short essay: an opening, two or three points, a closing line."
+ },
+ "QS": [
+  {
+   "id": "q01",
+   "t": "gs",
+   "p": "GS III",
+   "w": 150,
+   "m": 10,
+   "min": 7,
+   "d": "How far",
+   "today": 1,
+   "from": "The monsoon",
+   "topics": [
+    "GS3.AGR.01",
+    "GS3.ECO.06"
+   ],
+   "q": "“Every budget is a gamble on the rains.” How far is this still true of India?",
+   "dk": [
+    "extent",
+    "largely",
+    "partly",
+    "still",
+    "however",
+    "but",
+    "less",
+    "yet",
+    "no longer"
+   ],
+   "pts": [
+    [
+     "About half of net sown area is still rainfed",
+     [
+      "rainfed",
+      "half",
+      "irrigat"
+     ]
+    ],
+    [
+     "Weak rains push up food prices, a big part of CPI inflation",
+     [
+      "inflation",
+      "cpi",
+      "price"
+     ]
+    ],
+    [
+     "Rural demand and incomes follow the rains",
+     [
+      "rural",
+      "demand",
+      "income"
+     ]
+    ],
+    [
+     "Buffers: buffer stocks, PDS and MSP soften the shock",
+     [
+      "buffer",
+      "pds",
+      "stock",
+      "msp"
+     ]
+    ],
+    [
+     "Services are now over half of GDP, so growth is less exposed",
+     [
+      "services",
+      "gdp"
+     ]
+    ]
+   ],
+   "wf": [
+    "pmksy",
+    "pmfby",
+    "micro",
+    "insurance",
+    "forecast",
+    "should",
+    "need"
+   ],
+   "mock": [
+    2,
+    1,
+    2,
+    1,
+    0,
+    2
+   ]
+  },
+  {
+   "id": "q02",
+   "t": "gs",
+   "p": "GS II",
+   "w": 250,
+   "m": 15,
+   "min": 11,
+   "d": "Critically examine",
+   "q": "Critically examine the role of the Finance Commission in fostering cooperative federalism in India.",
+   "dk": [
+    "however",
+    "but",
+    "critic",
+    "limit",
+    "yet"
+   ],
+   "pts": [
+    [
+     "Article 280: devolution of central taxes to states",
+     [
+      "280",
+      "devolution",
+      "tax"
+     ]
+    ],
+    [
+     "Horizontal formula: income distance, population, forest cover",
+     [
+      "formula",
+      "income distance",
+      "population",
+      "forest"
+     ]
+    ],
+    [
+     "Grants for local bodies and disaster funds",
+     [
+      "grant",
+      "local bod",
+      "disaster",
+      "sdrf"
+     ]
+    ],
+    [
+     "Critique: cesses and surcharges sit outside the divisible pool",
+     [
+      "cess",
+      "surcharge",
+      "divisible"
+     ]
+    ],
+    [
+     "GST Council now shares the fiscal space",
+     [
+      "gst"
+     ]
+    ]
+   ],
+   "wf": [
+    "should",
+    "need",
+    "permanent",
+    "reform"
+   ],
+   "mock": [
+    1,
+    2,
+    1,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "q03",
+   "t": "gs",
+   "p": "GS I",
+   "w": 150,
+   "m": 10,
+   "min": 7,
+   "d": "Discuss",
+   "q": "Discuss why the Indian monsoon “breaks” for days in mid-season, and how farmers can cope.",
+   "dk": [
+    "because",
+    "while",
+    "also"
+   ],
+   "pts": [
+    [
+     "The monsoon trough moves to the Himalayan foothills",
+     [
+      "trough",
+      "foothill",
+      "himalaya"
+     ]
+    ],
+    [
+     "The MJO drives active and break spells",
+     [
+      "mjo",
+      "madden"
+     ]
+    ],
+    [
+     "Rain falls in the hills; the plains go dry",
+     [
+      "plains",
+      "dry"
+     ]
+    ],
+    [
+     "Coping: contingency crop plans, farm ponds, IMD extended forecasts",
+     [
+      "contingency",
+      "pond",
+      "forecast"
+     ]
+    ]
+   ],
+   "wf": [
+    "should",
+    "need",
+    "contingency",
+    "pond"
+   ],
+   "mock": [
+    2,
+    2,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "q04",
+   "t": "eth",
+   "p": "GS IV · Case",
+   "w": 250,
+   "m": 20,
+   "min": 15,
+   "d": "Case study",
+   "q": "You are Collector of a drought-hit district. A local MLA presses you to send water tankers first to the villages that voted for him. Two other villages have reported cholera cases. What are the ethical issues, and what will you do?",
+   "dk": [
+    "issue",
+    "dilemma",
+    "stakeholder",
+    "option"
+   ],
+   "pts": [
+    [
+     "Stakeholders: villagers, the MLA, health staff, you",
+     [
+      "stakeholder",
+      "villager",
+      "mla"
+     ]
+    ],
+    [
+     "Issues: impartiality vs political pressure; right to life",
+     [
+      "impartial",
+      "pressure",
+      "right to life",
+      "article 21"
+     ]
+    ],
+    [
+     "Options: comply, refuse outright, need-based plan in writing",
+     [
+      "option",
+      "comply",
+      "refuse"
+     ]
+    ],
+    [
+     "Decision: need-based routing, cholera villages first, record it",
+     [
+      "need",
+      "cholera",
+      "record",
+      "writing"
+     ]
+    ],
+    [
+     "Values: Gandhi's talisman, Rawls' least advantaged",
+     [
+      "gandhi",
+      "talisman",
+      "rawls"
+     ]
+    ]
+   ],
+   "wf": [
+    "will",
+    "first",
+    "record"
+   ],
+   "mock": [
+    2,
+    1,
+    2,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "q05",
+   "t": "eth",
+   "p": "GS IV",
+   "w": 150,
+   "m": 10,
+   "min": 7,
+   "d": "Explain",
+   "q": "What do you understand by “probity in public life”? Explain with an example from administration.",
+   "dk": [
+    "means",
+    "example"
+   ],
+   "pts": [
+    [
+     "Probity: integrity and uprightness beyond what law requires",
+     [
+      "integrity",
+      "upright",
+      "honest"
+     ]
+    ],
+    [
+     "Tools: RTI, Lokpal, codes of conduct, asset declaration",
+     [
+      "rti",
+      "lokpal",
+      "code",
+      "asset"
+     ]
+    ],
+    [
+     "An example from a real officer or case",
+     [
+      "example",
+      "officer",
+      "collector"
+     ]
+    ]
+   ],
+   "wf": [
+    "should",
+    "need",
+    "must"
+   ],
+   "mock": [
+    1,
+    2,
+    1,
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "q06",
+   "t": "essay",
+   "p": "Essay",
+   "w": 1100,
+   "m": 125,
+   "min": 90,
+   "d": "Essay",
+   "q": "Water will decide both the wars and the peace of this century.",
+   "dk": [
+    "however",
+    "but",
+    "not only",
+    "peace"
+   ],
+   "pts": [
+    [
+     "Transboundary rivers: Indus, Brahmaputra, Nile",
+     [
+      "indus",
+      "brahmaputra",
+      "nile",
+      "transboundary"
+     ]
+    ],
+    [
+     "Inside India: Cauvery, Mahadayi disputes",
+     [
+      "cauvery",
+      "mahadayi",
+      "tribunal"
+     ]
+    ],
+    [
+     "Water as peace: Indus Waters Treaty for decades",
+     [
+      "treaty",
+      "cooperation"
+     ]
+    ],
+    [
+     "Climate: glacier melt, erratic monsoon",
+     [
+      "glacier",
+      "climate"
+     ]
+    ],
+    [
+     "Ways out: Jal Jeevan, water pricing, river basin bodies",
+     [
+      "jal jeevan",
+      "pricing",
+      "basin"
+     ]
+    ]
+   ],
+   "wf": [
+    "should",
+    "need",
+    "must",
+    "together"
+   ],
+   "mock": [
+    1,
+    2,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "id": "q07",
+   "t": "psir",
+   "p": "PSIR 1",
+   "w": 150,
+   "m": 10,
+   "min": 7,
+   "d": "Comment",
+   "q": "Comment on Ambedkar's idea of “constitutional morality”.",
+   "dk": [
+    "view",
+    "argue",
+    "however"
+   ],
+   "pts": [
+    [
+     "Grote via Ambedkar: reverence for constitutional forms",
+     [
+      "grote",
+      "reverence",
+      "forms"
+     ]
+    ],
+    [
+     "“Not a natural sentiment; it has to be cultivated”",
+     [
+      "cultivat",
+      "natural sentiment"
+     ]
+    ],
+    [
+     "Supreme Court use: Naz Foundation, Sabarimala, NCT Delhi",
+     [
+      "naz",
+      "sabarimala",
+      "nct",
+      "court"
+     ]
+    ],
+    [
+     "Critique: vague, lets courts replace legislatures",
+     [
+      "vague",
+      "judicial",
+      "critic"
+     ]
+    ]
+   ],
+   "wf": [
+    "thus",
+    "hence",
+    "therefore"
+   ],
+   "mock": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "q08",
+   "t": "psir",
+   "p": "PSIR 2",
+   "w": 250,
+   "m": 15,
+   "min": 11,
+   "d": "Critically analyse",
+   "q": "Critically analyse the relevance of non-alignment in a multipolar world.",
+   "dk": [
+    "however",
+    "but",
+    "critic",
+    "yet"
+   ],
+   "pts": [
+    [
+     "NAM roots: Nehru, Belgrade 1961, Panchsheel",
+     [
+      "nehru",
+      "belgrade",
+      "panchsheel"
+     ]
+    ],
+    [
+     "Realist critique: alignment by interest anyway",
+     [
+      "realis",
+      "interest"
+     ]
+    ],
+    [
+     "Strategic autonomy and multi-alignment: Quad and SCO",
+     [
+      "strategic autonomy",
+      "multi-align",
+      "quad",
+      "sco"
+     ]
+    ],
+    [
+     "Global South voice: G20 2023",
+     [
+      "global south",
+      "g20"
+     ]
+    ]
+   ],
+   "wf": [
+    "thus",
+    "hence",
+    "therefore"
+   ],
+   "mock": [
+    2,
+    1,
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "q09",
+   "t": "stat",
+   "p": "Statistics 1",
+   "w": 0,
+   "m": 20,
+   "min": 15,
+   "d": "Derive",
+   "paper": 1,
+   "q": "From a random sample of size n from a Poisson(λ) distribution, derive the maximum likelihood estimator of λ and show that it is unbiased.",
+   "dk": [
+    "likelihood",
+    "log",
+    "derivative"
+   ],
+   "pts": [
+    [
+     "Write L(λ) = Π e^(−λ) λ^(xᵢ) / xᵢ!",
+     [
+      "l(",
+      "likelihood"
+     ]
+    ],
+    [
+     "Take log, differentiate, set to zero: λ̂ = x̄",
+     [
+      "log",
+      "x̄",
+      "xbar",
+      "mean"
+     ]
+    ],
+    [
+     "Check the second derivative is negative",
+     [
+      "second derivative",
+      "negative"
+     ]
+    ],
+    [
+     "E(x̄) = λ, so unbiased",
+     [
+      "unbiased",
+      "e("
+     ]
+    ]
+   ],
+   "wf": [],
+   "mock": [
+    2,
+    2,
+    2,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "q10",
+   "t": "stat",
+   "p": "Statistics 2",
+   "w": 0,
+   "m": 15,
+   "min": 11,
+   "d": "Explain",
+   "paper": 1,
+   "q": "Explain the components of a time series. How would you remove the seasonal component from monthly rainfall data?",
+   "dk": [
+    "trend",
+    "seasonal"
+   ],
+   "pts": [
+    [
+     "Trend, seasonal, cyclical, irregular",
+     [
+      "trend",
+      "cyclical",
+      "irregular"
+     ]
+    ],
+    [
+     "Additive or multiplicative model",
+     [
+      "additive",
+      "multiplicative"
+     ]
+    ],
+    [
+     "Ratio-to-moving-average or 12-month moving average",
+     [
+      "moving average",
+      "ratio"
+     ]
+    ],
+    [
+     "Seasonal indices, then deseasonalise",
+     [
+      "index",
+      "indices",
+      "deseason"
+     ]
+    ]
+   ],
+   "wf": [],
+   "mock": [
+    1,
+    2,
+    1,
+    1,
+    2,
+    2
+   ]
+  },
+  {
+   "id": "q11",
+   "t": "tel",
+   "p": "Paper A",
+   "w": 40,
+   "m": 20,
+   "min": 8,
+   "d": "అనువదించండి",
+   "te": 1,
+   "q": "Translate into Telugu: “The monsoon is India's real finance minister. When the rains fail, farmers suffer and food prices rise.”",
+   "dk": [],
+   "pts": [
+    [
+     "ఋతుపవనాలు / వర్షాకాలం for the monsoon",
+     [
+      "ఋతుపవన",
+      "వర్ష"
+     ]
+    ],
+    [
+     "ఆర్థిక మంత్రి for finance minister",
+     [
+      "ఆర్థిక"
+     ]
+    ],
+    [
+     "ధరలు పెరుగుతాయి for prices rise",
+     [
+      "ధర"
+     ]
+    ]
+   ],
+   "wf": [],
+   "mock": [
+    2,
+    1,
+    1,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "id": "q12",
+   "t": "tel",
+   "p": "Paper A",
+   "w": 200,
+   "m": 25,
+   "min": 15,
+   "d": "వ్యాసం రాయండి",
+   "te": 1,
+   "q": "వర్షాకాలం రైతుల జీవితంపై చూపే ప్రభావం గురించి సుమారు 200 పదాలలో ఒక చిన్న వ్యాసం రాయండి.",
+   "dk": [],
+   "pts": [
+    [
+     "Opening line on the rains and the village",
+     [
+      "వర్ష"
+     ]
+    ],
+    [
+     "Two effects on farmers: sowing, income",
+     [
+      "రైతు",
+      "పంట"
+     ]
+    ],
+    [
+     "A closing line with hope or a step",
+     [
+      "ప్రభుత్వ",
+      "నీటి"
+     ]
+    ]
+   ],
+   "wf": [],
+   "mock": [
+    2,
+    1,
+    1,
+    1,
+    2,
+    1
+   ]
+  }
+ ],
+ "GROUPS": [
+  {
+   "n": "GS and Ethics",
+   "s": "150 and 250 words, cases",
+   "ts": [
+    "gs",
+    "eth"
+   ]
+  },
+  {
+   "n": "Optionals",
+   "s": "PSIR and Statistics",
+   "ts": [
+    "psir",
+    "stat"
+   ]
+  },
+  {
+   "n": "Essay and Telugu",
+   "s": "Essay, Paper A",
+   "ts": [
+    "essay",
+    "tel"
+   ]
+  }
+ ],
+ "SAMPLE": [
+  [
+   40,
+   "q03",
+   [
+    1,
+    1,
+    1,
+    0,
+    0,
+    1
+   ],
+   5
+  ],
+  [
+   38,
+   "q07",
+   [
+    1,
+    0,
+    1,
+    1,
+    0,
+    1
+   ],
+   4
+  ],
+  [
+   36,
+   "q05",
+   [
+    1,
+    1,
+    1,
+    0,
+    0,
+    2
+   ],
+   5
+  ],
+  [
+   34,
+   "q09",
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   5
+  ],
+  [
+   33,
+   "q11",
+   [
+    2,
+    1,
+    1,
+    1,
+    2,
+    1
+   ],
+   5
+  ],
+  [
+   31,
+   "q01",
+   [
+    1,
+    1,
+    1,
+    1,
+    0,
+    1
+   ],
+   6
+  ],
+  [
+   29,
+   "q08",
+   [
+    1,
+    1,
+    2,
+    1,
+    0,
+    2
+   ],
+   6
+  ],
+  [
+   27,
+   "q04",
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   6
+  ],
+  [
+   24,
+   "q10",
+   [
+    2,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   6
+  ],
+  [
+   22,
+   "q02",
+   [
+    1,
+    2,
+    1,
+    1,
+    0,
+    2
+   ],
+   6
+  ],
+  [
+   19,
+   "q07",
+   [
+    2,
+    1,
+    2,
+    1,
+    0,
+    2
+   ],
+   5
+  ],
+  [
+   17,
+   "q03",
+   [
+    2,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   6
+  ],
+  [
+   15,
+   "q09",
+   [
+    2,
+    2,
+    1,
+    1,
+    1,
+    2
+   ],
+   6
+  ],
+  [
+   12,
+   "q05",
+   [
+    1,
+    2,
+    2,
+    1,
+    0,
+    2
+   ],
+   5
+  ],
+  [
+   10,
+   "q08",
+   [
+    2,
+    1,
+    2,
+    1,
+    1,
+    2
+   ],
+   5
+  ],
+  [
+   8,
+   "q12",
+   [
+    2,
+    1,
+    1,
+    1,
+    2,
+    1
+   ],
+   5
+  ],
+  [
+   6,
+   "q01",
+   [
+    2,
+    2,
+    1,
+    2,
+    0,
+    2
+   ],
+   6
+  ],
+  [
+   4,
+   "q10",
+   [
+    2,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   6
+  ],
+  [
+   2,
+   "q04",
+   [
+    2,
+    1,
+    1,
+    2,
+    1,
+    2
+   ],
+   5
+  ],
+  [
+   1,
+   "q02",
+   [
+    2,
+    2,
+    2,
+    1,
+    0,
+    2
+   ],
+   5
+  ]
+ ]
+}

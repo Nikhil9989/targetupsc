@@ -1,0 +1,61 @@
+name: android-apk
+# Builds an installable APK. Every run keeps it as a workflow artifact; runs on master also publish it
+# as the "app-latest" release, so the newest APK is always at
+# https://github.com/Nikhil9989/targetupsc/releases/tag/app-latest
+on:
+  push:
+    branches: [master]
+    paths: ["app/**", "syllabus/**", ".github/workflows/android-apk.yml"]
+  pull_request:
+    paths: ["app/**", ".github/workflows/android-apk.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Clone
+        env:
+          TOKEN: ${{ github.token }}
+        run: git clone --depth 1 --branch "${{ github.head_ref || github.ref_name }}" "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install
+        working-directory: app
+        run: npm ci
+      - name: Version code from the run number
+        working-directory: app
+        run: |
+          node -e "const f='app.json',j=JSON.parse(require('fs').readFileSync(f));j.expo.android.versionCode=${{ github.run_number }};require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
+      - name: Generate the Android project
+        working-directory: app
+        run: npx expo prebuild --platform android --no-install
+      - name: Build the release APK
+        working-directory: app/android
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+      - name: Name the APK
+        run: |
+          mkdir -p out
+          cp app/android/app/build/outputs/apk/release/app-release.apk "out/upsc-prepare-${{ github.run_number }}.apk"
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: upsc-prepare-apk-${{ github.run_number }}
+          path: out/*.apk
+      - name: Publish as the app-latest release
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete app-latest --repo "${{ github.repository }}" --yes --cleanup-tag || true
+          gh release create app-latest out/*.apk --repo "${{ github.repository }}" --target master \
+            --title "UPSC Prepare, latest build (${{ github.run_number }})" \
+            --notes "Open this page on your Android phone, download the APK and install it. Built from $(git rev-parse --short HEAD)." --prerelease

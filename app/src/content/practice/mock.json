@@ -1,0 +1,1078 @@
+{
+ "MK": {
+  "GS": {
+   "r": 2,
+   "w": 0.6666666666666666,
+   "pace": 72,
+   "full": "100 Q in 2 h"
+  },
+  "CSAT": {
+   "r": 2.5,
+   "w": 0.8333333333333334,
+   "pace": 90,
+   "full": "80 Q in 2 h"
+  }
+ },
+ "TOPIC": {
+  "GS1.GEO.03": "Earthquakes, tsunamis, volcanoes, cyclones",
+  "GS1.GEO.04": "Atmosphere: heat budget, pressure, winds",
+  "GS1.GEO.05": "Climate systems: El Nino, La Nina, IOD",
+  "GS1.GEO.07": "Indian monsoon: mechanism and variability",
+  "GS1.GEO.08": "Physiography of India",
+  "GS1.GEO.09": "Drainage systems and river basins",
+  "GS1.GEO.16": "Mapping: straits, borders, places",
+  "GS2.CON.02": "Preamble, salient features",
+  "GS2.CON.03": "Fundamental Rights",
+  "GS1.MOD.08": "Gandhian phase: NCM, CDM, Quit India",
+  "GS3.ECO.05": "Money, banking, monetary policy",
+  "PRE.SCI.04": "Plant and animal biology, genetics",
+  "CSAT.SK.01": "Reading comprehension",
+  "CSAT.SK.03": "Logical reasoning",
+  "CSAT.SK.05": "Mental ability: series, coding",
+  "CSAT.SK.06": "Number system and arithmetic",
+  "CSAT.SK.07": "Time, work; profit and loss",
+  "CSAT.SK.08": "Permutation, combination, probability",
+  "CSAT.SK.09": "Data interpretation"
+ },
+ "SEC": {
+  "GS1.GEO": "Geography",
+  "GS2.CON": "Constitution",
+  "GS1.MOD": "Modern India",
+  "GS3.ECO": "Economy",
+  "PRE.SCI": "Science",
+  "CSAT.SK": "CSAT skills"
+ },
+ "RAIN": {
+  "h": [
+   "Month",
+   "Normal (mm)",
+   "Actual (mm)"
+  ],
+  "r": [
+   [
+    "June",
+    165,
+    132
+   ],
+   [
+    "July",
+    290,
+    319
+   ],
+   [
+    "August",
+    260,
+    221
+   ],
+   [
+    "September",
+    170,
+    187
+   ]
+  ]
+ },
+ "QB": [
+  {
+   "id": "p17-iod",
+   "src": "2017",
+   "p": "GS",
+   "t": [
+    "GS1.GEO.05",
+    "GS1.GEO.07"
+   ],
+   "q": "With reference to ‘Indian Ocean Dipole (IOD)’ sometimes mentioned in the news while forecasting Indian monsoon, which of the following statements is/are correct?",
+   "st": [
+    "IOD phenomenon is characterised by a difference in sea surface temperature between tropical Western Indian Ocean and tropical Eastern Pacific Ocean.",
+    "An IOD phenomenon can influence an El Nino’s impact on the monsoon."
+   ],
+   "tail": "Select the correct answer using the code given below:",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 1,
+   "x": "The IOD compares two poles inside the Indian Ocean (the western Arabian Sea and the sea south of Indonesia), not the Pacific. A positive IOD can offset El Nino and save a monsoon, as in 1997."
+  },
+  {
+   "id": "p20-omt",
+   "src": "2020",
+   "p": "GS",
+   "t": [
+    "GS1.GEO.07"
+   ],
+   "q": "With reference to Ocean Mean Temperature (OMT), which of the following statements is/are correct?",
+   "st": [
+    "OMT is measured up to a depth of 26°C isotherm which is 129 meters in the south-western Indian Ocean during January–March.",
+    "OMT collected during January–March can be used in assessing whether the amount of rainfall in monsoon will be less or more than a certain long-term mean."
+   ],
+   "tail": "Select the correct answer using the code given below:",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 1,
+   "x": "In January to March the 26°C isotherm there sits at about 59 m, not 129 m. OMT from those months does help predict whether monsoon rain will be above or below the long-term mean."
+  },
+  {
+   "id": "p13-range",
+   "src": "2013",
+   "p": "GS",
+   "t": [
+    "GS1.GEO.04"
+   ],
+   "q": "The annual range of temperature in the interior of the continents is high as compared to coastal areas. What is/are the reason/reasons?",
+   "st": [
+    "Thermal difference between land and water",
+    "Variation in altitude between continents and oceans",
+    "Presence of strong winds in the interior",
+    "Heavy rains in the interior as compared to coasts"
+   ],
+   "tail": "Select the correct answer using the codes given below:",
+   "o": [
+    "1 only",
+    "1 and 2 only",
+    "2 and 3 only",
+    "1, 2, 3 and 4"
+   ],
+   "a": 0,
+   "x": "Land heats and cools far faster than water (lower specific heat), so interiors swing more between summer and winter. Altitude, winds and rain are not the cause."
+  },
+  {
+   "id": "pr-break",
+   "src": "Practice",
+   "p": "GS",
+   "t": [
+    "GS1.GEO.07"
+   ],
+   "q": "Which one of the following best explains a ‘break’ in the south-west monsoon over most of India?",
+   "o": [
+    "The monsoon trough shifts north to the foothills of the Himalayas",
+    "The Inter-Tropical Convergence Zone moves south of the equator",
+    "The Tibetan plateau suddenly cools",
+    "The Somali jet becomes stronger than usual"
+   ],
+   "a": 0,
+   "x": "In a break the monsoon trough moves to the Himalayan foothills. Rain falls there and in the north-east while most of India stays dry for days. (NCERT Class XI, India: Physical Environment, Climate.)"
+  },
+  {
+   "id": "p15-cyc",
+   "src": "2015",
+   "p": "GS",
+   "t": [
+    "GS1.GEO.03"
+   ],
+   "q": "In the South Atlantic and South-Eastern Pacific regions in tropical latitudes, cyclone does not originate. What is the reason?",
+   "o": [
+    "Sea surface temperatures are low",
+    "Inter-Tropical Convergence Zone seldom occurs",
+    "Coriolis force is too weak",
+    "Absence of land in those regions"
+   ],
+   "a": 1,
+   "x": "The ITCZ seldom forms over these waters, so there is no zone of converging, rising air to start a tropical cyclone."
+  },
+  {
+   "id": "p17-teesta",
+   "src": "2017",
+   "p": "GS",
+   "t": [
+    "GS1.GEO.09"
+   ],
+   "q": "With reference to river Teesta, consider the following statements:",
+   "st": [
+    "The source of river Teesta is the same as that of Brahmaputra but it flows through Sikkim.",
+    "River Rangeet originates in Sikkim and it is a tributary of river Teesta.",
+    "River Teesta flows into Bay of Bengal on the border of India and Bangladesh."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 and 3 only",
+    "2 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 1,
+   "x": "The Teesta rises in a Sikkim glacier, not with the Brahmaputra, and it joins the Brahmaputra (Jamuna) in Bangladesh rather than the sea. The Rangeet rises in West Sikkim and joins the Teesta."
+  },
+  {
+   "id": "p17-chandi",
+   "src": "2017",
+   "p": "GS",
+   "t": [
+    "GS1.GEO.08"
+   ],
+   "q": "At one of the places in India, if you stand on the seashore and watch the sea, you will find that the sea water recedes from the shore line a few kilometres and comes back to the shore, twice a day, and you can actually walk on the sea floor when the water recedes. This unique phenomenon is seen at",
+   "o": [
+    "Bhavnagar",
+    "Bheemunipatnam",
+    "Chandipur",
+    "Nagapattinam"
+   ],
+   "a": 2,
+   "x": "At Chandipur in Balasore, Odisha, the sea pulls back several kilometres at low tide, twice a day."
+  },
+  {
+   "id": "p17-med",
+   "src": "2017",
+   "p": "GS",
+   "t": [
+    "GS1.GEO.16"
+   ],
+   "q": "Mediterranean Sea is a border of which of the following countries?",
+   "st": [
+    "Jordan",
+    "Iraq",
+    "Lebanon",
+    "Syria"
+   ],
+   "tail": "Select the correct answer using the code given below:",
+   "o": [
+    "1, 2 and 3 only",
+    "2 and 3 only",
+    "3 and 4 only",
+    "1, 3 and 4 only"
+   ],
+   "a": 2,
+   "x": "Lebanon and Syria have Mediterranean coasts. Jordan reaches only the Gulf of Aqaba (Red Sea), and Iraq only the Persian Gulf."
+  },
+  {
+   "id": "p17-nico",
+   "src": "2017",
+   "p": "GS",
+   "t": [
+    "GS1.GEO.16"
+   ],
+   "q": "Which one of the following is geographically closest to Great Nicobar?",
+   "o": [
+    "Sumatra",
+    "Borneo",
+    "Java",
+    "Sri Lanka"
+   ],
+   "a": 0,
+   "x": "Indira Point on Great Nicobar is under 200 km from the northern tip of Sumatra, Indonesia."
+  },
+  {
+   "id": "p17-pre",
+   "src": "2017",
+   "p": "GS",
+   "t": [
+    "GS2.CON.02"
+   ],
+   "q": "Which one of the following objectives is not embodied in the Preamble to the Constitution of India?",
+   "o": [
+    "Liberty of thought",
+    "Economic liberty",
+    "Liberty of expression",
+    "Liberty of belief"
+   ],
+   "a": 1,
+   "x": "The Preamble promises liberty of thought, expression, belief, faith and worship. Economic justice is there; economic liberty is not."
+  },
+  {
+   "id": "p20-art17",
+   "src": "2020",
+   "p": "GS",
+   "t": [
+    "GS2.CON.03"
+   ],
+   "q": "Which one of the following categories of Fundamental Rights incorporates protection against untouchability as a form of discrimination?",
+   "o": [
+    "Right against Exploitation",
+    "Right to Freedom",
+    "Right to Constitutional Remedies",
+    "Right to Equality"
+   ],
+   "a": 3,
+   "x": "Article 17 abolishes untouchability, and it sits in the Right to Equality (Articles 14 to 18)."
+  },
+  {
+   "id": "p15-salt",
+   "src": "2015",
+   "p": "GS",
+   "t": [
+    "GS1.MOD.08"
+   ],
+   "q": "Who of the following organized a march on the Tanjore coast to break the Salt Law in April 1930?",
+   "o": [
+    "V. O. Chidambaram Pillai",
+    "C. Rajagopalachari",
+    "K. Kamaraj",
+    "Annie Besant"
+   ],
+   "a": 1,
+   "x": "C. Rajagopalachari led the march from Trichinopoly to Vedaranyam on the Tanjore coast in April 1930."
+  },
+  {
+   "id": "p20-m1",
+   "src": "2020",
+   "p": "GS",
+   "t": [
+    "GS3.ECO.05"
+   ],
+   "q": "If you withdraw ₹1,00,000 in cash from your Demand Deposit Account at your bank, the immediate effect on aggregate money supply in the economy will be",
+   "o": [
+    "to reduce it by ₹1,00,000",
+    "to increase it by ₹1,00,000",
+    "to increase it by more than ₹1,00,000",
+    "to leave it unchanged"
+   ],
+   "a": 3,
+   "x": "Cash with the public and demand deposits are both part of money supply. Withdrawing swaps one for the other, so the total does not change."
+  },
+  {
+   "id": "p14-evo",
+   "src": "2014",
+   "p": "GS",
+   "t": [
+    "PRE.SCI.04",
+    "GS1.GEO.01"
+   ],
+   "q": "Which of the following phenomena might have influenced the evolution of organisms?",
+   "st": [
+    "Continental drift",
+    "Glacial cycles"
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 2,
+   "x": "Continental drift isolated populations and glacial cycles reshaped climates and habitats. Both drive the formation of new species."
+  },
+  {
+   "id": "c-rain1",
+   "src": "Practice",
+   "p": "CSAT",
+   "t": [
+    "CSAT.SK.09"
+   ],
+   "q": "Monsoon rainfall in a state, June to September:",
+   "tbl": {
+    "h": [
+     "Month",
+     "Normal (mm)",
+     "Actual (mm)"
+    ],
+    "r": [
+     [
+      "June",
+      165,
+      132
+     ],
+     [
+      "July",
+      290,
+      319
+     ],
+     [
+      "August",
+      260,
+      221
+     ],
+     [
+      "September",
+      170,
+      187
+     ]
+    ]
+   },
+   "tail": "In how many months was rainfall at least 10% below normal?",
+   "o": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "a": 1,
+   "x": "June is 20% below (132 of 165) and August about 15% below (221 of 260). July and September are both about 10% above."
+  },
+  {
+   "id": "c-rain2",
+   "src": "Practice",
+   "p": "CSAT",
+   "t": [
+    "CSAT.SK.09"
+   ],
+   "q": "Monsoon rainfall in a state, June to September:",
+   "tbl": {
+    "h": [
+     "Month",
+     "Normal (mm)",
+     "Actual (mm)"
+    ],
+    "r": [
+     [
+      "June",
+      165,
+      132
+     ],
+     [
+      "July",
+      290,
+      319
+     ],
+     [
+      "August",
+      260,
+      221
+     ],
+     [
+      "September",
+      170,
+      187
+     ]
+    ]
+   },
+   "tail": "The departure of the season’s total rainfall from normal is closest to",
+   "o": [
+    "−1%",
+    "−3%",
+    "−5%",
+    "+3%"
+   ],
+   "a": 1,
+   "x": "Normal 885 mm, actual 859 mm. The gap of 26 mm is about 2.9% below normal."
+  },
+  {
+   "id": "c-rc",
+   "src": "Practice",
+   "p": "CSAT",
+   "t": [
+    "CSAT.SK.01"
+   ],
+   "q": "Passage: A good monsoon is no longer a guarantee of a good harvest. Where groundwater is pumped without limit, a wet year only postpones the crisis; where water is stored and shared, even a weak year can be managed.",
+   "tail": "Which one of the following is the most logical inference from the passage?",
+   "o": [
+    "Monsoon rainfall has no effect on harvests",
+    "How water is managed matters as much as how much rain falls",
+    "Groundwater pumping should be banned",
+    "Weak monsoons always lead to a crisis"
+   ],
+   "a": 1,
+   "x": "The passage contrasts places with the same rain but different water management. (a) and (d) overstate it, and (c) is a policy the passage never proposes."
+  },
+  {
+   "id": "c-pl",
+   "src": "Practice",
+   "p": "CSAT",
+   "t": [
+    "CSAT.SK.06"
+   ],
+   "q": "A shopkeeper marks an article 25% above its cost price and then allows a discount of 10% on the marked price. What is the profit percentage?",
+   "o": [
+    "10%",
+    "12.5%",
+    "13.5%",
+    "15%"
+   ],
+   "a": 1,
+   "x": "1.25 × 0.90 = 1.125 of cost, so the profit is 12.5%."
+  },
+  {
+   "id": "c-work",
+   "src": "Practice",
+   "p": "CSAT",
+   "t": [
+    "CSAT.SK.07"
+   ],
+   "q": "A can finish a piece of work in 12 days and B in 18 days. Working together, in how many days will they finish it?",
+   "o": [
+    "6",
+    "7.2",
+    "7.5",
+    "8"
+   ],
+   "a": 1,
+   "x": "Together they do 1/12 + 1/18 = 5/36 of the work a day, so 36/5 = 7.2 days."
+  },
+  {
+   "id": "c-syl",
+   "src": "Practice",
+   "p": "CSAT",
+   "t": [
+    "CSAT.SK.03"
+   ],
+   "q": "Statements: All rivers in the list are perennial. Some perennial rivers are snow-fed.",
+   "st": [
+    "Some rivers in the list are snow-fed.",
+    "All snow-fed rivers are perennial."
+   ],
+   "tail": "Which of the conclusions given above follow(s) from the statements?",
+   "o": [
+    "Only I",
+    "Only II",
+    "Both I and II",
+    "Neither I nor II"
+   ],
+   "a": 3,
+   "x": "The snow-fed perennial rivers may all lie outside the list, so I does not follow. Nothing is said about every snow-fed river, so II does not follow either.",
+   "roman": 1
+  },
+  {
+   "id": "c-code",
+   "src": "Practice",
+   "p": "CSAT",
+   "t": [
+    "CSAT.SK.05"
+   ],
+   "q": "In a certain code, MONSOON is written as NPOTPPO. How is RAIN written in that code?",
+   "o": [
+    "SBJO",
+    "SBIO",
+    "QZHM",
+    "SAJO"
+   ],
+   "a": 0,
+   "x": "Each letter moves one place forward: R to S, A to B, I to J, N to O."
+  },
+  {
+   "id": "c-dice",
+   "src": "Practice",
+   "p": "CSAT",
+   "t": [
+    "CSAT.SK.08"
+   ],
+   "q": "Two fair dice are thrown together. What is the probability that the sum of the numbers is 7?",
+   "o": [
+    "1/6",
+    "1/12",
+    "5/36",
+    "7/36"
+   ],
+   "a": 0,
+   "x": "Six of the 36 outcomes give 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). 6/36 = 1/6."
+  }
+ ],
+ "CUT": {
+  "y": [
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "pre": [
+   98,
+   92.51,
+   87.54,
+   88.22,
+   75.41,
+   87.98,
+   92.66
+  ],
+  "mains": [
+   751,
+   736,
+   745,
+   748,
+   741,
+   729,
+   739
+  ],
+  "fin": [
+   961,
+   944,
+   953,
+   960,
+   953,
+   947,
+   963
+  ]
+ },
+ "RANK_PRE": [
+  [
+   150,
+   40
+  ],
+  [
+   140,
+   120
+  ],
+  [
+   130,
+   350
+  ],
+  [
+   120,
+   1100
+  ],
+  [
+   110,
+   3200
+  ],
+  [
+   100,
+   7500
+  ],
+  [
+   92.7,
+   14500
+  ],
+  [
+   85,
+   24000
+  ],
+  [
+   75,
+   45000
+  ],
+  [
+   60,
+   100000
+  ],
+  [
+   40,
+   220000
+  ],
+  [
+   20,
+   420000
+  ],
+  [
+   0,
+   600000
+  ]
+ ],
+ "RANK_MAINS": [
+  [
+   1000,
+   5
+  ],
+  [
+   930,
+   60
+  ],
+  [
+   880,
+   200
+  ],
+  [
+   830,
+   550
+  ],
+  [
+   790,
+   1200
+  ],
+  [
+   760,
+   1900
+  ],
+  [
+   739,
+   2800
+  ],
+  [
+   700,
+   4800
+  ],
+  [
+   650,
+   7500
+  ],
+  [
+   550,
+   11000
+  ],
+  [
+   400,
+   14500
+  ]
+ ],
+ "KIND": {
+  "pre": [
+   "Prelims",
+   "var(--band)"
+  ],
+  "dry": [
+   "Live dry run",
+   "var(--sun)"
+  ],
+  "opt": [
+   "Optional",
+   "var(--psir)"
+  ],
+  "mains": [
+   "Mains",
+   "var(--stat)"
+  ],
+  "exam": [
+   "Exam",
+   "var(--done)"
+  ],
+  "lock": [
+   "Milestone",
+   "var(--est)"
+  ]
+ },
+ "SCH": [
+  {
+   "d": "2026-12-13",
+   "k": "pre",
+   "n": "Diagnostic: GS I + CSAT",
+   "x": "Baseline, the day before Round 1. A low score is expected and useful.",
+   "ph": "Foundation year"
+  },
+  {
+   "d": "2027-01-31",
+   "k": "pre",
+   "n": "Monthly mock 1: GS I + CSAT",
+   "x": "Full length, real timings. Covers the anchors studied so far.",
+   "ph": "Foundation year"
+  },
+  {
+   "d": "2027-02-28",
+   "k": "pre",
+   "n": "Monthly mock 2: GS I + CSAT",
+   "x": "Full length, real timings. Covers the anchors studied so far.",
+   "ph": "Foundation year"
+  },
+  {
+   "d": "2027-03-28",
+   "k": "pre",
+   "n": "Monthly mock 3: GS I + CSAT",
+   "x": "Full length, real timings. Covers the anchors studied so far.",
+   "ph": "Foundation year"
+  },
+  {
+   "d": "2027-04-25",
+   "k": "pre",
+   "n": "Monthly mock 4: GS I + CSAT",
+   "x": "Full length, real timings. Covers the anchors studied so far.",
+   "ph": "Foundation year"
+  },
+  {
+   "d": "2027-05-23",
+   "k": "dry",
+   "n": "CSE 2027 Prelims, live",
+   "x": "Sit the real 2027 paper at home on its exam day, 9:30 and 2:30.",
+   "ph": "Foundation year"
+  },
+  {
+   "d": "2027-06-27",
+   "k": "pre",
+   "n": "Monthly mock 5: GS I + CSAT",
+   "x": "Full length, real timings.",
+   "ph": "Foundation year"
+  },
+  {
+   "d": "2027-07-25",
+   "k": "pre",
+   "n": "Monthly mock 6: GS I + CSAT",
+   "x": "Full length, real timings.",
+   "ph": "Foundation year"
+  },
+  {
+   "d": "2027-09-26",
+   "k": "pre",
+   "n": "Monthly mock 8: GS I + CSAT",
+   "x": "Full length, real timings.",
+   "ph": "Foundation year"
+  },
+  {
+   "d": "2027-08-21",
+   "k": "dry",
+   "n": "CSE 2027 Mains GS I, live",
+   "x": "The real GS I paper, 3 hours, on its likely day. Marked by the AI.",
+   "ph": "Foundation year"
+  },
+  {
+   "d": "2027-08-29",
+   "k": "pre",
+   "n": "Monthly mock 7: GS I + CSAT",
+   "x": "Full length, real timings.",
+   "ph": "Foundation year"
+  },
+  {
+   "d": "2027-10-02",
+   "k": "opt",
+   "n": "PSIR Paper I",
+   "x": "3 hours, 250 marks, AI-marked. Scores feed the Optional lock-in.",
+   "ph": "Optional test phase"
+  },
+  {
+   "d": "2027-10-16",
+   "k": "opt",
+   "n": "Statistics Paper I",
+   "x": "3 hours, 250 marks, AI-marked. Scores feed the Optional lock-in.",
+   "ph": "Optional test phase"
+  },
+  {
+   "d": "2027-10-30",
+   "k": "opt",
+   "n": "PSIR Paper II",
+   "x": "3 hours, 250 marks, AI-marked. Scores feed the Optional lock-in.",
+   "ph": "Optional test phase"
+  },
+  {
+   "d": "2027-11-13",
+   "k": "opt",
+   "n": "Statistics Paper II",
+   "x": "3 hours, 250 marks, AI-marked. Scores feed the Optional lock-in.",
+   "ph": "Optional test phase"
+  },
+  {
+   "d": "2027-11-27",
+   "k": "opt",
+   "n": "PSIR, both papers",
+   "x": "3 hours, 250 marks, AI-marked. Scores feed the Optional lock-in.",
+   "ph": "Optional test phase"
+  },
+  {
+   "d": "2027-12-11",
+   "k": "opt",
+   "n": "Statistics, both papers",
+   "x": "3 hours, 250 marks, AI-marked. Scores feed the Optional lock-in.",
+   "ph": "Optional test phase"
+  },
+  {
+   "d": "2027-10-31",
+   "k": "pre",
+   "n": "Monthly mock 9: GS I + CSAT",
+   "x": "Full length, real timings.",
+   "ph": "Optional test phase"
+  },
+  {
+   "d": "2027-11-28",
+   "k": "pre",
+   "n": "Monthly mock 10: GS I + CSAT",
+   "x": "Full length, real timings.",
+   "ph": "Optional test phase"
+  },
+  {
+   "d": "2027-12-26",
+   "k": "pre",
+   "n": "Monthly mock 11: GS I + CSAT",
+   "x": "Full length, real timings.",
+   "ph": "Optional test phase"
+  },
+  {
+   "d": "2028-01-09",
+   "k": "pre",
+   "n": "Series mock 1: GS I + CSAT",
+   "x": "Fortnightly from here.",
+   "ph": "Prelims run-in"
+  },
+  {
+   "d": "2028-01-23",
+   "k": "pre",
+   "n": "Series mock 2: GS I + CSAT",
+   "x": "",
+   "ph": "Prelims run-in"
+  },
+  {
+   "d": "2028-01-25",
+   "k": "lock",
+   "n": "Lock in your Optional",
+   "x": "PSIR or Statistics, from the test phase scores.",
+   "ph": "Prelims run-in"
+  },
+  {
+   "d": "2028-02-06",
+   "k": "pre",
+   "n": "Series mock 3: GS I + CSAT",
+   "x": "",
+   "ph": "Prelims run-in"
+  },
+  {
+   "d": "2028-02-20",
+   "k": "pre",
+   "n": "Series mock 4: GS I + CSAT",
+   "x": "",
+   "ph": "Prelims run-in"
+  },
+  {
+   "d": "2028-03-05",
+   "k": "pre",
+   "n": "Series mock 5: GS I + CSAT",
+   "x": "Weekly, every Sunday, from here.",
+   "ph": "Prelims run-in"
+  },
+  {
+   "d": "2028-03-12",
+   "k": "pre",
+   "n": "Series mock 6: GS I + CSAT",
+   "x": "",
+   "ph": "Prelims run-in"
+  },
+  {
+   "d": "2028-03-19",
+   "k": "pre",
+   "n": "Series mock 7: GS I + CSAT",
+   "x": "",
+   "ph": "Prelims run-in"
+  },
+  {
+   "d": "2028-03-26",
+   "k": "pre",
+   "n": "Series mock 8: GS I + CSAT",
+   "x": "",
+   "ph": "Prelims run-in"
+  },
+  {
+   "d": "2028-04-02",
+   "k": "pre",
+   "n": "Series mock 9: GS I + CSAT",
+   "x": "",
+   "ph": "Prelims run-in"
+  },
+  {
+   "d": "2028-04-09",
+   "k": "pre",
+   "n": "Series mock 10: GS I + CSAT",
+   "x": "",
+   "ph": "Prelims run-in"
+  },
+  {
+   "d": "2028-04-16",
+   "k": "pre",
+   "n": "Series mock 11: GS I + CSAT",
+   "x": "",
+   "ph": "Prelims run-in"
+  },
+  {
+   "d": "2028-04-23",
+   "k": "pre",
+   "n": "Series mock 12: GS I + CSAT",
+   "x": "",
+   "ph": "Prelims run-in"
+  },
+  {
+   "d": "2028-04-30",
+   "k": "pre",
+   "n": "Series mock 13: GS I + CSAT",
+   "x": "",
+   "ph": "Prelims run-in"
+  },
+  {
+   "d": "2028-05-03",
+   "k": "pre",
+   "n": "Series mock 14: GS I + CSAT",
+   "x": "Twice a week in May.",
+   "ph": "Prelims run-in"
+  },
+  {
+   "d": "2028-05-07",
+   "k": "pre",
+   "n": "Series mock 15: GS I + CSAT",
+   "x": "",
+   "ph": "Prelims run-in"
+  },
+  {
+   "d": "2028-05-10",
+   "k": "pre",
+   "n": "Series mock 16: GS I + CSAT",
+   "x": "",
+   "ph": "Prelims run-in"
+  },
+  {
+   "d": "2028-05-14",
+   "k": "dry",
+   "n": "Dress rehearsal: GS I + CSAT",
+   "x": "Exactly exam day, one week early: travel time, food, 9:30 start.",
+   "ph": "Prelims run-in"
+  },
+  {
+   "d": "2028-05-21",
+   "k": "exam",
+   "n": "CSE 2028 Prelims (estimated)",
+   "x": "The real one.",
+   "ph": "Prelims run-in"
+  },
+  {
+   "d": "2028-06-04",
+   "k": "mains",
+   "n": "Mains mock: Essay",
+   "x": "3 hours, AI-marked against the cutoff pace.",
+   "ph": "Mains"
+  },
+  {
+   "d": "2028-06-11",
+   "k": "mains",
+   "n": "Mains mock: GS Paper I",
+   "x": "3 hours, AI-marked against the cutoff pace.",
+   "ph": "Mains"
+  },
+  {
+   "d": "2028-06-18",
+   "k": "mains",
+   "n": "Mains mock: GS Paper II",
+   "x": "3 hours, AI-marked against the cutoff pace.",
+   "ph": "Mains"
+  },
+  {
+   "d": "2028-06-25",
+   "k": "mains",
+   "n": "Mains mock: GS Paper III",
+   "x": "3 hours, AI-marked against the cutoff pace.",
+   "ph": "Mains"
+  },
+  {
+   "d": "2028-07-02",
+   "k": "mains",
+   "n": "Mains mock: GS Paper IV, Ethics",
+   "x": "3 hours, AI-marked against the cutoff pace.",
+   "ph": "Mains"
+  },
+  {
+   "d": "2028-07-09",
+   "k": "mains",
+   "n": "Mains mock: Optional, both papers",
+   "x": "3 hours, AI-marked against the cutoff pace.",
+   "ph": "Mains"
+  },
+  {
+   "d": "2028-07-14",
+   "k": "mains",
+   "n": "Full Mains simulation 1",
+   "x": "Fri Essay · Sat GS I + II · Sun GS III + IV · next weekend Telugu, English, Optional I + II.",
+   "ph": "Mains"
+  },
+  {
+   "d": "2028-07-28",
+   "k": "mains",
+   "n": "Full Mains simulation 2",
+   "x": "Same order as the real Mains, three weeks out.",
+   "ph": "Mains"
+  },
+  {
+   "d": "2028-08-18",
+   "k": "exam",
+   "n": "CSE 2028 Mains (estimated)",
+   "x": "Starts with the Essay.",
+   "ph": "Mains"
+  }
+ ],
+ "MQ": [
+  "Explain how a positive Indian Ocean Dipole can offset an El Niño year for the Indian monsoon.",
+  "How does Sangam literature help reconstruct the society of early South India?",
+  "“The Rowlatt Satyagraha was the first all-India mass movement.” Comment.",
+  "Why do the west-flowing rivers of peninsular India form estuaries, not deltas?",
+  "Examine the effects of urban heat islands on Indian cities.",
+  "Assess how nineteenth-century tribal revolts shaped anti-colonial feeling.",
+  "Why is the IT industry concentrated in a few Indian cities?",
+  "How has urbanisation changed the joint family in India?",
+  "Discuss the contribution of the Bhakti movement to regional languages.",
+  "Explain the formation of the Himalayas through plate tectonics.",
+  "Evaluate the monsoon’s role in India’s farm economy and suggest ways to reduce its risk.",
+  "Discuss the main features of Mughal architecture with examples.",
+  "Critically examine the role of the Moderates in the early Indian National Congress.",
+  "Explain the causes and consequences of falling groundwater in north-west India.",
+  "“Communalism in India is a product of both history and politics.” Discuss.",
+  "Examine the factors behind the location of the iron and steel industry in India.",
+  "How did the Partition of Bengal (1905) change the freedom struggle?",
+  "Discuss the effects of globalisation on women’s work in India.",
+  "Discuss the spread of mangroves in India and their role in coastal protection.",
+  "Analyse the challenge regionalism poses to national integration."
+ ]
+}
