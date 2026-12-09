@@ -1,7 +1,7 @@
 import { Archivo_500Medium, Archivo_700Bold, Archivo_800ExtraBold } from '@expo-google-fonts/archivo';
 import { SourceSans3_400Regular, SourceSans3_600SemiBold } from '@expo-google-fonts/source-sans-3';
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
+import { router, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
@@ -9,6 +9,7 @@ import { AppState } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ensureDeck } from '@/core/deck';
+import { listen, reschedule } from '@/data/notify';
 import { autoSync } from '@/data/sync';
 import { usePalette } from '@/theme/tokens';
 
@@ -28,10 +29,18 @@ export default function RootLayout() {
     ensureDeck();
     // Cloud backup: shortly after start, and each time the app goes to the background.
     const t = setTimeout(() => autoSync('start'), 4000);
-    const sub = AppState.addEventListener('change', (s) => s === 'background' && autoSync('background'));
+    const sub = AppState.addEventListener('change', (s) => {
+      if (s !== 'background') return;
+      autoSync('background');
+      reschedule().catch(() => {}); // reminders follow today's plan and skip a quiz already done
+    });
+    // Reminders: refresh the next days' set on start; a tap opens the screen it names.
+    reschedule().catch(() => {});
+    const stop = listen((url) => router.push(url as never));
     return () => {
       clearTimeout(t);
       sub.remove();
+      stop();
     };
   }, []);
 
