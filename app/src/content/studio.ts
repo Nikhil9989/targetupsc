@@ -1,0 +1,91 @@
+/**
+ * TeachMeBetter Studio sync over home Wi-Fi. Studio serves packs on its phone link,
+ * http://<computer>:<port>/phone/#k=<key>, at /phone/api/upsc/{manifest,packs/<id>,overrides} with the key in
+ * x-tmb-key. Card rewrites waiting in tmb-outbox go first, then changed packs come down. Engine owns content,
+ * app owns progress. Contract: contracts/teachmebetter (major PACK_MAJOR).
+ */
+import { checkPack, getPacks, PACK_MAJOR, type Pack } from '@/content/packs';
+import { load, save } from '@/data/kv';
+
+export interface SyncState {
+  link: string;
+  last: string; // newest updatedAt seen
+  at: number;
+  packs: number;
+  err: string;
+}
+export const SYNC_KEY = 'tmb-sync';
+export const OUTBOX_KEY = 'tmb-outbox';
+export const getSync = () => load<SyncState>(SYNC_KEY, { link: '', last: '', at: 0, packs: 0, err: '' });
+
+export function parseLink(t: string): { base: string; key: string } | null {
+  const m = String(t)
+    .trim()
+    .match(/^(https?:\/\/[^/#?\s]+)[^#\s]*#(?:.*&)?k=([^&\s]+)/);
+  return m ? { base: m[1], key: decodeURIComponent(m[2]) } : null;
+}
+
+export interface Edit {
+  key: string;
+  front?: string;
+  back?: string;
+  hidden?: boolean;
+}
+/** Queue a lecture card's rewrite (or hide) for Studio, newest edit per card wins. */
+export function queueEdit(e: Edit) {
+  const out = load<Edit[]>(OUTBOX_KEY, []).filter((x) => x.key !== e.key);
+  save(OUTBOX_KEY, [...out, e]);
+}
+
+export function setLink(link: string) {
+  const cur = getSync();
+  save(SYNC_KEY, { ...cur, link: link.trim(), ...(link.trim() !== cur.link ? { last: '' } : {}) });
+}
+
+export async function syncStudio(fetchImpl: typeof fetch = fetch): Promise<{ got: number; n: number; sent: number }> {
+  const st = getSync();
+  const p = parseLink(st.link);
+  if (!p) throw new Error('Paste the pairing link from Studio first.');
+  const call = async <T>(path: string, init: RequestInit = {}): Promise<T> => {
+    let r: Response;
+    try {
+      r = await fetchImpl(`${p.base}/phone/api/upsc/${path}`, { ...init, headers: { 'x-tmb-key': p.key, ...(init.headers as Record<string, string>) } });
+    } catch {
+      throw new Error('Studio is not reachable. Is the computer on the same Wi-Fi, with Phone review switched on?');
+    }
+    const j = (await r.json().catch(() => ({}))) as T & { error?: string };
+    if (!r.ok) throw new Error(j.error || `Studio answered ${r.status}`);
+    return j;
+  };
+  try {
+    const out = load<Edit[]>(OUTBOX_KEY, []);
+    if (out.length) {
+      await call('overrides', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ edits: out }) });
+      save(OUTBOX_KEY, []);
+    }
+    const m = await call<{ contract: string; packs: { sourceId: string; updatedAt: string }[]; deleted: { sourceId: string }[] }>('manifest' + (st.last ? '?since=' + encodeURIComponent(st.last) : ''));
+    if (+String(m.contract).split('.')[0] !== PACK_MAJOR) throw new Error(`Studio sends pack format ${m.contract}; this app reads ${PACK_MAJOR}.x. Update the app first.`);
+    const packs: Record<string, Pack> = { ...getPacks() };
+    const fresh = new Set<string>();
+    let got = 0;
+    let last = st.last;
+    for (const e of m.packs) {
+      const pk = await call<Pack>('packs/' + encodeURIComponent(e.sourceId));
+      const bad = checkPack(pk);
+      if (bad) throw new Error(`Pack ${e.sourceId}: ${bad}`);
+      packs[e.sourceId] = pk;
+      fresh.add(e.sourceId);
+      got++;
+      if (e.updatedAt > last) last = e.updatedAt;
+    }
+    for (const d of m.deleted ?? []) delete packs[d.sourceId];
+    if (!st.last) for (const k of Object.keys(packs)) if (k.startsWith('sample-') && !fresh.has(k)) delete packs[k];
+    save('tmb-packs', packs);
+    const n = Object.keys(packs).length;
+    save(SYNC_KEY, { ...st, last: last || new Date(0).toISOString(), at: Date.now(), packs: n, err: '' });
+    return { got, n, sent: out.length };
+  } catch (e) {
+    save(SYNC_KEY, { ...getSync(), err: e instanceof Error ? e.message : String(e) });
+    throw e;
+  }
+}

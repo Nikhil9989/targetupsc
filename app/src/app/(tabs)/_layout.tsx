@@ -1,11 +1,14 @@
-import { Tabs } from 'expo-router';
+import { Redirect, Tabs } from 'expo-router';
 
 import { TabIcon } from '@/components/tab-icons';
+import { useProfile } from '@/core/profile';
 import { fonts, usePalette } from '@/theme/tokens';
 
 /** Today · Learn · Practice · Countdown, on every main screen (Hick's law: four doors, no more). */
 export default function TabLayout() {
   const p = usePalette();
+  const [profile] = useProfile();
+  if (!profile.onboarded) return <Redirect href="/onboarding" />;
   return (
     <Tabs
       screenOptions={{

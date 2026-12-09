@@ -1,3 +1,4 @@
+import { queueEdit } from '@/content/studio';
 import { useMemo, useState } from 'react';
 import { ScrollView, TextInput, View } from 'react-native';
 
@@ -251,6 +252,7 @@ function EditCard({ card, onDone }: { card: Card; onDone: () => void }) {
         label="Save, and reset its misses"
         onPress={() => {
           updateCard(card.id, { q, a, lapses: 0 });
+          if (card.key) queueEdit({ key: card.key, front: q, back: a }); // Studio keeps the rewrite for later exports
           onDone();
         }}
       />

@@ -1,13 +1,15 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, Share, TextInput, View } from 'react-native';
 
 import { aiConfigured, getAiServer, health, setAiServer } from '@/ai/client';
 import { Box, Button, Chip, Row, Screen, Section, T } from '@/components/ui';
 import { useProfile } from '@/core/profile';
-import { exportAll } from '@/data/kv';
+import { getSync, OUTBOX_KEY, parseLink, setLink, syncStudio, type SyncState } from '@/content/studio';
+import { exportAll, useKV } from '@/data/kv';
 import { fonts, radius, space, usePalette } from '@/theme/tokens';
 
-/** Settings (phase 1 essentials). Phase 4 brings the full onboarding and the Studio Wi-Fi sync. */
+/** Settings: profile, Claude server, TeachMeBetter Studio Wi-Fi sync, backup. */
 export default function Settings() {
   const p = usePalette();
   const [profile, setProfile] = useProfile();
@@ -75,8 +77,14 @@ export default function Settings() {
         </Row>
       </Section>
 
-      <Section title="TeachMeBetter Studio" hint="Wi-Fi sync with the desktop lecture engine arrives in phase 4. Packs already stored on this phone show in the revision inbox and on topic pages.">
-        <View />
+      <StudioSection />
+
+      <Section title="Setup">
+        <Pressable accessibilityRole="button" onPress={() => router.push('/onboarding')}>
+          <T v="h3" color={p.band}>
+            Run first-time setup again
+          </T>
+        </Pressable>
       </Section>
 
       <Section title="Your data" hint="Everything is stored on this phone. Export a backup now and then.">
@@ -87,5 +95,59 @@ export default function Settings() {
         </Pressable>
       </Section>
     </Screen>
+  );
+}
+
+const ago = (t: number) => {
+  if (!t) return 'never';
+  const m = Math.round((Date.now() - t) / 60000);
+  return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : `${Math.round(m / 60)} h ago`;
+};
+
+function StudioSection() {
+  const p = usePalette();
+  const [st] = useKV<SyncState>('tmb-sync', getSync());
+  const [outbox] = useKV<unknown[]>(OUTBOX_KEY, []);
+  const [link, setL] = useState(st.link);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState('');
+  const sync = async () => {
+    if (!parseLink(link)) return setMsg('That is not a Studio link. It ends with #k= and a key.');
+    setLink(link);
+    setBusy(true);
+    setMsg('Syncing…');
+    try {
+      const r = await syncStudio();
+      setMsg(r.got ? `Got ${r.got} new or changed · ${r.n} in all${r.sent ? ` · sent ${r.sent} card edits` : ''}` : `Up to date · ${r.n} lectures and books`);
+    } catch (e) {
+      setMsg(e instanceof Error ? e.message : 'Sync failed');
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <Section title="TeachMeBetter Studio" hint="Lectures and PDFs from your computer, over home Wi-Fi. On the computer open Studio → 📱 Phone, switch it on and copy the link.">
+      <TextInput
+        value={link}
+        onChangeText={setL}
+        autoCapitalize="none"
+        autoCorrect={false}
+        placeholder="http://192.168.1.20:4547/phone/#k=…"
+        placeholderTextColor={p.mute}
+        accessibilityLabel="Studio pairing link"
+        style={{ borderWidth: 1, borderColor: p.line, borderRadius: radius.sm, padding: space.md, fontFamily: fonts.body, fontSize: 15, color: p.ink }}
+      />
+      <Row style={{ marginTop: space.sm, alignItems: 'center' }}>
+        <Button small label={busy ? 'Syncing…' : 'Sync now'} disabled={busy || !link.trim()} onPress={sync} />
+        <T v="small" style={{ flex: 1 }}>
+          {msg || (st.err ? st.err : st.at ? `Last sync ${ago(st.at)} · ${st.packs} lectures and books` : 'Not linked yet')}
+        </T>
+      </Row>
+      {outbox.length ? (
+        <T v="small" style={{ marginTop: 4 }}>
+          {outbox.length} card rewrite{outbox.length === 1 ? '' : 's'} waiting to go to Studio.
+        </T>
+      ) : null}
+    </Section>
   );
 }

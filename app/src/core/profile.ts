@@ -12,6 +12,12 @@ export interface Profile {
   hoursPerDay: number;
   studyDays: number; // per week; Sunday is the gap sweep
   why: string;
+  /** Signed pledge time (ms), from first-run setup. */
+  pledge?: number | null;
+  /** Starting level per area: 0 new, 1 some, 2 strong. */
+  level?: Record<string, 0 | 1 | 2>;
+  /** First-run setup finished (ms). */
+  onboarded?: number | null;
 }
 
 export const DEFAULT_PROFILE: Profile = {
