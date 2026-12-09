@@ -11,6 +11,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 
 import { z } from 'zod';
 
+import { GetInput, PutInput, VaultInput, deleteVault, getBackup, listBackups, putBackup } from './backup.js';
 import { AnswerInput, CardsInput, Declined, GradeInput, InterviewInput, MODEL, NewsInput, TutorInput, gradeExplanation, interviewFeedback, makeCards, news, reviewAnswer, tutor } from './claude.js';
 
 const APP_KEY = process.env.APP_KEY || '';
@@ -29,8 +30,15 @@ const routes: Record<string, Handler> = {
   '/v1/news': (b) => news(NewsInput.parse(b)),
   '/v1/interview/feedback': (b) => interviewFeedback(InterviewInput.parse(b)),
 };
-/** Page photos make answer reviews large; everything else stays small. */
-const MAX_BODY: Record<string, number> = { '/v1/answer/review': 8_000_000 };
+/** Encrypted backup mailbox: no AI call, so these don't count against DAILY_LIMIT. */
+const backupRoutes: Record<string, Handler> = {
+  '/v1/backup/put': (b) => putBackup(PutInput.parse(b)),
+  '/v1/backup/list': (b) => listBackups(VaultInput.parse(b)),
+  '/v1/backup/get': (b) => getBackup(GetInput.parse(b)),
+  '/v1/backup/delete': (b) => deleteVault(VaultInput.parse(b)),
+};
+/** Page photos make answer reviews large; backups carry the whole encrypted store. Vercel caps bodies at 4.5 MB. */
+const MAX_BODY: Record<string, number> = { '/v1/answer/review': 4_500_000, '/v1/backup/put': 4_500_000 };
 
 function send(res: ServerResponse, status: number, data: unknown) {
   res.writeHead(status, {
@@ -42,12 +50,14 @@ function send(res: ServerResponse, status: number, data: unknown) {
   res.end(JSON.stringify(data));
 }
 
+class TooLarge extends Error {}
+
 async function readJson(req: IncomingMessage, max = 256_000): Promise<unknown> {
   let size = 0;
   const chunks: Buffer[] = [];
   for await (const c of req) {
     size += (c as Buffer).length;
-    if (size > max) throw new Error('Request too large');
+    if (size > max) throw new TooLarge();
     chunks.push(c as Buffer);
   }
   return chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {};
@@ -83,19 +93,23 @@ export function handler(req: IncomingMessage, res: ServerResponse): Promise<void
     if (url === '/health') return send(res, 200, { ok: true, model: MODEL, ai: !!process.env.ANTHROPIC_API_KEY || !!process.env.ANTHROPIC_AUTH_TOKEN });
     if (!keyOk(req.headers['x-app-key'])) return send(res, 401, { error: 'Wrong or missing app key' });
     if (url === '/v1/ping') return send(res, 200, { ok: true, model: MODEL, ai: !!process.env.ANTHROPIC_API_KEY || !!process.env.ANTHROPIC_AUTH_TOKEN });
-    const route = routes[url];
+    const route = routes[url] ?? backupRoutes[url];
     if (!route || req.method !== 'POST') return send(res, 404, { error: 'Not found' });
-    const today = new Date().toISOString().slice(0, 10);
-    if (today !== day) {
-      day = today;
-      used = 0;
+    if (routes[url]) {
+      const today = new Date().toISOString().slice(0, 10);
+      if (today !== day) {
+        day = today;
+        used = 0;
+      }
+      if (++used > DAILY_LIMIT) return send(res, 429, { error: `Daily limit of ${DAILY_LIMIT} AI calls reached` });
     }
-    if (++used > DAILY_LIMIT) return send(res, 429, { error: `Daily limit of ${DAILY_LIMIT} AI calls reached` });
     try {
       send(res, 200, await route(await readJson(req, MAX_BODY[url])));
     } catch (e) {
       if (e instanceof z.ZodError) return send(res, 400, { error: 'Bad request', issues: e.issues.slice(0, 5) });
       if (e instanceof Declined) return send(res, 422, { error: e.message });
+      if (e instanceof TooLarge) return send(res, 413, { error: 'Request too large' });
+      if (e instanceof SyntaxError) return send(res, 400, { error: 'Body is not JSON' });
       console.error(e);
       send(res, 502, { error: e instanceof Error ? e.message : 'AI call failed' });
     }

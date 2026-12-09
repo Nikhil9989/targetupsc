@@ -5,9 +5,11 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { AppState } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ensureDeck } from '@/core/deck';
+import { autoSync } from '@/data/sync';
 import { usePalette } from '@/theme/tokens';
 
 SplashScreen.preventAutoHideAsync();
@@ -24,6 +26,13 @@ export default function RootLayout() {
 
   useEffect(() => {
     ensureDeck();
+    // Cloud backup: shortly after start, and each time the app goes to the background.
+    const t = setTimeout(() => autoSync('start'), 4000);
+    const sub = AppState.addEventListener('change', (s) => s === 'background' && autoSync('background'));
+    return () => {
+      clearTimeout(t);
+      sub.remove();
+    };
   }, []);
 
   useEffect(() => {
