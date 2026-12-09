@@ -69,11 +69,11 @@
     },
     {
       "id": "LANG",
-      "name": "Mains Paper A: Indian language (qualifying)",
+      "name": "Mains Paper A: Telugu (qualifying)",
       "stage": "Mains",
       "marks": 300,
       "counts": false,
-      "note": "Qualifying: 25% needed, marks not counted. One of the Eighth Schedule languages."
+      "note": "Qualifying: 25% needed, marks not counted. Language chosen: Telugu."
     },
     {
       "id": "ENG",
@@ -1884,17 +1884,17 @@
       "entry_ring": 1,
       "rings": {
         "1": [
-          "Class X textbook in the chosen language"
+          "AP/Telangana SSC Class X Telugu textbook"
         ],
         "2": [
-          "A standard grammar of the chosen language"
+          "A standard Telugu grammar (Vyakaranam) and Telugu-English dictionary"
         ],
         "3": [
-          "UPSC Paper A PYQs in your language",
+          "UPSC Paper A (Telugu) PYQs",
           "One timed paper a month"
         ],
         "4": [
-          "A newspaper in your language"
+          "Eenadu or Sakshi editorials for précis and translation practice"
         ]
       },
       "pyq": "H",
@@ -1915,17 +1915,17 @@
       "entry_ring": 1,
       "rings": {
         "1": [
-          "Class X textbook in the chosen language"
+          "AP/Telangana SSC Class X Telugu textbook"
         ],
         "2": [
-          "A standard grammar of the chosen language"
+          "A standard Telugu grammar (Vyakaranam) and Telugu-English dictionary"
         ],
         "3": [
-          "UPSC Paper A PYQs in your language",
+          "UPSC Paper A (Telugu) PYQs",
           "One timed paper a month"
         ],
         "4": [
-          "A newspaper in your language"
+          "Eenadu or Sakshi editorials for précis and translation practice"
         ]
       },
       "pyq": "H",
@@ -1946,17 +1946,17 @@
       "entry_ring": 1,
       "rings": {
         "1": [
-          "Class X textbook in the chosen language"
+          "AP/Telangana SSC Class X Telugu textbook"
         ],
         "2": [
-          "A standard grammar of the chosen language"
+          "A standard Telugu grammar (Vyakaranam) and Telugu-English dictionary"
         ],
         "3": [
-          "UPSC Paper A PYQs in your language",
+          "UPSC Paper A (Telugu) PYQs",
           "One timed paper a month"
         ],
         "4": [
-          "A newspaper in your language"
+          "Eenadu or Sakshi editorials for précis and translation practice"
         ]
       },
       "pyq": "H",
@@ -1977,17 +1977,17 @@
       "entry_ring": 1,
       "rings": {
         "1": [
-          "Class X textbook in the chosen language"
+          "AP/Telangana SSC Class X Telugu textbook"
         ],
         "2": [
-          "A standard grammar of the chosen language"
+          "A standard Telugu grammar (Vyakaranam) and Telugu-English dictionary"
         ],
         "3": [
-          "UPSC Paper A PYQs in your language",
+          "UPSC Paper A (Telugu) PYQs",
           "One timed paper a month"
         ],
         "4": [
-          "A newspaper in your language"
+          "Eenadu or Sakshi editorials for précis and translation practice"
         ]
       },
       "pyq": "M",
@@ -2000,7 +2000,7 @@
       "id": "LANG.QL.05",
       "paper": "LANG",
       "section": "QL",
-      "title": "Translation: English to the language, and the language to English",
+      "title": "Translation: English to Telugu and Telugu to English",
       "serves": [
         "LANG"
       ],
@@ -2008,17 +2008,17 @@
       "entry_ring": 1,
       "rings": {
         "1": [
-          "Class X textbook in the chosen language"
+          "AP/Telangana SSC Class X Telugu textbook"
         ],
         "2": [
-          "A standard grammar of the chosen language"
+          "A standard Telugu grammar (Vyakaranam) and Telugu-English dictionary"
         ],
         "3": [
-          "UPSC Paper A PYQs in your language",
+          "UPSC Paper A (Telugu) PYQs",
           "One timed paper a month"
         ],
         "4": [
-          "A newspaper in your language"
+          "Eenadu or Sakshi editorials for précis and translation practice"
         ]
       },
       "pyq": "H",

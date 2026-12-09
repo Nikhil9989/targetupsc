@@ -43,8 +43,8 @@ PAPERS = {
               "note": "Objective. Decides the Prelims cut-off."},
     "CSAT":  {"name": "Prelims GS Paper II (CSAT)", "stage": "Prelims", "marks": 200, "counts": False,
               "note": "Qualifying: 33% needed, marks not counted."},
-    "LANG":  {"name": "Mains Paper A: Indian language (qualifying)", "stage": "Mains", "marks": 300, "counts": False,
-              "note": "Qualifying: 25% needed, marks not counted. One of the Eighth Schedule languages."},
+    "LANG":  {"name": "Mains Paper A: Telugu (qualifying)", "stage": "Mains", "marks": 300, "counts": False,
+              "note": "Qualifying: 25% needed, marks not counted. Language chosen: Telugu."},
     "ENG":   {"name": "Mains Paper B: English (qualifying)", "stage": "Mains", "marks": 300, "counts": False,
               "note": "Qualifying: 25% needed, marks not counted."},
     "ESSAY": {"name": "Essay", "stage": "Mains", "marks": 250, "counts": True,
@@ -63,7 +63,7 @@ PAPERS = {
 R3 = {
     "PRE": ["UPSC Prelims GS PYQs 2013 onward (topic-wise)", "Sectional MCQ tests"],
     "CSAT": ["UPSC CSAT PYQs 2011 onward", "Timed sectional sets"],
-    "LANG": ["UPSC Paper A PYQs in your language", "One timed paper a month"],
+    "LANG": ["UPSC Paper A (Telugu) PYQs", "One timed paper a month"],
     "ENG": ["UPSC Paper B (English) PYQs", "One timed paper a month"],
     "ESSAY": ["UPSC Essay PYQs 1993 onward", "One full essay a week, self-scored"],
     "GS1": ["UPSC Mains GS1 PYQs 2013 onward", "Timed 150 and 250-word answers"],
@@ -78,7 +78,7 @@ R3 = {
 R4 = {
     "PRE": ["The Hindu / Indian Express", "PIB", "Monthly current affairs compilation"],
     "CSAT": ["Editorials as reading-comprehension practice"],
-    "LANG": ["A newspaper in your language"],
+    "LANG": ["Eenadu or Sakshi editorials for précis and translation practice"],
     "ENG": ["Editorials for précis practice"],
     "ESSAY": ["Editorials and Yojana for examples", "Your own anchor notes"],
     "GS1": ["The Hindu / Indian Express", "Yojana, Kurukshetra"],
@@ -154,12 +154,12 @@ SECTIONS = [
     ]),
     # ===================== MAINS QUALIFYING LANGUAGE PAPERS =====================
     ("LANG", "QL", "Paper A: comprehension, précis, usage and vocabulary, short essays, translation (Class X level)",
-     ["Class X textbook in the chosen language"], ["A standard grammar of the chosen language"], [
+     ["AP/Telangana SSC Class X Telugu textbook"], ["A standard Telugu grammar (Vyakaranam) and Telugu-English dictionary"], [
         t("Comprehension of given passages", "H", track="drill"),
         t("Précis writing", "H", track="drill"),
         t("Usage and vocabulary", "H", track="drill"),
         t("Short essays", "M", track="drill"),
-        t("Translation: English to the language, and the language to English", "H", track="drill"),
+        t("Translation: English to Telugu and Telugu to English", "H", track="drill"),
     ]),
     ("ENG", "QL", "Paper B: comprehension, précis, usage and vocabulary, short essays (Class X level)",
      [f"{N} IX-X English"], ["Wren and Martin, High School English Grammar and Composition"], [
@@ -1014,7 +1014,7 @@ def write_markdown(d):
     return "\n".join(L) + "\n"
 
 
-SHORT = {"PRE": "Prelims GS", "CSAT": "CSAT", "LANG": "Paper A", "ENG": "Paper B", "ESSAY": "Essay", "GS1": "GS 1", "GS2": "GS 2", "GS3": "GS 3",
+SHORT = {"PRE": "Prelims GS", "CSAT": "CSAT", "LANG": "Telugu (A)", "ENG": "Paper B", "ESSAY": "Essay", "GS1": "GS 1", "GS2": "GS 2", "GS3": "GS 3",
          "GS4": "GS 4", "PSIR1": "PSIR 1", "PSIR2": "PSIR 2", "STAT1": "Stats 1", "STAT2": "Stats 2"}
 
 

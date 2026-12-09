@@ -39,7 +39,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Prelims GS Paper I | 22 | 21 | 0 | 0 | 1 | 0 | 6 |
 | Prelims GS Paper II (CSAT) | 10 | 4 | 0 | 6 | 0 | 0 | 4 |
-| Mains Paper A: Indian language (qualifying) | 5 | 0 | 0 | 5 | 0 | 0 | 4 |
+| Mains Paper A: Telugu (qualifying) | 5 | 0 | 0 | 5 | 0 | 0 | 4 |
 | Mains Paper B: English (qualifying) | 4 | 0 | 0 | 4 | 0 | 0 | 3 |
 | Essay | 10 | 8 | 0 | 2 | 0 | 1 | 2 |
 | GS Paper I: Heritage, culture, history, geography, society | 69 | 69 | 0 | 0 | 0 | 6 | 26 |
@@ -736,7 +736,7 @@ Skills that grow by steady practice rather than by theme days.
 - `LANG.QL.02` Précis writing
 - `LANG.QL.03` Usage and vocabulary
 - `LANG.QL.04` Short essays
-- `LANG.QL.05` Translation: English to the language, and the language to English
+- `LANG.QL.05` Translation: English to Telugu and Telugu to English
 - `ENG.QL.01` Comprehension of given passages
 - `ENG.QL.02` Précis writing
 - `ENG.QL.03` Usage and vocabulary
@@ -817,7 +817,7 @@ Foundation: NCERT VI-X Mathematics. Core: RS Aggarwal, Quantitative Aptitude; MK
 
 ### LANG · Paper A: comprehension, précis, usage and vocabulary, short essays, translation (Class X level)
 
-Foundation: Class X textbook in the chosen language. Core: A standard grammar of the chosen language.
+Foundation: AP/Telangana SSC Class X Telugu textbook. Core: A standard Telugu grammar (Vyakaranam) and Telugu-English dictionary.
 
 | ID | Topic | Ring | PYQ | Depth | Anchors |
 | --- | --- | :-: | :-: | :-: | --- |
@@ -825,7 +825,7 @@ Foundation: Class X textbook in the chosen language. Core: A standard grammar of
 | `LANG.QL.02` | Précis writing | 1 | H |  | drill |
 | `LANG.QL.03` | Usage and vocabulary | 1 | H |  | drill |
 | `LANG.QL.04` | Short essays | 1 | M |  | drill |
-| `LANG.QL.05` | Translation: English to the language, and the language to English | 1 | H |  | drill |
+| `LANG.QL.05` | Translation: English to Telugu and Telugu to English | 1 | H |  | drill |
 
 ### ENG · Paper B: comprehension, précis, usage and vocabulary, short essays (Class X level)
 
