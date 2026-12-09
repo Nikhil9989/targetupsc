@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPSC 2028 Countdown</title>
+<meta name="claude:search" content="Home screen for a single-attempt UPSC Civil Services 2028 preparation app. It shows a live countdown to Prelims, Mains or the final result, a grid of every week left with milestone weeks marked, and the whole exam cycle from notification to final result with official and estimated dates. Similar to an exam countdown timer or study planner home screen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, serious and resolute: one attempt, no fallback
+   IDEA an exam hall ticket pinned above a wall planner of the whole campaign
+   PICTURE the live countdown, over a grid of every week left with milestone weeks marked
+   COLOUR white ground, deep chakra blue band, saffron accent for exam days, green for done
+   TYPE Archivo 800 for figures, Source Sans 3 for text
+   LAYOUT laptop: blue band with countdown left and week grid right, cycle list below; phone: stacked, app-like */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1024);--ink:light-dark(#121629,#eef0fa);--mute:light-dark(#585e78,#a6acc8);--band:light-dark(#1b2a8c,#141f63);--sun:#ff8a1f;--done:light-dark(#1f9d6b,#3cc98f);--line:light-dark(#e3e5ef,#232a4a);--soft:light-dark(#f4f5fb,#121a36);--est:light-dark(#8a5a00,#ffc27a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,4vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#fff}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;margin-bottom:clamp(18px,3vw,32px)}
+.brand{font:700 17px/1 Archivo,sans-serif}
+.brand span{color:var(--sun)}
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,.1);padding:4px;border-radius:999px}
+.tabs button{font:600 15px "Source Sans 3",sans-serif;color:#fff;background:none;border:0;border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--band)}
+.tabs button:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.vow{margin:0 0 8px;font-weight:600;color:var(--sun);font-size:16px}
+h1{font:700 clamp(28px,3.6vw,44px)/1.05 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.sub{margin:0 0 20px;color:rgba(255,255,255,.82);font-size:17px}
+.est{display:inline-block;font:600 13px "Source Sans 3",sans-serif;padding:2px 8px;border-radius:999px;background:rgba(255,138,31,.2);color:#ffd2a8;vertical-align:2px;margin-left:6px}
+.big{font:800 clamp(88px,15vw,176px)/.9 Archivo,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.big small{font:700 clamp(20px,2.4vw,28px)/1 Archivo,sans-serif;letter-spacing:-.01em;margin-left:10px;color:var(--sun)}
+.clock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px;max-width:420px}
+.clock div{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 12px}
+.clock b{display:block;font:700 28px/1.1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.clock span{font-size:14px;color:rgba(255,255,255,.75)}
+.grid-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px;color:rgba(255,255,255,.8);margin-bottom:10px}
+.grid-h b{color:#fff}
+.weeks{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px}
+.weeks i{aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,.16)}
+.weeks i.t{background:#fff;box-shadow:0 0 0 2px var(--sun)}
+.weeks i.m{background:#9fb0ff}
+.weeks i.x{background:var(--sun)}
+.weeks i.d{background:rgba(255,255,255,.55)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:14px;color:rgba(255,255,255,.8)}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.stats div{border-top:1px solid rgba(255,255,255,.25);padding-top:8px}
+.stats b{display:block;font:700 26px/1.1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.stats span{font-size:14px;color:rgba(255,255,255,.75)}
+h2{font:700 clamp(24px,2.6vw,30px)/1.1 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
+.lead{color:var(--mute);margin:0 0 18px}
+.lower{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+ol{list-style:none;margin:0;padding:0}
+ol li{display:grid;grid-template-columns:minmax(7.6em,max-content) minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;padding:15px 0;border-top:1px solid var(--line)}
+ol li:last-child{border-bottom:1px solid var(--line)}
+.dt{font:700 19px/1.2 Archivo,sans-serif;white-space:nowrap}
+.dt small{display:block;font:400 14px "Source Sans 3",sans-serif;color:var(--mute)}
+.n{font-weight:600;font-size:17px}
+.n small{display:block;font-weight:400;font-size:15px;color:var(--mute)}
+.tag{font:600 13px "Source Sans 3",sans-serif;padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.tag.o{background:color-mix(in srgb,var(--done) 16%,transparent);color:var(--done)}
+.tag.e{background:color-mix(in srgb,var(--sun) 16%,transparent);color:var(--est)}
+.left{font:700 15px Archivo,sans-serif;white-space:nowrap;padding:4px 10px;border-radius:999px;background:var(--soft)}
+li.next .left{background:var(--sun);color:#1b1205}
+li.next .dt{color:var(--sun)}
+li.past{color:var(--mute)}
+li.past .left{color:var(--done);background:none;padding-inline:0}
+.note{background:var(--soft);border-radius:12px;padding:18px 20px;font-size:15px;margin-bottom:16px}
+.note h3{font:700 18px/1.2 Archivo,sans-serif;margin:0 0 8px}
+.note p{margin:0 0 10px}
+.note p:last-child{margin:0}
+.note a{color:inherit;font-weight:600}
+.today{font:700 17px/1.3 Archivo,sans-serif}
+.prog{margin-top:20px;max-width:420px}
+.ph-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:rgba(255,255,255,.8);margin-bottom:6px}
+.ph-h b{color:#fff}
+.track{height:10px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden}
+.track div{height:100%;width:0;background:var(--done);border-radius:999px;transition:width .6s ease-out}
+li.phase{display:block;border-top:0;padding:22px 0 6px;font:700 15px Archivo,sans-serif;color:var(--mute)}
+li.phase:first-child{padding-top:0}
+li.phase+li{border-top:1px solid var(--line)}
+textarea{width:100%;font:16px/1.45 "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;resize:vertical}
+textarea:focus-visible{outline:2px solid var(--sun);outline-offset:1px}
+.saved{font-size:13px;color:var(--mute);margin:6px 0 0;opacity:0;transition:opacity .3s}
+.why-ui{margin-top:clamp(28px,4vw,48px);border-top:1px solid var(--line);padding-top:16px}
+.why-ui summary{font:700 18px Archivo,sans-serif;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.why-ui ul{padding-left:18px;max-width:75ch;margin:8px 0 0}
+.why-ui li{margin-bottom:10px}
+@media(max-width:860px){.hero,.lower{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){ol li{grid-template-columns:minmax(0,1fr) auto}.dt{grid-column:1/-1}.stats b{font-size:22px}.tabs button{padding:0 10px}}
+@media(prefers-reduced-motion:no-preference){.clock b.tick{animation:tk .4s ease-out}@keyframes tk{from{opacity:.4}to{opacity:1}}}
+</style>
+</head>
+<body>
+<header class="top band">
+<div class="wrap">
+<div class="bar">
+<div class="brand">UPSC <span>Prepare</span></div>
+<div class="tabs" role="group" aria-label="Count down to">
+<button id="t-pre">Prelims</button>
+<button id="t-mains">Mains</button>
+<button id="t-final">Final result</button>
+</div>
+</div>
+<div class="hero">
+<div>
+<p class="vow">One attempt. CSE 2028. No fallback.</p>
+<h1 id="ttl">Prelims 2028</h1>
+<p class="sub" id="subl"></p>
+<div class="big" id="big">0<small>days to go</small></div>
+<div class="clock">
+<div><b id="hh">00</b><span>hours</span></div>
+<div><b id="mm">00</b><span>minutes</span></div>
+<div><b id="ss">00</b><span>seconds</span></div>
+</div>
+<div class="prog"><div class="ph-h"><span>Road to the merit list</span><b id="pc"></b></div><div class="track"><div id="pb"></div></div></div>
+</div>
+<div>
+<div class="grid-h"><span>Every square is one week. Make this one count.</span><b id="gcount"></b></div>
+<div class="weeks" id="weeks" aria-label="Grid of weeks until the target"></div>
+<div class="key">
+<span style="--c:#fff">This week</span>
+<span style="--c:rgba(255,255,255,.55)">2027 paper, solved at home</span>
+<span style="--c:#9fb0ff">Calendar, notification, deadline</span>
+<span style="--c:var(--sun)">Exam days</span>
+</div>
+<div class="stats">
+<div><b id="wk">0</b><span>weeks left</span></div>
+<div><b id="sun">0</b><span>Sundays left</span></div>
+<div><b id="hrs">0</b><span>study hours left, at 8 a day</span></div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="band">
+<div class="wrap lower">
+<section>
+<h2>The whole CSE 2028 cycle</h2>
+<p class="lead">From today to the final merit list. UPSC hasn't published the 2028 calendar yet, so 2028 dates are estimates from the last three cycles.</p>
+<ol id="ms"></ol>
+</section>
+<aside>
+<div class="note"><p class="today" id="todayline"></p></div>
+<div class="note why">
+<h3><label for="why">Why I'm doing this</label></h3>
+<textarea id="why" rows="3" placeholder="Write it in your own words. You'll see it every time you open the app."></textarea>
+<p class="saved" id="saved">Saved on this device.</p>
+</div>
+<div class="note">
+<h3>How the dates are estimated</h3>
+<p>Prelims has moved back one day a year on the same weekday: 25 May 2025, 24 May 2026, 23 May 2027. That puts Prelims 2028 around Sunday 21 May 2028, and Mains around Friday 18 August.</p>
+<p>Results follow the latest cycles. The Prelims result came out about 3 weeks after the exam, and the Mains result in early November (5 Nov 2026, 11 Nov 2025). For CSE 2025, interviews ran 5 Jan to 27 Feb 2026 and the final result came on 6 Mar 2026.</p>
+<p>UPSC usually issues the next year's calendar in mid to late May. When the 2028 calendar comes out (around May 2027), these become official dates. Source for 2027: <a href="https://www.upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526_0.pdf">UPSC calendar 2027</a>.</p>
+</div>
+<div class="note">
+<h3>Why 2027 Prelims is on your road</h3>
+<p>You aren't attempting CSE 2027, so don't apply. Your attempt only counts if you appear, so skipping it costs nothing. On 23 May 2027, solve the real paper at home, timed and at the same hours. It's the best mock you'll get, exactly a year before your own attempt.</p>
+</div>
+</aside>
+</div>
+<details class="wrap why-ui">
+<summary>Why the screen looks like this</summary>
+<ul>
+<li><b>Blue ground, saffron accent.</b> Deep blue reads as calm and steady, which helps long focus. Saffron is warm and urgent, so it's kept for exam days and the next step only. There's no red anywhere: alarm colours raise stress, and too much stress hurts recall (Yerkes–Dodson).</li>
+<li><b>One big number.</b> Your eye goes to one thing first, so the most important fact, days to Prelims, is the biggest. Hours, minutes and seconds are small and secondary (visual hierarchy, lower cognitive load).</li>
+<li><b>Three choices only.</b> Prelims, Mains or Final result. Fewer options mean faster decisions (Hick's law).</li>
+<li><b>Weeks, not days, in the grid.</b> Fewer than 80 squares is a number you can take in at a glance, where 529 days isn't. Each week is a fresh start, and people restart best at clean boundaries like a new week (fresh-start effect).</li>
+<li><b>Two milestones already ticked.</b> Locking the target and starting count as real progress. People who see a head start push harder to finish (endowed progress), and effort rises as the goal gets closer (goal-gradient).</li>
+<li><b>Study hours left.</b> Shows time as a resource that runs out. People work harder to avoid losing something than to gain the same amount (loss aversion).</li>
+<li><b>The cycle in five phases.</b> Eleven dates grouped into five chunks are easier to hold in mind than one long list (chunking).</li>
+<li><b>Your reason, in your words.</b> A written commitment you see every day makes you more likely to follow through (commitment and consistency).</li>
+<li><b>Official vs estimate tags.</b> You always know which dates are certain. Uncertainty you can see is less stressful than uncertainty you can't.</li>
+</ul>
+</details>
+</main>
+<script>
+{
+const IST=330*60000,DAY=86400000;
+const at=(y,m,d,h=0,mi=0)=>Date.UTC(y,m-1,d,h,mi)-IST;
+const M=[
+{id:'lock',ph:'Groundwork',t:at(2026,12,9),name:'Target locked: CSE 2028, one attempt',note:'Decision made. Everything below follows from it',o:1,done:1},
+{id:'start',t:at(2026,12,9),name:'Preparation starts',note:'529 days to Prelims from here',o:1},
+{id:'cal',ph:'Groundwork',t:at(2027,5,20),date:'Mid May 2027',name:'UPSC releases the 2028 calendar',note:'Turns the estimates below into official dates',mark:'m'},
+{id:'p27',t:at(2027,5,23,9,30),name:'CSE 2027 Prelims: your dry run',note:'Solve both papers at home, timed: GS I at 9:30 AM, CSAT at 2:30 PM',o:1,mark:'d'},
+{id:'not',ph:'Applying',t:at(2028,1,12),date:'About 12 Jan 2028',name:'CSE 2028 notification',note:'Vacancies, rules and syllabus published; applications open',mark:'m'},
+{id:'app',t:at(2028,2,1,18),date:'About 1 Feb 2028',name:'Last date to apply',note:'Online form on upsc.gov.in. Apply early, not on the last day',mark:'m'},
+{id:'pre',ph:'Prelims',t:at(2028,5,21,9,30),date:'About 21 May 2028',name:'Prelims',note:'GS Paper I and CSAT, one day',mark:'x'},
+{id:'pres',t:at(2028,6,12),date:'Mid Jun 2028',name:'Prelims result',note:'Then the Detailed Application Form (DAF-I) for Mains'},
+{id:'mains',ph:'Mains',t:at(2028,8,18,9),date:'About 18 Aug 2028',name:'Mains begins',note:'9 papers over 5 exam days, spread across about 10 days',mark:'x'},
+{id:'mres',t:at(2028,11,8),date:'Early Nov 2028',name:'Mains result',note:'Shortlisted candidates fill DAF-II'},
+{id:'pt',ph:'Interview and result',t:at(2028,12,4),date:'Dec to Feb 2028–29',name:'Personality Test (interview)',note:'At UPSC, Dholpur House, New Delhi. Each candidate gets one date'},
+{id:'final',t:at(2029,3,5,12),date:'Early Mar 2029',name:'Final result',note:'Merit list, then service allocation and training'}
+];
+const goals={pre:'pre',mains:'mains',final:'final'};
+const titles={pre:'Prelims 2028',mains:'Mains 2028',final:'Final result, CSE 2028'};
+const subs={pre:'About Sunday, 21 May 2028',mains:'About Friday, 18 August 2028',final:'About early March 2029'};
+const $=id=>document.getElementById(id);
+const istDay=ms=>Math.floor((ms+IST)/DAY);
+const fmt=(ms,o)=>new Date(ms).toLocaleDateString('en-IN',Object.assign({timeZone:'Asia/Kolkata'},o));
+const pad=n=>String(n).padStart(2,'0');
+const plural=(n,w)=>n.toLocaleString('en-IN')+' '+w+(n===1?'':'s');
+let goal='pre';
+try{const g=localStorage.getItem('upsc-goal-2028');if(goals[g])goal=g}catch(e){}
+let lastS=-1;
+function grid(){
+const now=Date.now(),g=M.find(x=>x.id===goal);
+const t0=istDay(now),t1=istDay(g.t);
+const dow=new Date(t0*DAY).getUTCDay(),start=t0-dow;
+const n=Math.floor((t1-start)/7)+1;
+const marks={};M.forEach(x=>{if(x.mark&&x.t<=g.t+DAY){const w=Math.floor((istDay(x.t)-start)/7);if(w>=0&&marks[w]!=='x')marks[w]=x.mark}});
+let h='';for(let w=0;w<n;w++){h+='<i class="'+(w===0?'t':(marks[w]||''))+'"></i>'}
+$('weeks').innerHTML=h;
+const left=Math.max(0,t1-t0);
+$('gcount').textContent='Week 1 of '+n.toLocaleString('en-IN');
+$('wk').textContent=Math.floor(left/7);
+let s=0;for(let d=t0+1;d<t1;d++)if(new Date(d*DAY).getUTCDay()===0)s++;
+$('sun').textContent=s;
+$('hrs').textContent=(left*8).toLocaleString('en-IN');
+}
+function list(){
+const now=Date.now(),t0=istDay(now);let nextSet=false;
+let ph='';$('ms').innerHTML=M.map(x=>{
+let head='';if(x.ph&&x.ph!==ph){ph=x.ph;head='<li class="phase">'+ph+'</li>'}
+const dd=istDay(x.t)-t0,past=istDay(x.t)<t0||(x.id==='start'&&dd<=0);let cls='',lab;
+if(x.done){cls='past';lab='Done'}
+else if(x.id==='start'){cls=dd<0?'past':'';lab=dd<0?'Underway':'Today'}
+else if(past){cls='past';lab='Done'}
+else{lab=(x.o?'':'~')+plural(dd,'day');if(!nextSet){cls='next';nextSet=true}}
+const dt=x.o?fmt(x.t,{day:'numeric',month:'short'})+'<small>'+fmt(x.t,{weekday:'short'})+' '+fmt(x.t,{year:'numeric'})+'</small>':x.date.replace(/^(.*?) (\d{4}\S*)$/,'$1<small>$2</small>');
+return head+'<li class="'+cls+'"><div class="dt">'+dt+'</div><div class="n">'+x.name+(x.id==='start'||x.id==='lock'?'':'<span class="tag '+(x.o?'o">Official':'e">Estimate')+'</span>')+'<small>'+x.note+'</small></div><div class="left">'+lab+'</div></li>'
+}).join('');
+const done=M.filter(x=>x.done||istDay(x.t)<t0||(x.id==='start'&&istDay(x.t)<=t0)).length;
+$('pc').textContent=done+' of '+M.length+' milestones done';$('pb').style.width=(done/M.length*100)+'%';
+const nx=M.find(x=>!x.done&&x.id!=='start'&&istDay(x.t)>=t0);
+$('todayline').textContent='Today is '+fmt(now,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+(nx?'. Next up: '+nx.name.replace(/:.*/,'')+(x=>x===0?', today.':' in '+plural(x,'day')+'.')(istDay(nx.t)-t0):'.');
+}
+function tick(){
+const g=M.find(x=>x.id===goal),now=Date.now();
+let ms=Math.max(0,g.t-now);
+const d=Math.floor(ms/DAY);ms-=d*DAY;
+const h=Math.floor(ms/3600000);ms-=h*3600000;
+const m=Math.floor(ms/60000),s=Math.floor((ms-m*60000)/1000);
+$('big').firstChild.nodeValue=d.toLocaleString('en-IN');
+$('big').querySelector('small').textContent=d===1?'day to go':'days to go';
+$('hh').textContent=pad(h);$('mm').textContent=pad(m);
+const se=$('ss');se.textContent=pad(s);
+if(s!==lastS){se.classList.remove('tick');void se.offsetWidth;se.classList.add('tick');lastS=s}
+const nd=istDay(now);if(nd!==tick.day){tick.day=nd;grid();list()}
+}
+function setGoal(k){
+goal=k;try{localStorage.setItem('upsc-goal-2028',k)}catch(e){}
+['pre','mains','final'].forEach(id=>$('t-'+id).setAttribute('aria-pressed',id===k));
+$('ttl').textContent=titles[k];
+$('subl').innerHTML=subs[k]+'<span class="est">Estimate</span>';
+tick.day=null;tick();
+}
+['pre','mains','final'].forEach(id=>$('t-'+id).addEventListener('click',()=>setGoal(id)));
+setGoal(goal);
+setInterval(tick,1000);
+const wy=$('why');
+try{wy.value=localStorage.getItem('upsc-why')||''}catch(e){}
+let wt;wy.addEventListener('input',()=>{clearTimeout(wt);wt=setTimeout(()=>{try{localStorage.setItem('upsc-why',wy.value);$('saved').style.opacity=1}catch(e){$('saved').textContent='Could not save on this device.'}},400)});
+}
+</script>
+</body>
+</html>
