@@ -4,6 +4,7 @@ import { Pressable, Share, TextInput, View } from 'react-native';
 
 import { AiError, aiConfigured, getAiServer, ping, setAiServer } from '@/ai/client';
 import { CloudBackupSection } from '@/components/cloud-backup';
+import { RemindersSection } from '@/components/reminders';
 import { Box, Button, Chip, Row, Screen, Section, T } from '@/components/ui';
 import { useProfile } from '@/core/profile';
 import { getSync, OUTBOX_KEY, parseLink, setLink, syncStudio, type SyncState } from '@/content/studio';
@@ -77,6 +78,8 @@ export default function Settings() {
           <T v="small">{status}</T>
         </Row>
       </Section>
+
+      <RemindersSection />
 
       <CloudBackupSection />
 
