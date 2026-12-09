@@ -278,3 +278,32 @@ async function gatherNews(input: z.infer<typeof NewsInput>): Promise<NewsResult>
     user: JSON.stringify({ date: input.date, papers: input.papers, syllabus: input.syllabus, notes }),
   });
 }
+
+/* ---------- Interview (Personality Test) mock board feedback ---------- */
+
+export const InterviewInput = z.object({
+  profile: z.string().max(1500).default(''),
+  log: z.array(z.object({ q: z.string().max(400), a: z.string().max(3000), fu: z.boolean().default(false) })).min(1).max(20),
+});
+const InterviewFeedback = z.object({
+  qualities: z
+    .array(z.object({ id: z.enum(['alert', 'assim', 'clear', 'bal', 'depth', 'lead', 'integ']), score: z.number().describe('1 to 5, one decimal'), why: z.string() }))
+    .describe('All seven UPSC qualities, once each'),
+  strength: z.string().describe('The clearest strength, one sentence'),
+  fix: z.string().describe('The one thing to change for the next mock, one sentence'),
+  answers: z.array(z.object({ notes: z.array(z.string()).describe('One to three short notes on this answer') })).describe('One entry per answer, in order'),
+});
+export type InterviewFeedbackResult = z.infer<typeof InterviewFeedback>;
+
+export function interviewFeedback(input: z.infer<typeof InterviewInput>) {
+  return structured({
+    effort: 'medium',
+    schema: InterviewFeedback,
+    system: [
+      'You are a UPSC Civil Services Personality Test board member giving feedback after a mock interview.',
+      'Judge on the seven qualities UPSC names: mental alertness (alert), critical powers of assimilation (assim), clear and logical exposition (clear), balance of judgement (bal), variety and depth of interest (depth), ability for social cohesion and leadership (lead), intellectual and moral integrity (integ).',
+      'Reward honesty: a plain "I don\'t know" is better than a bluff. Be specific, quote briefly, and stay kind. Indian English.',
+    ].join(' '),
+    user: JSON.stringify(input),
+  });
+}

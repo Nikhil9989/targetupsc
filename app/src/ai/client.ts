@@ -134,3 +134,11 @@ export interface NewsStory {
   card: { q: string; a: string };
 }
 export const fetchNews = (input: { date: string; optionals: string[]; syllabus: { id: string; title: string }[] }) => call<{ stories: NewsStory[] }>('/v1/news', input, 240_000);
+
+export interface InterviewFeedback {
+  qualities: { id: string; score: number; why: string }[];
+  strength: string;
+  fix: string;
+  answers: { notes: string[] }[];
+}
+export const interviewFeedback = (input: { profile: string; log: { q: string; a: string; fu: boolean }[] }) => call<InterviewFeedback>('/v1/interview/feedback', input, 120_000);
