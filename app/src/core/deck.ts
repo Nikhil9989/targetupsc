@@ -1,0 +1,160 @@
+/**
+ * The shared spaced-repetition deck (stored under hub-deck, as in the prototypes). Every screen that
+ * makes a card (theme close, NCERT reread, explain gaps, quiz misses, news, lectures) adds it here,
+ * and every screen that reviews uses the same FSRS scheduler.
+ */
+import { STARTER_CARDS } from '@/content/starter-cards';
+import { load, save } from '@/data/kv';
+
+import * as FSRS from './fsrs';
+import { dayNo } from './time';
+
+export type Source = 'theme' | 'ncert' | 'quiz' | 'news' | 'lecture' | 'explain';
+export type DeckPaper = 'GS1' | 'GS2' | 'GS3' | 'GS4' | 'PSIR' | 'STAT' | 'PRE' | 'CSAT' | 'ESSAY';
+
+export interface Card extends FSRS.Sched {
+  id: string;
+  q: string;
+  a: string;
+  sj?: string;
+  src?: Source;
+  paper?: DeckPaper | string;
+  topics?: string[];
+  key?: string; // lecture card key from a content pack
+  sus?: boolean; // suspended
+  from?: { source: string; at?: number };
+}
+
+export const DECK_KEY = 'hub-deck';
+export const NEW_CAP = 10;
+export const LEECH = 4;
+export const SECS_PER_CARD = 12;
+
+export const SOURCES: Record<Source, string> = {
+  theme: 'Theme',
+  ncert: 'NCERT',
+  quiz: 'Quiz miss',
+  news: 'News',
+  lecture: 'Lecture',
+  explain: 'Explain gap',
+};
+
+/** Topic paper (GS1, PSIR2, STAT1…) to the deck's coarser paper filter. */
+export function deckPaperOfTopic(topicId?: string): DeckPaper {
+  const p = (topicId || '').split('.')[0];
+  if (p.startsWith('PSIR')) return 'PSIR';
+  if (p.startsWith('STAT')) return 'STAT';
+  if (['GS1', 'GS2', 'GS3', 'GS4', 'CSAT', 'ESSAY'].includes(p)) return p as DeckPaper;
+  return 'PRE';
+}
+
+export function getDeck(): Card[] {
+  return load<Card[]>(DECK_KEY, []);
+}
+
+function saveDeck(deck: Card[]) {
+  save(DECK_KEY, deck);
+}
+
+/** First open: the starter cards join as new cards. Old SM-2 cards convert to FSRS. */
+export function ensureDeck(today = dayNo()) {
+  const deck = getDeck().map((c) => FSRS.migrate({ ...c }));
+  if (!load('deck-seeded-v1', false)) {
+    for (const c of STARTER_CARDS) if (!deck.some((d) => d.id === c.id)) deck.push({ ...c, iv: 0, due: today, seen: false });
+    save('deck-seeded-v1', true);
+  }
+  saveDeck(deck);
+  return deck;
+}
+
+/** Add a card unless one with the same id (or the same question) is already in the deck. */
+export function addCard(card: Omit<Card, 'due'> & { due?: number }, today = dayNo()): boolean {
+  const deck = getDeck();
+  const norm = (s: string) => s.trim().toLowerCase();
+  if (deck.some((d) => d.id === card.id || norm(d.q) === norm(card.q))) return false;
+  saveDeck([...deck, { iv: 0, reps: 0, lapses: 0, seen: false, ...card, due: card.due ?? today }]);
+  return true;
+}
+
+export function updateCard(id: string, patch: Partial<Card>) {
+  saveDeck(getDeck().map((c) => (c.id === id ? { ...c, ...patch } : c)));
+}
+
+export function removeCard(id: string) {
+  saveDeck(getDeck().filter((c) => c.id !== id));
+}
+
+export interface DayTally {
+  n: number;
+  ok: number;
+  nw: number;
+}
+export const tallyKey = (today: number) => `rev-today-${today}`;
+
+/** Rate a card: 0 Again, 1 Good, 2 Easy. Logs the answer for deck health and counts the day. */
+export function rate(id: string, r: FSRS.Rating, today = dayNo()) {
+  const deck = getDeck();
+  const c = deck.find((x) => x.id === id);
+  if (!c) return;
+  const wasNew = !c.seen;
+  const n = FSRS.next({ ...c }, r, today);
+  saveDeck(deck.map((x) => (x.id === id ? { ...x, ...n, ef: undefined } : x)));
+  const log = load<[number, 0 | 1][]>('rev-log', []);
+  save('rev-log', [...log.slice(-5000), [today, r === 0 ? 0 : 1]]);
+  const t = load<DayTally>(tallyKey(today), { n: 0, ok: 0, nw: 0 });
+  save(tallyKey(today), { n: t.n + 1, ok: t.ok + (r === 0 ? 0 : 1), nw: (t.nw || 0) + (wasNew ? 1 : 0) });
+}
+
+export const dueAll = (deck: Card[], today = dayNo()) => deck.filter((c) => (c.due ?? today) <= today && !c.sus);
+
+/** Today's queue: due reviews first (oldest first), then new cards up to the daily cap, papers interleaved. */
+export function queue(deck: Card[], today = dayNo(), filter: (c: Card) => boolean = () => true): Card[] {
+  const d = dueAll(deck, today).filter(filter);
+  const rev = d.filter((c) => c.seen).sort((a, b) => (a.due ?? 0) - (b.due ?? 0) || (a.iv ?? 0) - (b.iv ?? 0));
+  const newDone = load<DayTally>(tallyKey(today), { n: 0, ok: 0, nw: 0 }).nw || 0;
+  const nw = d.filter((c) => !c.seen).slice(0, Math.max(0, NEW_CAP - newDone));
+  return interleave([...rev, ...nw]);
+}
+
+/** No two cards from the same paper back to back where it can be helped (interleaving). */
+export function interleave(a: Card[]): Card[] {
+  const out: Card[] = [];
+  const pool = a.slice();
+  while (pool.length) {
+    const last = out.length ? out[out.length - 1].paper : null;
+    let i = pool.findIndex((c) => c.paper !== last);
+    if (i < 0) i = 0;
+    out.push(pool.splice(i, 1)[0]);
+  }
+  return out;
+}
+
+export const stage = (c: Card) =>
+  !c.seen ? 'new' : (c.iv ?? 0) < 1 || c.reps === 0 ? 'learn' : (c.iv ?? 0) < 21 ? 'young' : 'mature';
+export const isLeech = (c: Card) => (c.lapses ?? 0) >= LEECH;
+
+export function intervalText(d: number) {
+  if (d === 0) return 'again today';
+  if (d === 1) return 'tomorrow';
+  if (d < 14) return `${d} days`;
+  if (d < 60) return `${Math.round(d / 7)} weeks`;
+  if (d < 365) return `${Math.round(d / 30)} months`;
+  return `${(d / 365).toFixed(1)} years`;
+}
+
+/** Cards due on each of the next n days (forecast bars). */
+export function forecast(deck: Card[], today = dayNo(), n = 14): number[] {
+  const out = new Array(n).fill(0);
+  for (const c of deck) {
+    if (c.sus || !c.seen) continue;
+    const k = Math.max(0, (c.due ?? today) - today);
+    if (k < n) out[k]++;
+  }
+  return out;
+}
+
+/** Share remembered in the last 30 days, or null with too few answers. */
+export function retention(today = dayNo()): number | null {
+  const log = load<[number, 0 | 1][]>('rev-log', []).filter(([d]) => d > today - 30);
+  return log.length < 10 ? null : log.reduce((s, [, ok]) => s + ok, 0) / log.length;
+}

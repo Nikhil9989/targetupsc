@@ -1,0 +1,33 @@
+name: app
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout can't fetch from this repository (it uses SHA-256 object ids), so clone directly.
+      - name: Clone
+        env:
+          TOKEN: ${{ github.token }}
+        run: git clone --depth 1 --branch "${{ github.head_ref || github.ref_name }}" "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: App syllabus data matches syllabus/syllabus-map.json
+        run: python3 scripts/build_app_data.py --check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: App, typecheck and tests
+        working-directory: app
+        run: |
+          npm ci
+          npx tsc --noEmit
+          npx jest --ci
+      - name: Web build
+        working-directory: app
+        run: npx expo export --platform web
+      - name: Server, build and tests
+        working-directory: server
+        run: |
+          npm ci
+          npm test

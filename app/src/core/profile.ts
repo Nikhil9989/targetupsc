@@ -1,0 +1,44 @@
+/** Who the app is for. Defaults are Nikhil's choices; Settings edits them (stored under upsc-profile). */
+import { load, save, useKV } from '@/data/kv';
+
+export interface Profile {
+  name: string;
+  target: string; // 'CSE 2028'
+  optionals: ('PSIR' | 'Statistics')[];
+  lockIn: string; // ISO date the Optional must be chosen by
+  chosenOptional: 'PSIR' | 'Statistics' | null;
+  paperA: string; // Mains qualifying Indian language paper
+  wake: string; // HH:MM
+  hoursPerDay: number;
+  studyDays: number; // per week; Sunday is the gap sweep
+  why: string;
+}
+
+export const DEFAULT_PROFILE: Profile = {
+  name: 'Nikhil',
+  target: 'CSE 2028',
+  optionals: ['PSIR', 'Statistics'],
+  lockIn: '2028-01-25',
+  chosenOptional: null,
+  paperA: 'Telugu',
+  wake: '05:30',
+  hoursPerDay: 8,
+  studyDays: 6,
+  why: '',
+};
+
+export const PROFILE_KEY = 'upsc-profile';
+
+export function getProfile(): Profile {
+  return { ...DEFAULT_PROFILE, ...load<Partial<Profile>>(PROFILE_KEY, {}) };
+}
+
+export function useProfile(): [Profile, (p: Partial<Profile>) => void] {
+  const [stored, set] = useKV<Partial<Profile>>(PROFILE_KEY, {});
+  const profile = { ...DEFAULT_PROFILE, ...stored };
+  return [profile, (p) => set({ ...stored, ...p })];
+}
+
+export function updateProfile(p: Partial<Profile>) {
+  save(PROFILE_KEY, { ...load<Partial<Profile>>(PROFILE_KEY, {}), ...p });
+}

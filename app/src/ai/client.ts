@@ -1,0 +1,98 @@
+/**
+ * The app's Claude layer. Calls go to the small targetupsc server (server/), which holds the API key;
+ * the phone only stores the server address and an app key. Without a server, callers fall back to
+ * offline checks (keyword rubrics), so nothing in the app is blocked on a network.
+ */
+import { load, save } from '@/data/kv';
+
+export interface AiServer {
+  url: string;
+  key: string;
+}
+export const AI_KEY = 'ai-server';
+export const getAiServer = () => load<AiServer>(AI_KEY, { url: '', key: '' });
+export const setAiServer = (s: AiServer) => save(AI_KEY, { url: s.url.trim().replace(/\/+$/, ''), key: s.key.trim() });
+export const aiConfigured = () => !!getAiServer().url && !!getAiServer().key;
+
+export class AiError extends Error {
+  constructor(
+    message: string,
+    public status = 0,
+  ) {
+    super(message);
+  }
+}
+
+async function call<T>(path: string, body: unknown, timeoutMs = 90_000): Promise<T> {
+  const { url, key } = getAiServer();
+  if (!url || !key) throw new AiError('No AI server set up. Add one in Settings.');
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), timeoutMs);
+  try {
+    const res = await fetch(url + path, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-app-key': key },
+      body: JSON.stringify(body),
+      signal: ctl.signal,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new AiError((data as { error?: string }).error || `AI server answered ${res.status}`, res.status);
+    return data as T;
+  } catch (e) {
+    if (e instanceof AiError) throw e;
+    throw new AiError(ctl.signal.aborted ? 'The AI server took too long.' : 'Could not reach the AI server.');
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function health(): Promise<{ ok: boolean; model: string; ai: boolean }> {
+  const { url } = getAiServer();
+  const res = await fetch(url + '/health');
+  return res.json();
+}
+
+export interface GradeResult {
+  accuracy: number;
+  completeness: number;
+  links: number;
+  used: { quote: string; idea: string }[];
+  missing: string[];
+  misconceptions: { quote: string; fix: string }[];
+  studentQuestion: string;
+  modelExplanation: string;
+  gapCards: { q: string; a: string }[];
+  verdict: string;
+}
+
+export const gradeExplanation = (input: {
+  concept: string;
+  question?: string;
+  keyIdeas: string[];
+  misconceptions: string[];
+  links: string[];
+  explanation: string;
+  previous?: string;
+}) => call<GradeResult>('/v1/explain/grade', input);
+
+export interface TutorReply {
+  reply: string;
+  steps: { title: string; body: string }[];
+  checkQuestion: string;
+  upscAngle: string;
+}
+export const tutor = (input: {
+  topic: string;
+  topicId?: string;
+  profile?: { level?: string; style?: string; knows?: string[] };
+  history?: { role: 'user' | 'assistant'; content: string }[];
+  message: string;
+}) => call<TutorReply>('/v1/tutor', input);
+
+export const makeCards = (input: { topic: string; text?: string; count?: number }) => call<{ cards: { q: string; a: string }[] }>('/v1/cards', input);
+
+/** Log of AI usage, for the Settings screen. */
+export function noteAiCall(kind: string) {
+  const log = load<{ t: number; k: string }[]>('ai-log', []);
+  save('ai-log', [...log.slice(-500), { t: Date.now(), k: kind }]);
+}

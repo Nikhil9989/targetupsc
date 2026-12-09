@@ -2,7 +2,7 @@
 
 An Android app that guides one aspirant through a single, all-in attempt at the UPSC Civil Services Examination 2028. It covers the whole journey: the exam cycle, what to study, being taught, and being tested.
 
-It is being built one screen at a time. Each screen starts as a mobile-first HTML prototype, then moves into the Android app once the platform stack is chosen.
+It is being built one screen at a time. Each screen starts as a mobile-first HTML prototype in `prototype/screens/`, then moves into the React Native app in `app/`. Install the latest Android build from [Releases → app-latest](https://github.com/Nikhil9989/targetupsc/releases/tag/app-latest).
 
 ## Screens
 
@@ -21,7 +21,8 @@ Open a prototype in any browser, or on your phone, to try it.
 prototype/screens/   one self-contained HTML file per screen (no build step)
 syllabus/            the concentric syllabus map (JSON) and the script that builds it
 docs/                exam dates, design rules and the readable syllabus map
-android/             the Android app (added when the stack is chosen)
+app/                 the app: React Native + Expo, Android and web (see app/README.md)
+server/              small backend that holds the Claude API key for the app
 ```
 
 ## Docs
