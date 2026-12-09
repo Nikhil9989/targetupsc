@@ -70,4 +70,4 @@ This is where the day's anchor theme is actually studied. It walks one theme thr
 | Closing: the squares turn green and tomorrow's question appears | Peak-end rule, Zeigarnik | Ending on a visible win makes the session remembered well; an open question for tomorrow pulls you back. |
 | Ring pill (Ring 1 · Foundation) opens the four rings | Spiral curriculum (Bruner) | Each theme comes round four times, deeper each time. |
 
-Still no red: missed answers are amber with an explanation. Content for the NCERT list is a sample until the NCERT revision track adds the real chapter links to each anchor; then the screen reads them from the anchor's data.
+Still no red: missed answers are amber with an explanation. The NCERT list follows the NCERT track (anchors[].ncert_all, with the ncert_daily chapters marked "reread this morning" so the hub and this screen agree).

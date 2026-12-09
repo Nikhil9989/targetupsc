@@ -227,17 +227,20 @@ const ANG=[
 {p:'ESSAY',ids:['ESSAY.TH.07'],pts:['Colonial finance officials called every budget “a gamble on the rains”. Still true?','Collect two facts, one story, one counter-view.'],sq:'One counter-argument to “India still depends on the monsoon”?',sa:'Irrigation now covers about half of net sown area, buffer stocks and the PDS cushion prices, and services are now the largest part of GDP.'},
 {p:'PSIR1',ids:[],str:['PSIR1.B.09'],pts:['Not in today’s map yet. Stretch link: who pays when the rains fail? Disaster relief as cooperative federalism.'],sq:'Cooperative or competitive federalism: which does disaster relief need?',sa:'Cooperative: the Centre tops up state disaster funds (NDRF over SDRF) on Finance Commission norms.'}];
 const DI={rows:[['June',148,165],['July',300,281],['August',200,255],['September',170,168]],q:'Which month was furthest below normal?',a:2};
-/* NCERT: sample list until the NCERT revision track lands; then read it from the anchor's ncert field */
+/* NCERT: from the NCERT track (syllabus-map.json anchors[].ncert_all and ncert_daily, PR #2). d = part of this morning's 20-minute reread on the hub */
 const NCERT=[
 {cl:'IX',b:'Contemporary India I',t:'Climate',m:25},
+{cl:'XI',b:'India: Physical Environment',t:'Climate',m:30,d:1},
+{cl:'XI',b:'Fundamentals of Physical Geography',t:'Solar Radiation, Heat Balance and Temperature',m:25,d:1},
 {cl:'XI',b:'Fundamentals of Physical Geography',t:'Atmospheric Circulation and Weather Systems',m:25},
-{cl:'XI',b:'India: Physical Environment',t:'Climate',m:30},
 {cl:'XI',b:'India: Physical Environment',t:'Natural Hazards and Disasters',m:20},
-{cl:'X',b:'Contemporary India II',t:'Agriculture',m:15}];
+{cl:'XII',b:'India: People and Economy',t:'Land Resources and Agriculture',m:20},
+{cl:'XI',b:'Statistics for Economics',t:'Presentation of Data',m:15}];
+const NCERT_MORE=12;
 const FACTS=[
 {id:'n1',q:'When does the monsoon usually reach Kerala, and when does it cover all of India?',a:'Around 1 June. It covers the whole country by about 8 July.'},
 {id:'n2',q:'Name the two branches of the south-west monsoon.',a:'The Arabian Sea branch and the Bay of Bengal branch. They meet over the north-western Ganga plains.'},
-{id:'n3',q:'What are “mango showers”?',a:'Pre-monsoon showers in Kerala and Karnataka that help mangoes ripen early.'},
+{id:'n3',q:'What is the ITCZ, and where is it in July?',a:'The low-pressure belt where the trade winds meet. In July it moves north to about 20–25°N over the Ganga plain, where it is called the monsoon trough.'},
 {id:'n4',q:'Why does the Coromandel coast stay fairly dry in July?',a:'It lies in the rain shadow of the south-west winds. It gets most of its rain from the retreating monsoon, October to December.'},
 {id:'n5',q:'What is the “loo”?',a:'Hot, dry, gusty winds over the northern plains on May and June afternoons.'}];
 const DEPTH={id:'GS1.GEO.04',mins:90,src:'NCERT XI Fundamentals of Physical Geography, then GC Leong',cps:['Heat budget: why the earth neither heats up nor cools down','Pressure belts and how they shift with the sun','Winds: planetary, seasonal, local']};
@@ -311,8 +314,9 @@ else h+='<div class="self"><div class="q">'+esc(a.sq)+'</div>'+(shown?'<div clas
 h+='<div class="row2"><button class="btn'+(sn?' g':'')+'" data-seen="'+a.p+'" aria-pressed="'+sn+'">'+(sn?'✓ Got it':'Got it')+'</button><button class="btn" data-nextp>Next paper ›</button></div></div>';
 return h}
 function pNcert(){const fr=Object.keys(S.facts).length,f=FACTS[S.fi];
-let h='<div class="kick">Foundation ring</div><h2>Reread the NCERT base</h2><p class="hint">Skim, don’t study. Then test yourself on the facts. <span class="tag">sample list</span></p>';
-h+=NCERT.map((c,i)=>{const r=S.read.includes(i);return'<div class="ch"><span class="cl">'+c.cl+'</span><span class="w">'+esc(c.t)+'<small>'+esc(c.b)+' · '+c.m+' min</small></span><button class="ck" data-read="'+i+'" aria-pressed="'+r+'" aria-label="Reread: '+esc(c.t)+'">✓</button></div>'}).join('');
+let h='<div class="kick">Foundation ring</div><h2>Reread the NCERT base</h2><p class="hint">Skim, don’t study. Then test yourself on the facts. </p>';
+h+=NCERT.map((c,i)=>{const r=S.read.includes(i);return'<div class="ch"><span class="cl">'+c.cl+'</span><span class="w">'+esc(c.t)+'<small>'+esc(c.b)+' · '+c.m+' min'+(c.d?' · <b style="color:var(--done)">reread this morning</b>':'')+'</small></span><button class="ck" data-read="'+i+'" aria-pressed="'+r+'" aria-label="Reread: '+esc(c.t)+'">✓</button></div>'}).join('');
+h+='<p class="hint" style="margin-top:6px">+'+NCERT_MORE+' more chapters touch this theme (Class VI to XII). They come up in later rounds.</p>';
 h+='<h3 style="margin-top:22px">NCERT fact cards <span class="tag">'+fr+'/'+FACTS.length+'</span></h3><div class="pips">'+FACTS.map((x,i)=>'<i class="'+(S.facts[x.id]==='k'?'d':S.facts[x.id]==='n'?'m':i===S.fi?'c':'')+'"></i>').join('')+'</div>';
 if(fr>=FACTS.length&&S.fi>=FACTS.length){const miss=FACTS.filter(x=>S.facts[x.id]==='n').length;h+='<div class="fc"><div class="q">'+(FACTS.length-miss)+' of '+FACTS.length+' known</div><p style="margin:0">'+(miss?miss+' missed: they’re in tomorrow’s revision.':'Clean. On to depth.')+'</p><button class="lnk" data-fagain style="align-self:start">Go through again</button></div>'}
 else h+='<div class="fc"><div class="sj">NCERT · '+(S.fi+1)+'/'+FACTS.length+'</div><div class="q">'+esc(f.q)+'</div>'+(S.flip?'<div class="a">'+esc(f.a)+'</div>':'<p style="color:var(--mute);margin:auto 0 0">Answer in your head first.</p>')+'</div>'+(S.flip?'<div class="row2"><button class="btn" data-fact="n">Not yet<small style="display:block;font:400 12px Source Sans 3,sans-serif;color:var(--mute)">back tomorrow</small></button><button class="btn g" data-fact="k">Knew it</button></div>':'<div class="row2" style="grid-template-columns:1fr"><button class="btn" data-flip>Show answer</button></div>');
