@@ -46,13 +46,13 @@ test('sync sends card edits first, then stores changed packs and remembers where
   expect(seen[0].path).toBe('overrides');
   expect(JSON.parse(seen[0].body!).edits).toEqual([{ key: 'k1', front: 'new' }]);
   expect(seen.every((s) => s.key === 'secret')).toBe(true);
-  expect(r).toEqual({ got: 1, n: Object.keys(getPacks()).length, sent: 1 });
+  expect(r).toEqual({ got: 1, n: Object.keys(getPacks()).length, sent: 1, news: 0 });
   expect(getPacks()[sample.sourceId]).toBeTruthy();
   expect(load(OUTBOX_KEY, [1])).toEqual([]);
   expect(getSync().last).toBe('2026-12-09T10:00:00Z');
   // next sync asks only for changes since then
   await syncStudio(fakeStudio(seen));
-  expect(seen.at(-2)!.path).toContain('since=2026-12-09T10%3A00%3A00Z');
+  expect(seen.filter((s) => s.path.startsWith('manifest')).at(-1)!.path).toContain('since=2026-12-09T10%3A00%3A00Z');
 });
 
 test('a newer pack format is refused with a clear message', async () => {

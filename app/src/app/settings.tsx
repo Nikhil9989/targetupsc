@@ -132,7 +132,7 @@ function StudioSection() {
     setMsg('Syncing…');
     try {
       const r = await syncStudio();
-      setMsg(r.got ? `Got ${r.got} new or changed · ${r.n} in all${r.sent ? ` · sent ${r.sent} card edits` : ''}` : `Up to date · ${r.n} lectures and books`);
+      setMsg(r.got ? `Got ${r.got} new or changed${r.news ? ` (${r.news} Indian Express article${r.news === 1 ? '' : 's'})` : ''} · ${r.n} lectures and books${r.sent ? ` · sent ${r.sent} card edits` : ''}` : `Up to date · ${r.n} lectures and books`);
     } catch (e) {
       setMsg(e instanceof Error ? e.message : 'Sync failed');
     } finally {
@@ -140,13 +140,13 @@ function StudioSection() {
     }
   };
   return (
-    <Section title="TeachMeBetter Studio" hint="Lectures and PDFs from your computer, over home Wi-Fi. On the computer open Studio → 📱 Phone, switch it on and copy the link.">
+    <Section title="TeachMeBetter Studio" hint="Lectures, PDFs and the Indian Express articles you read on your computer. On the computer open Studio → 📱 Phone, switch it on and copy the link (the https …/studio one works away from home too). Syncs by itself when you open the app.">
       <TextInput
         value={link}
         onChangeText={setL}
         autoCapitalize="none"
         autoCorrect={false}
-        placeholder="http://192.168.1.20:4547/phone/#k=…"
+        placeholder="https://your-pc.ts.net/studio/phone/#k=…"
         placeholderTextColor={p.mute}
         accessibilityLabel="Studio pairing link"
         style={{ borderWidth: 1, borderColor: p.line, borderRadius: radius.sm, padding: space.md, fontFamily: fonts.body, fontSize: 15, color: p.ink }}

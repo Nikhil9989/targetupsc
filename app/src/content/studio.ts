@@ -1,12 +1,14 @@
 /**
- * TeachMeBetter Studio sync over home Wi-Fi. Studio serves packs on its phone link,
- * http://<computer>:<port>/phone/#k=<key>, at /phone/api/upsc/{manifest,packs/<id>,lessons/<anchor>,overrides} with the key in
- * x-tmb-key. Card rewrites waiting in tmb-outbox go first, then changed packs come down. Engine owns content,
- * app owns progress. Contract: contracts/teachmebetter (major PACK_MAJOR).
+ * TeachMeBetter Studio sync. Studio serves packs on its phone link, http://<computer>:<port>/phone/#k=<key> at home,
+ * or https://<pc>.<tailnet>.ts.net/studio/phone/#k=<key> from anywhere (Tailscale Funnel), at
+ * <base>/phone/api/upsc/{manifest,packs/<id>,lessons/<anchor>,news,overrides} with the key in x-tmb-key.
+ * Card rewrites waiting in tmb-outbox go first, then changed packs, lessons and Indian Express notes come down.
+ * Engine owns content, app owns progress. Contract: contracts/teachmebetter (major PACK_MAJOR).
  */
 import { checkPack, getPacks, PACK_MAJOR, type Pack } from '@/content/packs';
 import { load, save } from '@/data/kv';
 import { checkLesson, getLessonPacks, LESSONS_KEY, type LessonPack } from '@/content/lesson-packs';
+import { dropStudioNote, importStudioNote, type StudioNewsNote } from '@/content/reading';
 
 export interface SyncState {
   link: string;
@@ -14,16 +16,22 @@ export interface SyncState {
   at: number;
   packs: number;
   err: string;
+  /** Indian Express notes: Studio's time of the last news answer (its own clock), and how many came in all. */
+  newsAt?: string;
+  news?: number;
 }
 export const SYNC_KEY = 'tmb-sync';
 export const OUTBOX_KEY = 'tmb-outbox';
 export const getSync = () => load<SyncState>(SYNC_KEY, { link: '', last: '', at: 0, packs: 0, err: '' });
 
+/** The base keeps a path in front of /phone (…/studio behind Tailscale Funnel); a plain home link is just the origin. */
 export function parseLink(t: string): { base: string; key: string } | null {
   const m = String(t)
     .trim()
-    .match(/^(https?:\/\/[^/#?\s]+)[^#\s]*#(?:.*&)?k=([^&\s]+)/);
-  return m ? { base: m[1], key: decodeURIComponent(m[2]) } : null;
+    .match(/^(https?:\/\/[^/#?\s]+)([^#\s]*)#(?:.*&)?k=([^&\s]+)/);
+  if (!m) return null;
+  const pre = m[2].match(/^(\/[^?]*?)\/phone(?:\/|$|\?)/);
+  return { base: m[1] + (pre ? pre[1].replace(/\/+$/, '') : ''), key: decodeURIComponent(m[3]) };
 }
 
 export interface Edit {
@@ -43,7 +51,7 @@ export function setLink(link: string) {
   save(SYNC_KEY, { ...cur, link: link.trim(), ...(link.trim() !== cur.link ? { last: '' } : {}) });
 }
 
-export async function syncStudio(fetchImpl: typeof fetch = fetch): Promise<{ got: number; n: number; sent: number }> {
+export async function syncStudio(fetchImpl: typeof fetch = fetch): Promise<{ got: number; n: number; sent: number; news: number }> {
   const st = getSync();
   const p = parseLink(st.link);
   if (!p) throw new Error('Paste the pairing link from Studio first.');
@@ -52,7 +60,7 @@ export async function syncStudio(fetchImpl: typeof fetch = fetch): Promise<{ got
     try {
       r = await fetchImpl(`${p.base}/phone/api/upsc/${path}`, { ...init, headers: { 'x-tmb-key': p.key, ...(init.headers as Record<string, string>) } });
     } catch {
-      throw new Error('Studio is not reachable. Is the computer on the same Wi-Fi, with Phone review switched on?');
+      throw new Error(/^https:/.test(p.base) ? 'Studio is not reachable. Is the computer on, with Phone review switched on?' : 'Studio is not reachable. Is the computer on the same Wi-Fi, with Phone review switched on?');
     }
     const j = (await r.json().catch(() => ({}))) as T & { error?: string };
     if (!r.ok) throw new Error(j.error || `Studio answered ${r.status}`);
@@ -94,11 +102,30 @@ export async function syncStudio(fetchImpl: typeof fetch = fetch): Promise<{ got
       if (e.updatedAt > last) last = e.updatedAt;
     }
     save(LESSONS_KEY, lessons);
+    // Indian Express articles captured in Chrome and mapped by Studio (contract 1.3.0+). An older Studio, or
+    // its capture module switched off, answers 404: nothing to do.
+    let news = 0;
+    let newsAt = st.newsAt;
+    const nr = await fetchImpl(`${p.base}/phone/api/upsc/news${st.newsAt ? '?since=' + encodeURIComponent(st.newsAt) : ''}`, { headers: { 'x-tmb-key': p.key } }).catch(() => null);
+    if (nr?.ok) {
+      const j = (await nr.json()) as { notes: StudioNewsNote[]; deleted: { id: string }[]; at: string };
+      for (const note of j.notes ?? []) if (importStudioNote(note)) news++;
+      for (const d of j.deleted ?? []) dropStudioNote(d.id);
+      newsAt = j.at || newsAt;
+      got += news;
+    }
     const n = Object.keys(packs).length;
-    save(SYNC_KEY, { ...st, last: last || new Date(0).toISOString(), at: Date.now(), packs: n, err: '' });
-    return { got, n, sent: out.length };
+    save(SYNC_KEY, { ...st, last: last || new Date(0).toISOString(), at: Date.now(), packs: n, err: '', newsAt, news: (st.news ?? 0) + news });
+    return { got, n, sent: out.length, news };
   } catch (e) {
     save(SYNC_KEY, { ...getSync(), err: e instanceof Error ? e.message : String(e) });
     throw e;
   }
+}
+
+/** Quiet sync when the app opens or comes back, at most every 10 minutes, once a link is set. Errors stay in tmb-sync. */
+export async function autoStudio(now = Date.now(), fetchImpl: typeof fetch = fetch) {
+  const st = getSync();
+  if (!parseLink(st.link) || now - st.at < 10 * 60_000) return null;
+  return syncStudio(fetchImpl).catch(() => null);
 }

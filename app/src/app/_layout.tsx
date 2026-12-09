@@ -11,6 +11,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ensureDeck } from '@/core/deck';
 import { listen, reschedule } from '@/data/notify';
 import { autoSync } from '@/data/sync';
+import { autoStudio } from '@/content/studio';
 import { usePalette } from '@/theme/tokens';
 
 SplashScreen.preventAutoHideAsync();
@@ -29,7 +30,10 @@ export default function RootLayout() {
     ensureDeck();
     // Cloud backup: shortly after start, and each time the app goes to the background.
     const t = setTimeout(() => autoSync('start'), 4000);
+    // Studio (the PC): new lectures, lessons and Indian Express notes, on start and when you come back.
+    const t2 = setTimeout(() => autoStudio(), 6000);
     const sub = AppState.addEventListener('change', (s) => {
+      if (s === 'active') autoStudio();
       if (s !== 'background') return;
       autoSync('background');
       reschedule().catch(() => {}); // reminders follow today's plan and skip a quiz already done
@@ -39,6 +43,7 @@ export default function RootLayout() {
     const stop = listen((url) => router.push(url as never));
     return () => {
       clearTimeout(t);
+      clearTimeout(t2);
       sub.remove();
       stop();
     };

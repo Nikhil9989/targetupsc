@@ -1,0 +1,145 @@
+{
+  "notes": [
+    {
+      "id": "ie-1sus9b8",
+      "url": "https://indianexpress.com/article/explained/governor-bills-time-limit-supreme-court-9999999",
+      "title": "Explained: Why the Supreme Court set a time limit for Governors on bills",
+      "src": "Indian Express",
+      "section": "explained",
+      "capturedAt": "2026-12-09T03:00:00.000Z",
+      "updatedAt": "2026-12-09T03:01:00.000Z",
+      "date": "2026-12-09",
+      "status": "done",
+      "why": "",
+      "auto": true,
+      "rev": 1,
+      "topics": [
+        "GS2.STR.03",
+        "GS2.CON.06"
+      ],
+      "papers": [
+        "GS2"
+      ],
+      "anchors": [
+        "A21"
+      ],
+      "map": {
+        "gist": "The Supreme Court set a time frame within which a Governor must act on bills passed by a state legislature, ending open-ended delays.",
+        "chain": [
+          {
+            "step": "News",
+            "text": "Supreme Court sets a time limit for Governors to act on state bills."
+          },
+          {
+            "step": "Concept",
+            "text": "Article 200 options of the Governor and the limits of discretion."
+          },
+          {
+            "step": "Syllabus",
+            "text": "GS2: President and Governor, powers and controversies; federalism."
+          },
+          {
+            "step": "Asked as",
+            "text": "Mains: discretionary powers of the Governor and cooperative federalism."
+          }
+        ],
+        "mapping": [
+          {
+            "paper": "GS2",
+            "subject": "Polity",
+            "topicId": "GS2.STR.03",
+            "how": "Powers of the Governor over state bills"
+          },
+          {
+            "paper": "GS2",
+            "subject": "Polity",
+            "topicId": "GS2.CON.06",
+            "how": "Centre-state friction through the Governor's office"
+          }
+        ],
+        "anchorIds": [
+          "A21"
+        ],
+        "staticConcept": {
+          "title": "Article 200",
+          "explain": "When a bill reaches the Governor, the Governor can assent, withhold assent, return it (if not a money bill) or reserve it for the President. The Constitution sets no time limit, which allowed long delays. Courts read the provision to require action within a reasonable time."
+        },
+        "keyFacts": [
+          {
+            "label": "Article 200",
+            "fact": "Governor's options on a state bill"
+          },
+          {
+            "label": "Article 201",
+            "fact": "Bills reserved for the President"
+          },
+          {
+            "label": "Article 163",
+            "fact": "Council of Ministers to aid and advise the Governor"
+          },
+          {
+            "label": "Sarkaria Commission",
+            "fact": "Reviewed Centre-state relations, 1983-88"
+          }
+        ],
+        "keyTerms": [
+          {
+            "term": "Pocket veto",
+            "meaning": "Keeping a bill pending without a decision"
+          }
+        ],
+        "prelimsDrills": [
+          {
+            "q": "With reference to Article 200, consider the following: 1. The Governor may return a money bill for reconsideration. 2. The Governor may reserve a bill for the President. Which is/are correct?",
+            "options": [
+              "1 only",
+              "2 only",
+              "Both 1 and 2",
+              "Neither 1 nor 2"
+            ],
+            "answer": 1,
+            "why": "A money bill cannot be returned; reserving for the President is allowed."
+          }
+        ],
+        "mainsQuestions": [
+          {
+            "q": "Discuss the discretionary powers of the Governor in the light of recent judgments.",
+            "paper": "GS2",
+            "marks": 15,
+            "directive": "Discuss",
+            "angles": [
+              {
+                "dim": "Polity",
+                "point": "Article 163 and 200"
+              },
+              {
+                "dim": "Federal",
+                "point": "Cooperative federalism"
+              },
+              {
+                "dim": "Ethics",
+                "point": "Constitutional morality"
+              }
+            ],
+            "intro": "The Governor is the constitutional head of the state and a link with the Centre.",
+            "wayForward": "Codify time limits as the Punchhi Commission suggested."
+          }
+        ],
+        "cards": [
+          {
+            "q": "Which Article gives the Governor's options on a state bill?",
+            "a": "Article 200"
+          },
+          {
+            "q": "Can a Governor return a money bill?",
+            "a": "No"
+          }
+        ],
+        "essayHook": "Constitutional offices hold power in trust.",
+        "revisit": "Whether Parliament or states codify the time limit."
+      }
+    }
+  ],
+  "deleted": [],
+  "at": "2026-12-09T00:00:00.000Z"
+}

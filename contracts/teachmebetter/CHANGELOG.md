@@ -4,6 +4,13 @@ The pack is what the UPSC app (Nikhil9989/targetupsc) reads from TeachMeBetter. 
 a **minor** version adds optional fields (old apps keep working), a **major** version changes or removes
 something (the app must be updated first). See INTEGRATION.md for the update steps.
 
+## 1.3.0
+2026-12-09. Indian Express capture (module `news`). New `contracts/upsc-news-note.schema.json` and
+`contracts/sample-news.json`. `GET upsc/news?since=<time>` returns `{notes, deleted, at}`: articles read in Chrome and
+mapped to the syllabus (status `done`), each with the app's own article mapping (`map`, the ArticleMap of targetupsc
+`server/src/feed.ts`) and the id the app gives the same link (`ie-<hash>`), plus ids deleted in Studio. Never the
+article text. Content and lesson packs are unchanged apart from the version.
+
 ## 1.2.0
 2026-12-09. Lesson packs and the daily plan. New `contracts/upsc-lesson-pack.schema.json` (`kind: "lesson"`, one
 per anchor theme, written by Claude from the learner's tagged material; key ideas carry `words` the app turns into

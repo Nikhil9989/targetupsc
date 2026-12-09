@@ -7,7 +7,7 @@
  * call and drops it.
  */
 import type { ArticleMap, FeedItem } from '@/ai/client';
-import { addCard, deckPaperOfTopic, getDeck, type Card } from '@/core/deck';
+import { addCard, deckPaperOfTopic, getDeck, removeCard, type Card } from '@/core/deck';
 import { getProfile } from '@/core/profile';
 import { dayNo, isoDay } from '@/core/time';
 import { ANCHORS, topic, TOPICS } from '@/content/syllabus';
@@ -30,6 +30,8 @@ export interface NewsNote {
   map?: ArticleMap;
   cardIds: string[];
   savedAt: number;
+  /** Set when the note came from Studio (captured in Chrome on the PC): Studio's rev of it. */
+  studio?: number;
 }
 
 export const getNotes = () => load<Record<string, NewsNote>>(NOTES_KEY, {});
@@ -108,6 +110,56 @@ export function saveArticle(a: { url: string; title: string; map: ArticleMap; ke
   };
   save(NOTES_KEY, { ...getNotes(), [id]: note });
   return note;
+}
+
+/** A note as Studio serves it (contracts/teachmebetter/upsc-news-note.schema.json). */
+export interface StudioNewsNote {
+  id: string;
+  url: string;
+  title: string;
+  src: string;
+  date: string;
+  status: string;
+  rev: number;
+  topics: string[];
+  papers: string[];
+  anchors: string[];
+  map: ArticleMap | null;
+}
+
+/** How many Prelims drills from a Studio note join the deck (all its cards do); the rest stay on the note. */
+export const STUDIO_DRILLS = 2;
+
+/**
+ * File an article Studio mapped on the PC into the news revision, like "Save" after mapping it here: the note
+ * (dated the day you read it), all its cards and the first drills into the FSRS deck, due today. An article you
+ * mapped in the app yourself keeps your own notes and picks; a newer rev from Studio adds what is new.
+ * Returns true when something changed.
+ */
+export function importStudioNote(n: StudioNewsNote, today = dayNo()): boolean {
+  if (n.status !== 'done' || !n.map || !/^ie-[a-z0-9]+$/.test(n.id) || !/^https?:\/\//.test(n.url)) return false;
+  const old = getNotes()[n.id];
+  if (old?.map && old.studio === undefined) return false; // mapped here first: yours wins
+  if (old && (old.studio ?? 0) >= n.rev) return false;
+  const map = { ...n.map, partial: false } as ArticleMap;
+  const note = saveArticle(
+    { url: n.url, title: n.title, map, keepCards: map.cards.map((_, i) => i), keepDrills: map.prelimsDrills.slice(0, STUDIO_DRILLS).map((_, i) => i), src: n.src || 'Indian Express' },
+    today,
+  );
+  if (note.id !== n.id) return false; // never: Studio uses the same id as this app
+  save(NOTES_KEY, { ...getNotes(), [n.id]: { ...note, date: old?.date ?? (/^\d{4}-\d{2}-\d{2}$/.test(n.date) ? n.date : note.date), studio: n.rev } });
+  return true;
+}
+
+/** Studio deleted an article: drop its note and the cards you never reviewed; reviewed ones keep their history. */
+export function dropStudioNote(id: string) {
+  const notes = getNotes();
+  const n = notes[id];
+  if (!n || n.studio === undefined) return;
+  const { [id]: _gone, ...rest } = notes;
+  save(NOTES_KEY, rest);
+  const ids = new Set(n.cardIds);
+  for (const c of getDeck()) if (ids.has(c.id) && !c.reps) removeCard(c.id);
 }
 
 /** Today's five also join the news log when you make a card, so month and year revision see them. */

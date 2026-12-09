@@ -170,9 +170,27 @@ def main() -> int:
     else:
         packs_note = ""
 
+    # Indian Express notes (since 1.3.0): GET upsc/news, read by app/src/content/reading.ts importStudioNote.
+    nschema_file = CONTRACT / "upsc-news-note.schema.json"
+    if nschema_file.exists():
+        nschema = json.loads(nschema_file.read_text())
+        sample_news = json.loads((CONTRACT / "sample-news.json").read_text())
+        anchors = {a["id"] for a in syllabus["anchors"]}
+        for i, note in enumerate(sample_news.get("notes", [])):
+            out = []
+            validate(note, nschema, nschema, f"notes[{i}]", out)
+            for e in out[:10]:
+                fail(f"contracts/teachmebetter/sample-news.json: {e}")
+            nids = set(note.get("topics", [])) | {m["topicId"] for m in (note.get("map") or {}).get("mapping", []) if m["topicId"]}
+            if nids - known:
+                fail(f"sample-news.json: topic IDs not in the syllabus map: {', '.join(sorted(nids - known))}")
+            if set(note.get("anchors", [])) - anchors:
+                fail(f"sample-news.json: anchors not in the syllabus map: {', '.join(sorted(set(note['anchors']) - anchors))}")
+        packs_note += " + sample news"
+
     if args.engine:
         eng = pathlib.Path(args.engine)
-        for f in ("upsc-content-pack.schema.json", "sample-pack.json", "upsc-lesson-pack.schema.json", "sample-lesson.json", "CHANGELOG.md"):
+        for f in ("upsc-content-pack.schema.json", "sample-pack.json", "upsc-lesson-pack.schema.json", "sample-lesson.json", "upsc-news-note.schema.json", "sample-news.json", "CHANGELOG.md"):
             theirs = eng / "contracts" / f
             if not theirs.exists() or theirs.read_bytes() != (CONTRACT / f).read_bytes():
                 fail(f"contracts/teachmebetter/{f} differs from {theirs}: run scripts/sync-teachmebetter.sh {eng}")
