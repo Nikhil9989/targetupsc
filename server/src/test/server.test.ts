@@ -96,3 +96,13 @@ test('Lesson writer validates before any AI call', async () => {
     assert.equal(badId.status, 400);
   });
 });
+
+test('Ethics breakdown validates the case text before any AI call', async () => {
+  await withServer(async (base) => {
+    const h = { 'x-app-key': 'test-key' };
+    const short = await fetch(base + '/v1/ethics/breakdown', { method: 'POST', headers: h, body: JSON.stringify({ text: 'too short' }) });
+    assert.equal(short.status, 400);
+    const long = await fetch(base + '/v1/ethics/breakdown', { method: 'POST', headers: h, body: JSON.stringify({ text: 'x'.repeat(6001) }) });
+    assert.equal(long.status, 400);
+  });
+});

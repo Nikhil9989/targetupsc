@@ -99,6 +99,20 @@ export const tutor = (input: {
 
 export const makeCards = (input: { topic: string; text?: string; count?: number }) => call<{ cards: { q: string; a: string }[] }>('/v1/cards', input);
 
+/** Model breakdown of a UPSC GS IV case study, in the drill's shape (content/ethics.ts EthCase without id, title, text, topics). */
+export interface EthicsBreakdown {
+  role: string;
+  asks: string[];
+  stakeholders: { who: string; stake: string }[];
+  issues: { v: string; why: string }[];
+  options: { o: string; pro: string; con: string }[];
+  best: number;
+  course: string[];
+  cite: { name: string; line: string }[];
+  values: string[];
+}
+export const ethicsBreakdown = (input: { text: string }) => call<EthicsBreakdown>('/v1/ethics/breakdown', input);
+
 /** Log of AI usage, for the Settings screen. */
 export function noteAiCall(kind: string) {
   const log = load<{ t: number; k: string }[]>('ai-log', []);

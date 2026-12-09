@@ -94,6 +94,18 @@ export default function Practice() {
         </Row>
       </Pressable>
 
+      <Pressable onPress={() => router.push('/ethics')} accessibilityRole="button">
+        <Row style={{ marginTop: space.sm, padding: space.lg, borderRadius: radius.md, borderWidth: 1, borderColor: p.line }}>
+          <View style={{ flex: 1 }}>
+            <T v="h3">Ethics case drills</T>
+            <T v="small">GS IV cases: stakeholders, values, options, your course of action</T>
+          </View>
+          <T v="h3" color={p.band}>
+            ›
+          </T>
+        </Row>
+      </Pressable>
+
       <Pressable onPress={() => router.push('/interview')} accessibilityRole="button">
         <Row style={{ marginTop: space.lg, padding: space.lg, borderRadius: radius.md, borderWidth: 1, borderStyle: 'dashed', borderColor: p.line }}>
           <View style={{ flex: 1 }}>
