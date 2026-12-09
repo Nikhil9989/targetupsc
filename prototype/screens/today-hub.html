@@ -4,330 +4,210 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UPSC Today Hub</title>
-<meta name="claude:search" content="Central home hub for a single-attempt UPSC Civil Services preparation app. It shows today's next study block, spaced-repetition revision cards to flip and rate, a five-question quick quiz, a day planner to tick off, concentric learning layers from NCERT basics to advanced for every GS subject and two optional subjects with a date to choose one, and a capped current affairs feed. Similar to a study planner dashboard or flashcard app home screen.">
+<meta name="claude:search" content="Home screen of a UPSC Civil Services study app. The day is drawn as a clock ring of study blocks you can tap and tick off, today's theme is drawn as a web linking every exam paper, and syllabus coverage, revision cards, a quick quiz, news and an optional-subject deadline sit below. Similar to a study planner dashboard or a daily routine wheel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday study tool, serious and resolute: one attempt, no fallback
-   IDEA the aspirant's daily desk: one card pinned on top saying what to do now, a revision box, a day sheet, a syllabus target
-   PICTURE the "Now" card in the blue band, and concentric rings of the syllabus filling from the centre out
-   COLOUR white ground, chakra blue band, saffron only for the next action, green for done, no red
-   TYPE Archivo for figures and headings, Source Sans 3 for text
-   LAYOUT phone: stacked app with bottom tab bar; wide: two columns, plan and layers left, revise and feed right */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1024);--ink:light-dark(#121629,#eef0fa);--mute:light-dark(#585e78,#a6acc8);--band:light-dark(#1b2a8c,#141f63);--sun:#ff8a1f;--done:light-dark(#1f9d6b,#3cc98f);--line:light-dark(#e3e5ef,#232a4a);--soft:light-dark(#f4f5fb,#121a36);--est:light-dark(#8a5a00,#ffc27a);--opt:light-dark(#5a3fb0,#b9a6ff);--o0:light-dark(#5a3fb0,#b9a6ff);--o1:light-dark(#0b6f80,#5fd0dc);--l1:light-dark(#c9d1ff,#2c3a8f);--l2:light-dark(#8e9df5,#4559c9);--l3:light-dark(#4c5fd6,#7d8ff0);--l4:light-dark(#1b2a8c,#c2cbff)}
+/* VOICE everyday study tool, calm and resolute; labels, not paragraphs
+   IDEA a wall clock of the day beside a pinned mind map of today's theme
+   PICTURE the day ring (orbit) up top, the theme web (constellation) under it
+   COLOUR white ground, chakra blue, saffron only for now, violet PSIR, teal Statistics, green done, no red
+   TYPE Archivo for figures and labels, Source Sans 3 for the few lines of text
+   LAYOUT phone: ring, three counters, web, coverage, optional; wide: ring column left, web column right */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1024);--ink:light-dark(#121629,#eef0fa);--mute:light-dark(#585e78,#a6acc8);--line:light-dark(#e3e5ef,#232a4a);--soft:light-dark(#f2f3fa,#141c3a);--band:light-dark(#1b2a8c,#8fa0ff);--bandbg:#1b2a8c;--sun:#ff8a1f;--est:light-dark(#8a5a00,#ffc27a);--done:light-dark(#1f9d6b,#3cc98f);--gs:light-dark(#4c5fd6,#7d8ff0);--psir:light-dark(#5a3fb0,#b9a6ff);--stat:light-dark(#0b6f80,#5fd0dc);--es:light-dark(#6b7088,#a6acc8);--rec:light-dark(#8e9df5,#4559c9)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
-.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px)}
+button:focus-visible,[tabindex]:focus-visible,a:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.band{padding:clamp(16px,3vw,36px) max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
-.top{background:var(--band);color:#fff}
-.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px;margin-bottom:18px}
-.brand{font:700 17px/1 Archivo,sans-serif}.brand span{color:var(--sun)}
-.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
-.chip b{font:800 17px Archivo,sans-serif;font-variant-numeric:tabular-nums}
-.hello{font:700 clamp(26px,3.4vw,40px)/1.08 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 4px;text-wrap:balance}
-.sub{margin:0;color:rgba(255,255,255,.8);font-size:16px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);align-items:end}
-.now{background:#fff;color:#121629;border-radius:16px;padding:18px 18px 16px;box-shadow:0 10px 30px rgba(0,0,30,.28)}
-.now .k{font:600 14px "Source Sans 3",sans-serif;color:#8a5a00;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.now h2{font:700 clamp(21px,2.4vw,26px)/1.15 Archivo,sans-serif;margin:6px 0 2px;letter-spacing:-.01em}
-.now p{margin:0 0 14px;color:#585e78;font-size:15px}
-.go{display:flex;gap:10px;flex-wrap:wrap}
-.btn{min-height:48px;padding:0 20px;border-radius:12px;border:0;font:700 16px Archivo,sans-serif}
-.btn.p{background:var(--sun);color:#1b1205}
-.btn.s{background:#eef0fa;color:#1b2a8c}
-.week{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;font-size:14px;color:rgba(255,255,255,.8)}
-.dots{display:flex;gap:6px}
-.dots i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 11px Archivo,sans-serif;font-style:normal;background:rgba(255,255,255,.14);color:rgba(255,255,255,.75)}
-.dots i.y{background:var(--done);color:#fff}.dots i.t{box-shadow:0 0 0 2px var(--sun);color:#fff}
-.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
-.quick button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px;text-align:left;color:#fff;min-height:84px}
-.quick b{display:block;font:800 28px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
-.quick span{display:block;font-weight:600;font-size:15px;margin-top:4px}
-.quick small{display:block;font-size:13px;color:rgba(255,255,255,.72)}
-main .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,52px)}
-section{margin-bottom:clamp(28px,4vw,40px)}
-h3{font:700 clamp(21px,2.3vw,26px)/1.1 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
-.lead{color:var(--mute);margin:0 0 14px;font-size:15px}
-.meter{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin-bottom:10px}
-.meter .tr{flex:1;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
-.meter .tr div{height:100%;background:var(--done);border-radius:99px;transition:width .5s ease-out}
-.meter b{color:var(--ink);font:700 14px Archivo,sans-serif;white-space:nowrap}
-.part{font:700 14px Archivo,sans-serif;color:var(--mute);margin:14px 0 4px}
-.blk{display:grid;grid-template-columns:4.6em minmax(0,1fr) 44px;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.blk .tm{font:700 16px/1.2 Archivo,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-.blk .tm small{display:block;font:400 13px "Source Sans 3",sans-serif;color:var(--mute)}
-.blk .w{font-weight:600}.blk .w small{display:block;font-weight:400;color:var(--mute);font-size:14px}
-.tg{font:600 12px "Source Sans 3",sans-serif;padding:1px 7px;border-radius:99px;margin-left:6px;vertical-align:1px;white-space:nowrap;background:var(--soft);color:var(--mute)}
-.tg.o0{background:color-mix(in srgb,var(--o0) 15%,transparent);color:var(--o0)}.tg.o1{background:color-mix(in srgb,var(--o1) 15%,transparent);color:var(--o1)}
-.ck{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:none;display:grid;place-items:center}
-.ck svg{width:20px;height:20px;opacity:0}
-.blk.dn .ck{background:var(--done);border-color:var(--done);color:#fff}.blk.dn .ck svg{opacity:1}
-.blk.dn .w,.blk.dn .tm{color:var(--mute)}.blk.dn .w{text-decoration:line-through;text-decoration-color:var(--line)}
-.blk.nw .tm{color:var(--sun)}.blk.nw .ck{border-color:var(--sun)}
-.rings{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:18px;align-items:center;margin-bottom:12px}
-.rings svg{width:100%;height:auto;display:block}
-.lyr{list-style:none;margin:0;padding:0;font-size:14px}
-.lyr li{display:flex;gap:8px;align-items:baseline;padding:3px 0}
-.lyr li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--c);transform:translateY(1px)}
-.lyr b{font-family:Archivo,sans-serif}.lyr span{color:var(--mute)}
-.sub-l{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
-.sub-l .nm{font-weight:600;line-height:1.2}.sub-l .nm small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
-.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
-.seg i{height:10px;border-radius:3px;background:var(--soft);overflow:hidden;position:relative}
-.seg i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--c)}
-.seg i.lock{background:repeating-linear-gradient(135deg,var(--soft) 0 4px,transparent 4px 7px)}
-.sub-l .pc{font:700 14px Archivo,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
-.sub-l.opt{border-top:2px solid color-mix(in srgb,var(--oc) 40%,transparent)}
-.sub-l.opt .nm{color:var(--oc)}
-.sub-l.opt+.sub-l.opt{border-top:1px solid var(--line)}
-.card-rv{background:var(--soft);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.card-rv b{font:800 34px/1 Archivo,sans-serif}
-.card-rv p{margin:2px 0 0;color:var(--mute);font-size:14px}
-.btn.o{background:var(--band);color:#fff}
-.feed{list-style:none;margin:0;padding:0}
-.feed li{padding:12px 0;border-top:1px solid var(--line)}
-.feed .h{font-weight:600;font-size:16px;line-height:1.3}
-.feed .m{font-size:14px;color:var(--mute);margin:3px 0 6px}
-.feed .acts{display:flex;gap:8px;flex-wrap:wrap}
-.mini{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:none;font-weight:600;font-size:14px}
-.mini[aria-pressed=true]{background:color-mix(in srgb,var(--done) 14%,transparent);border-color:transparent;color:var(--done)}
-.endf{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:15px;margin-top:6px}
-.sample{font-size:13px;color:var(--mute);margin:8px 0 0}
-.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px max(2vw,6px) calc(4px + env(safe-area-inset-bottom));z-index:5}
-.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;justify-content:center;color:var(--mute);text-decoration:none;font-size:13px;font-weight:600;border-radius:12px}
-.tabbar a svg{width:22px;height:22px}
-.tabbar a[aria-current]{color:var(--band)}
-:root[data-theme=dark] .tabbar a[aria-current]{color:#9fb0ff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tabbar a[aria-current]{color:#9fb0ff}}
-dialog{border:0;padding:0;width:min(560px,100%);max-height:92vh;margin:auto auto 0;border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.top h1{font:700 22px/1.1 Archivo,sans-serif;margin:0}
+.top small{display:block;font:400 14px "Source Sans 3",sans-serif;color:var(--mute);margin-top:2px}
+.pill{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 14px;border-radius:99px;background:var(--soft);color:var(--band);text-decoration:none;font:600 14px "Source Sans 3",sans-serif;white-space:nowrap}
+.pill b{font:800 18px Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:10px}
+h2{font:700 20px/1.2 Archivo,sans-serif;margin:0}
+.hint{font-size:14px;color:var(--mute);margin:2px 0 8px}
+.sec{margin-top:26px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sh b{font:700 14px Archivo,sans-serif;color:var(--mute);white-space:nowrap}
+.orbit{position:relative;max-width:420px;margin:0 auto}
+.orbit svg{display:block;width:100%;height:auto}
+.orbit svg text{font-family:Archivo,sans-serif}
+.orbit .arc{cursor:pointer}
+.ctr{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:58%;text-align:center;pointer-events:none}
+.ctr .k{font:700 12px Archivo,sans-serif;color:var(--est);letter-spacing:.02em}
+.ctr .t{font:800 clamp(22px,6vw,28px)/1.05 Archivo,sans-serif;margin:4px 0 2px;letter-spacing:-.02em;text-wrap:balance}
+.ctr .s{font-size:13px;color:var(--mute);line-height:1.3}
+.ctr .go{display:flex;justify-content:center;gap:8px;margin-top:10px;pointer-events:auto}
+.ctr .go button{min-width:48px;min-height:48px;border-radius:99px;border:0;font:700 15px Archivo,sans-serif;padding:0 16px}
+.ctr .go .p{background:var(--sun);color:#1b1205}
+.ctr .go .d{background:var(--soft);color:var(--ink)}
+.ctr .go .d[aria-pressed=true]{background:var(--done);color:#fff}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:13px;color:var(--mute);margin-top:-6px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--c)}
+.count{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.count button{display:grid;justify-items:center;padding:10px 4px 12px;border-radius:18px;border:0;background:var(--soft)}
+.count svg{width:50px;height:50px}
+.count b{font:800 19px Archivo,sans-serif;font-variant-numeric:tabular-nums;margin-top:2px}
+.count span{font-size:13px;color:var(--mute)}
+details.plan{margin-top:14px;border-top:1px solid var(--line)}
+details.plan summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font:700 15px Archivo,sans-serif;list-style:none}
+details.plan summary::-webkit-details-marker{display:none}
+details.plan summary::after{content:"+";font-size:22px;color:var(--mute)}
+details.plan[open] summary::after{content:"\2013"}
+.row{display:grid;grid-template-columns:3.4em 12px minmax(0,1fr) 44px;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.row .tm{font:700 14px Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.row em{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.row .w{font-weight:600;line-height:1.25}.row .w small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.ck{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:none;display:grid;place-items:center;color:transparent}
+.ck[aria-pressed=true]{background:var(--done);border-color:var(--done);color:#fff}
+.row.now .tm{color:var(--sun)}
+.web{max-width:440px;margin:0 auto}
+.web svg{display:block;width:100%;height:auto}
+.web svg text{font-family:Archivo,sans-serif;pointer-events:none}
+.web .nd{cursor:pointer}
+.ang{border-radius:16px;background:var(--soft);padding:12px 14px;min-height:76px}
+.ang .p{font:700 13px Archivo,sans-serif;color:var(--c)}
+.ang .l{margin:2px 0 0;font-size:15px;line-height:1.35}
+.ang .l b{font-weight:600}
+.outs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.outs button{min-height:52px;border-radius:14px;border:1px solid var(--line);background:none;font:700 14px Archivo,sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px}
+.outs button[aria-pressed=true]{background:color-mix(in srgb,var(--done) 14%,transparent);border-color:transparent;color:var(--done)}
+.outs svg{width:18px;height:18px;flex:none}
+.cov{display:grid;grid-template-columns:5.6em minmax(0,1fr) 3.4em;gap:10px;align-items:center;padding:4px 0;font:700 13px Archivo,sans-serif}
+.cov .bar{height:10px;border-radius:9px;background:var(--soft);display:flex;overflow:hidden}
+.cov .bar i{background:var(--c)}
+.cov .n{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.ckey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-top:6px}
+.ckey span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--c);box-shadow:inset 0 0 0 1px var(--line)}
+.chip{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:52px;margin-top:12px;border-radius:14px;border:0;background:var(--bandbg);color:#fff;padding:8px 16px;font:700 15px Archivo,sans-serif;text-align:left}
+.chip span{font:400 13px "Source Sans 3",sans-serif;color:rgba(255,255,255,.78);display:block}
+.chip i{font-style:normal;font-size:22px}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.opt .big{grid-row:1/3;font:800 40px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;text-align:center}
+.opt .big small{display:block;font:600 12px "Source Sans 3",sans-serif;color:var(--mute)}
+.opt .vs{display:flex;gap:6px;flex-wrap:wrap}
+.opt .vs span{padding:3px 10px;border-radius:99px;font:700 13px Archivo,sans-serif;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.opt button{border:0;background:none;padding:0;min-height:36px;font:600 14px "Source Sans 3",sans-serif;color:var(--band);text-decoration:underline;text-underline-offset:3px}
+dialog{border:0;padding:0;width:min(560px,100%);max-height:90vh;margin:auto auto 0;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(5,8,30,.55)}
-@media(min-width:700px){dialog{margin:auto;border-radius:20px}}
-.sh{padding:18px 18px 22px}
-.sh-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
-.sh-h h4{font:700 20px Archivo,sans-serif;margin:0}
+@media(min-width:700px){dialog{margin:auto;border-radius:22px}}
+.shc{padding:16px 18px 22px}
+.shh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.shh h3{font:700 20px Archivo,sans-serif;margin:0}
 .x{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:22px;line-height:1}
-.pips{display:flex;gap:4px;margin-bottom:14px}.pips i{flex:1;height:6px;border-radius:9px;background:var(--soft)}.pips i.d{background:var(--done)}.pips i.c{background:var(--sun)}
-.fc{border:1px solid var(--line);border-radius:16px;padding:20px 18px;min-height:220px;display:flex;flex-direction:column;gap:10px}
-.fc .sj{font-size:13px;font-weight:600;color:var(--mute)}
-.fc .q{font:700 20px/1.3 Archivo,sans-serif}
-.fc .a{border-top:1px dashed var(--line);padding-top:10px;font-size:16px}
-.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
-.rate button{min-height:56px;border-radius:12px;border:1px solid var(--line);background:none;font-weight:700;font-family:Archivo,sans-serif}
-.rate button small{display:block;font:400 13px "Source Sans 3",sans-serif;color:var(--mute)}
-.opts{display:grid;gap:8px;margin-top:12px}
-.opts button{min-height:52px;text-align:left;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:none;font-size:16px}
-.opts button.ok{border-color:var(--done);background:color-mix(in srgb,var(--done) 12%,transparent)}
-.opts button.no{border-color:var(--est);background:color-mix(in srgb,var(--sun) 12%,transparent)}
-.exp{font-size:15px;background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:10px}
-.split{display:flex;height:12px;border-radius:99px;overflow:hidden;gap:2px;margin:4px 0 6px}
-.split i{background:var(--c)}
-.skey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mute);margin-bottom:6px}
-.skey span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
-.skey b{color:var(--ink)}
-.lockm{background:var(--band);color:#fff;border-radius:16px;padding:16px 18px;margin-bottom:14px}
-.lockm .k{font-size:14px;color:#ffd2a8;font-weight:600}
-.lockm h4{font:700 20px/1.2 Archivo,sans-serif;margin:4px 0 4px}
-.lockm p{margin:0;color:rgba(255,255,255,.82);font-size:15px}
-.lockm .d{font:800 40px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;margin-top:10px}
-.lockm .d small{font:600 15px "Source Sans 3",sans-serif;margin-left:8px;color:rgba(255,255,255,.8)}
-.road{list-style:none;margin:0 0 16px;padding:0}
-.road li{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
-.road .dt{font:700 15px/1.25 Archivo,sans-serif}
-.road li.key .dt{color:var(--est)}
-.road small{display:block;color:var(--mute);font-size:14px}
-.ov{width:100%;border-collapse:collapse;font-size:15px}
-.ov th,.ov td{padding:8px 6px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
-.ov th{font:700 14px Archivo,sans-serif;color:var(--mute)}
-.ov td.s{text-align:center;white-space:nowrap;font:700 14px Archivo,sans-serif}
-.ov td small{display:block;color:var(--mute);font-size:13px}
-.venn{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
-.venn svg{width:100%;height:auto;display:block}
-.venn svg text{font-family:Archivo,sans-serif;font-weight:700}
-.venn svg .sat{cursor:pointer}
-.venn svg .sat:focus-visible circle{stroke:var(--sun);stroke-width:3}
-.ang{list-style:none;margin:0;padding:0}
-.ang li{padding:9px 0 9px 12px;border-top:1px solid var(--line);border-left:3px solid var(--c);font-size:15px;transition:background .3s}
-.ang li.hl{background:var(--soft)}
-.ang b{display:block;font-weight:600;line-height:1.3}
-.ang small{display:block;color:var(--mute);font-size:14px}
-.ang .pp{font:700 12px Archivo,sans-serif;color:var(--c)}
-.outs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
-.outs button{min-height:84px;border-radius:12px;border:1px solid var(--line);background:none;text-align:left;padding:10px 12px;font-size:14px;color:var(--mute)}
-.outs button b{display:block;font:700 15px/1.2 Archivo,sans-serif;color:var(--ink);margin-bottom:2px}
-.outs button[aria-pressed=true]{background:color-mix(in srgb,var(--done) 12%,transparent);border-color:transparent}
-.outs button[aria-pressed=true] b{color:var(--done)}
-.ansq{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:15px}
-.ansq b{font-family:Archivo,sans-serif}
-.cov{display:grid;grid-template-columns:minmax(0,6.4em) minmax(0,1fr) 3em;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
-.cov .nm{font:700 14px/1.2 Archivo,sans-serif}
-.cov .pc{font:700 14px Archivo,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
-.cells{display:flex;flex-wrap:wrap;gap:3px}
-.cells i{width:16px;height:16px;border-radius:4px;background:var(--soft);border:1px solid var(--line)}
-.cells i.c1{background:var(--l2);border-color:transparent}
-.cells i.c2{background:var(--band);border-color:transparent}
-:root[data-theme=dark] .cells i.c2{background:#9fb0ff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cells i.c2{background:#9fb0ff}}
-.cells i.td{border:2px solid var(--sun)}
-.ckey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-top:8px}
-.ckey span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c);box-shadow:var(--s,none)}
-.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:12px}
-.wk div{background:var(--soft);border-radius:10px;padding:7px 6px;font-size:12px;line-height:1.25;min-height:66px}
-.wk div b{display:block;font:700 13px Archivo,sans-serif}
-.wk div.t{box-shadow:inset 0 0 0 2px var(--sun)}
-.wk div.sw{background:var(--band);color:#fff}
-.gl{list-style:none;margin:0;padding:0}
-.gl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
-.gl small{display:block;color:var(--mute);font-size:13px}
-.gl .pp{font:700 12px Archivo,sans-serif;color:var(--mute);white-space:nowrap}
-.why-ui{border-top:1px solid var(--line);padding-top:12px}
-.why-ui summary{font:700 18px Archivo,sans-serif;cursor:pointer;min-height:44px;display:flex;align-items:center}
-.why-ui ul{padding-left:18px;max-width:75ch;margin:8px 0 0}.why-ui li{margin-bottom:10px}
-@media(max-width:860px){.hero,main .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.venn{grid-template-columns:minmax(0,1fr)}.venn svg{max-width:320px;margin:0 auto}.outs{grid-template-columns:minmax(0,1fr)}.outs button{min-height:56px}.wk div{font-size:11px;padding:6px 4px}}
-@media(max-width:420px){.quick b{font-size:24px}.quick span{font-size:14px}.rings{grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:12px}.sub-l{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3em}}
-@media(prefers-reduced-motion:reduce){.meter .tr div{transition:none}}
+.pips{display:flex;gap:4px;margin-bottom:12px}.pips i{flex:1;height:6px;border-radius:9px;background:var(--soft)}.pips i.d{background:var(--done)}.pips i.c{background:var(--sun)}
+.fc{border:1px solid var(--line);border-radius:16px;padding:18px 16px;min-height:200px;display:flex;flex-direction:column;gap:10px}
+.fc .sj{font:700 13px Archivo,sans-serif;color:var(--mute)}
+.fc .q{font:700 19px/1.3 Archivo,sans-serif}
+.fc .a{border-top:1px dashed var(--line);padding-top:10px}
+.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.rate.one{grid-template-columns:1fr}
+.rate button{min-height:54px;border-radius:12px;border:1px solid var(--line);background:none;font:700 15px Archivo,sans-serif}
+.rate button small{display:block;font:400 12px "Source Sans 3",sans-serif;color:var(--mute)}
+.opts{display:grid;gap:8px}
+.opts button{min-height:50px;text-align:left;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:none}
+.opts .ok{border-color:var(--done);background:color-mix(in srgb,var(--done) 12%,transparent)}
+.opts .no{border-color:var(--est);background:color-mix(in srgb,var(--sun) 12%,transparent)}
+.exp{font-size:15px;background:var(--soft);border-radius:12px;padding:10px 12px}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.li small{display:block;color:var(--mute);font-size:13px}
+.mini{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:none;font:600 14px "Source Sans 3",sans-serif;white-space:nowrap}
+.mini[aria-pressed=true]{background:color-mix(in srgb,var(--done) 14%,transparent);border-color:transparent;color:var(--done)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:8px}
+.wk div{background:var(--soft);border-radius:10px;padding:6px 2px;font-size:10.5px;hyphens:auto;overflow-wrap:anywhere;line-height:1.2;min-height:56px;text-align:center}
+.wk div b{display:block;font:700 12px Archivo,sans-serif}
+.wk .t{box-shadow:inset 0 0 0 2px var(--sun)}.wk .sw{background:var(--bandbg);color:#fff}
+.road{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 12px;font-size:14px;margin-bottom:12px}
+.road b{font:700 13px Archivo,sans-serif}.road .k{color:var(--est)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 4px;border-top:1px solid var(--line);text-align:left}
+th{font:700 13px Archivo,sans-serif;color:var(--mute)}
+td.s{text-align:center;font-weight:700;white-space:nowrap}
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px 6px calc(4px + env(safe-area-inset-bottom));z-index:5}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;color:var(--mute);text-decoration:none;font-size:12px;font-weight:600}
+.tabbar svg{width:22px;height:22px}
+.tabbar a[aria-current]{color:var(--band)}
+.why{margin-top:28px;border-top:1px solid var(--line);padding-top:8px}
+.why summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font:700 16px Archivo,sans-serif}
+.why ul{padding-left:18px;margin:4px 0 0;font-size:15px;max-width:70ch}.why li{margin-bottom:8px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:pl 2.2s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}}
 </style>
 </head>
 <body>
-<header class="top band">
-<div class="wrap">
-<div class="bar">
-<div class="brand">UPSC <span>Prepare</span></div>
-<a class="chip" href="home-countdown.html" title="Open the countdown"><b id="dleft">0</b> days to Prelims</a>
-</div>
-<div class="hero">
-<div>
-<p class="hello" id="hello">Good morning.</p>
-<p class="sub" id="dateline"></p>
-<div class="week"><div class="dots" id="dots" aria-label="Days studied this week"></div><span id="wkline"></span></div>
-<div class="quick">
-<button id="q-rev"><b id="due">0</b><span>Revise</span><small>cards due</small></button>
-<button id="q-quiz"><b>5</b><span>Quiz</span><small>about 4 min</small></button>
-<button id="q-ca"><b id="canew">5</b><span>Current affairs</span><small>today's stories</small></button>
-</div>
-</div>
-<div class="now" aria-live="polite">
-<div class="k"><span id="nowk">Now</span><span id="nowt"></span></div>
-<h2 id="nowh"></h2>
-<p id="nowp"></p>
-<div class="go"><button class="btn p" id="nowgo">Start</button><button class="btn s" id="nowdone">Mark done</button></div>
-</div>
-</div>
-</div>
-</header>
 <main class="band">
 <div class="wrap">
+<header class="top">
+<h1 id="hello">Good morning<small id="dateline"></small></h1>
+<a class="pill" href="home-countdown.html"><b id="dleft">0</b> days to Prelims</a>
+</header>
+<div class="cols">
 <div>
-<section id="plan">
-<h3>Today's plan</h3>
-<p class="lead">One anchor theme runs through the day, with a protected depth slot in the afternoon. GS gets about three quarters of the time; each Optional gets 75 minutes.</p>
-<div class="split" id="split" aria-hidden="true"></div><div class="skey" id="skey"></div>
-<div class="meter"><div class="tr"><div id="pbar"></div></div><b id="pnum"></b></div>
-<div id="blocks"></div>
-</section>
-<section id="anchor">
-<h3 id="anh">Today's anchor</h3>
-<p class="lead">One theme a day, followed across every paper, so you learn how things work together instead of in isolation. Tap a circle to see its angle.</p>
-<div class="venn">
-<svg viewBox="-14 -6 348 332" id="vennsvg" role="img" aria-label="Today's anchor theme and the papers it reaches"></svg>
-<ul class="ang" id="ang"></ul>
+<section class="sec">
+<div class="sh"><h2>Your day</h2><b id="pnum"></b></div>
+<p class="hint">Each coloured arc is a study block. Tap one to see it.</p>
+<div class="orbit">
+<svg id="ring" viewBox="0 0 340 330" role="group" aria-label="Today's study blocks on a clock"></svg>
+<div class="ctr"><div class="k" id="ck"></div><div class="t" id="ct"></div><div class="s" id="cs"></div>
+<div class="go"><button class="p" id="cgo">&#9654; Start</button><button class="d" id="cdone" aria-label="Mark done" aria-pressed="false">&#10003;</button></div></div>
 </div>
+<div class="legend"><span style="--c:var(--gs)">GS</span><span style="--c:var(--psir)">PSIR</span><span style="--c:var(--stat)">Statistics</span><span style="--c:var(--sun)">Now</span><span style="--c:var(--done)">Done</span></div>
+<div class="count">
+<button id="b-rev"><svg viewBox="0 0 50 50" id="g-rev"></svg><b id="n-rev">0</b><span>Cards to revise</span></button>
+<button id="b-quiz"><svg viewBox="0 0 50 50" id="g-quiz"></svg><b id="n-quiz">5</b><span>Quiz questions</span></button>
+<button id="b-news"><svg viewBox="0 0 50 50" id="g-news"></svg><b id="n-news">5</b><span>News to read</span></button>
+</div>
+<details class="plan"><summary>See the day as a list</summary><div id="list"></div></details>
+</section>
+</div>
+<div>
+<section class="sec">
+<div class="sh"><h2 id="ah">Today's theme</h2><b>7 papers</b></div>
+<p class="hint">One theme, seen from every paper. Tap a circle to see the link.</p>
+<div class="web"><svg id="net" viewBox="0 0 340 300" role="group" aria-label="Today's theme linked to each paper"></svg></div>
+<div class="ang" id="ang"></div>
 <div class="outs" id="outs"></div>
-<div class="ansq" id="ansq"></div>
 </section>
-<section id="coverage">
-<h3>Syllabus coverage</h3>
-<p class="lead">Every Mains topic is a square. Each anchor ticks the squares it reaches, the depth slot fills one in fully, and the Sunday sweep goes after the empty ones.</p>
-<div id="covmap"></div>
-<div class="ckey"><span style="--c:var(--soft);--s:inset 0 0 0 1px var(--line)">Not yet</span><span style="--c:var(--l2)">Linked by an anchor</span><span style="--c:var(--band)">Studied in depth</span><span style="--c:transparent;--s:inset 0 0 0 2px var(--sun)">Today</span></div>
-<p class="sample" id="covline"></p>
+<section class="sec">
+<div class="sh"><h2>Syllabus covered</h2><b id="covt"></b></div>
+<p class="hint">Every Mains topic, by paper. Orange is what today's theme adds.</p>
+<div id="cov"></div>
+<div class="ckey"><span style="--c:var(--gs)">Covered</span><span style="--c:var(--sun)">Today</span><span style="--c:var(--soft)">Not yet</span></div>
+<button class="chip" id="b-sweep"><div>Sunday gap sweep<span id="swl"></span></div><i>&#8250;</i></button>
 </section>
-<section id="layers">
-<h3>Depth layers</h3>
-<p class="lead">Inside each subject, depth still grows in rings: NCERT, then standard books, then PYQs and answer writing, then linking to current affairs.</p>
-<div class="rings">
-<svg viewBox="0 0 200 200" id="ringsvg" role="img" aria-label="Progress in each learning layer"></svg>
-<ul class="lyr" id="lyr"></ul>
-</div>
-<div id="subjects"></div>
-<p class="sample">Sample progress for the prototype. A ring opens when the one inside it reaches 70%.</p>
+<section class="sec">
+<div class="opt"><div class="big" id="lockd">0<small>days</small></div><div><b style="font:700 16px Archivo,sans-serif">to choose your Optional</b></div>
+<div><div class="vs"><span style="--c:var(--psir)">PSIR 75m/day</span><span style="--c:var(--stat)">Statistics 75m/day</span></div><button id="b-opt">How you'll decide</button></div></div>
 </section>
 </div>
-<div>
-<section id="optionals">
-<h3>Two Optionals, one choice</h3>
-<p class="lead">You're preparing PSIR and Statistics side by side. Mains lets you write only one, so the app sets a firm date to choose.</p>
-<div class="lockm"><div class="k">Milestone</div><h4>Lock in your Optional</h4><p>Decide by 25 Jan 2028, a week before the CSE 2028 form closes (about 1 Feb). Once it's entered, plan as if it can't be changed.</p><div class="d" id="lockd">0<small>days to decide</small></div></div>
-<ol class="road" id="road"></ol>
-<table class="ov"><thead><tr><th>Where it helps in GS</th><th id="ov0"></th><th id="ov1"></th></tr></thead><tbody id="ovb"></tbody></table>
-<p class="sample">●● strong overlap, ● some overlap, – little or none.</p>
-</section>
-<section id="sweep">
-<h3>Sunday gap sweep</h3>
-<p class="lead">Anchors overlap, and gaps form between the circles. Every Sunday goes to the topics the week's anchors didn't reach, so nothing is left unturned.</p>
-<div class="wk" id="wkan"></div>
-<ul class="gl" id="gaps"></ul>
-<p class="sample" id="gapline"></p>
-</section>
-<section id="revise">
-<h3>Revise before you forget</h3>
-<p class="lead">Cards come back just as you're about to forget them. Recall the answer before you flip.</p>
-<div class="card-rv"><div><b id="due2">0</b><p id="duep">cards due today</p></div><button class="btn o" id="rvgo">Start revision</button></div>
-</section>
-<section id="ca">
-<h3>Current affairs</h3>
-<p class="lead">Five stories, each tied to the syllabus. When they're done, you're done for today.</p>
-<div class="meter"><div class="tr"><div id="cabar"></div></div><b id="canum"></b></div>
-<ul class="feed" id="feed"></ul>
-<div class="endf" id="caend" hidden>That's today's five. Close the feed and get back to the plan.</div>
-<p class="sample">Sample stories for the prototype. The live feed will draw from PIB and the daily papers.</p>
-</section>
-<section id="quiz">
-<h3>Quick quiz</h3>
-<p class="lead">Five questions from what you studied, mixed across GS, PSIR and Statistics.</p>
-<div class="card-rv"><div><b id="qbest">5</b><p id="qline">questions, about 4 minutes</p></div><button class="btn o" id="qgo">Take the quiz</button></div>
-</section>
-<details class="why-ui">
-<summary>Why the screen looks like this</summary>
-<ul>
-<li><b>One "Now" card.</b> The screen opens on a single next step with a start time, not a menu. Deciding what to do is where most study time leaks, and a plan with a when and a what makes follow-through far more likely (implementation intentions).</li>
-<li><b>Three quick tiles.</b> Revise, Quiz, Current affairs, each with a count. Three choices are quick to pick from (Hick's law), and a number shows the job is finite.</li>
-<li><b>Recall first, quiz last.</b> Pulling an answer out of memory strengthens it more than rereading it (testing effect). Cards return on a growing interval, just before you'd forget them (spacing effect, forgetting curve).</li>
-<li><b>You rate each card.</b> Again, Good or Easy. Three buttons, each showing when the card comes back, so the schedule is never a mystery.</li>
-<li><b>Six blocks in three parts of the day.</b> A day split into morning, afternoon and evening is easy to hold in mind (chunking), and the bar fills as you tick (goal-gradient).</li>
-<li><b>GS, PSIR and Statistics side by side.</b> Switching subjects inside a day helps you tell topics apart and remember them longer (interleaving). Each Optional has its own colour and a fixed daily slot, and the bar shows GS still gets about three quarters of the day.</li>
-<li><b>A fixed date to choose your Optional.</b> Open-ended choices drag on and drain energy. A deadline set in advance, with a test phase before it, turns the choice into a decision made on your own scores (precommitment, evidence over mood).</li>
-<li><b>Where each Optional helps GS.</b> Seeing the overlap shows that hours on the Optional you don't pick aren't wasted, which makes preparing both easier to stick with.</li>
-<li><b>One anchor theme a day.</b> A single idea, like the monsoon, followed into geography, farming, federal finance, ethics, PSIR, Statistics and the essay. Knowledge linked into a web is recalled better than isolated facts, and UPSC questions increasingly cut across papers (elaboration, schema building, transfer).</li>
-<li><b>A protected depth slot.</b> 90 minutes on one topic, no switching. Some topics need sustained depth, and task-switching costs focus (deep work, attention residue).</li>
-<li><b>Every anchor ends with outputs.</b> A one-page mind map, five cards and one written answer. Producing something from what you learned fixes it far better than finishing the reading (generation effect, testing effect).</li>
-<li><b>A coverage map and a Sunday sweep.</b> Every topic is a visible square, and the empty ones are easy to see. Unfinished things stay on the mind (Zeigarnik effect), so a weekly slot that goes after the gaps gives closure and makes sure nothing is missed.</li>
-<li><b>Concentric rings.</b> NCERT first, then standard books, then PYQs and answer writing, then linking to current affairs. Coming back to the same subject at a deeper level each time is how complex material sticks (spiral curriculum). The outer rings stay locked until the inner one is 70% done, so the next step is always clear.</li>
-<li><b>Five stories, then an end.</b> No endless scroll. A feed that finishes tells you you're done and protects study time. "Make a card" turns a story into revision, and writing the card yourself helps you remember it (generation effect).</li>
-<li><b>This week, not a streak.</b> Seven dots that reset every Monday. A missed day doesn't wipe out a long streak, so one bad day doesn't turn into giving up, and each Monday is a clean start (fresh-start effect).</li>
-<li><b>No red.</b> A wrong answer shows in amber with the explanation. Mistakes are for learning here, and alarm colours raise stress, which hurts recall.</li>
-</ul>
-</details>
 </div>
+<details class="why"><summary>Why it looks like this</summary><ul>
+<li><b>The day as a clock.</b> A picture of the day is grasped at a glance, where a list of times has to be read. The block you're in glows saffron and finished blocks turn green, so progress shows without numbers (picture superiority, goal-gradient).</li>
+<li><b>One thing in the middle.</b> The centre of the ring shows only what to do now, with Start and Done. Fewer choices, faster starts (Hick's law, implementation intentions).</li>
+<li><b>Three counters that fill.</b> Revise, quiz, news: a closing ring is a small, clear goal (goal-gradient, Zeigarnik).</li>
+<li><b>Today's theme as a web.</b> One idea linked to every paper builds a connected picture instead of isolated facts, the point of concentric learning (schema building, elaboration). Thicker lines mean more angles.</li>
+<li><b>Map, cards, answer.</b> Every theme ends in something you produce, which fixes it in memory (generation and testing effects).</li>
+<li><b>Coverage bars and the Sunday sweep.</b> Empty space on a bar is a gap you can see. A fixed weekly slot closes them, so nothing is left unturned.</li>
+<li><b>Short labels, one hint per section, details one tap away.</b> Less to read leaves more attention for study (cognitive load). No red anywhere.</li>
+</ul></details>
 </div>
 </main>
 <nav class="tabbar" aria-label="Main">
 <a href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Today</a>
-<a href="#layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Learn</a>
-<a href="#quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg>Practice</a>
+<a href="#ah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Learn</a>
+<a href="#" id="t-prac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg>Practice</a>
 <a href="home-countdown.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Countdown</a>
 </nav>
-<dialog id="sheet"><div class="sh" id="shc"></div></dialog>
+<dialog id="sheet"><div class="shc" id="shc"></div></dialog>
 <script>
 {
-/* Optional subject: change here to switch the whole screen */
-const OPTS=[{short:'PSIR',full:'Political Science & International Relations',c:'var(--o0)'},{short:'Statistics',full:'Statistics',c:'var(--o1)'}];
-const OPTIONAL=OPTS[0];
-const LOCK=Date.UTC(2028,0,25)-330*60000;/* decide a week before the ~1 Feb 2028 deadline */
+const OPTS=[{short:'PSIR',c:'var(--psir)'},{short:'Statistics',c:'var(--stat)'}];
+const LOCK=Date.UTC(2028,0,25)-330*60000;
 const $=id=>document.getElementById(id);
 const IST=330*60000,DAY=86400000;
 const nowIST=()=>new Date(Date.now()+IST);
@@ -336,134 +216,45 @@ const dayNo=()=>Math.floor((Date.now()+IST)/DAY);
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>';
-
-/* Header */
-const prelims=Date.UTC(2028,4,21,9,30)-IST;
-$('dleft').textContent=Math.max(0,Math.ceil((prelims-Date.now())/DAY));
-const n=nowIST(),hr=n.getUTCHours();
-$('hello').textContent=hr<12?'Good morning.':hr<17?'Good afternoon.':'Good evening.';
-$('dateline').textContent=n.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})+' · Day '+Math.max(1,dayNo()-Math.floor((Date.UTC(2026,11,9))/DAY)+1)+' of preparation';
-
-/* Plan */
-const PLAN=[
-{p:'Morning',s:'06:00',e:'06:45',w:'Revision',d:'Spaced-repetition cards, then yesterday\u2019s anchor map',tag:'Recall',act:'rev'},
-{p:'Morning',s:'07:00',e:'09:30',w:'Anchor: the monsoon',d:'How it works, then follow it through geography, farming, disasters and federal finance',tag:'Anchor',act:'anchor',anc:1},
-{p:'Morning',s:'10:00',e:'11:15',w:'PSIR: who pays when the rains fail',d:'Anchor angle (30 min), then NCERT XI, Political Theory, ch. 1',tag:OPTS[0].short,opt:0},
-{p:'Morning',s:'11:30',e:'12:45',w:'Statistics: rainfall as data',d:'Anchor angle (30 min), then NCERT XII Mathematics, ch. 13, Probability',tag:OPTS[1].short,opt:1},
-{p:'Afternoon',s:'14:00',e:'15:00',w:'Current affairs',d:'Today\u2019s five stories, read through the anchor where they connect',tag:'GS',act:'ca'},
-{p:'Afternoon',s:'15:30',e:'17:00',w:'Depth slot: Fundamental Rights',d:'Articles 12 to 35, one topic, no switching. Protected time',tag:'Depth',dep:1},
-{p:'Afternoon',s:'17:15',e:'18:00',w:'Close the anchor',d:'One-page mind map, five cards, one 150-word answer',tag:'Output',act:'anchor',anc:1},
-{p:'Evening',s:'20:00',e:'20:30',w:'Quick quiz and plan tomorrow',d:'Five questions, then look at tomorrow\u2019s anchor',tag:'Test',act:'quiz'}];
-let done=load('hub-plan-'+dkey(),[]);
 const mins=t=>{const[a,b]=t.split(':');return a*60+ +b};
-function nowIdx(){const m=hr*60+n.getUTCMinutes();let i=PLAN.findIndex((b,j)=>!done.includes(j)&&mins(b.e)>m);if(i<0)i=PLAN.findIndex((b,j)=>!done.includes(j));return i}
-function renderPlan(){
-const ni=nowIdx();let last='';
-$('blocks').innerHTML=PLAN.map((b,i)=>{const h=b.p!==last?'<div class="part">'+b.p+'</div>':'';last=b.p;
-return h+'<div class="blk'+(done.includes(i)?' dn':'')+(i===ni?' nw':'')+'"><div class="tm">'+b.s+'<small>to '+b.e+'</small></div><div class="w">'+esc(b.w)+'<span class="tg'+(b.opt!=null?' o'+b.opt:'')+'">'+esc(b.tag)+'</span><small>'+esc(b.d)+'</small></div><button class="ck" data-i="'+i+'" aria-pressed="'+done.includes(i)+'" aria-label="Done: '+esc(b.w)+'">'+tick+'</button></div>'}).join('');
-renderSplit();if(typeof renderCov==='function')renderCov();const c=done.length;$('pbar').style.width=(c/PLAN.length*100)+'%';$('pnum').textContent=c+' of '+PLAN.length+' done';
-if(ni<0){$('nowk').textContent='Day complete';$('nowt').textContent='';$('nowh').textContent='Every block done. Rest well.';$('nowp').textContent='Tomorrow’s plan is ready. Sleep is when today’s learning settles in.';$('nowgo').hidden=$('nowdone').hidden=true}
-else{const b=PLAN[ni],m=hr*60+n.getUTCMinutes();$('nowgo').hidden=$('nowdone').hidden=false;$('nowk').textContent=mins(b.s)<=m?'Now':'Next up';$('nowt').textContent=b.s+' to '+b.e;$('nowh').textContent=b.w;$('nowp').textContent=b.d+' · '+b.tag;$('nowgo').dataset.i=ni}
-renderWeek()}
-$('blocks').addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b)return;const i=+b.dataset.i;done=done.includes(i)?done.filter(x=>x!==i):[...done,i];save('hub-plan-'+dkey(),done);renderPlan()});
-$('nowdone').addEventListener('click',()=>{const i=nowIdx();if(i<0)return;done=[...done,i];save('hub-plan-'+dkey(),done);renderPlan()});
-$('nowgo').addEventListener('click',()=>{const b=PLAN[+$('nowgo').dataset.i];if(b.act==='rev')openRev();else if(b.act==='quiz')openQuiz();else if(b.act==='ca')$('ca').scrollIntoView({behavior:'smooth'});else if(b.act==='anchor')$('anchor').scrollIntoView({behavior:'smooth'});else $('plan').scrollIntoView({behavior:'smooth'})});
+const nowM=()=>{const d=nowIST();return d.getUTCHours()*60+d.getUTCMinutes()};
+const COL={rec:'var(--rec)',gs:'var(--gs)',anc:'var(--bandbg)',psir:'var(--psir)',stat:'var(--stat)'};
 
-function renderSplit(){const m={GS:0,0:0,1:0};PLAN.forEach(b=>{m[b.opt!=null?b.opt:'GS']+=mins(b.e)-mins(b.s)});
-const parts=[['GS','var(--band)',m.GS],[OPTS[0].short,OPTS[0].c,m[0]],[OPTS[1].short,OPTS[1].c,m[1]]];const hm=x=>Math.floor(x/60)+'h'+(x%60?' '+x%60+'m':'');
-$('split').innerHTML=parts.map(p=>'<i style="--c:'+p[1]+';flex:'+p[2]+'"></i>').join('');
-$('skey').innerHTML=parts.map(p=>'<span style="--c:'+p[1]+'"><b>'+esc(p[0])+'</b> '+hm(p[2])+'</span>').join('')}
-/* Week dots: days with at least one block done */
-function renderWeek(){const studied=load('hub-days',{});if(done.length)studied[dkey()]=1;save('hub-days',studied);
-const d=nowIST(),wd=(d.getUTCDay()+6)%7,mon=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-wd*DAY;let c=0;
-$('dots').innerHTML='MTWTFSS'.split('').map((l,i)=>{const x=new Date(mon+i*DAY),k=x.getUTCFullYear()+'-'+(x.getUTCMonth()+1)+'-'+x.getUTCDate(),y=studied[k];if(y)c++;return'<i class="'+(y?'y ':'')+(i===wd?'t':'')+'">'+l+'</i>'}).join('');
-$('wkline').textContent=c?c+' of 7 days this week':'A fresh week. Today counts.'}
+{const d=nowIST(),h=d.getUTCHours();
+$('hello').firstChild.textContent=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+$('dateline').textContent=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+' · Day '+Math.max(1,dayNo()-Date.UTC(2026,11,9)/DAY+1);
+$('dleft').textContent=Math.max(0,Math.ceil((Date.UTC(2028,4,21,4)-Date.now())/DAY));
+$('lockd').firstChild.textContent=Math.max(0,Math.ceil((LOCK-Date.now())/DAY))}
 
-/* Spaced repetition */
+const PLAN=[
+{s:'06:00',e:'06:45',w:'Revision',d:'Spaced-repetition cards',k:'rec',act:'rev'},
+{s:'07:00',e:'09:30',w:'The monsoon',d:'Today’s theme, across every paper',k:'anc',act:'web',anc:1},
+{s:'10:00',e:'11:15',w:'PSIR',d:'Who pays when the rains fail, then Political Theory ch. 1',k:'psir'},
+{s:'11:30',e:'12:45',w:'Statistics',d:'Rainfall as data, then probability basics',k:'stat'},
+{s:'14:00',e:'15:00',w:'News',d:'Five stories, linked to the theme',k:'gs',act:'news'},
+{s:'15:30',e:'17:00',w:'Depth: Fundamental Rights',d:'One topic, no switching',k:'gs',dep:1},
+{s:'17:15',e:'18:00',w:'Close the theme',d:'Mind map, cards, one answer',k:'gs',act:'web',anc:1},
+{s:'20:00',e:'20:30',w:'Quiz',d:'Five questions, then plan tomorrow',k:'gs',act:'quiz'}];
 const SEED=[
 {id:'c1',sj:'Polity',q:'Which Article lets the President promulgate ordinances when Parliament is not in session?',a:'Article 123. Governors have the same power under Article 213.'},
-{id:'c2',sj:OPTIONAL.short+' · Theory',q:'Who wrote A Theory of Justice (1971), and what is the "veil of ignorance"?',a:'John Rawls. People choose principles of justice without knowing their own place in society, so the rules come out fair.'},
+{id:'c2',sj:'PSIR · Theory',q:'Who wrote A Theory of Justice (1971), and what is the "veil of ignorance"?',a:'John Rawls. People choose principles of justice without knowing their own place in society, so the rules come out fair.'},
 {id:'c3',sj:'History',q:'When was the Indian National Congress founded, and who presided over its first session?',a:'December 1885, in Bombay. W. C. Bonnerjee presided.'},
 {id:'c4',sj:'Economy',q:'What does the RBI’s Monetary Policy Committee decide, and how many members does it have?',a:'It sets the policy repo rate. Six members: three from the RBI, three appointed by the Government.'},
-{id:'c5',sj:OPTIONAL.short+' · IR',q:'Which school of IR did Kenneth Waltz found with Theory of International Politics (1979)?',a:'Neorealism, or structural realism. State behaviour is shaped by the anarchic structure of the international system.'},
+{id:'c5',sj:'PSIR · IR',q:'Which school of IR did Kenneth Waltz found with Theory of International Politics (1979)?',a:'Neorealism, or structural realism. State behaviour is shaped by the anarchic structure of the international system.'},
 {id:'c6',sj:'Geography',q:'Which is the longest river of peninsular India?',a:'The Godavari, about 1,465 km, rising at Trimbakeshwar in Maharashtra.'},
-{id:'c7',sj:OPTS[1].short+' · Paper I',q:'What does the Central Limit Theorem say?',a:'For independent, identically distributed values with finite variance, the mean of a large sample is approximately normally distributed, whatever the shape of the original distribution.'}];
-let deck=load('hub-deck',null);
-if(!deck){deck=SEED.map(c=>({...c,iv:0,due:dayNo()}));save('hub-deck',deck)}
-else{SEED.forEach(c=>{if(!deck.some(d=>d.id===c.id))deck.push({...c,iv:0,due:dayNo()})});save('hub-deck',deck)}
-const dueCards=()=>deck.filter(c=>c.due<=dayNo());
-const nextIv=(c,r)=>r===0?0:r===1?Math.max(1,Math.round((c.iv||1)*2.5)):Math.max(4,Math.round((c.iv||1)*4));
-const ivTxt=d=>d===0?'today':d===1?'tomorrow':'in '+d+' days';
-function renderDue(){const k=dueCards().length;$('due').textContent=$('due2').textContent=k;$('duep').textContent=k?(k===1?'card':'cards')+' due today':'All caught up. New cards return tomorrow.';$('rvgo').hidden=!k}
-let rq=[],rTot=0,rDone=0;
-function openRev(){rq=dueCards().map(c=>c.id);rTot=rq.length;rDone=0;showCard();$('sheet').showModal()}
-function pips(t,d){return'<div class="pips">'+Array.from({length:t},(_,i)=>'<i class="'+(i<d?'d':i===d?'c':'')+'"></i>').join('')+'</div>'}
-function showCard(flip){
-const head='<div class="sh-h"><h4>Revision</h4><button class="x" data-close aria-label="Close">×</button></div>';
-if(!rq.length){$('shc').innerHTML=head+'<div class="fc"><div class="q">'+(rTot?'Done. '+rTot+(rTot===1?' card':' cards')+' revised.':'Nothing due right now.')+'</div><p>Each card comes back on its own schedule. The ones you knew well stay away longer.</p></div>';renderDue();return}
-const c=deck.find(x=>x.id===rq[0]);
-$('shc').innerHTML=head+pips(rTot,rDone)+'<div class="fc"><div class="sj">'+esc(c.sj)+'</div><div class="q">'+esc(c.q)+'</div>'+(flip?'<div class="a">'+esc(c.a)+'</div>':'<p style="color:var(--mute);margin:auto 0 0">Say the answer to yourself first.</p>')+'</div>'+
-(flip?'<div class="rate">'+['Again','Good','Easy'].map((l,r)=>'<button data-r="'+r+'">'+l+'<small>'+ivTxt(nextIv(c,r))+'</small></button>').join('')+'</div>':'<div class="rate" style="grid-template-columns:1fr"><button data-flip>Show answer</button></div>')}
-function rate(r){const c=deck.find(x=>x.id===rq[0]);const iv=nextIv(c,r);c.iv=iv;c.due=dayNo()+iv;rq.shift();if(r===0)rq.push(c.id);else rDone++;save('hub-deck',deck);showCard()}
-
-/* Quiz */
+{id:'c7',sj:'Statistics · Paper I',q:'What does the Central Limit Theorem say?',a:'For independent, identically distributed values with finite variance, the mean of a large sample is approximately normally distributed, whatever the shape of the original distribution.'}];
 const QZ=[
 {sj:'Polity',q:'The Directive Principles of State Policy are in which Part of the Constitution?',o:['Part III','Part IV','Part IVA','Part V'],a:1,x:'Part IV, Articles 36 to 51. Part III is Fundamental Rights; Part IVA is Fundamental Duties.'},
-{sj:OPTIONAL.short,q:'The idea of "passive revolution" is most associated with',o:['Antonio Gramsci','Louis Althusser','Max Weber','Hannah Arendt'],a:0,x:'Gramsci, in the Prison Notebooks: change brought about from above, without mass revolt from below.'},
+{sj:'PSIR',q:'The idea of "passive revolution" is most associated with',o:['Antonio Gramsci','Louis Althusser','Max Weber','Hannah Arendt'],a:0,x:'Gramsci, in the Prison Notebooks: change brought about from above, without mass revolt from below.'},
 {sj:'Environment',q:'Most of the atmosphere’s ozone is found in the',o:['Troposphere','Stratosphere','Mesosphere','Thermosphere'],a:1,x:'About 90% of ozone is in the stratosphere, roughly 15 to 35 km up.'},
-{sj:OPTS[1].short,q:'In a normal distribution, about what share of values lies within one standard deviation of the mean?',o:['50%','68%','95%','99.7%'],a:1,x:'About 68%. Within two SDs it is about 95%, and within three about 99.7% (the empirical rule).'},
-{sj:OPTIONAL.short+' · IR',q:'"Anarchy is what states make of it" is a claim of which IR theory?',o:['Neorealism','Liberal institutionalism','Constructivism','World-systems theory'],a:2,x:'Alexander Wendt’s constructivism (1992): anarchy has no fixed logic; it depends on shared ideas and identities.'}];
-let qi=0,qs=0,qpick=-1;
-function openQuiz(){qi=0;qs=0;qpick=-1;showQ();$('sheet').showModal()}
-function showQ(){
-const head='<div class="sh-h"><h4>Quick quiz</h4><button class="x" data-close aria-label="Close">×</button></div>';
-if(qi>=QZ.length){const best=Math.max(qs,load('hub-qbest',0));save('hub-qbest',best);$('qbest').textContent=qs+'/5';$('qline').textContent='last score. Best: '+best+'/5';
-$('shc').innerHTML=head+pips(5,5)+'<div class="fc"><div class="q">'+qs+' of 5 right.</div><p>'+(qs===5?'Clean sweep. These go to longer intervals.':'The ones you missed are now revision cards, due tomorrow. A miss you correct is remembered better than an easy hit.')+'</p></div>';return}
-const z=QZ[qi];
-$('shc').innerHTML=head+pips(5,qi)+'<div class="fc"><div class="sj">'+esc(z.sj)+' · '+(qi+1)+' of 5</div><div class="q">'+esc(z.q)+'</div><div class="opts">'+z.o.map((o,i)=>'<button data-o="'+i+'" class="'+(qpick<0?'':i===z.a?'ok':i===qpick?'no':'')+'"'+(qpick<0?'':' disabled')+'>'+esc(o)+'</button>').join('')+'</div>'+(qpick<0?'':'<div class="exp">'+(qpick===z.a?'<b>Right.</b> ':'<b>Not quite.</b> ')+esc(z.x)+'</div><div class="rate" style="grid-template-columns:1fr"><button data-next>'+(qi<4?'Next question':'See result')+'</button></div>')+'</div>'}
-function pickQ(i){const z=QZ[qi];qpick=i;if(i===z.a)qs++;else{const id='qz'+qi;if(!deck.some(c=>c.id===id)){deck.push({id,sj:z.sj,q:z.q,a:z.o[z.a]+'. '+z.x,iv:0,due:dayNo()+1});save('hub-deck',deck)}}showQ()}
-
-$('shc').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
-if(t.hasAttribute('data-close'))$('sheet').close();else if(t.hasAttribute('data-flip'))showCard(true);else if(t.dataset.r)rate(+t.dataset.r);else if(t.dataset.o)pickQ(+t.dataset.o);else if(t.hasAttribute('data-next')){qi++;qpick=-1;showQ()}});
-$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))$('sheet').close()});
-$('sheet').addEventListener('close',renderDue);
-$('q-rev').addEventListener('click',openRev);$('rvgo').addEventListener('click',openRev);
-$('q-quiz').addEventListener('click',openQuiz);$('qgo').addEventListener('click',openQuiz);
-$('q-ca').addEventListener('click',()=>$('ca').scrollIntoView({behavior:'smooth'}));
-
-/* Current affairs */
+{sj:'Statistics',q:'In a normal distribution, about what share of values lies within one standard deviation of the mean?',o:['50%','68%','95%','99.7%'],a:1,x:'About 68%. Within two SDs it is about 95%, and within three about 99.7%.'},
+{sj:'PSIR · IR',q:'"Anarchy is what states make of it" is a claim of which IR theory?',o:['Neorealism','Liberal institutionalism','Constructivism','World-systems theory'],a:2,x:'Alexander Wendt’s constructivism (1992): anarchy has no fixed logic; it depends on shared ideas and identities.'}];
 const CA=[
-{id:'a1',h:'Monetary policy review: what a repo rate decision means for inflation and growth',m:'GS III · Economy · links to: MPC, inflation targeting at 4%',card:{q:'What inflation target does the RBI’s MPC work to?',a:'4% CPI inflation, within a band of 2% to 6%.'}},
-{id:'a2',h:'Supreme Court hears a challenge on the Governor’s power to withhold assent to state bills',m:'GS II · Polity · links to: Article 200, federalism · '+OPTIONAL.short+' Paper I',card:{q:'Which Article deals with the Governor’s assent to state bills?',a:'Article 200: assent, withhold, return (non-money bills) or reserve for the President.'}},
-{id:'a3',h:'India at the UN climate talks: finance, adaptation and the loss and damage fund',m:'GS III · Environment · links to: UNFCCC, CBDR · '+OPTIONAL.short+' Paper II',card:{q:'What does CBDR stand for in climate negotiations?',a:'Common But Differentiated Responsibilities and Respective Capabilities, from the 1992 UNFCCC.'}},
-{id:'a4',h:'New Ramsar sites added: what wetland status protects, and what it doesn’t',m:'GS III · Environment · links to: Ramsar Convention 1971',card:{q:'Which is India’s largest Ramsar site?',a:'The Sundarbans Wetland, West Bengal, designated in 2019.'}},
-{id:'a5',h:'Quad and the Indo-Pacific: where India stands between partners',m:'GS II · International relations · '+OPTIONAL.short+' Paper II',card:{q:'Which four countries make up the Quad?',a:'India, the United States, Japan and Australia.'}}];
-let caS=load('hub-ca-'+dkey(),{read:[],card:[]});
-function renderCA(){
-$('feed').innerHTML=CA.map(s=>{const r=caS.read.includes(s.id),c=caS.card.includes(s.id);return'<li><div class="h">'+esc(s.h)+'</div><div class="m">'+esc(s.m)+'</div><div class="acts"><button class="mini" data-read="'+s.id+'" aria-pressed="'+r+'">'+(r?'Read':'Mark read')+'</button><button class="mini" data-card="'+s.id+'" aria-pressed="'+c+'">'+(c?'Card made':'Make a card')+'</button></div></li>'}).join('');
-const k=caS.read.length;$('cabar').style.width=(k/CA.length*100)+'%';$('canum').textContent=k+' of '+CA.length+' read';$('canew').textContent=CA.length-k;$('caend').hidden=k<CA.length}
-$('feed').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
-if(t.dataset.read){const id=t.dataset.read;caS.read=caS.read.includes(id)?caS.read.filter(x=>x!==id):[...caS.read,id]}
-if(t.dataset.card&&!caS.card.includes(t.dataset.card)){const s=CA.find(x=>x.id===t.dataset.card);caS.card.push(s.id);if(!caS.read.includes(s.id))caS.read.push(s.id);if(!deck.some(c=>c.id===s.id)){deck.push({id:s.id,sj:'Current affairs',q:s.card.q,a:s.card.a,iv:0,due:dayNo()+1});save('hub-deck',deck)}}
-save('hub-ca-'+dkey(),caS);renderCA()});
-
-/* Concentric learning */
-const LAYERS=[{n:'Foundation',d:'NCERT, class 6 to 12',c:'var(--l1)'},{n:'Core',d:'Standard books',c:'var(--l2)'},{n:'Advanced',d:'PYQs, answer writing',c:'var(--l3)'},{n:'Mastery',d:'Linking to current affairs',c:'var(--l4)'}];
-const SUBJ=[
-{n:'Polity',t:'GS II',p:[8,0,0,0]},{n:'History',t:'GS I',p:[5,0,0,0]},{n:'Geography',t:'GS I',p:[3,0,0,0]},{n:'Economy',t:'GS III',p:[0,0,0,0]},
-{n:'Environment',t:'GS III',p:[0,0,0,0]},{n:'Science & tech',t:'GS III',p:[0,0,0,0]},{n:'Society & IR',t:'GS I, II',p:[0,0,0,0]},{n:'Ethics',t:'GS IV',p:[0,0,0,0]},
-{n:OPTS[0].short,t:'Optional A, Papers I and II',p:[6,0,0,0],opt:0},{n:OPTS[1].short,t:'Optional B, Papers I and II',p:[4,0,0,0],opt:1}];
-const OPEN=70;
-$('lyr').innerHTML=LAYERS.map((l,i)=>{const avg=Math.round(SUBJ.reduce((a,s)=>a+s.p[i],0)/SUBJ.length);return'<li style="--c:'+l.c+'"><div><b>'+l.n+'</b> '+avg+'%<br><span>'+(i===0?'You are here. ':'')+l.d+'</span></div></li>'}).join('');
-(()=>{let g='';LAYERS.forEach((l,i)=>{const r=24+i*20,C=2*Math.PI*r,avg=SUBJ.reduce((a,s)=>a+s.p[i],0)/SUBJ.length;
-g+='<circle cx="100" cy="100" r="'+r+'" fill="none" stroke="var(--soft)" stroke-width="14"/>';
-if(avg>0)g+='<circle cx="100" cy="100" r="'+r+'" fill="none" stroke="'+l.c+'" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+(C*Math.max(avg,2)/100)+' '+C+'" transform="rotate(-90 100 100)"/>'});
-g+='<circle cx="100" cy="100" r="13" fill="var(--sun)"/>';$('ringsvg').innerHTML=g})();
-$('subjects').innerHTML=SUBJ.map(s=>{const tot=Math.round(s.p.reduce((a,b)=>a+b,0)/4);
-return'<div class="sub-l'+(s.opt!=null?' opt':'')+'"'+(s.opt!=null?' style="--oc:'+OPTS[s.opt].c+'"':'')+'><div class="nm">'+esc(s.n)+'<small>'+esc(s.t)+'</small></div><div class="seg">'+s.p.map((p,i)=>{const lock=i>0&&s.p[i-1]<OPEN;return'<i class="'+(lock?'lock':'')+'" style="--p:'+p+'%;--c:'+LAYERS[i].c+'" title="'+LAYERS[i].n+(lock?' (locked)':': '+p+'%')+'"></i>'}).join('')+'</div><div class="pc">'+tot+'%</div></div>'}).join('');
-
-/* Anchor, coverage map, gap sweep */
+{id:'a1',h:'Monetary policy review: what a repo rate decision means for inflation and growth',m:'GS III · Economy',card:{q:'What inflation target does the RBI’s MPC work to?',a:'4% CPI inflation, within a band of 2% to 6%.'}},
+{id:'a2',h:'Supreme Court hears a challenge on the Governor’s power to withhold assent to state bills',m:'GS II · Polity · PSIR I',card:{q:'Which Article deals with the Governor’s assent to state bills?',a:'Article 200: assent, withhold, return (non-money bills) or reserve for the President.'}},
+{id:'a3',h:'India at the UN climate talks: finance, adaptation and loss and damage',m:'GS III · Environment · PSIR II',card:{q:'What does CBDR stand for in climate negotiations?',a:'Common But Differentiated Responsibilities and Respective Capabilities, from the 1992 UNFCCC.'}},
+{id:'a4',h:'New Ramsar sites added: what wetland status protects, and what it doesn’t',m:'GS III · Environment',card:{q:'Which is India’s largest Ramsar site?',a:'The Sundarbans Wetland, West Bengal, designated in 2019.'}},
+{id:'a5',h:'Quad and the Indo-Pacific: where India stands between partners',m:'GS II · IR · PSIR II',card:{q:'Which four countries make up the Quad?',a:'India, the United States, Japan and Australia.'}}];
 const SYL=[
 {id:'gs1',n:'GS I',t:['Art and culture','Modern history','Freedom struggle','India after independence','World history','Indian society and diversity','Women, population, poverty','Urbanisation','Globalisation and society','Physical geography','Resources and industry location','Geophysical phenomena']},
 {id:'gs2',n:'GS II',t:['Constitution and amendments','Federalism, centre–state relations','Separation of powers, disputes','Parliament and state legislatures','Executive and judiciary','Constitutional and statutory bodies','Government policies','NGOs, SHGs, development sector','Welfare of vulnerable sections','Health, education, human resources','Governance and e-governance','India and its neighbourhood','Groupings and agreements','International institutions']},
@@ -475,88 +266,148 @@ const SYL=[
 {id:'s2',n:'Stats II',o:1,t:['Quality control','Reliability','Optimisation','Queuing and inventory','Quantitative economics, time series','Official statistics, national accounts','Demography','Psychometry']},
 {id:'es',n:'Essay',t:['Philosophical','Society','Economy and development','Polity and governance','Science and environment']}];
 const ALLT=SYL.flatMap(p=>p.t.map((_,i)=>p.id+'-'+i));
-const ANCHOR={name:'The monsoon',q:'The monsoon has been called India’s real finance minister. Explain how one season links farm output, food prices and centre–state finances. (150 words)',
-sats:[
-{k:'GS I',c:'var(--l3)',a:[{t:'How the monsoon works',x:'Land heats faster than sea, the ITCZ moves north, the jet streams shift. El Niño tends to weaken it; a positive Indian Ocean Dipole can offset that.',cells:['gs1-9','gs1-11']},{t:'Rain, soils and where crops grow',x:'Rainfall pattern decides cropping zones and where agro-industries sit.',cells:['gs1-10']}]},
-{k:'GS II',c:'var(--l3)',a:[{t:'Federal money for disasters',x:'State Disaster Response Funds, topped up by the national fund in severe years. The Finance Commission sets the shares.',cells:['gs2-1','gs2-5']}]},
-{k:'GS III',c:'var(--l3)',a:[{t:'Farms, food prices, the economy',x:'About half of India’s net sown area is rainfed. A weak monsoon cuts kharif output and pushes food inflation.',cells:['gs3-2','gs3-3','gs3-0']},{t:'Floods and droughts',x:'Early warning, NDMA guidelines, impact-based forecasts.',cells:['gs3-11','gs3-10']}]},
-{k:'GS IV',c:'var(--l3)',a:[{t:'Who gets relief first?',x:'Equity against speed when relief is short. A ready case-study frame.',cells:['gs4-5','gs4-7']}]},
-{k:OPTS[0].short,c:OPTS[0].c,a:[{t:'Who pays when the rains fail',x:'Cooperative against competitive federalism in disaster relief; the role of panchayats on the ground.',cells:['p1-9','p1-10']}]},
-{k:OPTS[1].short,c:OPTS[1].c,a:[{t:'Rainfall as data',x:'IMD measures each season against a long period average; 96–104% is “normal”. Treat years as a time series and correlate with kharif output.',cells:['s1-1','s2-4','s2-5']}]},
-{k:'Essay',c:'var(--mute)',a:[{t:'An essay theme in one season',x:'Nature, economy and the state in one argument. Collect two facts and one example.',cells:['es-2','es-4']}]}]};
+const THEME={name:'The monsoon',q:'The monsoon has been called India’s real finance minister. Explain how one season links farm output, food prices and centre–state finances. (150 words)',
+nodes:[
+{k:'GS I',c:'var(--gs)',a:[['How it works','Land heats faster than sea, the ITCZ moves north, jet streams shift. El Niño tends to weaken it.'],['Where crops grow','Rainfall decides cropping zones and where agro-industries sit.']],cells:['gs1-9','gs1-11','gs1-10']},
+{k:'GS II',c:'var(--gs)',a:[['Money for disasters','State Disaster Response Funds, topped up by the national fund in bad years.']],cells:['gs2-1','gs2-5']},
+{k:'GS III',c:'var(--gs)',a:[['Farms and prices','About half of net sown area is rainfed; a weak monsoon cuts kharif output and lifts food inflation.'],['Floods and droughts','Early warning, NDMA guidelines, impact-based forecasts.']],cells:['gs3-2','gs3-3','gs3-0','gs3-11','gs3-10']},
+{k:'GS IV',c:'var(--gs)',a:[['Who gets relief first?','Equity against speed when relief is short: a ready case-study frame.']],cells:['gs4-5','gs4-7']},
+{k:'PSIR',c:'var(--psir)',a:[['Who pays when the rains fail','Cooperative against competitive federalism in disaster relief.']],cells:['p1-9','p1-10']},
+{k:'Statistics',c:'var(--stat)',a:[['Rainfall as data','IMD compares each season with a long period average; 96–104% counts as normal.']],cells:['s1-1','s2-4','s2-5']},
+{k:'Essay',c:'var(--es)',a:[['One season, one argument','Nature, economy and the state together. Collect two facts and one example.']],cells:['es-2','es-4']}]};
 const DEPTH=['gs2-0'];
-const WEEK=[{d:'Mon 7',t:'Before day 1'},{d:'Tue 8',t:'Before day 1'},{d:'Wed 9',t:'The monsoon',cells:ANCHOR.sats.flatMap(s=>s.a.flatMap(a=>a.cells))},{d:'Thu 10',t:'Federalism',cells:['gs2-1','gs2-2','gs2-5','p1-8','p1-9','gs4-6','es-3']},{d:'Fri 11',t:'Inflation and the RBI',cells:['gs3-0','gs3-1','gs3-3','s1-2','s2-4','s2-5','es-2']},{d:'Sat 12',t:'India and its neighbours',cells:['gs2-11','gs2-12','p2-7','p2-8','gs1-3','gs3-13']},{d:'Sun 13',t:'Gap sweep',sw:1}];
-const todayCells=new Set(ANCHOR.sats.flatMap(s=>s.a.flatMap(a=>a.cells)));
-let cov=load('hub-cov',{});
-let outs=load('hub-anchor-'+dkey(),[]);
-let hlSat=-1;
-function renderVenn(){
-const S=ANCHOR.sats,N=S.length,cx=160,cy=160;let g='';
-S.forEach((s,i)=>{const an=(i/N)*2*Math.PI-Math.PI/2,x=cx+Math.cos(an)*104,y=cy+Math.sin(an)*104;
-g+='<g class="sat" tabindex="0" role="button" data-s="'+i+'" aria-label="'+esc(s.k)+'"><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="50" fill="'+s.c+'" fill-opacity="'+(hlSat===i?.32:.14)+'" stroke="'+s.c+'" stroke-width="1.5"/>'+
-'<text x="'+(cx+Math.cos(an)*118).toFixed(1)+'" y="'+(cy+Math.sin(an)*118).toFixed(1)+'" text-anchor="middle" font-size="14" fill="currentColor">'+esc(s.k)+'</text>'+
-'<text x="'+(cx+Math.cos(an)*118).toFixed(1)+'" y="'+(cy+Math.sin(an)*118+16).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="500" fill="currentColor" opacity=".65">'+s.a.length+(s.a.length===1?' angle':' angles')+'</text></g>'});
-g+='<circle cx="'+cx+'" cy="'+cy+'" r="58" fill="var(--band)"/><text x="'+cx+'" y="'+(cy-4)+'" text-anchor="middle" font-size="17" fill="#fff">'+esc(ANCHOR.name)+'</text><text x="'+cx+'" y="'+(cy+16)+'" text-anchor="middle" font-size="11" font-weight="500" fill="#ffd2a8">anchor</text>';
-$('vennsvg').innerHTML=g;$('anh').textContent='Today’s anchor: '+ANCHOR.name.toLowerCase();
-$('ang').innerHTML=S.flatMap((s,i)=>s.a.map(a=>'<li style="--c:'+s.c+'" class="'+(hlSat===i?'hl':'')+'" data-s="'+i+'"><span class="pp">'+esc(s.k)+'</span><b>'+esc(a.t)+'</b><small>'+esc(a.x)+'</small></li>')).join('')}
-$('vennsvg').addEventListener('click',e=>{const g=e.target.closest('.sat');if(!g)return;hlSat=+g.dataset.s===hlSat?-1:+g.dataset.s;renderVenn();const li=$('ang').querySelector('li.hl');if(li)li.scrollIntoView({block:'nearest',behavior:'smooth'})});
-$('vennsvg').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.closest('.sat')?.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
-const OUTS=[{k:'map',t:'Mind map',d:'One page: the anchor in the centre, a branch per paper'},{k:'cards',t:'Five cards',d:'Adds the anchor’s cards to revision'},{k:'ans',t:'One answer',d:'150 words, timed at 7 minutes'}];
+const TODAY=new Set([...THEME.nodes.flatMap(n=>n.cells),...DEPTH]);
 const ACARDS=[
-{id:'m1',sj:'Anchor · monsoon',q:'What range of the long period average counts as a “normal” monsoon?',a:'96% to 104% of the LPA. The LPA for 1971–2020 is about 87 cm.'},
-{id:'m2',sj:'Anchor · monsoon',q:'How does El Niño usually affect the Indian monsoon, and what can offset it?',a:'It tends to weaken it. A positive Indian Ocean Dipole can offset part of the effect.'},
-{id:'m3',sj:'Anchor · monsoon',q:'Which funds pay for disaster relief, and who sets their size?',a:'The State Disaster Response Fund in each state, topped up by the National Disaster Response Fund in severe events. Allocations follow the Finance Commission.'},
-{id:'m4',sj:'Anchor · monsoon',q:'Why does a weak monsoon raise food inflation?',a:'About half of net sown area is rainfed, so kharif output falls, and pulses, vegetables and cereals get dearer.'},
-{id:'m5',sj:'Anchor · '+OPTS[0].short,q:'What is the difference between cooperative and competitive federalism?',a:'Cooperative: centre and states work together on shared goals. Competitive: states compete with each other for investment and outcomes.'}];
-function renderOuts(){
-$('outs').innerHTML=OUTS.map(o=>'<button data-out="'+o.k+'" aria-pressed="'+outs.includes(o.k)+'"><b>'+(outs.includes(o.k)?'✓ ':'')+o.t+'</b>'+o.d+'</button>').join('');
-$('ansq').innerHTML='<b>Answer to write:</b> '+esc(ANCHOR.q)}
-$('outs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.out;
+{id:'m1',sj:'Theme · monsoon',q:'What range of the long period average counts as a “normal” monsoon?',a:'96% to 104% of the LPA. The LPA for 1971–2020 is about 87 cm.'},
+{id:'m2',sj:'Theme · monsoon',q:'How does El Niño usually affect the Indian monsoon, and what can offset it?',a:'It tends to weaken it. A positive Indian Ocean Dipole can offset part of the effect.'},
+{id:'m3',sj:'Theme · monsoon',q:'Which funds pay for disaster relief?',a:'The State Disaster Response Fund in each state, topped up by the National Disaster Response Fund in severe events, with sizes set on Finance Commission advice.'},
+{id:'m4',sj:'Theme · monsoon',q:'Why does a weak monsoon raise food inflation?',a:'About half of net sown area is rainfed, so kharif output falls and food prices rise.'},
+{id:'m5',sj:'Theme · PSIR',q:'Cooperative vs competitive federalism?',a:'Cooperative: centre and states work together on shared goals. Competitive: states compete with each other for investment and outcomes.'}];
+const WEEK=[{d:'Mon',t:'Before day 1'},{d:'Tue',t:'Before day 1'},{d:'Wed',t:'Monsoon',cells:[...TODAY]},{d:'Thu',t:'Federalism',cells:['gs2-1','gs2-2','gs2-5','p1-8','p1-9','gs4-6','es-3']},{d:'Fri',t:'Inflation, RBI',cells:['gs3-0','gs3-1','gs3-3','s1-2','s2-4','s2-5','es-2']},{d:'Sat',t:'Neighbours',cells:['gs2-11','gs2-12','p2-7','p2-8','gs1-3','gs3-13']},{d:'Sun',t:'Gap sweep',sw:1}];
+
+let done=load('hub-plan-'+dkey(),[]);
+let deck=load('hub-deck',null);
+if(!deck){deck=SEED.map(c=>({...c,iv:0,due:dayNo()}))}else{SEED.forEach(c=>{if(!deck.some(d=>d.id===c.id))deck.push({...c,iv:0,due:dayNo()})})}
+save('hub-deck',deck);
+let caS=load('hub-ca-'+dkey(),{read:[],card:[]});
+let outs=load('hub-anchor-'+dkey(),[]);
+let cov=load('hub-cov',{});
+let sel=-1,selNode=0,qDone=load('hub-qday-'+dkey(),0);
+const nowIdx=()=>{const m=nowM();let i=PLAN.findIndex((b,j)=>!done.includes(j)&&mins(b.e)>m);if(i<0)i=PLAN.findIndex((b,j)=>!done.includes(j));return i};
+const dueCards=()=>deck.filter(c=>c.due<=dayNo());
+
+/* orbit */
+const cx=170,cy=160,R=128,T0=330,T1=1290,A0=120,SP=300;
+const ang=t=>(A0+(t-T0)/(T1-T0)*SP)*Math.PI/180;
+const pt=(t,r)=>[cx+r*Math.cos(ang(t)),cy+r*Math.sin(ang(t))];
+const arc=(a,b,r)=>{const p=pt(a,r),q=pt(b,r),lg=(b-a)/(T1-T0)*SP>180?1:0;return'M'+p[0].toFixed(1)+' '+p[1].toFixed(1)+' A'+r+' '+r+' 0 '+lg+' 1 '+q[0].toFixed(1)+' '+q[1].toFixed(1)};
+function renderRing(){
+const ni=nowIdx(),m=nowM();
+let g='<path d="'+arc(T0,T1,R)+'" fill="none" stroke="var(--soft)" stroke-width="24" stroke-linecap="round"/>';
+PLAN.forEach((b,i)=>{const c=done.includes(i)?'var(--done)':i===ni?'var(--sun)':COL[b.k];
+g+='<g class="arc" tabindex="0" role="button" data-i="'+i+'" aria-label="'+esc(b.s+' '+b.w)+'"><path d="'+arc(mins(b.s)+3,mins(b.e)-3,R)+'" fill="none" stroke="'+c+'" stroke-width="'+(i===sel?32:24)+'"/><path d="'+arc(mins(b.s),mins(b.e),R)+'" fill="none" stroke="transparent" stroke-width="44"/></g>'});
+[6,9,12,15,18,21].forEach(h=>{const p=pt(h*60,R+27);g+='<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+4).toFixed(1)+'" text-anchor="middle" font-size="12" font-weight="700" fill="var(--mute)">'+(h>12?h-12:h)+(h<12?'am':'pm')+'</text>'});
+const np=pt(Math.min(Math.max(m,T0),T1),R);g+='<circle cx="'+np[0].toFixed(1)+'" cy="'+np[1].toFixed(1)+'" r="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="3" pointer-events="none"/>';
+$('ring').innerHTML=g;
+const i=sel>=0?sel:ni;
+if(i<0){$('ck').textContent='DAY COMPLETE';$('ct').textContent='All 8 done';$('cs').textContent='Rest well. Tomorrow’s theme is ready.';$('cgo').hidden=$('cdone').hidden=true}
+else{const b=PLAN[i],isNow=i===ni;$('cgo').hidden=$('cdone').hidden=false;
+$('ck').textContent=(done.includes(i)?'DONE':isNow?(mins(b.s)<=m?'NOW':'NEXT'):'LATER')+' · '+b.s+'–'+b.e;
+$('ct').textContent=b.w;$('cs').textContent=b.d;$('cdone').setAttribute('aria-pressed',done.includes(i));$('cgo').dataset.i=i;$('cdone').dataset.i=i}
+$('pnum').textContent=done.length+' of '+PLAN.length+' done';
+$('list').innerHTML=PLAN.map((b,j)=>'<div class="row'+(j===ni?' now':'')+'"><span class="tm">'+b.s+'</span><em style="--c:'+(done.includes(j)?'var(--done)':COL[b.k])+'"></em><span class="w">'+esc(b.w)+'<small>'+esc(b.d)+'</small></span><button class="ck" data-i="'+j+'" aria-pressed="'+done.includes(j)+'" aria-label="Done: '+esc(b.w)+'">✓</button></div>').join('')}
+function toggle(i){done=done.includes(i)?done.filter(x=>x!==i):[...done,i];save('hub-plan-'+dkey(),done);sel=-1;renderRing();renderCov()}
+const pickArc=i=>{sel=sel===i?-1:i;renderRing()};
+$('ring').addEventListener('click',e=>{const a=e.target.closest('.arc');if(a)pickArc(+a.dataset.i)});
+$('ring').addEventListener('keydown',e=>{const a=e.target.closest('.arc');if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const i=+a.dataset.i;pickArc(i);$('ring').querySelector('[data-i="'+i+'"]').focus()}});
+$('cdone').addEventListener('click',()=>toggle(+$('cdone').dataset.i));
+$('list').addEventListener('click',e=>{const b=e.target.closest('.ck');if(b)toggle(+b.dataset.i)});
+$('cgo').addEventListener('click',()=>{const b=PLAN[+$('cgo').dataset.i];if(b.act==='rev')openRev();else if(b.act==='quiz')openQuiz();else if(b.act==='news')openNews();else $('ah').scrollIntoView({behavior:'smooth'})});
+
+/* counters */
+const donut=(id,v,t,c)=>{const r=19,C=2*Math.PI*r,f=t?Math.min(1,v/t):1;$(id).innerHTML='<circle cx="25" cy="25" r="'+r+'" fill="none" stroke="var(--line)" stroke-width="5"/>'+(f>0?'<circle cx="25" cy="25" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+(C*f).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 25 25)"/>':'')};
+function renderCounts(){const due=dueCards().length,tot=Math.max(due,load('hub-revtot-'+dkey(),due));save('hub-revtot-'+dkey(),tot);
+$('n-rev').textContent=due;donut('g-rev',tot-due,tot,'var(--done)');
+$('n-quiz').textContent=qDone?qDone+'/5':'5';donut('g-quiz',qDone?5:0,5,'var(--done)');
+$('n-news').textContent=CA.length-caS.read.length;donut('g-news',caS.read.length,CA.length,'var(--done)')}
+
+/* constellation */
+function renderWeb(){
+const N=THEME.nodes.length,wx=170,wy=150;let g='';
+const pos=THEME.nodes.map((n,i)=>{const a=i/N*2*Math.PI-Math.PI/2;return[wx+Math.cos(a)*120,wy+Math.sin(a)*108]});
+pos.forEach((p,i)=>{const q=pos[(i+1)%N];g+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" stroke="var(--line)" stroke-dasharray="3 4"/>'});
+pos.forEach((p,i)=>{const n=THEME.nodes[i];g+='<line x1="'+wx+'" y1="'+wy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="'+n.c+'" stroke-width="'+(1.5+n.a.length*2)+'" stroke-opacity="'+(i===selNode?.9:.35)+'"/>'});
+g+='<circle cx="'+wx+'" cy="'+wy+'" r="64" fill="none" stroke="var(--sun)" stroke-width="2" class="pulse"/><circle cx="'+wx+'" cy="'+wy+'" r="56" fill="var(--bandbg)"/>';
+g+='<text x="'+wx+'" y="'+(wy-2)+'" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">'+esc(THEME.name.replace('The ','').replace(/^./,c=>c.toUpperCase()))+'</text><text x="'+wx+'" y="'+(wy+17)+'" text-anchor="middle" font-size="12" font-weight="600" fill="#ffd2a8">today’s theme</text>';
+pos.forEach((p,i)=>{const n=THEME.nodes[i],on=i===selNode,r=n.k.length>5?31:25;
+g+='<g class="nd" tabindex="0" role="button" data-n="'+i+'" aria-label="'+esc(n.k)+'" aria-pressed="'+on+'"><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+r+'" fill="'+(on?n.c:'var(--bg)')+'" stroke="'+n.c+'" stroke-width="3"/><text x="'+p[0].toFixed(1)+'" y="'+(p[1]+4).toFixed(1)+'" text-anchor="middle" font-size="'+(n.k.length>5?10.5:12)+'" font-weight="800" fill="'+(on?'#fff':n.c)+'">'+esc(n.k)+'</text></g>'});
+$('net').innerHTML=g;$('ah').textContent='Today’s theme: '+THEME.name.replace('The ','the ');
+const n=THEME.nodes[selNode];$('ang').style.setProperty('--c',n.c);
+$('ang').innerHTML='<div class="p">'+esc(n.k)+'</div>'+n.a.map(a=>'<p class="l"><b>'+esc(a[0])+'.</b> '+esc(a[1])+'</p>').join('')}
+const pickNode=i=>{selNode=i;renderWeb()};
+$('net').addEventListener('click',e=>{const g=e.target.closest('.nd');if(g)pickNode(+g.dataset.n)});
+$('net').addEventListener('keydown',e=>{const g=e.target.closest('.nd');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const i=+g.dataset.n;pickNode(i);$('net').querySelector('[data-n="'+i+'"]').focus()}});
+const OUTS=[{k:'map',t:'Mind map',i:'<circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="12" cy="21" r="2"/><path d="M10 10 5.5 6.5M14 10l4.5-3.5M12 15v4"/>'},{k:'cards',t:'5 cards',i:'<rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/>'},{k:'ans',t:'Answer',i:'<path d="M4 20h4L19 9l-4-4L4 16z"/>'}];
+function renderOuts(){$('outs').innerHTML=OUTS.map(o=>'<button data-o="'+o.k+'" aria-pressed="'+outs.includes(o.k)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+(outs.includes(o.k)?'<path d="m5 12 5 5 9-10"/>':o.i)+'</svg>'+o.t+'</button>').join('')}
+$('outs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.o;
+if(k==='ans'&&!outs.includes(k)){openAns();return}
 if(outs.includes(k))outs=outs.filter(x=>x!==k);else{outs.push(k);if(k==='cards'){ACARDS.forEach(c=>{if(!deck.some(d=>d.id===c.id))deck.push({...c,iv:0,due:dayNo()+1})});save('hub-deck',deck)}}
 save('hub-anchor-'+dkey(),outs);renderOuts()});
-function renderCov(){
-const ancDone=PLAN.some((b,i)=>b.anc&&done.includes(i)),depDone=PLAN.some((b,i)=>b.dep&&done.includes(i));
-if(ancDone)todayCells.forEach(c=>{cov[c]=Math.max(cov[c]||0,1)});
-if(depDone)DEPTH.forEach(c=>{cov[c]=2});
-save('hub-cov',cov);
-$('covmap').innerHTML=SYL.map(p=>{const k=p.t.filter((_,i)=>cov[p.id+'-'+i]).length;
-return'<div class="cov"><div class="nm"'+(p.o!=null?' style="color:'+OPTS[p.o].c+'"':'')+'>'+esc(p.n)+'</div><div class="cells">'+p.t.map((t,i)=>{const id=p.id+'-'+i,v=cov[id]||0,td=todayCells.has(id)||DEPTH.includes(id);return'<i class="'+(v?'c'+v:'')+(td?' td':'')+'" title="'+esc(t)+(v===2?': in depth':v?': linked':'')+'"></i>'}).join('')+'</div><div class="pc">'+Math.round(k/p.t.length*100)+'%</div></div>'}).join('');
-const tot=ALLT.filter(id=>cov[id]).length;
-$('covline').textContent=tot+' of '+ALLT.length+' topics reached so far. Today’s anchor and depth slot reach '+(todayCells.size+DEPTH.length)+'.';
-renderSweep()}
-function renderSweep(){
-const d=nowIST(),wd=(d.getUTCDay()+6)%7;
-$('wkan').innerHTML=WEEK.map((w,i)=>'<div class="'+(w.sw?'sw ':'')+(i===wd?'t':'')+'"><b>'+esc(w.d)+'</b>'+esc(w.t)+'</div>').join('');
-const reach=new Set(Object.keys(cov));WEEK.forEach(w=>(w.cells||[]).forEach(c=>reach.add(c)));DEPTH.forEach(c=>reach.add(c));
+
+/* coverage */
+function sweep(){const reach=new Set(Object.keys(cov));WEEK.forEach(w=>(w.cells||[]).forEach(c=>reach.add(c)));
 const pc=SYL.map(p=>({p,f:p.t.filter((_,i)=>reach.has(p.id+'-'+i)).length/p.t.length,left:p.t.map((t,i)=>({t,id:p.id+'-'+i})).filter(x=>!reach.has(x.id))})).filter(x=>x.left.length).sort((a,b)=>a.f-b.f);
 const pick=[];let r=0;while(pick.length<6&&pc.some(x=>x.left.length>r)){pc.forEach(x=>{if(pick.length<6&&x.left[r])pick.push({...x.left[r],n:x.p.n,o:x.p.o})});r++}
-const gapsLeft=ALLT.filter(id=>!reach.has(id)).length;
-$('gaps').innerHTML=pick.map(g=>'<li><div>'+esc(g.t)+'<small>No anchor reaches it this week</small></div><span class="pp"'+(g.o!=null?' style="color:'+OPTS[g.o].c+'"':'')+'>'+esc(g.n)+'</span></li>').join('');
-$('gapline').textContent='Sunday 13 Dec takes these '+pick.length+'. After this week’s anchors, '+gapsLeft+' of '+ALLT.length+' topics are still untouched. With about 15 new topics a week from anchors and 6 from each sweep, every topic is reached in about '+Math.ceil(gapsLeft/21)+' more weeks; after that, sweeps go after topics only linked, never studied in depth.'}
+pick.left=ALLT.filter(id=>!reach.has(id)).length;return pick}
+function renderCov(){
+if(PLAN.some((b,i)=>b.anc&&done.includes(i)))THEME.nodes.forEach(n=>n.cells.forEach(c=>{cov[c]=Math.max(cov[c]||0,1)}));
+if(PLAN.some((b,i)=>b.dep&&done.includes(i)))DEPTH.forEach(c=>{cov[c]=2});
+save('hub-cov',cov);
+$('cov').innerHTML=SYL.map(p=>{const L=p.t.length,ids=p.t.map((_,i)=>p.id+'-'+i),cd=ids.filter(id=>cov[id]).length,td=ids.filter(id=>TODAY.has(id)&&!cov[id]).length,c=p.o!=null?OPTS[p.o].c:'var(--gs)';
+return'<div class="cov"><span style="color:'+c+'">'+esc(p.n)+'</span><div class="bar" title="'+cd+' covered, '+td+' today"><i style="--c:'+c+';flex:'+cd+'"></i><i style="--c:var(--sun);flex:'+td+'"></i><i style="--c:transparent;flex:'+(L-cd-td)+'"></i></div><span class="n">'+cd+'/'+L+'</span></div>'}).join('');
+$('covt').textContent=ALLT.filter(id=>cov[id]).length+' of '+ALLT.length;
+$('swl').textContent=sweep().length+' topics no theme reaches this week'}
 
-/* Two optionals */
-$('lockd').firstChild.textContent=Math.max(0,Math.ceil((LOCK-Date.now())/DAY));
-const ROAD=[
-{d:'Now to Sep 2027',t:'Build both to the Core ring',x:'75 minutes each, every day. Equal effort keeps the comparison fair.'},
-{d:'Oct to Dec 2027',t:'Test both under exam conditions',x:'Two full mock papers each, checked against PYQ toppers\u2019 answers. Note scores, and which one you enjoyed writing.'},
-{d:'By 25 Jan 2028',t:'Choose one, using your scores',x:'Pick on evidence, not mood. The other stays a strength for GS and your career.',key:1},
-{d:'About 1 Feb 2028',t:'CSE 2028 form closes',x:'Treat your choice as final from here. All Optional time moves to the one you chose.',key:1},
-{d:'Aug 2028',t:'Mains: Optional Papers I and II',x:'250 marks each: 500 of the 1,750 written marks.'}];
-$('road').innerHTML=ROAD.map(r=>'<li class="'+(r.key?'key':'')+'"><div class="dt">'+esc(r.d)+'</div><div>'+esc(r.t)+'<small>'+esc(r.x)+'</small></div></li>').join('');
-$('ov0').textContent=OPTS[0].short;$('ov1').textContent=OPTS[1].short;
-const OV=[
-{g:'GS II · Polity and governance',w:'Constitution, institutions, federalism',a:2,b:0},
-{g:'GS II · International relations',w:'India\u2019s foreign policy, global groupings',a:2,b:0},
-{g:'GS I · Society and population',w:'Social movements; demography',a:1,b:1},
-{g:'GS III · Economy',w:'National income, index numbers, official statistics',a:0,b:1},
-{g:'GS IV · Ethics',w:'Political thinkers, justice, rights',a:1,b:0},
-{g:'CSAT · Paper II',w:'Data interpretation, numeracy',a:0,b:2},
-{g:'Essay',w:'Arguments, and data to back them',a:2,b:1}];
-const dots=n=>n===2?'●●':n===1?'●':'–';
-$('ovb').innerHTML=OV.map(o=>'<tr><td>'+esc(o.g)+'<small>'+esc(o.w)+'</small></td><td class="s" style="color:'+OPTS[0].c+'">'+dots(o.a)+'</td><td class="s" style="color:'+OPTS[1].c+'">'+dots(o.b)+'</td></tr>').join('');
+/* sheets */
+const sh=$('sheet'),shc=$('shc');
+const head=t=>'<div class="shh"><h3>'+t+'</h3><button class="x" data-close aria-label="Close">×</button></div>';
+const pips=(t,d)=>'<div class="pips">'+Array.from({length:t},(_,i)=>'<i class="'+(i<d?'d':i===d?'c':'')+'"></i>').join('')+'</div>';
+let rq=[],rTot=0,rDone=0,qi=0,qs=0,qp=-1;
+const nextIv=(c,r)=>r===0?0:r===1?Math.max(1,Math.round((c.iv||1)*2.5)):Math.max(4,Math.round((c.iv||1)*4));
+const ivTxt=d=>d===0?'today':d===1?'tomorrow':'in '+d+' days';
+function openRev(){rq=dueCards().map(c=>c.id);rTot=rq.length;rDone=0;drawRev();sh.showModal()}
+function drawRev(flip){if(!rq.length){shc.innerHTML=head('Revise')+'<div class="fc"><div class="q">'+(rTot?rTot+' revised. Well done.':'Nothing due now.')+'</div><p>Cards you know well come back later; shaky ones come back sooner.</p></div>';return}
+const c=deck.find(x=>x.id===rq[0]);
+shc.innerHTML=head('Revise')+pips(rTot,rDone)+'<div class="fc"><div class="sj">'+esc(c.sj)+'</div><div class="q">'+esc(c.q)+'</div>'+(flip?'<div class="a">'+esc(c.a)+'</div>':'<p style="color:var(--mute);margin:auto 0 0">Answer in your head first.</p>')+'</div>'+
+(flip?'<div class="rate">'+['Again','Good','Easy'].map((l,r)=>'<button data-r="'+r+'">'+l+'<small>'+ivTxt(nextIv(c,r))+'</small></button>').join('')+'</div>':'<div class="rate one"><button data-flip>Show answer</button></div>')}
+function rate(r){const c=deck.find(x=>x.id===rq[0]),iv=nextIv(c,r);c.iv=iv;c.due=dayNo()+iv;rq.shift();if(r===0)rq.push(c.id);else rDone++;save('hub-deck',deck);drawRev()}
+function openQuiz(){qi=0;qs=0;qp=-1;drawQ();sh.showModal()}
+function drawQ(){if(qi>=QZ.length){qDone=qs;save('hub-qday-'+dkey(),qs);const b=Math.max(qs,load('hub-qbest',0));save('hub-qbest',b);shc.innerHTML=head('Quiz')+pips(5,5)+'<div class="fc"><div class="q">'+qs+' of 5 right</div><p>'+(qs===5?'Clean sweep.':'Misses are now revision cards for tomorrow.')+'</p></div>';return}
+const z=QZ[qi];shc.innerHTML=head('Quiz')+pips(5,qi)+'<div class="fc"><div class="sj">'+esc(z.sj)+' · '+(qi+1)+'/5</div><div class="q">'+esc(z.q)+'</div><div class="opts">'+z.o.map((o,i)=>'<button data-op="'+i+'" class="'+(qp<0?'':i===z.a?'ok':i===qp?'no':'')+'"'+(qp<0?'':' disabled')+'>'+esc(o)+'</button>').join('')+'</div>'+(qp<0?'':'<div class="exp"><b>'+(qp===z.a?'Right.':'Not quite.')+'</b> '+esc(z.x)+'</div><div class="rate one"><button data-next>'+(qi<4?'Next':'See score')+'</button></div>')+'</div>'}
+function pickQ(i){const z=QZ[qi];qp=i;if(i===z.a)qs++;else{const id='qz'+qi;if(!deck.some(c=>c.id===id)){deck.push({id,sj:z.sj,q:z.q,a:z.o[z.a]+'. '+z.x,iv:0,due:dayNo()+1});save('hub-deck',deck)}}drawQ()}
+function openNews(){drawNews();sh.showModal()}
+function drawNews(){const k=caS.read.length;shc.innerHTML=head('News · '+k+'/'+CA.length+' read')+CA.map(s=>{const r=caS.read.includes(s.id),c=caS.card.includes(s.id);return'<div class="li"><div>'+esc(s.h)+'<small>'+esc(s.m)+'</small></div><div style="display:grid;gap:6px"><button class="mini" data-read="'+s.id+'" aria-pressed="'+r+'">'+(r?'✓ Read':'Read')+'</button><button class="mini" data-card="'+s.id+'" aria-pressed="'+c+'">'+(c?'✓ Card':'+ Card')+'</button></div></div>'}).join('')+(k===CA.length?'<p class="exp" style="margin-top:10px">That’s all five. Back to the plan.</p>':'')+'<p style="font-size:13px;color:var(--mute)">Sample stories for the prototype.</p>'}
+function openAns(){shc.innerHTML=head('Write one answer')+'<div class="fc"><div class="sj">GS III · 150 words · 7 minutes</div><div class="q">'+esc(THEME.q)+'</div><p style="color:var(--mute);margin:auto 0 0">Write it on paper, timed.</p></div><div class="rate one"><button data-ansdone>I’ve written it</button></div>';sh.showModal()}
+function openSweep(){const p=sweep(),wd=(nowIST().getUTCDay()+6)%7;
+shc.innerHTML=head('Sunday gap sweep')+'<div class="wk">'+WEEK.map((w,i)=>'<div class="'+(w.sw?'sw ':'')+(i===wd?'t':'')+'"><b>'+w.d+'</b>'+esc(w.t)+'</div>').join('')+'</div><p style="font-size:14px;color:var(--mute);margin:4px 0">Themes overlap and leave gaps. Sunday takes these, from the papers covered least:</p>'+
+p.map(g=>'<div class="li"><div>'+esc(g.t)+'</div><b style="font:700 12px Archivo,sans-serif;color:'+(g.o!=null?OPTS[g.o].c:'var(--mute)')+'">'+esc(g.n)+'</b></div>').join('')+'<p style="font-size:13px;color:var(--mute)">'+p.left+' of '+ALLT.length+' topics still untouched after this week.</p>';sh.showModal()}
+function openOpt(){const R=[['Now to Sep 2027','Build both to the Core ring'],['Oct to Dec 2027','Mock papers in both, scored'],['By 25 Jan 2028','Choose one, on your scores',1],['About 1 Feb 2028','CSE 2028 form closes',1],['Aug 2028','Mains: one Optional, 500 marks']];
+const OV=[['GS II · Polity',2,0],['GS II · IR',2,0],['GS I · Society, population',1,1],['GS III · Economy',0,1],['GS IV · Thinkers',1,0],['CSAT',0,2],['Essay',2,1]];const dt=n=>n===2?'●●':n?'●':'–';
+shc.innerHTML=head('Choosing your Optional')+'<div class="road">'+R.map(r=>'<b class="'+(r[2]?'k':'')+'">'+r[0]+'</b><span>'+r[1]+'</span>').join('')+'</div><table><tr><th>Also helps</th><th style="color:var(--psir)">PSIR</th><th style="color:var(--stat)">Stats</th></tr>'+OV.map(o=>'<tr><td>'+o[0]+'</td><td class="s" style="color:var(--psir)">'+dt(o[1])+'</td><td class="s" style="color:var(--stat)">'+dt(o[2])+'</td></tr>').join('')+'</table>';sh.showModal()}
+shc.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+if('close' in d)sh.close();else if('flip' in d)drawRev(true);else if(d.r)rate(+d.r);else if(d.op)pickQ(+d.op);else if('next' in d){qi++;qp=-1;drawQ()}
+else if('ansdone' in d){if(!outs.includes('ans'))outs.push('ans');save('hub-anchor-'+dkey(),outs);renderOuts();sh.close()}
+else if(d.read||d.card){const id=d.read||d.card;if(d.read)caS.read=caS.read.includes(id)?caS.read.filter(x=>x!==id):[...caS.read,id];
+else if(!caS.card.includes(id)){const s=CA.find(x=>x.id===id);caS.card.push(id);if(!caS.read.includes(id))caS.read.push(id);if(!deck.some(c=>c.id===id)){deck.push({id,sj:'News',q:s.card.q,a:s.card.a,iv:0,due:dayNo()+1});save('hub-deck',deck)}}
+save('hub-ca-'+dkey(),caS);drawNews()}});
+sh.addEventListener('click',e=>{if(e.target===sh)sh.close()});
+sh.addEventListener('close',renderCounts);
+$('b-rev').addEventListener('click',openRev);$('b-quiz').addEventListener('click',openQuiz);$('b-news').addEventListener('click',openNews);
+$('b-sweep').addEventListener('click',openSweep);$('b-opt').addEventListener('click',openOpt);
+$('t-prac').addEventListener('click',e=>{e.preventDefault();openQuiz()});
 
-renderVenn();renderOuts();renderPlan();renderDue();renderCA();
-const qb=load('hub-qbest',0);if(qb){$('qline').textContent='questions. Best so far: '+qb+'/5'}
+renderRing();renderCounts();renderWeb();renderOuts();renderCov();
+setInterval(()=>{if(!sh.open)renderRing()},60000);
 }
 </script>
 </body>

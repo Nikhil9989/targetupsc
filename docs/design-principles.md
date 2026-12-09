@@ -16,6 +16,8 @@ Every screen is grounded in psychology. Each choice should name the principle be
 
 ## Screen 2: Today hub
 
+Layout (chosen 2026-12-09 from three concepts, `prototype/screens/hub-concepts.html`): Orbit + Constellation. The day is a clock ring of study blocks with only the current block in its centre; today's theme is a web linking every paper. Words are cut to labels, with one short hint under each section heading and details one tap away in sheets (cognitive load, picture superiority).
+
 The central screen of the app. It answers one question when the app opens: what do I do right now?
 
 | Element | Principle | Reasoning |
