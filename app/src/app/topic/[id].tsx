@@ -1,12 +1,12 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { View } from 'react-native';
+import { TextInput, View } from 'react-native';
 
 import { Box, Button, Chip, LinkRow, Row, Screen, Section, T } from '@/components/ui';
 import { getCov, markDepth, markLinked } from '@/core/coverage';
 import { anchor, ncertChapter, paper, paperShort, RINGS, topic } from '@/content/syllabus';
 import { sectionsForTopic } from '@/content/packs';
 import { useKV } from '@/data/kv';
-import { paperColor, space, usePalette } from '@/theme/tokens';
+import { fonts, paperColor, radius, space, usePalette } from '@/theme/tokens';
 
 const PYQ = { H: 'Asked most years', M: 'Asked every few years', L: 'Rare' };
 
@@ -17,6 +17,7 @@ export default function TopicPage() {
   const t = topic(String(id));
   const [cov] = useKV('syl-cov', getCov());
   useKV('tmb-packs', {});
+  const [notes, setNotes] = useKV<Record<string, string>>('lib-notes', {});
   if (!t) {
     return (
       <Screen back="Back" title="Topic">
@@ -48,6 +49,22 @@ export default function TopicPage() {
           {!c?.d ? <Button small label="Mark studied in depth" onPress={() => markDepth(t.id)} /> : null}
         </Row>
       </Box>
+
+      <Row style={{ marginTop: space.lg, flexWrap: 'wrap' }}>
+        <Button small kind="next" label="✦ Break it down" onPress={() => router.push({ pathname: '/tutor', params: { topic: t.id, from: 'topic' } })} />
+        {t.anchors[0] ? <Button small kind="ghost" label="Learn its theme" onPress={() => router.push({ pathname: '/learn', params: { anchor: t.anchors[0] } })} /> : null}
+      </Row>
+
+      <Section title="Your notes" hint="In your own words. Saved on this phone, searchable in the Library.">
+        <TextInput
+          multiline
+          value={notes[t.id] ?? ''}
+          onChangeText={(v) => setNotes({ ...notes, [t.id]: v })}
+          placeholder="What matters here, in your words"
+          placeholderTextColor={p.mute}
+          style={{ minHeight: 100, borderWidth: 1, borderColor: p.line, borderRadius: radius.sm, padding: space.md, fontFamily: fonts.body, fontSize: 16, color: p.ink, textAlignVertical: 'top' }}
+        />
+      </Section>
 
       <Section title="Four rings" hint="Each pass goes one ring deeper. A ring opens at 70% of the one inside.">
         {RINGS.map((r) => (

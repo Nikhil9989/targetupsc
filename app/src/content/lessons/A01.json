@@ -1,0 +1,790 @@
+{
+  "ANCHOR": {
+    "id": "A01",
+    "n": 1,
+    "of": 71,
+    "cluster": "Land, water and sky",
+    "title": "The monsoon",
+    "question": "Why does one wind system decide India’s food, prices and politics?",
+    "answerQ": "“Every budget is a gamble on the rains.” How far is this still true of India? (150 words)",
+    "next": {
+      "id": "A02",
+      "title": "The Himalaya",
+      "q": "How did a collision of plates shape India’s rivers, borders and risks?"
+    },
+    "topics": {
+      "GS1.GEO.04": {
+        "p": "GS1",
+        "t": "Atmosphere: heat budget, pressure belts, winds",
+        "pyq": "H",
+        "depth": true
+      },
+      "GS1.GEO.05": {
+        "p": "GS1",
+        "t": "Climate systems: jet streams, El Niño, La Niña, IOD",
+        "pyq": "H"
+      },
+      "GS1.GEO.07": {
+        "p": "GS1",
+        "t": "Indian monsoon: mechanism and variability",
+        "pyq": "H"
+      },
+      "GS3.AGR.01": {
+        "p": "GS3",
+        "t": "Major crops, cropping patterns, irrigation",
+        "pyq": "H"
+      },
+      "GS3.ECO.06": {
+        "p": "GS3",
+        "t": "Inflation: measures, causes, control",
+        "pyq": "H"
+      },
+      "GS3.DM.01": {
+        "p": "GS3",
+        "t": "Disaster management: framework and cases",
+        "pyq": "H"
+      },
+      "STAT2.QES.01": {
+        "p": "STAT2",
+        "t": "Time series: trend, seasonal, cyclical; ARIMA, forecasting",
+        "pyq": "H"
+      },
+      "CSAT.SK.09": {
+        "p": "CSAT",
+        "t": "Data interpretation and data sufficiency",
+        "pyq": "M"
+      },
+      "ESSAY.TH.07": {
+        "p": "ESSAY",
+        "t": "Environment and sustainability",
+        "pyq": "M"
+      }
+    },
+    "stretch": {
+      "PSIR1.B.09": {
+        "p": "PSIR1",
+        "t": "Federalism: Centre-state relations, disputes",
+        "pyq": "H"
+      }
+    }
+  },
+  "GUESS": [
+    {
+      "k": "food",
+      "t": "Food",
+      "e": "🌾"
+    },
+    {
+      "k": "prices",
+      "t": "Prices",
+      "e": "₹"
+    },
+    {
+      "k": "politics",
+      "t": "Politics",
+      "e": "🏛"
+    }
+  ],
+  "CHAIN": [
+    {
+      "e": "🌧",
+      "t": "Rain",
+      "s": "June to September brings about three quarters of the year’s rain"
+    },
+    {
+      "e": "🌾",
+      "t": "Kharif harvest",
+      "s": "About half of farmland is rainfed",
+      "k": "food"
+    },
+    {
+      "e": "₹",
+      "t": "Food prices",
+      "s": "Weak rains, less output, dearer food",
+      "k": "prices"
+    },
+    {
+      "e": "🏦",
+      "t": "RBI and the Budget",
+      "s": "Inflation sets interest rates; relief costs money"
+    },
+    {
+      "e": "🏛",
+      "t": "Votes and relief",
+      "s": "Farm distress is a political test",
+      "k": "politics"
+    }
+  ],
+  "ANG": [
+    {
+      "p": "GS1",
+      "ids": [
+        "GS1.GEO.04",
+        "GS1.GEO.05",
+        "GS1.GEO.07"
+      ],
+      "pts": [
+        "Land heats faster than sea. Low pressure over north-west India and Tibet pulls in moist south-west winds.",
+        "The ITCZ moves north, the westerly jet shifts north of the Himalaya, an easterly jet sets in.",
+        "El Niño usually weakens the monsoon. A positive Indian Ocean Dipole can offset it."
+      ],
+      "sq": "Why does the monsoon “break” for days in mid-season?",
+      "sa": "The monsoon trough moves up to the Himalayan foothills: rain falls there and the plains go dry. The MJO also drives active and break spells."
+    },
+    {
+      "p": "GS3",
+      "ids": [
+        "GS3.AGR.01",
+        "GS3.ECO.06",
+        "GS3.DM.01"
+      ],
+      "pts": [
+        "About half of net sown area is rainfed. Kharif sowing follows the onset.",
+        "Weak rains cut output and push up food prices, a large part of CPI inflation.",
+        "Floods and droughts: Disaster Management Act 2005, NDMA, SDRF and NDRF."
+      ],
+      "sq": "Name four kharif crops whose sowing waits for the monsoon.",
+      "sa": "Rice, cotton, soybean, tur (pigeon pea), groundnut, maize."
+    },
+    {
+      "p": "PRE",
+      "ids": [],
+      "pts": [
+        "Local winds: mango showers (Kerala, Karnataka), kalbaisakhi (Bengal), loo (northern plains).",
+        "Tamil Nadu’s coast gets most rain in October to December, from the retreating monsoon."
+      ],
+      "sq": "Which place gets the highest average rainfall in the world?",
+      "sa": "Mawsynram, in Meghalaya."
+    },
+    {
+      "p": "CSAT",
+      "ids": [
+        "CSAT.SK.09"
+      ],
+      "di": 1,
+      "pts": [
+        "Read a rainfall table fast: compare each month with its normal."
+      ],
+      "sq": "",
+      "sa": ""
+    },
+    {
+      "p": "STAT2",
+      "ids": [
+        "STAT2.QES.01"
+      ],
+      "pts": [
+        "Rainfall over years = trend + seasonal + cyclical + irregular.",
+        "Forecasting a season from past seasons is a time-series problem; Box-Jenkins (ARIMA) is the textbook method."
+      ],
+      "sq": "Rain peaks every June to September and falls after. Which component is that?",
+      "sa": "Seasonal. A slow change over decades would be trend; El Niño years show up as cyclical or irregular swings."
+    },
+    {
+      "p": "ESSAY",
+      "ids": [
+        "ESSAY.TH.07"
+      ],
+      "pts": [
+        "Colonial finance officials called every budget “a gamble on the rains”. Still true?",
+        "Collect two facts, one story, one counter-view."
+      ],
+      "sq": "One counter-argument to “India still depends on the monsoon”?",
+      "sa": "Irrigation now covers about half of net sown area, buffer stocks and the PDS cushion prices, and services are now the largest part of GDP."
+    },
+    {
+      "p": "PSIR1",
+      "ids": [],
+      "str": [
+        "PSIR1.B.09"
+      ],
+      "pts": [
+        "Not in today’s map yet. Stretch link: who pays when the rains fail? Disaster relief as cooperative federalism."
+      ],
+      "sq": "Cooperative or competitive federalism: which does disaster relief need?",
+      "sa": "Cooperative: the Centre tops up state disaster funds (NDRF over SDRF) on Finance Commission norms."
+    }
+  ],
+  "DI": {
+    "rows": [
+      [
+        "June",
+        148,
+        165
+      ],
+      [
+        "July",
+        300,
+        281
+      ],
+      [
+        "August",
+        200,
+        255
+      ],
+      [
+        "September",
+        170,
+        168
+      ]
+    ],
+    "q": "Which month was furthest below normal?",
+    "a": 2
+  },
+  "NCERT": [
+    {
+      "cl": "IX",
+      "b": "Contemporary India I",
+      "t": "Climate",
+      "m": 25
+    },
+    {
+      "cl": "XI",
+      "b": "India: Physical Environment",
+      "t": "Climate",
+      "m": 30,
+      "d": 1
+    },
+    {
+      "cl": "XI",
+      "b": "Fundamentals of Physical Geography",
+      "t": "Solar Radiation, Heat Balance and Temperature",
+      "m": 25,
+      "d": 1
+    },
+    {
+      "cl": "XI",
+      "b": "Fundamentals of Physical Geography",
+      "t": "Atmospheric Circulation and Weather Systems",
+      "m": 25
+    },
+    {
+      "cl": "XI",
+      "b": "India: Physical Environment",
+      "t": "Natural Hazards and Disasters",
+      "m": 20
+    },
+    {
+      "cl": "XII",
+      "b": "India: People and Economy",
+      "t": "Land Resources and Agriculture",
+      "m": 20
+    },
+    {
+      "cl": "XI",
+      "b": "Statistics for Economics",
+      "t": "Presentation of Data",
+      "m": 15
+    }
+  ],
+  "FACTS": [
+    {
+      "id": "n1",
+      "q": "When does the monsoon usually reach Kerala, and when does it cover all of India?",
+      "a": "Around 1 June. It covers the whole country by about 8 July."
+    },
+    {
+      "id": "n2",
+      "q": "Name the two branches of the south-west monsoon.",
+      "a": "The Arabian Sea branch and the Bay of Bengal branch. They meet over the north-western Ganga plains."
+    },
+    {
+      "id": "n3",
+      "q": "What is the ITCZ, and where is it in July?",
+      "a": "The low-pressure belt where the trade winds meet. In July it moves north to about 20–25°N over the Ganga plain, where it is called the monsoon trough."
+    },
+    {
+      "id": "n4",
+      "q": "Why does the Coromandel coast stay fairly dry in July?",
+      "a": "It lies in the rain shadow of the south-west winds. It gets most of its rain from the retreating monsoon, October to December."
+    },
+    {
+      "id": "n5",
+      "q": "What is the “loo”?",
+      "a": "Hot, dry, gusty winds over the northern plains on May and June afternoons."
+    }
+  ],
+  "DEPTH": {
+    "id": "GS1.GEO.04",
+    "mins": 90,
+    "src": "NCERT XI Fundamentals of Physical Geography, then GC Leong",
+    "cps": [
+      "Heat budget: why the earth neither heats up nor cools down",
+      "Pressure belts and how they shift with the sun",
+      "Winds: planetary, seasonal, local"
+    ]
+  },
+  "MAP": [
+    {
+      "k": "Mechanism",
+      "a": "Land–sea heating, ITCZ, jets"
+    },
+    {
+      "k": "Variability",
+      "a": "El Niño, IOD, breaks"
+    },
+    {
+      "k": "Farms",
+      "a": "Rainfed half, kharif"
+    },
+    {
+      "k": "Prices",
+      "a": "Food inflation, RBI"
+    },
+    {
+      "k": "Disasters",
+      "a": "DM Act 2005, NDRF/SDRF"
+    },
+    {
+      "k": "Data",
+      "a": "LPA, 96–104% normal"
+    }
+  ],
+  "CARDS": [
+    {
+      "id": "m1",
+      "q": "What range of the long period average counts as a “normal” monsoon?",
+      "a": "96% to 104% of the LPA (about 87 cm for 1971–2020)."
+    },
+    {
+      "id": "m2",
+      "q": "How does El Niño usually affect the Indian monsoon?",
+      "a": "It tends to weaken it. A positive IOD can offset part of the effect."
+    },
+    {
+      "id": "m3",
+      "q": "Which funds pay for disaster relief?",
+      "a": "Each state’s SDRF, topped up by the NDRF in severe events, sized on Finance Commission advice."
+    },
+    {
+      "id": "m4",
+      "q": "Why does a weak monsoon raise food inflation?",
+      "a": "About half of net sown area is rainfed, so kharif output falls and food prices rise."
+    },
+    {
+      "id": "m5",
+      "q": "What causes a “break” in the monsoon?",
+      "a": "The monsoon trough shifts to the Himalayan foothills; the MJO drives active and break spells."
+    },
+    {
+      "id": "m6",
+      "q": "Four components of a time series?",
+      "a": "Trend, seasonal, cyclical, irregular."
+    },
+    {
+      "id": "m7",
+      "q": "Which Act set up the NDMA?",
+      "a": "The Disaster Management Act, 2005. The Prime Minister chairs the NDMA."
+    },
+    {
+      "id": "m8",
+      "q": "Which coast gets most rain from the retreating monsoon?",
+      "a": "The Coromandel (Tamil Nadu) coast, October to December."
+    }
+  ],
+  "LINKS": [
+    {
+      "p": "GS I",
+      "re": {
+        "re": "pressure|wind|itcz|jet stream|el ni[nñ]o|heat",
+        "flags": ""
+      }
+    },
+    {
+      "p": "GS III farms",
+      "re": {
+        "re": "crop|kharif|farm|agricultur|rainfed|sowing",
+        "flags": ""
+      }
+    },
+    {
+      "p": "GS III economy",
+      "re": {
+        "re": "price|inflation|\\bcpi\\b|\\brbi\\b|interest|demand",
+        "flags": ""
+      }
+    },
+    {
+      "p": "GS III disasters",
+      "re": {
+        "re": "flood|drought|disaster|ndma|relief",
+        "flags": ""
+      }
+    },
+    {
+      "p": "Statistics",
+      "re": {
+        "re": "data|average|\\blpa\\b|forecast|series|trend|seasonal",
+        "flags": ""
+      }
+    },
+    {
+      "p": "PSIR / GS II",
+      "re": {
+        "re": "federal|centre and state|state government|ndrf|sdrf|finance commission|politic|vote",
+        "flags": ""
+      }
+    },
+    {
+      "p": "Essay",
+      "re": {
+        "re": "budget|gamble|finance minister",
+        "flags": ""
+      }
+    }
+  ],
+  "EXPL": [
+    {
+      "id": "mech",
+      "t": "How it works",
+      "home": "GS I",
+      "prompt": "How does the monsoon work?",
+      "keys": [
+        {
+          "k": "Land heats faster than the sea",
+          "re": {
+            "re": "(land|continent|subcontinent).{0,40}(heat|warm|hot)|heats? (up )?faster|differential heating",
+            "flags": ""
+          },
+          "card": {
+            "q": "Why does the land pull in the monsoon?",
+            "a": "Land heats faster than the sea in summer, creating low pressure over north-west India and Tibet."
+          }
+        },
+        {
+          "k": "Low pressure over land pulls winds in",
+          "re": {
+            "re": "low pressure|pressure (gradient|difference)",
+            "flags": ""
+          },
+          "card": {
+            "q": "What draws the south-west winds towards India?",
+            "a": "A low-pressure area over north-west India and the Tibetan plateau."
+          }
+        },
+        {
+          "k": "Moist south-west winds from the sea",
+          "re": {
+            "re": "south[- ]?west|moist|moisture|from the (sea|ocean)|arabian sea|bay of bengal",
+            "flags": ""
+          },
+          "card": {
+            "q": "Where does monsoon moisture come from?",
+            "a": "South-west winds crossing the Indian Ocean, Arabian Sea and Bay of Bengal."
+          }
+        },
+        {
+          "k": "The ITCZ shifts north (monsoon trough)",
+          "re": {
+            "re": "itcz|convergence zone|monsoon trough",
+            "flags": ""
+          },
+          "card": {
+            "q": "Where is the ITCZ in July?",
+            "a": "About 20–25°N over the Ganga plain: the monsoon trough."
+          }
+        },
+        {
+          "k": "Jet streams switch",
+          "re": {
+            "re": "jet",
+            "flags": ""
+          },
+          "card": {
+            "q": "Which jet streams matter for the monsoon?",
+            "a": "The westerly jet shifts north of the Himalaya; a tropical easterly jet sets in over the peninsula."
+          }
+        },
+        {
+          "k": "El Niño and IOD change its strength",
+          "re": {
+            "re": "el ni[nñ]o|\\biod\\b|indian ocean dipole|la ni[nñ]a",
+            "flags": ""
+          },
+          "card": {
+            "q": "How do El Niño and the IOD affect the monsoon?",
+            "a": "El Niño usually weakens it; a positive IOD can offset that."
+          }
+        }
+      ],
+      "mis": [
+        {
+          "re": {
+            "re": "(sea|ocean|water) heats? (up )?faster",
+            "flags": ""
+          },
+          "fix": "Land heats faster than the sea, not the other way round."
+        },
+        {
+          "re": {
+            "re": "el ni[nñ]o.{0,40}(strengthen|more rain|increase|good monsoon)",
+            "flags": ""
+          },
+          "fix": "El Niño usually weakens the Indian monsoon."
+        },
+        {
+          "re": {
+            "re": "high pressure over (the )?(land|india)",
+            "flags": ""
+          },
+          "fix": "In summer the land has low pressure; high pressure sits over the sea."
+        }
+      ],
+      "model": "In summer, land heats up much faster than the sea. Hot air over north-west India and Tibet rises, leaving low pressure, so moist south-west winds from the Indian Ocean rush in, like air into a vacuum. The rain belt (ITCZ) moves north to the Ganga plain, and the jet streams shift to make way. In El Niño years the Pacific warms and the monsoon usually weakens; a positive Indian Ocean Dipole can help it."
+    },
+    {
+      "id": "price",
+      "t": "Rain to prices",
+      "home": "GS III economy",
+      "prompt": "Why do weak rains raise food prices?",
+      "keys": [
+        {
+          "k": "Half of farmland is rainfed",
+          "re": {
+            "re": "rainfed|half|depend.{0,20}rain|irrigat",
+            "flags": ""
+          },
+          "card": {
+            "q": "How much of India’s net sown area is rainfed?",
+            "a": "About half."
+          }
+        },
+        {
+          "k": "Kharif output falls",
+          "re": {
+            "re": "kharif|output|harvest|production|yield|crop",
+            "flags": ""
+          },
+          "card": {
+            "q": "Which harvest depends most on the monsoon?",
+            "a": "The kharif crop: rice, pulses, oilseeds, cotton."
+          }
+        },
+        {
+          "k": "Less supply, same demand, higher prices",
+          "re": {
+            "re": "supply|shortage|demand",
+            "flags": ""
+          },
+          "card": {
+            "q": "Why does a weak harvest raise prices?",
+            "a": "Supply falls while demand stays the same, so prices rise."
+          }
+        },
+        {
+          "k": "Food is a big part of CPI",
+          "re": {
+            "re": "\\bcpi\\b|consumer price|inflation|basket",
+            "flags": ""
+          },
+          "card": {
+            "q": "Why does food matter so much for inflation?",
+            "a": "Food is a large share of the CPI basket, so food prices drive headline inflation."
+          }
+        },
+        {
+          "k": "The RBI responds to inflation",
+          "re": {
+            "re": "\\brbi\\b|repo|interest rate|monetary",
+            "flags": ""
+          },
+          "card": {
+            "q": "How can a bad monsoon affect interest rates?",
+            "a": "Food inflation can make the RBI hold or raise the repo rate."
+          }
+        },
+        {
+          "k": "Cushions: buffer stocks, PDS, imports",
+          "re": {
+            "re": "buffer|\\bpds\\b|stock|import|\\bmsp\\b",
+            "flags": ""
+          },
+          "card": {
+            "q": "What cushions food prices in a drought year?",
+            "a": "Buffer stocks released through the PDS and open-market sales, and imports."
+          }
+        }
+      ],
+      "mis": [
+        {
+          "re": {
+            "re": "rbi.{0,40}(cut|lower|reduce).{0,20}(rate|repo)",
+            "flags": ""
+          },
+          "fix": "To fight inflation the RBI holds or raises rates; it does not cut them."
+        },
+        {
+          "re": {
+            "re": "rabi.{0,30}(monsoon|depend)",
+            "flags": ""
+          },
+          "fix": "Rabi crops rely more on irrigation and stored soil moisture; kharif is the monsoon crop."
+        }
+      ],
+      "model": "About half of India’s farmland has no irrigation, so it waits for rain. When the monsoon is weak, the kharif harvest shrinks: less rice, pulses and oilseeds. People still need the same food, so with less supply, prices rise. Food is a big part of what households buy, so inflation goes up, and the RBI may keep interest rates high. Buffer stocks, the PDS and imports soften the blow."
+    },
+    {
+      "id": "data",
+      "t": "Rain as data",
+      "home": "Statistics",
+      "prompt": "How is rainfall studied as a time series?",
+      "keys": [
+        {
+          "k": "Trend: slow change over decades",
+          "re": {
+            "re": "trend",
+            "flags": ""
+          },
+          "card": {
+            "q": "What is the trend component?",
+            "a": "The long-run movement of a series over many years."
+          }
+        },
+        {
+          "k": "Seasonal: repeats every year",
+          "re": {
+            "re": "season",
+            "flags": ""
+          },
+          "card": {
+            "q": "What is the seasonal component?",
+            "a": "A pattern that repeats within each year, like June–September rain."
+          }
+        },
+        {
+          "k": "Cyclical: multi-year swings",
+          "re": {
+            "re": "cycl|el ni[nñ]o",
+            "flags": ""
+          },
+          "card": {
+            "q": "What is the cyclical component?",
+            "a": "Swings longer than a year, such as El Niño-linked dry spells."
+          }
+        },
+        {
+          "k": "Irregular: random shocks",
+          "re": {
+            "re": "irregular|random|noise|residual",
+            "flags": ""
+          },
+          "card": {
+            "q": "What is the irregular component?",
+            "a": "Unpredictable, random variation left over."
+          }
+        },
+        {
+          "k": "Normal = long period average",
+          "re": {
+            "re": "\\blpa\\b|long period average|normal|average",
+            "flags": ""
+          },
+          "card": {
+            "q": "What is a “normal” monsoon?",
+            "a": "96% to 104% of the long period average (about 87 cm for 1971–2020)."
+          }
+        },
+        {
+          "k": "Forecasting: ARIMA, Box-Jenkins",
+          "re": {
+            "re": "arima|box-jenkins|forecast|predict",
+            "flags": ""
+          },
+          "card": {
+            "q": "What is the textbook method to forecast a time series?",
+            "a": "Box-Jenkins (ARIMA) models."
+          }
+        }
+      ],
+      "mis": [
+        {
+          "re": {
+            "re": "season.{0,30}(decade|long[- ]term|over years)",
+            "flags": ""
+          },
+          "fix": "Long-term change is the trend; seasonal is the pattern that repeats within a year."
+        }
+      ],
+      "model": "Rainfall over many years is a time series: one number per period. It has four parts. Trend is the slow drift over decades. Seasonal is the yearly pattern: most rain from June to September. Cyclical is multi-year swings, like El Niño dry years. Irregular is the random rest. IMD compares each season with the long period average; 96–104% is normal. To forecast, statisticians fit models such as ARIMA (Box-Jenkins)."
+    }
+  ],
+  "TEACH": {
+    "id": "whole",
+    "t": "The whole theme",
+    "home": "Essay",
+    "prompt": "How far is the budget still “a gamble on the rains”?",
+    "keys": [
+      {
+        "k": "About half of net sown area is still rainfed",
+        "re": {
+          "re": "rainfed|half|irrigat",
+          "flags": ""
+        },
+        "card": {
+          "q": "How much of India’s net sown area is rainfed?",
+          "a": "About half."
+        }
+      },
+      {
+        "k": "Weak rains push up food prices, a big part of CPI inflation",
+        "re": {
+          "re": "inflation|\\bcpi\\b|price",
+          "flags": ""
+        },
+        "card": {
+          "q": "Why does a weak monsoon raise food inflation?",
+          "a": "Kharif output falls, and food is a big part of the CPI basket."
+        }
+      },
+      {
+        "k": "Rural demand and incomes follow the rains",
+        "re": {
+          "re": "rural|demand|income",
+          "flags": ""
+        },
+        "card": {
+          "q": "How does the monsoon affect growth beyond farms?",
+          "a": "Rural incomes and demand for goods (tractors, two-wheelers, FMCG) follow the harvest."
+        }
+      },
+      {
+        "k": "Buffers: buffer stocks, PDS and MSP soften the shock",
+        "re": {
+          "re": "buffer|\\bpds\\b|stock|\\bmsp\\b",
+          "flags": ""
+        },
+        "card": {
+          "q": "What softens a monsoon shock?",
+          "a": "Buffer stocks, the PDS and MSP procurement."
+        }
+      },
+      {
+        "k": "Services are now over half of GDP, so growth is less exposed",
+        "re": {
+          "re": "services|gdp",
+          "flags": ""
+        },
+        "card": {
+          "q": "Why is India’s growth less exposed to the monsoon than before?",
+          "a": "Services are now over half of GDP; agriculture is a much smaller share."
+        }
+      }
+    ],
+    "mis": [
+      {
+        "re": {
+          "re": "(most|majority).{0,20}(gdp|economy).{0,20}agricultur|agricultur.{0,20}(most|majority) of (the )?gdp",
+          "flags": ""
+        },
+        "fix": "Agriculture is now well under a fifth of GDP, though it employs far more people."
+      }
+    ],
+    "model": "Less than before, but still true. About half of farmland is rainfed, so a weak monsoon shrinks the kharif crop and pushes up food prices, a big part of CPI inflation, which the RBI must watch. Rural incomes and demand follow the rains. But buffer stocks, the PDS and MSP soften the shock, irrigation has spread, and services are now over half of GDP, so the budget gambles less on the rains than it did a century ago."
+  },
+  "RUB": [
+    "Intro states the link in one line",
+    "Angles from two or more papers",
+    "One number or example",
+    "A way forward to end"
+  ]
+}
