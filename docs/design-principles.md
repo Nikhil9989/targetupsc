@@ -71,3 +71,27 @@ This is where the day's anchor theme is actually studied. It walks one theme thr
 | Ring pill (Ring 1 · Foundation) opens the four rings | Spiral curriculum (Bruner) | Each theme comes round four times, deeper each time. |
 
 Still no red: missed answers are amber with an explanation. The NCERT list follows the NCERT track (anchors[].ncert_all, with the ncert_daily chapters marked "reread this morning" so the hub and this screen agree).
+
+## Screen: Mock test series
+
+Prototype: `prototype/screens/mock-series.html`. Opened from the hub or the Practice screen. Three parts: a dated series up to Mains 2028, an exam hall, and the analysis after each paper.
+
+| Element | Principle | Reasoning |
+| --- | --- | --- |
+| Every mock dated on one track, Dec 2026 to Aug 2028 (monthly, then fortnightly from Jan 2028, weekly from March, twice a week in May) | Implementation intentions, spacing effect, goal-gradient | A mock with a date gets sat; a vague "do more mocks" does not. Frequency rises as the exam nears, when practice under exam conditions matters most. |
+| A diagnostic on Sun 13 Dec 2026, the day before Round 1, labelled "a low score is expected" | Fresh-start effect, pretesting, expectation setting | A baseline before learning shows growth later. Saying the score will be low takes the sting out of it. |
+| Live dry runs: the real CSE 2027 Prelims on 23 May 2027 and GS I on its Mains day; a dress rehearsal one week before Prelims 2028 | Encoding specificity, stress inoculation | Practising at the real hours, on the real day, with the real paper makes the exam day feel like a repeat rather than a first. |
+| Optional test phase (Oct to Dec 2027, three papers each) ending in the lock-in on 25 Jan 2028 | Precommitment, evidence over mood | The Optional choice rests on scores gathered on fixed dates. |
+| Hall check: four taps (phone away, pen and rough sheet, water, real start time) before the hall opens; last mock's chosen fixes shown on top | Pre-performance routine, commitment and consistency | The same short ritual every time lowers arousal and makes starting automatic. Seeing your own promise just before the paper makes it likely to be kept. |
+| 15-second sealed booklet, then a clock that cannot pause; bells at 30 and 10 minutes left; leaving the screen is counted | Desirable difficulty, context-dependent memory | Exam stress is rehearsed, not avoided. The bells match the hall, so they cue action (shade your sheet), not panic. |
+| Separate booklet and OMR sheet; bubbles cannot be erased and two bubbles count as wrong | Transfer-appropriate processing, error salience | The real exam is marked on the sheet, not the booklet. Practising the transfer step makes its slips visible in mocks, where they cost nothing. |
+| Score scaled to 200 and placed among seven years of real cutoffs (2019 to 2025), with "clears 4 of 7" | Reference points, anchoring | A raw score means little; distance from the real line is what matters. Seven cutoffs show the line moves, so the target is the highest one plus a margin. |
+| Rank as a band (e.g. 8,500 to 28,000), with "how this is estimated" one tap away | Honest uncertainty, avoiding false precision | A single rank from one mock would be false precision and swings mood. A band read 8 marks either side is truthful and narrows as scores steady. The model is labelled an estimate, calibrated only to known qualifier counts. |
+| "The same answers, played three ways": as shaded, if transferred perfectly, without blind guesses | Counterfactual feedback, loss framing | Shows exactly how many marks the habit cost, which motivates fixing it more than a generic tip. |
+| Guessing table reused from the quiz screen (Sure, 50:50, Guess) | Metacognition, calibration | Learning when your 50:50 guesses pay is the core Prelims skill. |
+| Pace chart: questions ticked over time against exam pace, with shading moments | Visible feedback, two-round strategy | A slow first half and last-minute shading are both visible at a glance. |
+| Misses go to revision cards; pick at most three fixes for the next mock | Hypercorrection, implementation intentions, choice limit | Mistakes become tomorrow's cards. Three fixes at most, because a long list gets none done. |
+| Mains: question paper with a time budget per question (7 min per 10-marker, 11 per 15-marker), writing on paper, photos sent for AI marking | Chunking, goal-gradient, generation effect | Three hours split into twenty budgets. Writing by hand matches the real booklet. |
+| Mains result: seven papers against the cutoff pace line, Telugu and English papers as qualifying ticks, the weakest paper answer by answer on five checks | Goal clarity, specific feedback | Shows which paper and which habit (often examples and data) to lift first. |
+
+Still no red: wrong answers and slips are amber. Cutoffs and rank curves live in two constants (`CUT`, `RANK_PRE`, `RANK_MAINS`); update `CUT` each year when UPSC publishes the new marks.
