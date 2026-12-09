@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UPSC Today Hub</title>
-<meta name="claude:search" content="Central home hub for a single-attempt UPSC Civil Services preparation app. It shows today's next study block, spaced-repetition revision cards to flip and rate, a five-question quick quiz, a day planner to tick off, concentric learning layers from NCERT basics to advanced for every GS subject and the PSIR optional, and a capped current affairs feed. Similar to a study planner dashboard or flashcard app home screen.">
+<meta name="claude:search" content="Central home hub for a single-attempt UPSC Civil Services preparation app. It shows today's next study block, spaced-repetition revision cards to flip and rate, a five-question quick quiz, a day planner to tick off, concentric learning layers from NCERT basics to advanced for every GS subject and two optional subjects with a date to choose one, and a capped current affairs feed. Similar to a study planner dashboard or flashcard app home screen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -14,7 +14,7 @@
    COLOUR white ground, chakra blue band, saffron only for the next action, green for done, no red
    TYPE Archivo for figures and headings, Source Sans 3 for text
    LAYOUT phone: stacked app with bottom tab bar; wide: two columns, plan and layers left, revise and feed right */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1024);--ink:light-dark(#121629,#eef0fa);--mute:light-dark(#585e78,#a6acc8);--band:light-dark(#1b2a8c,#141f63);--sun:#ff8a1f;--done:light-dark(#1f9d6b,#3cc98f);--line:light-dark(#e3e5ef,#232a4a);--soft:light-dark(#f4f5fb,#121a36);--est:light-dark(#8a5a00,#ffc27a);--opt:light-dark(#5a3fb0,#b9a6ff);--l1:light-dark(#c9d1ff,#2c3a8f);--l2:light-dark(#8e9df5,#4559c9);--l3:light-dark(#4c5fd6,#7d8ff0);--l4:light-dark(#1b2a8c,#c2cbff)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1024);--ink:light-dark(#121629,#eef0fa);--mute:light-dark(#585e78,#a6acc8);--band:light-dark(#1b2a8c,#141f63);--sun:#ff8a1f;--done:light-dark(#1f9d6b,#3cc98f);--line:light-dark(#e3e5ef,#232a4a);--soft:light-dark(#f4f5fb,#121a36);--est:light-dark(#8a5a00,#ffc27a);--opt:light-dark(#5a3fb0,#b9a6ff);--o0:light-dark(#5a3fb0,#b9a6ff);--o1:light-dark(#0b6f80,#5fd0dc);--l1:light-dark(#c9d1ff,#2c3a8f);--l2:light-dark(#8e9df5,#4559c9);--l3:light-dark(#4c5fd6,#7d8ff0);--l4:light-dark(#1b2a8c,#c2cbff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -62,7 +62,7 @@ h3{font:700 clamp(21px,2.3vw,26px)/1.1 Archivo,sans-serif;letter-spacing:-.02em;
 .blk .tm small{display:block;font:400 13px "Source Sans 3",sans-serif;color:var(--mute)}
 .blk .w{font-weight:600}.blk .w small{display:block;font-weight:400;color:var(--mute);font-size:14px}
 .tg{font:600 12px "Source Sans 3",sans-serif;padding:1px 7px;border-radius:99px;margin-left:6px;vertical-align:1px;white-space:nowrap;background:var(--soft);color:var(--mute)}
-.tg.opt{background:color-mix(in srgb,var(--opt) 15%,transparent);color:var(--opt)}
+.tg.o0{background:color-mix(in srgb,var(--o0) 15%,transparent);color:var(--o0)}.tg.o1{background:color-mix(in srgb,var(--o1) 15%,transparent);color:var(--o1)}
 .ck{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:none;display:grid;place-items:center}
 .ck svg{width:20px;height:20px;opacity:0}
 .blk.dn .ck{background:var(--done);border-color:var(--done);color:#fff}.blk.dn .ck svg{opacity:1}
@@ -81,8 +81,9 @@ h3{font:700 clamp(21px,2.3vw,26px)/1.1 Archivo,sans-serif;letter-spacing:-.02em;
 .seg i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--c)}
 .seg i.lock{background:repeating-linear-gradient(135deg,var(--soft) 0 4px,transparent 4px 7px)}
 .sub-l .pc{font:700 14px Archivo,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
-.sub-l.opt{border-top:2px solid color-mix(in srgb,var(--opt) 40%,transparent)}
-.sub-l.opt .nm{color:var(--opt)}
+.sub-l.opt{border-top:2px solid color-mix(in srgb,var(--oc) 40%,transparent)}
+.sub-l.opt .nm{color:var(--oc)}
+.sub-l.opt+.sub-l.opt{border-top:1px solid var(--line)}
 .card-rv{background:var(--soft);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .card-rv b{font:800 34px/1 Archivo,sans-serif}
 .card-rv p{margin:2px 0 0;color:var(--mute);font-size:14px}
@@ -122,6 +123,27 @@ dialog::backdrop{background:rgba(5,8,30,.55)}
 .opts button.ok{border-color:var(--done);background:color-mix(in srgb,var(--done) 12%,transparent)}
 .opts button.no{border-color:var(--est);background:color-mix(in srgb,var(--sun) 12%,transparent)}
 .exp{font-size:15px;background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:10px}
+.split{display:flex;height:12px;border-radius:99px;overflow:hidden;gap:2px;margin:4px 0 6px}
+.split i{background:var(--c)}
+.skey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mute);margin-bottom:6px}
+.skey span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
+.skey b{color:var(--ink)}
+.lockm{background:var(--band);color:#fff;border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.lockm .k{font-size:14px;color:#ffd2a8;font-weight:600}
+.lockm h4{font:700 20px/1.2 Archivo,sans-serif;margin:4px 0 4px}
+.lockm p{margin:0;color:rgba(255,255,255,.82);font-size:15px}
+.lockm .d{font:800 40px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;margin-top:10px}
+.lockm .d small{font:600 15px "Source Sans 3",sans-serif;margin-left:8px;color:rgba(255,255,255,.8)}
+.road{list-style:none;margin:0 0 16px;padding:0}
+.road li{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.road .dt{font:700 15px/1.25 Archivo,sans-serif}
+.road li.key .dt{color:var(--est)}
+.road small{display:block;color:var(--mute);font-size:14px}
+.ov{width:100%;border-collapse:collapse;font-size:15px}
+.ov th,.ov td{padding:8px 6px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.ov th{font:700 14px Archivo,sans-serif;color:var(--mute)}
+.ov td.s{text-align:center;white-space:nowrap;font:700 14px Archivo,sans-serif}
+.ov td small{display:block;color:var(--mute);font-size:13px}
 .why-ui{border-top:1px solid var(--line);padding-top:12px}
 .why-ui summary{font:700 18px Archivo,sans-serif;cursor:pointer;min-height:44px;display:flex;align-items:center}
 .why-ui ul{padding-left:18px;max-width:75ch;margin:8px 0 0}.why-ui li{margin-bottom:10px}
@@ -162,7 +184,8 @@ dialog::backdrop{background:rgba(5,8,30,.55)}
 <div>
 <section id="plan">
 <h3>Today's plan</h3>
-<p class="lead">Six blocks. GS and your Optional, every day, with recall first and a quiz last.</p>
+<p class="lead">GS gets about three quarters of the day. Each Optional gets 75 minutes, every day, so neither falls behind before you choose.</p>
+<div class="split" id="split" aria-hidden="true"></div><div class="skey" id="skey"></div>
 <div class="meter"><div class="tr"><div id="pbar"></div></div><b id="pnum"></b></div>
 <div id="blocks"></div>
 </section>
@@ -178,6 +201,14 @@ dialog::backdrop{background:rgba(5,8,30,.55)}
 </section>
 </div>
 <div>
+<section id="optionals">
+<h3>Two Optionals, one choice</h3>
+<p class="lead">You're preparing PSIR and Statistics side by side. Mains lets you write only one, so the app sets a firm date to choose.</p>
+<div class="lockm"><div class="k">Milestone</div><h4>Lock in your Optional</h4><p>Decide by 25 Jan 2028, a week before the CSE 2028 form closes (about 1 Feb). Once it's entered, plan as if it can't be changed.</p><div class="d" id="lockd">0<small>days to decide</small></div></div>
+<ol class="road" id="road"></ol>
+<table class="ov"><thead><tr><th>Where it helps in GS</th><th id="ov0"></th><th id="ov1"></th></tr></thead><tbody id="ovb"></tbody></table>
+<p class="sample">●● strong overlap, ● some overlap, – little or none.</p>
+</section>
 <section id="revise">
 <h3>Revise before you forget</h3>
 <p class="lead">Cards come back just as you're about to forget them. Recall the answer before you flip.</p>
@@ -193,7 +224,7 @@ dialog::backdrop{background:rgba(5,8,30,.55)}
 </section>
 <section id="quiz">
 <h3>Quick quiz</h3>
-<p class="lead">Five questions from what you studied, mixed across GS and your Optional.</p>
+<p class="lead">Five questions from what you studied, mixed across GS, PSIR and Statistics.</p>
 <div class="card-rv"><div><b id="qbest">5</b><p id="qline">questions, about 4 minutes</p></div><button class="btn o" id="qgo">Take the quiz</button></div>
 </section>
 <details class="why-ui">
@@ -204,7 +235,9 @@ dialog::backdrop{background:rgba(5,8,30,.55)}
 <li><b>Recall first, quiz last.</b> Pulling an answer out of memory strengthens it more than rereading it (testing effect). Cards return on a growing interval, just before you'd forget them (spacing effect, forgetting curve).</li>
 <li><b>You rate each card.</b> Again, Good or Easy. Three buttons, each showing when the card comes back, so the schedule is never a mystery.</li>
 <li><b>Six blocks in three parts of the day.</b> A day split into morning, afternoon and evening is easy to hold in mind (chunking), and the bar fills as you tick (goal-gradient).</li>
-<li><b>GS and PSIR side by side.</b> Switching subjects inside a day helps you tell topics apart and remember them longer (interleaving). Your Optional gets its own colour so it never gets pushed to "later".</li>
+<li><b>GS, PSIR and Statistics side by side.</b> Switching subjects inside a day helps you tell topics apart and remember them longer (interleaving). Each Optional has its own colour and a fixed daily slot, and the bar shows GS still gets about three quarters of the day.</li>
+<li><b>A fixed date to choose your Optional.</b> Open-ended choices drag on and drain energy. A deadline set in advance, with a test phase before it, turns the choice into a decision made on your own scores (precommitment, evidence over mood).</li>
+<li><b>Where each Optional helps GS.</b> Seeing the overlap shows that hours on the Optional you don't pick aren't wasted, which makes preparing both easier to stick with.</li>
 <li><b>Concentric rings.</b> NCERT first, then standard books, then PYQs and answer writing, then linking to current affairs. Coming back to the same subject at a deeper level each time is how complex material sticks (spiral curriculum). The outer rings stay locked until the inner one is 70% done, so the next step is always clear.</li>
 <li><b>Five stories, then an end.</b> No endless scroll. A feed that finishes tells you you're done and protects study time. "Make a card" turns a story into revision, and writing the card yourself helps you remember it (generation effect).</li>
 <li><b>This week, not a streak.</b> Seven dots that reset every Monday. A missed day doesn't wipe out a long streak, so one bad day doesn't turn into giving up, and each Monday is a clean start (fresh-start effect).</li>
@@ -224,7 +257,9 @@ dialog::backdrop{background:rgba(5,8,30,.55)}
 <script>
 {
 /* Optional subject: change here to switch the whole screen */
-const OPTIONAL={short:'PSIR',full:'Political Science & International Relations',l1:'NCERT Political Science XI–XII',l2:'Gauba, Heywood, Indian govt & politics',l3:'Thinkers, PYQs, answer writing',l4:'Link to GS II and current IR'};
+const OPTS=[{short:'PSIR',full:'Political Science & International Relations',c:'var(--o0)'},{short:'Statistics',full:'Statistics',c:'var(--o1)'}];
+const OPTIONAL=OPTS[0];
+const LOCK=Date.UTC(2028,0,25)-330*60000;/* decide a week before the ~1 Feb 2028 deadline */
 const $=id=>document.getElementById(id);
 const IST=330*60000,DAY=86400000;
 const nowIST=()=>new Date(Date.now()+IST);
@@ -246,7 +281,8 @@ $('dateline').textContent=n.toLocaleDateString('en-IN',{weekday:'long',day:'nume
 const PLAN=[
 {p:'Morning',s:'06:00',e:'06:45',w:'Revision',d:'Spaced-repetition cards, then yesterday’s notes',tag:'Recall',act:'rev'},
 {p:'Morning',s:'07:00',e:'09:30',w:'Polity: Constitution, why and how',d:'NCERT XI, Indian Constitution at Work, ch. 1',tag:'GS II'},
-{p:'Morning',s:'10:00',e:'12:00',w:'Political theory: what is politics',d:'NCERT XI, Political Theory, ch. 1',tag:OPTIONAL.short,opt:1},
+{p:'Morning',s:'10:00',e:'11:15',w:'Political theory: what is politics',d:'NCERT XI, Political Theory, ch. 1',tag:OPTS[0].short,opt:0},
+{p:'Morning',s:'11:30',e:'12:45',w:'Probability: the basics',d:'NCERT XII Mathematics, ch. 13, Probability',tag:OPTS[1].short,opt:1},
 {p:'Afternoon',s:'14:00',e:'15:00',w:'Current affairs',d:'Today’s five stories, then make cards',tag:'GS',act:'ca'},
 {p:'Afternoon',s:'15:30',e:'18:00',w:'Geography: the earth in the solar system',d:'NCERT XI, Fundamentals of Physical Geography, ch. 2',tag:'GS I'},
 {p:'Evening',s:'20:00',e:'20:30',w:'Quick quiz and plan tomorrow',d:'Five questions, then set tomorrow’s first block',tag:'Test',act:'quiz'}];
@@ -256,8 +292,8 @@ function nowIdx(){const m=hr*60+n.getUTCMinutes();let i=PLAN.findIndex((b,j)=>!d
 function renderPlan(){
 const ni=nowIdx();let last='';
 $('blocks').innerHTML=PLAN.map((b,i)=>{const h=b.p!==last?'<div class="part">'+b.p+'</div>':'';last=b.p;
-return h+'<div class="blk'+(done.includes(i)?' dn':'')+(i===ni?' nw':'')+'"><div class="tm">'+b.s+'<small>to '+b.e+'</small></div><div class="w">'+esc(b.w)+'<span class="tg'+(b.opt?' opt':'')+'">'+esc(b.tag)+'</span><small>'+esc(b.d)+'</small></div><button class="ck" data-i="'+i+'" aria-pressed="'+done.includes(i)+'" aria-label="Done: '+esc(b.w)+'">'+tick+'</button></div>'}).join('');
-const c=done.length;$('pbar').style.width=(c/PLAN.length*100)+'%';$('pnum').textContent=c+' of '+PLAN.length+' done';
+return h+'<div class="blk'+(done.includes(i)?' dn':'')+(i===ni?' nw':'')+'"><div class="tm">'+b.s+'<small>to '+b.e+'</small></div><div class="w">'+esc(b.w)+'<span class="tg'+(b.opt!=null?' o'+b.opt:'')+'">'+esc(b.tag)+'</span><small>'+esc(b.d)+'</small></div><button class="ck" data-i="'+i+'" aria-pressed="'+done.includes(i)+'" aria-label="Done: '+esc(b.w)+'">'+tick+'</button></div>'}).join('');
+renderSplit();const c=done.length;$('pbar').style.width=(c/PLAN.length*100)+'%';$('pnum').textContent=c+' of '+PLAN.length+' done';
 if(ni<0){$('nowk').textContent='Day complete';$('nowt').textContent='';$('nowh').textContent='Every block done. Rest well.';$('nowp').textContent='Tomorrow’s plan is ready. Sleep is when today’s learning settles in.';$('nowgo').hidden=$('nowdone').hidden=true}
 else{const b=PLAN[ni],m=hr*60+n.getUTCMinutes();$('nowgo').hidden=$('nowdone').hidden=false;$('nowk').textContent=mins(b.s)<=m?'Now':'Next up';$('nowt').textContent=b.s+' to '+b.e;$('nowh').textContent=b.w;$('nowp').textContent=b.d+' · '+b.tag;$('nowgo').dataset.i=ni}
 renderWeek()}
@@ -265,6 +301,10 @@ $('blocks').addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b)r
 $('nowdone').addEventListener('click',()=>{const i=nowIdx();if(i<0)return;done=[...done,i];save('hub-plan-'+dkey(),done);renderPlan()});
 $('nowgo').addEventListener('click',()=>{const b=PLAN[+$('nowgo').dataset.i];if(b.act==='rev')openRev();else if(b.act==='quiz')openQuiz();else if(b.act==='ca')$('ca').scrollIntoView({behavior:'smooth'});else $('plan').scrollIntoView({behavior:'smooth'})});
 
+function renderSplit(){const m={GS:0,0:0,1:0};PLAN.forEach(b=>{m[b.opt!=null?b.opt:'GS']+=mins(b.e)-mins(b.s)});
+const parts=[['GS','var(--band)',m.GS],[OPTS[0].short,OPTS[0].c,m[0]],[OPTS[1].short,OPTS[1].c,m[1]]];const hm=x=>Math.floor(x/60)+'h'+(x%60?' '+x%60+'m':'');
+$('split').innerHTML=parts.map(p=>'<i style="--c:'+p[1]+';flex:'+p[2]+'"></i>').join('');
+$('skey').innerHTML=parts.map(p=>'<span style="--c:'+p[1]+'"><b>'+esc(p[0])+'</b> '+hm(p[2])+'</span>').join('')}
 /* Week dots: days with at least one block done */
 function renderWeek(){const studied=load('hub-days',{});if(done.length)studied[dkey()]=1;save('hub-days',studied);
 const d=nowIST(),wd=(d.getUTCDay()+6)%7,mon=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-wd*DAY;let c=0;
@@ -278,9 +318,11 @@ const SEED=[
 {id:'c3',sj:'History',q:'When was the Indian National Congress founded, and who presided over its first session?',a:'December 1885, in Bombay. W. C. Bonnerjee presided.'},
 {id:'c4',sj:'Economy',q:'What does the RBI’s Monetary Policy Committee decide, and how many members does it have?',a:'It sets the policy repo rate. Six members: three from the RBI, three appointed by the Government.'},
 {id:'c5',sj:OPTIONAL.short+' · IR',q:'Which school of IR did Kenneth Waltz found with Theory of International Politics (1979)?',a:'Neorealism, or structural realism. State behaviour is shaped by the anarchic structure of the international system.'},
-{id:'c6',sj:'Geography',q:'Which is the longest river of peninsular India?',a:'The Godavari, about 1,465 km, rising at Trimbakeshwar in Maharashtra.'}];
+{id:'c6',sj:'Geography',q:'Which is the longest river of peninsular India?',a:'The Godavari, about 1,465 km, rising at Trimbakeshwar in Maharashtra.'},
+{id:'c7',sj:OPTS[1].short+' · Paper I',q:'What does the Central Limit Theorem say?',a:'For independent, identically distributed values with finite variance, the mean of a large sample is approximately normally distributed, whatever the shape of the original distribution.'}];
 let deck=load('hub-deck',null);
 if(!deck){deck=SEED.map(c=>({...c,iv:0,due:dayNo()}));save('hub-deck',deck)}
+else{SEED.forEach(c=>{if(!deck.some(d=>d.id===c.id))deck.push({...c,iv:0,due:dayNo()})});save('hub-deck',deck)}
 const dueCards=()=>deck.filter(c=>c.due<=dayNo());
 const nextIv=(c,r)=>r===0?0:r===1?Math.max(1,Math.round((c.iv||1)*2.5)):Math.max(4,Math.round((c.iv||1)*4));
 const ivTxt=d=>d===0?'today':d===1?'tomorrow':'in '+d+' days';
@@ -301,7 +343,7 @@ const QZ=[
 {sj:'Polity',q:'The Directive Principles of State Policy are in which Part of the Constitution?',o:['Part III','Part IV','Part IVA','Part V'],a:1,x:'Part IV, Articles 36 to 51. Part III is Fundamental Rights; Part IVA is Fundamental Duties.'},
 {sj:OPTIONAL.short,q:'The idea of "passive revolution" is most associated with',o:['Antonio Gramsci','Louis Althusser','Max Weber','Hannah Arendt'],a:0,x:'Gramsci, in the Prison Notebooks: change brought about from above, without mass revolt from below.'},
 {sj:'Environment',q:'Most of the atmosphere’s ozone is found in the',o:['Troposphere','Stratosphere','Mesosphere','Thermosphere'],a:1,x:'About 90% of ozone is in the stratosphere, roughly 15 to 35 km up.'},
-{sj:'Polity',q:'The Finance Commission is constituted under',o:['Article 148','Article 263','Article 280','Article 324'],a:2,x:'Article 280, every five years. 148 is the CAG, 263 the Inter-State Council, 324 the Election Commission.'},
+{sj:OPTS[1].short,q:'In a normal distribution, about what share of values lies within one standard deviation of the mean?',o:['50%','68%','95%','99.7%'],a:1,x:'About 68%. Within two SDs it is about 95%, and within three about 99.7% (the empirical rule).'},
 {sj:OPTIONAL.short+' · IR',q:'"Anarchy is what states make of it" is a claim of which IR theory?',o:['Neorealism','Liberal institutionalism','Constructivism','World-systems theory'],a:2,x:'Alexander Wendt’s constructivism (1992): anarchy has no fixed logic; it depends on shared ideas and identities.'}];
 let qi=0,qs=0,qpick=-1;
 function openQuiz(){qi=0;qs=0;qpick=-1;showQ();$('sheet').showModal()}
@@ -342,7 +384,7 @@ const LAYERS=[{n:'Foundation',d:'NCERT, class 6 to 12',c:'var(--l1)'},{n:'Core',
 const SUBJ=[
 {n:'Polity',t:'GS II',p:[8,0,0,0]},{n:'History',t:'GS I',p:[5,0,0,0]},{n:'Geography',t:'GS I',p:[3,0,0,0]},{n:'Economy',t:'GS III',p:[0,0,0,0]},
 {n:'Environment',t:'GS III',p:[0,0,0,0]},{n:'Science & tech',t:'GS III',p:[0,0,0,0]},{n:'Society & IR',t:'GS I, II',p:[0,0,0,0]},{n:'Ethics',t:'GS IV',p:[0,0,0,0]},
-{n:OPTIONAL.short,t:'Optional, Papers I and II',p:[6,0,0,0],opt:1}];
+{n:OPTS[0].short,t:'Optional A, Papers I and II',p:[6,0,0,0],opt:0},{n:OPTS[1].short,t:'Optional B, Papers I and II',p:[4,0,0,0],opt:1}];
 const OPEN=70;
 $('lyr').innerHTML=LAYERS.map((l,i)=>{const avg=Math.round(SUBJ.reduce((a,s)=>a+s.p[i],0)/SUBJ.length);return'<li style="--c:'+l.c+'"><div><b>'+l.n+'</b> '+avg+'%<br><span>'+(i===0?'You are here. ':'')+l.d+'</span></div></li>'}).join('');
 (()=>{let g='';LAYERS.forEach((l,i)=>{const r=24+i*20,C=2*Math.PI*r,avg=SUBJ.reduce((a,s)=>a+s.p[i],0)/SUBJ.length;
@@ -350,7 +392,28 @@ g+='<circle cx="100" cy="100" r="'+r+'" fill="none" stroke="var(--soft)" stroke-
 if(avg>0)g+='<circle cx="100" cy="100" r="'+r+'" fill="none" stroke="'+l.c+'" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+(C*Math.max(avg,2)/100)+' '+C+'" transform="rotate(-90 100 100)"/>'});
 g+='<circle cx="100" cy="100" r="13" fill="var(--sun)"/>';$('ringsvg').innerHTML=g})();
 $('subjects').innerHTML=SUBJ.map(s=>{const tot=Math.round(s.p.reduce((a,b)=>a+b,0)/4);
-return'<div class="sub-l'+(s.opt?' opt':'')+'"><div class="nm">'+esc(s.n)+'<small>'+esc(s.t)+'</small></div><div class="seg">'+s.p.map((p,i)=>{const lock=i>0&&s.p[i-1]<OPEN;return'<i class="'+(lock?'lock':'')+'" style="--p:'+p+'%;--c:'+LAYERS[i].c+'" title="'+LAYERS[i].n+(lock?' (locked)':': '+p+'%')+'"></i>'}).join('')+'</div><div class="pc">'+tot+'%</div></div>'}).join('');
+return'<div class="sub-l'+(s.opt!=null?' opt':'')+'"'+(s.opt!=null?' style="--oc:'+OPTS[s.opt].c+'"':'')+'><div class="nm">'+esc(s.n)+'<small>'+esc(s.t)+'</small></div><div class="seg">'+s.p.map((p,i)=>{const lock=i>0&&s.p[i-1]<OPEN;return'<i class="'+(lock?'lock':'')+'" style="--p:'+p+'%;--c:'+LAYERS[i].c+'" title="'+LAYERS[i].n+(lock?' (locked)':': '+p+'%')+'"></i>'}).join('')+'</div><div class="pc">'+tot+'%</div></div>'}).join('');
+
+/* Two optionals */
+$('lockd').firstChild.textContent=Math.max(0,Math.ceil((LOCK-Date.now())/DAY));
+const ROAD=[
+{d:'Now to Sep 2027',t:'Build both to the Core ring',x:'75 minutes each, every day. Equal effort keeps the comparison fair.'},
+{d:'Oct to Dec 2027',t:'Test both under exam conditions',x:'Two full mock papers each, checked against PYQ toppers\u2019 answers. Note scores, and which one you enjoyed writing.'},
+{d:'By 25 Jan 2028',t:'Choose one, using your scores',x:'Pick on evidence, not mood. The other stays a strength for GS and your career.',key:1},
+{d:'About 1 Feb 2028',t:'CSE 2028 form closes',x:'Treat your choice as final from here. All Optional time moves to the one you chose.',key:1},
+{d:'Aug 2028',t:'Mains: Optional Papers I and II',x:'250 marks each: 500 of the 1,750 written marks.'}];
+$('road').innerHTML=ROAD.map(r=>'<li class="'+(r.key?'key':'')+'"><div class="dt">'+esc(r.d)+'</div><div>'+esc(r.t)+'<small>'+esc(r.x)+'</small></div></li>').join('');
+$('ov0').textContent=OPTS[0].short;$('ov1').textContent=OPTS[1].short;
+const OV=[
+{g:'GS II · Polity and governance',w:'Constitution, institutions, federalism',a:2,b:0},
+{g:'GS II · International relations',w:'India\u2019s foreign policy, global groupings',a:2,b:0},
+{g:'GS I · Society and population',w:'Social movements; demography',a:1,b:1},
+{g:'GS III · Economy',w:'National income, index numbers, official statistics',a:0,b:1},
+{g:'GS IV · Ethics',w:'Political thinkers, justice, rights',a:1,b:0},
+{g:'CSAT · Paper II',w:'Data interpretation, numeracy',a:0,b:2},
+{g:'Essay',w:'Arguments, and data to back them',a:2,b:1}];
+const dots=n=>n===2?'●●':n===1?'●':'–';
+$('ovb').innerHTML=OV.map(o=>'<tr><td>'+esc(o.g)+'<small>'+esc(o.w)+'</small></td><td class="s" style="color:'+OPTS[0].c+'">'+dots(o.a)+'</td><td class="s" style="color:'+OPTS[1].c+'">'+dots(o.b)+'</td></tr>').join('');
 
 renderPlan();renderDue();renderCA();
 const qb=load('hub-qbest',0);if(qb){$('qline').textContent='questions. Best so far: '+qb+'/5'}
