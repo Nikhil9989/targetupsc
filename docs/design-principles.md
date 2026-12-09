@@ -231,3 +231,24 @@ Prototype: `prototype/screens/answer-writing.html`, the Practice tab. Sample que
 | Telugu questions set in Noto Sans Telugu, with a Telugu-keyboard hint | Fluency, reduced friction | Paper A is practised in the script it is written in. |
 
 History is kept in `localStorage` (`aw-hist`, `aw-focus`, `aw-mode`); missed-point cards go into the hub's `hub-deck`. Sample history is shown alongside for the prototype.
+
+## Screen: Interview (Personality Test) prep
+
+Prototype: `prototype/screens/interview-prep.html`, with sample data as of 9 Dec 2028 and a board on 14 Jan 2029. For the interview window, roughly Dec 2028 to Feb 2029 (275 of the final 2,025 marks).
+
+Four steps, one on screen: **Form** (DAF builder), **Questions**, **Journal**, **Mock board**. The board itself is the picture: five seats around a curved table, each seat a ring showing how ready you are for that member's questions.
+
+| Element | Principle | Reasoning |
+| --- | --- | --- |
+| Locked until the Mains result, with the dates and a countdown; preview with sample data | Goal shielding, certainty | A goal months away pulls effort from the one in front of you. Showing exactly when it opens removes worry about it. The form (DAF I) opens after the Prelims result, the rest after the Mains result (estimated dates, from docs/exam-cycle.md). |
+| Five seats, each one area (You & your form, Home & Telugu, AI & science, Optional & world, Ethics & governance) with a readiness ring | Picture superiority, chunking | A board of five people is easier to prepare for than a list of 25 questions. The weakest seat stands out at a glance. Tapping a seat filters the bank to that member. |
+| Each form line shows how many questions it creates; the bank fills in the blanks as you type | Salience, generation effect | The board reads the DAF before you walk in. Seeing the link turns paperwork into a map of what will be asked. Personal lines (name, hometown, college, hobbies) stay blanks until filled. |
+| Three points per question, not a written answer | Retrieval practice, flexibility | Scripts sound rehearsed and break under a follow-up. Points you rebuild out loud stay natural. Each question shows its likely follow-up. |
+| Ready, Shaky, Not yet; Shaky questions join the revision deck (`hub-deck`, `src: 'interview'`) | Metacognitive calibration, spacing | Honest self-ratings direct time to the gaps, and the deck brings shaky ones back the next day. |
+| Optional switch (PSIR or Statistics) in the form | Relevance | Until the lock-in, both stay possible; the bank swaps the Optional's questions. |
+| Opinion journal: the other side's best point first, then where you stand on a five-step scale, one line, one fact, and "what would change my mind" | Consider-the-opposite, intellectual humility | Steelmanning first cuts one-sided thinking, which is what "balance of judgement" tests. A record of how your view moved shows reasoned change, not flip-flopping. "Balanced" and "Not sure yet" are legitimate answers. |
+| Mock board by voice (default) or text; weak seats ask first; follow-ups after a full answer | Transfer-appropriate processing, stress inoculation | Practise the way you are tested: spoken, to a panel, with probing. Familiar pressure is calmer pressure. A plain "I don't know, sir" button makes honesty an easy option. |
+| Feedback on UPSC's own seven qualities, one strength first, then one fix | Self-efficacy, cognitive load | One change is something you can carry into the next mock. In the prototype the scores come from simple checks (length, both sides, a fact or example, honesty); the app will use AI evaluation. |
+| Past mocks as a short list with an average | Visible progress | Improvement across mocks is what builds confidence before the real board. |
+
+Still no red: low scores are saffron and amber. Data is stored in localStorage `pt-daf`, `pt-bank`, `pt-journal` and `pt-mocks`. The preview cannot use the microphone, so voice mode runs a speaking timer and takes a typed transcript.
