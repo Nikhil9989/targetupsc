@@ -144,6 +144,7 @@ dialog::backdrop{background:rgba(5,8,30,.55)}
 .btn.w{width:100%}
 .btn:disabled{opacity:.45;cursor:default}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.row2l{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.row2l .btn{display:grid;place-items:center;text-decoration:none;color:var(--band);font-size:14px;padding:0 8px;white-space:nowrap}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .big3{display:grid;gap:8px}
 .big3 button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;text-align:left;min-height:68px;border-radius:16px;border:1.5px solid var(--line);background:none;padding:10px 14px}
@@ -217,7 +218,7 @@ textarea{min-height:180px;resize:vertical}
 <nav class="tabbar" aria-label="Main">
 <a href="today-hub.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Today</a>
 <a href="learn-anchor.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Learn</a>
-<a href="quiz-practice.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg>Practice</a>
+<a href="practice.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg>Practice</a>
 <a href="home-countdown.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Countdown</a>
 </nav>
 <dialog id="sheet"><div class="shc" id="shc"></div></dialog>
@@ -407,6 +408,7 @@ function openTopic(id,ring){const t=T[id],col=PCOL(t.p),r=ring||V.ring,s=st(id),
   if(t.an.length)h+='<div class="k">Themes</div>'+t.an.map(a=>'<div class="sl"><span class="no">'+(DONE.has(a)?'✓':'')+'</span><span>'+esc(D.anchors[a])+'<small>'+a+'</small></span><span class="'+(DONE.has(a)?'ok':'')+'" style="font-size:13px">'+(DONE.has(a)?'done':'')+'</span></div>').join('');
   h+='<div class="k">Yours · '+ns.length+'</div>'+(ns.length?ns.map(n=>'<button class="sl lnk" data-note="'+n.id+'" style="border-top:1px solid var(--line)"><span class="no" style="color:'+KCOL[n.k]+'">'+IC[n.k].replace('<svg','<svg width="13" height="13"')+'</span><span>'+esc(n.title)+'<small>'+KIND[n.k]+' · '+fd(n.u)+'</small></span><span></span></button>').join(''):'<p class="hint">Nothing yet. Start by explaining it.</p>');
   h+='<div class="row3"><button class="btn p" data-new="explain" data-id="'+id+'">Explain it</button><button class="btn" data-new="map" data-id="'+id+'">Mind map</button><button class="btn" data-new="note" data-id="'+id+'">Note</button></div>';
+  h+='<div class="row2l"><a class="btn" href="topic-page.html?id='+encodeURIComponent(id)+'">Topic page \u203a</a><a class="btn" href="teach-me-better.html?from=library&amp;topic='+encodeURIComponent(id)+'">\u2726 Teach me better</a></div>';
   show(h)}
 function openNote(nid){const n=notes.find(x=>x.id===nid);if(!n)return;const tp=T[n.t],col=PCOL(tp.p);
   let h=head(esc(n.title),KIND[n.k].toUpperCase()+' · '+fd(n.u));
