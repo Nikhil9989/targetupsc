@@ -196,3 +196,29 @@ News is treated as a lens on the syllabus, not a stream. Each story is closed in
 | "Themes this month fed", top six only | Visible progress, cognitive load | Shows which anchors gained fresh examples without a long list. |
 
 Sample content is real news with sources named on each story. In the app, stories would come from a daily curated source (PIB, The Hindu, Indian Express) and be tagged to topic IDs and anchors from `syllabus/syllabus-map.json`.
+
+## Screen 4: Write (answer writing and review)
+
+Prototype: `prototype/screens/answer-writing.html`, the Practice tab. Sample questions cover GS 150 and 250 words, an Ethics case study, an Essay, PSIR, Statistics and Telugu Paper A. Three views on one page: **Home** (today's question, trend, leaks), **Write** (timer, paper or typed) and **Review** (rubric, one fix). The AI review is mocked: a real build sends the typed text or page photos to the AI marker with the same six-row rubric.
+
+| Element | Principle | Reasoning |
+| --- | --- | --- |
+| Today's question taken from today's theme, with one Start button | Testing effect, transfer, Hick's law | Writing straight after learning tests what was just studied. The question matches the Learn screen's closing answer, so the two screens agree. No choosing before the first answer. |
+| The directive word underlined, with "What does it want?" one tap away | Goal clarity, schema | Missing the directive (examine vs discuss vs how far) is the commonest way to lose marks. The meaning sits next to the question, not in a separate guide. |
+| "Your fix" from the last review shown on top of the next question | Deliberate practice, implementation intentions | Feedback only changes behaviour if it is in front of you the next time you write. One fix at a time. |
+| Paper and photo by default, typing as a quick draft; Statistics is paper only | Transfer-appropriate processing, encoding specificity | Mains is handwritten. Practising by hand trains the same speed, layout and diagrams used in the hall. |
+| Clock ring that turns amber at one minute and keeps counting past zero | Loss aversion, pacing, Yerkes–Dodson | Time you can see draining is felt. Past zero it doesn't cut you off; it shows how far over you went, so pace is learned without panic. Still no red. |
+| Pace shown as seconds per mark (7 min for 150 words, 11 for 250) | Anchoring, concrete goals | The exam's own pace, so the timer is a rule you can hold to. |
+| Optional 1-minute plan with four slots (Intro, Body, Example, Way forward; Ethics and Statistics get their own) | Advance organiser, scaffolding | A skeleton written first keeps the answer structured under time pressure. Optional, so it never blocks starting. |
+| Word bar with a green target band (±10%) and amber past it | Goal-gradient, feedback | You see when you're in range, and when you're padding. |
+| Guess your mark before the review | Metacognition, calibration | In the exam you judge your own answers. The guess and the real mark are compared, and the gap is tracked on Home. |
+| One big mark, then the toppers' band (about 4.5 to 5.5 of 10) | Reference points, anchoring | Mains marks are low. Without a reference, a strong 5/10 feels like failure. The band is labelled as approximate (certainty). |
+| What worked first, then one fix, then six rubric rows | Feedback sandwich, cognitive load, deliberate practice | Strengths first keep you open to criticism; one fix is changeable; the six rows (directive, intro, body, examples, way forward, words and time) are there for detail, each with a "Try this" line. Ethics, Essay, PSIR, Statistics and Telugu use their own six rows in the same slots. |
+| Missed points become revision cards (shared deck with the hub) | Hypercorrection, generation effect | A corrected miss is remembered better than an easy hit. |
+| Trend chart with a 3-answer average line and per-paper filters | Goal-gradient, visible progress | A line climbing into the band shows improvement that single marks hide. Telugu shows the qualifying line (25%) instead, since Paper A only needs a pass. |
+| "Where marks leak": six rows by the last eight answers, weakest named | Pattern detection, deliberate practice | A habit (weak conclusions, no data) shows up across answers, not in one. Tapping a row can make it your fix. |
+| PSIR and Statistics averages side by side, with days to lock-in | Precommitment, decision deadlines | The Optional should be picked on scores. This screen produces those scores. |
+| Seven answers a week, reset each Monday | Fresh-start effect, abstinence-violation effect | One answer per day (the theme's closing answer). A weekly count lets one missed day stay one missed day. |
+| Telugu questions set in Noto Sans Telugu, with a Telugu-keyboard hint | Fluency, reduced friction | Paper A is practised in the script it is written in. |
+
+History is kept in `localStorage` (`aw-hist`, `aw-focus`, `aw-mode`); missed-point cards go into the hub's `hub-deck`. Sample history is shown alongside for the prototype.

@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPSC Write: answer practice</title>
+<meta name="claude:search" content="Answer writing practice screen of a UPSC Civil Services study app. Mains-style questions (150 and 250 words, ethics case studies, essay, PSIR, Statistics, Telugu Paper A) with a countdown timer, typed answers or photos of handwritten pages, a sample AI review against a rubric (directive word, intro, body, examples, way forward, word limit), and a chart of scores over time. Similar to a writing practice or exam answer review tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, exacting examiner who is on your side; labels, not paragraphs
+   IDEA write like the exam, get marked like the exam, fix one thing at a time
+   PICTURE one question card, a clock ring, a rubric that lights up, a trend line climbing into the toppers' band
+   COLOUR white ground, chakra blue, saffron only for the next action, violet PSIR, teal Statistics, green done, amber for gaps, no red
+   TYPE Archivo for figures and labels, Source Sans 3 for text, Noto Sans Telugu for Paper A
+   LAYOUT phone first, one column, sticky action bar; wide screens centre the column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1024);--ink:light-dark(#121629,#eef0fa);--mute:light-dark(#585e78,#a6acc8);--line:light-dark(#e3e5ef,#232a4a);--soft:light-dark(#f2f3fa,#141c3a);--band:light-dark(#1b2a8c,#8fa0ff);--bandbg:#1b2a8c;--sun:#ff8a1f;--est:light-dark(#8a5a00,#ffc27a);--amb:light-dark(#b86e00,#ffb453);--done:light-dark(#1f9d6b,#3cc98f);--gs:light-dark(#4c5fd6,#7d8ff0);--eth:light-dark(#2b7bb9,#7cc0f0);--psir:light-dark(#5a3fb0,#b9a6ff);--stat:light-dark(#0b6f80,#5fd0dc);--es:light-dark(#6b7088,#a6acc8);--tel:light-dark(#8a5a00,#ffc27a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;padding-bottom:104px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default;opacity:.45}
+button:focus-visible,[tabindex]:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,label:focus-within{outline:2px solid var(--sun);outline-offset:2px}
+.te{font-family:"Noto Sans Telugu","Source Sans 3",sans-serif}
+.wrap{max-width:620px;margin:0 auto;padding:14px max(4vw,16px) 0}
+.top{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center}
+.back{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--ink);text-decoration:none;font-size:22px;border:0}
+.top h1{font:800 22px/1.1 Archivo,sans-serif;margin:0;letter-spacing:-.01em}
+.top small{display:block;font:400 13px "Source Sans 3",sans-serif;color:var(--mute);margin-top:2px}
+.wk{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px 0 6px;border-radius:99px;border:0;background:var(--soft);font:700 14px Archivo,sans-serif;color:var(--band);white-space:nowrap}
+.wk svg{width:32px;height:32px}
+.kick{font:700 12px Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+h2{font:800 20px/1.2 Archivo,sans-serif;margin:0;letter-spacing:-.01em}
+h3{font:700 17px/1.25 Archivo,sans-serif;margin:0}
+.sec{margin-top:26px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sh b{font:700 14px Archivo,sans-serif;color:var(--mute);white-space:nowrap}
+.hint{font-size:14px;color:var(--mute);margin:2px 0 10px}
+/* today's question */
+.hero{border-radius:20px;background:var(--bandbg);color:#fff;padding:16px 16px 14px;margin-top:14px}
+.hero .kick{color:#ffd2a8}
+.hero .q{font:700 19px/1.3 Archivo,sans-serif;margin:6px 0 10px;text-wrap:pretty}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta span,.meta button{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:99px;background:rgba(255,255,255,.14);font:700 12px Archivo,sans-serif;color:inherit;border:0}
+.meta .dw{background:#fff;color:var(--bandbg);text-decoration:underline dotted;text-underline-offset:3px}
+.focus{display:flex;gap:10px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.1);font-size:14px;line-height:1.3}
+.focus i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:#1b1205;font-weight:800}
+.focus b{font-family:Archivo,sans-serif}
+.go{width:100%;margin-top:12px;min-height:54px;border-radius:14px;border:0;background:var(--sun);color:#1b1205;font:800 17px Archivo,sans-serif}
+.go small{font:600 14px "Source Sans 3",sans-serif;opacity:.8;margin-left:6px}
+/* trend */
+.filt{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.filt button{flex:none;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:none;font:700 13px Archivo,sans-serif;color:var(--mute)}
+.filt button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font-family:Archivo,sans-serif}
+.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.stat3 div{border-radius:14px;background:var(--soft);padding:8px 10px}
+.stat3 b{display:block;font:800 22px/1.1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.stat3 b small{font:600 13px "Source Sans 3",sans-serif;color:var(--mute)}
+.stat3 span{font-size:12.5px;color:var(--mute);line-height:1.2;display:block}
+.up{color:var(--done)}.dn{color:var(--amb)}
+.note{font-size:12.5px;color:var(--mute);margin:6px 0 0}
+/* rubric heat */
+.heat{display:grid;gap:4px;margin-top:6px}
+.heat button{display:grid;grid-template-columns:9.5em minmax(0,1fr) 2.6em;gap:8px;align-items:center;border:0;background:none;padding:2px 0;text-align:left;min-height:34px}
+.heat .l{font:600 14px/1.15 "Source Sans 3",sans-serif}
+.heat .cs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+.heat .cs i{height:22px;border-radius:5px;background:var(--soft)}
+.heat .cs i.s0{background:color-mix(in srgb,var(--amb) 45%,transparent)}
+.heat .cs i.s1{background:color-mix(in srgb,var(--band) 32%,transparent)}
+.heat .cs i.s2{background:var(--band)}
+.heat .v{font:700 13px Archivo,sans-serif;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.heat button.weak .l{color:var(--amb);font-weight:700}
+.heat button.weak .l::after{content:" · fix next";font:700 11px Archivo,sans-serif}
+.hkey{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:6px}
+.hkey span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:5px;vertical-align:-1px}
+/* optional duel */
+.duel{border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:8px}
+.duel .r{display:grid;grid-template-columns:6.5em minmax(0,1fr) 4.6em;gap:10px;align-items:center;padding:5px 0}
+.duel .r b{font:700 14px Archivo,sans-serif;color:var(--c)}
+.duel .bar{height:12px;border-radius:9px;background:var(--soft);position:relative;overflow:hidden}
+.duel .bar i{position:absolute;inset:0 auto 0 0;background:var(--c);border-radius:9px}
+.duel .r span{font:700 14px Archivo,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.duel .r span small{display:block;font:400 11.5px "Source Sans 3",sans-serif;color:var(--mute)}
+/* pick tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.tiles button{min-height:96px;border-radius:16px;border:1px solid var(--line);background:none;padding:10px 8px;display:grid;align-content:center;justify-items:center;gap:4px;text-align:center}
+.tiles .ic{display:flex;gap:3px}.tiles .ic i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.tiles b{font:700 14.5px/1.15 Archivo,sans-serif}
+.tiles small{font-size:12.5px;color:var(--mute);line-height:1.2}
+/* write */
+.qc{border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:12px}
+.qc .tg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{display:inline-flex;align-items:center;min-height:24px;padding:0 9px;border-radius:99px;font:700 11.5px Archivo,sans-serif;background:color-mix(in srgb,var(--c,var(--mute)) 14%,transparent);color:var(--c,var(--mute))}
+.qc .q{font:700 18px/1.32 Archivo,sans-serif;margin:8px 0 0}
+.qc .q mark,.hero .q mark{background:none;color:inherit;text-decoration:underline 3px var(--sun);text-underline-offset:4px}
+.dwb{border:0;background:none;padding:0;min-height:30px;font:600 14px "Source Sans 3",sans-serif;color:var(--band);text-decoration:underline;text-underline-offset:3px}
+.fpill{display:flex;gap:8px;align-items:center;margin-top:8px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--sun) 12%,transparent);font-size:14px;line-height:1.3}
+.fpill i{font-style:normal;font-weight:800;color:var(--amb)}
+.clock{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;margin-top:14px}
+.clock svg{width:120px;height:120px;display:block}
+.clock .tt{font:800 26px Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.clock .ts{font:600 11px Archivo,sans-serif;fill:var(--mute)}
+.clock .msg{font-size:15px;line-height:1.35}
+.clock .msg b{font-family:Archivo,sans-serif}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--soft);margin-top:14px}
+.seg button{min-height:44px;border:0;border-radius:10px;background:none;font:700 14px Archivo,sans-serif;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg button small{display:block;font:400 11.5px "Source Sans 3",sans-serif}
+details.plan{margin-top:12px;border:1px solid var(--line);border-radius:16px;padding:0 14px}
+details.plan summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font:700 15px Archivo,sans-serif;list-style:none}
+details.plan summary::-webkit-details-marker{display:none}
+details.plan summary span{font:600 13px "Source Sans 3",sans-serif;color:var(--mute)}
+.pl{display:grid;gap:8px;padding-bottom:14px}
+.pl label{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:8px;align-items:center;font:700 13px Archivo,sans-serif;color:var(--mute)}
+.pl input{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15px "Source Sans 3",sans-serif;padding:0 10px}
+textarea{width:100%;min-height:260px;margin-top:12px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3","Noto Sans Telugu",sans-serif;padding:12px 14px;resize:vertical}
+.wc{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--mute)}
+.wc b{font:800 18px Archivo,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.wbar{height:8px;border-radius:9px;background:var(--soft);position:relative;margin-top:6px;overflow:hidden}
+.wbar .z{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--done) 22%,transparent)}
+.wbar i{position:absolute;inset:0 auto 0 0;background:var(--band);border-radius:9px;transition:width .2s}
+.wbar i.ok{background:var(--done)}.wbar i.over{background:var(--amb)}
+.paper{margin-top:12px;border:1.5px dashed var(--line);border-radius:16px;padding:14px;text-align:center}
+.paper p{margin:0 0 10px;font-size:15px}
+.pages{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+.pages figure{margin:0;width:78px;height:104px;border-radius:8px;border:1px solid var(--line);overflow:hidden;position:relative;background:var(--soft)}
+.pages img{width:100%;height:100%;object-fit:cover}
+.pages figcaption{position:absolute;left:4px;bottom:4px;font:700 11px Archivo,sans-serif;background:var(--bg);border-radius:6px;padding:0 5px}
+.pages .fake{position:absolute;inset:10px 8px;background:repeating-linear-gradient(transparent 0 9px,color-mix(in srgb,var(--band) 35%,transparent) 9px 10px)}
+.btn{min-height:48px;border-radius:14px;border:1px solid var(--line);background:none;font:700 15px Archivo,sans-serif;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.p{background:var(--sun);border-color:var(--sun);color:#1b1205}
+.btn.sm{min-height:40px;font-size:14px;border-radius:10px}
+.lnk{border:0;background:none;padding:0;min-height:36px;font:600 14px "Source Sans 3",sans-serif;color:var(--band);text-decoration:underline;text-underline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* review */
+.chk{text-align:center;padding:40px 0}
+.chk .dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
+.chk .dots i{width:10px;height:10px;border-radius:50%;background:var(--band);opacity:.3}
+.guess{border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px}
+.gg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}
+.gg button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:none;font:800 17px Archivo,sans-serif}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-top:12px}
+.score .big{font:800 56px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;color:var(--band)}
+.score .big small{font:700 20px Archivo,sans-serif;color:var(--mute)}
+.score p{margin:0;font-size:14.5px;line-height:1.35}
+.score p b{font-family:Archivo,sans-serif}
+.cal{margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--soft);font-size:14px}
+.rub{margin-top:14px}
+.rr{border-top:1px solid var(--line)}
+.rr>button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto 18px;gap:10px;align-items:center;min-height:52px;border:0;background:none;padding:6px 0;text-align:left}
+.rr .n{font:700 15px Archivo,sans-serif}
+.rr .n small{display:block;font:400 13.5px/1.3 "Source Sans 3",sans-serif;color:var(--mute)}
+.pips3{display:flex;gap:3px}.pips3 i{width:22px;height:8px;border-radius:9px;background:var(--soft)}
+.pips3.s1 i:first-child{background:var(--band)}.pips3.s2 i{background:var(--done)}
+.pips3.s0 i:first-child{background:var(--amb)}
+.rr .ch{color:var(--mute);transition:transform .2s}
+.rr[open] .ch{transform:rotate(90deg)}
+.rr .body{padding:0 0 12px;font-size:15px;line-height:1.4;display:none}
+.rr[open] .body{display:block}
+.rr .try{margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--soft);font-size:14.5px}
+.rr .try b{font:700 12px Archivo,sans-serif;color:var(--mute);display:block}
+.win{border-radius:16px;padding:12px 14px;margin-top:12px;background:color-mix(in srgb,var(--done) 11%,transparent)}
+.win b,.fix b{font:700 12px Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.win b{color:var(--done)}
+.win p,.fix p{margin:4px 0 0;font-size:15px;line-height:1.35}
+.fix{border-radius:16px;padding:12px 14px;margin-top:8px;background:color-mix(in srgb,var(--sun) 14%,transparent)}
+.fix b{color:var(--amb)}
+.miss{margin-top:12px}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.3}
+.li small{display:block;color:var(--mute);font-size:13px}
+.mini{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:none;font:600 14px "Source Sans 3",sans-serif;white-space:nowrap}
+.mini[aria-pressed=true]{background:color-mix(in srgb,var(--done) 14%,transparent);border-color:transparent;color:var(--done)}
+.proto{font-size:12.5px;color:var(--mute);margin-top:10px}
+/* bottom bars */
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom));z-index:5}
+.bar div{max-width:620px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+.bar button{min-height:54px;border-radius:14px;border:0;font:700 16px Archivo,sans-serif;padding:0 16px}
+.bar .s{background:var(--soft)}
+.bar .m{background:var(--sun);color:#1b1205}
+.bar .m.g{background:var(--done);color:#fff}
+.bar .m small{font:600 13px "Source Sans 3",sans-serif;opacity:.8;margin-left:6px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px 6px calc(4px + env(safe-area-inset-bottom));z-index:5}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;color:var(--mute);text-decoration:none;font-size:12px;font-weight:600}
+.tabbar svg{width:22px;height:22px}
+.tabbar a[aria-current]{color:var(--band)}
+[hidden]{display:none!important}
+/* sheets */
+dialog{border:0;padding:0;width:min(560px,100%);max-height:90vh;margin:auto auto 0;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(5,8,30,.55)}
+@media(min-width:700px){dialog{margin:auto;border-radius:22px}}
+.shc{padding:16px 18px 22px}
+.shh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px}
+.shh h3{font:700 20px Archivo,sans-serif;margin:0}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:22px;line-height:1}
+.ql{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left}
+.ql .t{font:600 15px/1.3 "Source Sans 3",sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px}
+.ql .r{font:700 12.5px Archivo,sans-serif;color:var(--mute);text-align:right;white-space:nowrap}
+.dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 12px;font-size:14.5px;line-height:1.35}
+.dl b{font:700 14px Archivo,sans-serif}
+.dl .on{color:var(--amb)}
+.why{margin-top:28px;border-top:1px solid var(--line);padding-top:8px}
+.why summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font:700 16px Archivo,sans-serif}
+.why ul{padding-left:18px;margin:4px 0 0;font-size:15px}.why li{margin-bottom:8px}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:pl 2.2s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}.pop{animation:pp .5s ease-out both}@keyframes pp{from{transform:scale(.4);opacity:0}}
+.chk .dots i{animation:bl 1s ease-in-out infinite}.chk .dots i:nth-child(2){animation-delay:.15s}.chk .dots i:nth-child(3){animation-delay:.3s}@keyframes bl{50%{opacity:1}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HOME -->
+<section id="v-home">
+<header class="top">
+<a class="back" href="today-hub.html" aria-label="Back to Today">&#8249;</a>
+<h1>Write<small>Mains answers, timed and marked</small></h1>
+<button class="wk" id="b-week" aria-label="Answers this week"><svg viewBox="0 0 36 36" id="g-week"></svg><span id="n-week"></span></button>
+</header>
+
+<div class="hero" id="hero"></div>
+
+<section class="sec">
+<div class="sh"><h2>Your marks</h2><b id="tavg"></b></div>
+<p class="hint">Each dot is one answer, marked out of 10. Aim for the shaded band.</p>
+<div class="filt" id="filt" role="group" aria-label="Filter by paper"></div>
+<div class="chart"><svg id="chart" viewBox="0 0 340 178" role="img" aria-label="Marks over time"></svg></div>
+<div class="hkey" id="ckey"></div>
+<div class="stat3" id="stat3"></div>
+</section>
+
+<section class="sec">
+<div class="sh"><h2>Where marks leak</h2><b>last 8</b></div>
+<p class="hint">Each square is one answer. Tap a row for how to fix it.</p>
+<div class="heat" id="heat"></div>
+<div class="hkey"><span style="--c:var(--band)">Full</span><span style="--c:color-mix(in srgb,var(--band) 32%,transparent)">Partly</span><span style="--c:color-mix(in srgb,var(--amb) 45%,transparent)">Missing</span></div>
+</section>
+
+<section class="sec">
+<div class="sh"><h2>PSIR or Statistics?</h2><b id="lockd"></b></div>
+<p class="hint">Your Optional answers, side by side. This feeds the lock-in.</p>
+<div class="duel" id="duel"></div>
+</section>
+
+<section class="sec">
+<div class="sh"><h2>Practise another</h2></div>
+<div class="tiles" id="tiles"></div>
+</section>
+
+<details class="why"><summary>Why it looks like this</summary><ul>
+<li><b>One question ready to go.</b> Today's question comes from today's theme, so writing tests what you just learned (testing effect, transfer). One big Start button: no choosing (Hick's law, implementation intentions).</li>
+<li><b>Paper first.</b> Mains is handwritten, so practising on paper trains the same hand, speed and layout you'll use in the hall (transfer-appropriate processing). Typing stays for quick drafts.</li>
+<li><b>The clock ring.</b> Time you can see running out is felt, where a number is only read (loss aversion). At zero it turns amber and keeps counting, so you learn your real pace without being cut off.</li>
+<li><b>Guess your mark first.</b> Predicting your mark before you see it trains you to judge your own answers, which is what you'll do alone in the exam (metacognition, calibration).</li>
+<li><b>What worked, then one fix.</b> Strengths first keeps you open to feedback; one fix, not ten, is something you can actually change next time (deliberate practice, cognitive load). The fix sits on top of your next question.</li>
+<li><b>The toppers' band.</b> In Mains, 5 out of 10 is a strong mark. Showing that band stops a 4.5 from feeling like failure (reference points, anchoring).</li>
+<li><b>Where marks leak.</b> A grid of past answers makes a habit visible that one review can't (pattern detection). The weakest row is named.</li>
+<li><b>PSIR beside Statistics.</b> Scores, not mood, should pick your Optional (precommitment, decision deadlines).</li>
+<li><b>A weekly count, not a streak.</b> Seven answers a week, reset each Monday (fresh-start effect). No red anywhere: gaps are amber.</li>
+</ul></details>
+</section>
+
+<!-- WRITE -->
+<section id="v-write" hidden>
+<header class="top">
+<button class="back" id="w-back" aria-label="Back">&#8249;</button>
+<h1 id="w-h">Write<small id="w-sub"></small></h1>
+<span></span>
+</header>
+<div class="qc" id="w-q"></div>
+<div class="clock"><svg viewBox="0 0 120 120" id="w-ring" role="timer" aria-live="off"></svg><div class="msg" id="w-msg"></div></div>
+<div class="seg" role="group" aria-label="How you'll write"><button id="m-paper" aria-pressed="true">On paper<small>photo it after</small></button><button id="m-type" aria-pressed="false">Type<small>quick draft</small></button></div>
+<details class="plan" id="w-plan" open><summary>1-minute plan <span>optional</span></summary><div class="pl" id="w-pl"></div></details>
+<div id="w-paper" class="paper">
+<p id="w-ptx">Write on paper. When you stop, photograph each page.</p>
+<div class="pages" id="w-pages"></div>
+<label class="btn sm" for="w-file">&#128247; Add page photo</label>
+<input class="vh" type="file" id="w-file" accept="image/*" capture="environment" multiple>
+<div><button class="lnk" id="w-sample-p">Use a sample page</button></div>
+</div>
+<div id="w-type" hidden>
+<textarea id="w-ta" aria-label="Your answer" placeholder="Start with one line: a fact, a definition or the context."></textarea>
+<div class="wc"><span><b id="w-n">0</b> words</span><span id="w-tgt"></span></div>
+<div class="wbar"><div class="z" id="w-z"></div><i id="w-wb"></i></div>
+<button class="lnk" id="w-sample-t">Fill a sample answer</button>
+</div>
+</section>
+
+<!-- REVIEW -->
+<section id="v-review" hidden>
+<header class="top">
+<button class="back" id="r-back" aria-label="Back to Write">&#8249;</button>
+<h1>Review<small id="r-sub"></small></h1>
+<span></span>
+</header>
+<div id="r-body" aria-live="polite"></div>
+</section>
+</div>
+
+<nav class="tabbar" id="tabbar" aria-label="Main">
+<a href="today-hub.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Today</a>
+<a href="learn-anchor.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Learn</a>
+<a href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg>Practice</a>
+<a href="home-countdown.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Countdown</a>
+</nav>
+<div class="bar" id="bar" hidden><div><button class="s" id="b-s"></button><button class="m" id="b-m"></button></div></div>
+<dialog id="sheet"><div class="shc" id="shc"></div></dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const IST=330*60000,DAY=86400000;
+const dayNo=()=>Math.floor((Date.now()+IST)/DAY);
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LOCK=Date.UTC(2028,0,25)-IST;
+
+/* Question types. Rubric slots line up across types: 0 directive, 1 opening, 2 core, 3 evidence, 4 close, 5 length.
+   Each criterion: [label, what full marks looks like]. */
+const RUB={
+gs:[['Directive word','Do exactly what the directive asks, and say your verdict plainly.'],['Intro','One line: a fact, a definition or the context. A number is best.'],['Body','Cover every side the question opens: causes, effects, both views. Use short headings.'],['Examples and data','One number, one named scheme, report or case per main point.'],['Way forward','Two or three concrete steps: a scheme, a body, a timeline.'],['Words and time','Within 10% of the word limit, inside the time.']],
+eth:[['What is asked','Answer every part of the question, in order.'],['Stakeholders','Name each person or group affected, and what they stand to lose.'],['Ethical issues','Name the values in conflict: integrity vs loyalty, law vs compassion.'],['Options weighed','Two or three options, each with a merit and a flaw.'],['Your decision','Choose one, justify it with a value or thinker, and say what you do first.'],['Words and time','Within the word limit, inside the time.']],
+essay:[['Reads the topic','Interpret the topic in your opening; agree, qualify or reframe it.'],['Opening','A story, a fact or a quote that leads to your thesis.'],['Many dimensions','Social, economic, political, ethical, historical, global.'],['Examples and stories','Real examples from India and abroad, not only data.'],['Conclusion','Come back to the opening and end with hope and a path.'],['Flow and length','One thread from start to end, 1,000 to 1,200 words.']],
+psir:[['Directive word','Do what the directive asks and give your judgement.'],['Intro','Define the idea or place the thinker in one line.'],['Thinkers and theory','Quote or paraphrase two or three thinkers, with the school.'],['Examples','One Indian and one world example.'],['Critique and close','A critique, then a balanced conclusion.'],['Words and time','Within the word limit, inside the time.']],
+stat:[['Method and assumptions','State the model, the assumptions and what is being found.'],['Clear steps','Every step written, nothing skipped, symbols defined.'],['Correct result','The final result is right and boxed.'],['Interpretation','Say what the result means in plain words.'],['Neat working','Clean layout; a diagram or table where it helps.'],['Time','Inside the time.']],
+tel:[['Follows the task','Do the task asked: translate, summarise or write the essay.'],['Grammar and spelling','Correct vibhakti, verb endings and spelling.'],['Vocabulary','Plain, accurate Telugu words; no English where Telugu fits.'],['Structure','Short paragraphs with one idea each.'],['Meaning kept','Nothing added, nothing lost from the source.'],['Words and time','Close to the word limit, inside the time.']]};
+const ALLRUB=['Directive','Opening','Body','Evidence','Close','Length'];
+const TY={
+gs:{n:'GS',c:'var(--gs)',r:'gs'},eth:{n:'Ethics',c:'var(--eth)',r:'eth'},essay:{n:'Essay',c:'var(--es)',r:'essay'},
+psir:{n:'PSIR',c:'var(--psir)',r:'psir'},stat:{n:'Statistics',c:'var(--stat)',r:'stat'},tel:{n:'Telugu',c:'var(--tel)',r:'tel'}};
+const DIR={
+'How far':'Weigh both sides and give a verdict on how much: largely, partly or hardly.',
+'Critically examine':'Look at it from every side, weaknesses included, then give a balanced judgement.',
+'Critically analyse':'Break it into parts, test each against evidence, then give your judgement.',
+'Discuss':'Bring out the different sides with reasons; end with a short conclusion.',
+'Explain':'Make clear how or why, simply, with an example.',
+'Comment':'Give your view on the main points, backed by evidence.',
+'Case study':'Stakeholders, ethical issues, options with pros and cons, then your decision and why.',
+'Derive':'Start from the definitions, show every step, state the result.',
+'Essay':'Interpret the topic, explore many dimensions, keep one thread to the end.',
+'అనువదించండి':'Translate: keep the meaning, not the English word order. Natural Telugu.',
+'వ్యాసం రాయండి':'Write a short essay: an opening, two or three points, a closing line.'};
+/* Question bank (sample). k = keywords the mock review looks for; dk = words that show the directive was handled. */
+const QS=[
+{id:'q01',t:'gs',p:'GS III',w:150,m:10,min:7,d:'How far',today:1,from:'The monsoon',topics:['GS3.AGR.01','GS3.ECO.06'],
+q:'“Every budget is a gamble on the rains.” How far is this still true of India?',dk:['extent','largely','partly','still','however','but','less','yet','no longer'],
+pts:[['About half of net sown area is still rainfed',['rainfed','half','irrigat']],['Weak rains push up food prices, a big part of CPI inflation',['inflation','cpi','price']],['Rural demand and incomes follow the rains',['rural','demand','income']],['Buffers: buffer stocks, PDS and MSP soften the shock',['buffer','pds','stock','msp']],['Services are now over half of GDP, so growth is less exposed',['services','gdp']]],
+wf:['pmksy','pmfby','micro','insurance','forecast','should','need'],mock:[2,1,2,1,0,2]},
+{id:'q02',t:'gs',p:'GS II',w:250,m:15,min:11,d:'Critically examine',
+q:'Critically examine the role of the Finance Commission in fostering cooperative federalism in India.',dk:['however','but','critic','limit','yet'],
+pts:[['Article 280: devolution of central taxes to states',['280','devolution','tax']],['Horizontal formula: income distance, population, forest cover',['formula','income distance','population','forest']],['Grants for local bodies and disaster funds',['grant','local bod','disaster','sdrf']],['Critique: cesses and surcharges sit outside the divisible pool',['cess','surcharge','divisible']],['GST Council now shares the fiscal space',['gst']]],
+wf:['should','need','permanent','reform'],mock:[1,2,1,1,1,2]},
+{id:'q03',t:'gs',p:'GS I',w:150,m:10,min:7,d:'Discuss',
+q:'Discuss why the Indian monsoon “breaks” for days in mid-season, and how farmers can cope.',dk:['because','while','also'],
+pts:[['The monsoon trough moves to the Himalayan foothills',['trough','foothill','himalaya']],['The MJO drives active and break spells',['mjo','madden']],['Rain falls in the hills; the plains go dry',['plains','dry']],['Coping: contingency crop plans, farm ponds, IMD extended forecasts',['contingency','pond','forecast']]],
+wf:['should','need','contingency','pond'],mock:[2,2,1,1,1,1]},
+{id:'q04',t:'eth',p:'GS IV · Case',w:250,m:20,min:15,d:'Case study',
+q:'You are Collector of a drought-hit district. A local MLA presses you to send water tankers first to the villages that voted for him. Two other villages have reported cholera cases. What are the ethical issues, and what will you do?',dk:['issue','dilemma','stakeholder','option'],
+pts:[['Stakeholders: villagers, the MLA, health staff, you',['stakeholder','villager','mla']],['Issues: impartiality vs political pressure; right to life',['impartial','pressure','right to life','article 21']],['Options: comply, refuse outright, need-based plan in writing',['option','comply','refuse']],['Decision: need-based routing, cholera villages first, record it',['need','cholera','record','writing']],['Values: Gandhi\'s talisman, Rawls\' least advantaged',['gandhi','talisman','rawls']]],
+wf:['will','first','record'],mock:[2,1,2,1,1,2]},
+{id:'q05',t:'eth',p:'GS IV',w:150,m:10,min:7,d:'Explain',
+q:'What do you understand by “probity in public life”? Explain with an example from administration.',dk:['means','example'],
+pts:[['Probity: integrity and uprightness beyond what law requires',['integrity','upright','honest']],['Tools: RTI, Lokpal, codes of conduct, asset declaration',['rti','lokpal','code','asset']],['An example from a real officer or case',['example','officer','collector']]],
+wf:['should','need','must'],mock:[1,2,1,0,1,2]},
+{id:'q06',t:'essay',p:'Essay',w:1100,m:125,min:90,d:'Essay',
+q:'Water will decide both the wars and the peace of this century.',dk:['however','but','not only','peace'],
+pts:[['Transboundary rivers: Indus, Brahmaputra, Nile',['indus','brahmaputra','nile','transboundary']],['Inside India: Cauvery, Mahadayi disputes',['cauvery','mahadayi','tribunal']],['Water as peace: Indus Waters Treaty for decades',['treaty','cooperation']],['Climate: glacier melt, erratic monsoon',['glacier','climate']],['Ways out: Jal Jeevan, water pricing, river basin bodies',['jal jeevan','pricing','basin']]],
+wf:['should','need','must','together'],mock:[1,2,1,1,1,1]},
+{id:'q07',t:'psir',p:'PSIR 1',w:150,m:10,min:7,d:'Comment',
+q:'Comment on Ambedkar\'s idea of “constitutional morality”.',dk:['view','argue','however'],
+pts:[['Grote via Ambedkar: reverence for constitutional forms',['grote','reverence','forms']],['“Not a natural sentiment; it has to be cultivated”',['cultivat','natural sentiment']],['Supreme Court use: Naz Foundation, Sabarimala, NCT Delhi',['naz','sabarimala','nct','court']],['Critique: vague, lets courts replace legislatures',['vague','judicial','critic']]],
+wf:['thus','hence','therefore'],mock:[1,1,2,1,1,2]},
+{id:'q08',t:'psir',p:'PSIR 2',w:250,m:15,min:11,d:'Critically analyse',
+q:'Critically analyse the relevance of non-alignment in a multipolar world.',dk:['however','but','critic','yet'],
+pts:[['NAM roots: Nehru, Belgrade 1961, Panchsheel',['nehru','belgrade','panchsheel']],['Realist critique: alignment by interest anyway',['realis','interest']],['Strategic autonomy and multi-alignment: Quad and SCO',['strategic autonomy','multi-align','quad','sco']],['Global South voice: G20 2023',['global south','g20']]],
+wf:['thus','hence','therefore'],mock:[2,1,1,2,1,2]},
+{id:'q09',t:'stat',p:'Statistics 1',w:0,m:20,min:15,d:'Derive',paper:1,
+q:'From a random sample of size n from a Poisson(λ) distribution, derive the maximum likelihood estimator of λ and show that it is unbiased.',dk:['likelihood','log','derivative'],
+pts:[['Write L(λ) = Π e^(−λ) λ^(xᵢ) / xᵢ!',['l(','likelihood']],['Take log, differentiate, set to zero: λ̂ = x̄',['log','x̄','xbar','mean']],['Check the second derivative is negative',['second derivative','negative']],['E(x̄) = λ, so unbiased',['unbiased','e(']]],
+wf:[],mock:[2,2,2,1,1,2]},
+{id:'q10',t:'stat',p:'Statistics 2',w:0,m:15,min:11,d:'Explain',paper:1,
+q:'Explain the components of a time series. How would you remove the seasonal component from monthly rainfall data?',dk:['trend','seasonal'],
+pts:[['Trend, seasonal, cyclical, irregular',['trend','cyclical','irregular']],['Additive or multiplicative model',['additive','multiplicative']],['Ratio-to-moving-average or 12-month moving average',['moving average','ratio']],['Seasonal indices, then deseasonalise',['index','indices','deseason']]],
+wf:[],mock:[1,2,1,1,2,2]},
+{id:'q11',t:'tel',p:'Paper A',w:40,m:20,min:8,d:'అనువదించండి',te:1,
+q:'Translate into Telugu: “The monsoon is India\'s real finance minister. When the rains fail, farmers suffer and food prices rise.”',dk:[],
+pts:[['ఋతుపవనాలు / వర్షాకాలం for the monsoon',['ఋతుపవన','వర్ష']],['ఆర్థిక మంత్రి for finance minister',['ఆర్థిక']],['ధరలు పెరుగుతాయి for prices rise',['ధర']]],
+wf:[],mock:[2,1,1,2,2,2]},
+{id:'q12',t:'tel',p:'Paper A',w:200,m:25,min:15,d:'వ్యాసం రాయండి',te:1,
+q:'వర్షాకాలం రైతుల జీవితంపై చూపే ప్రభావం గురించి సుమారు 200 పదాలలో ఒక చిన్న వ్యాసం రాయండి.',dk:[],
+pts:[['Opening line on the rains and the village',['వర్ష']],['Two effects on farmers: sowing, income',['రైతు','పంట']],['A closing line with hope or a step',['ప్రభుత్వ','నీటి']]],
+wf:[],mock:[2,1,1,1,2,1]}];
+const QM=Object.fromEntries(QS.map(q=>[q.id,q]));
+const GROUPS=[{n:'GS and Ethics',s:'150 and 250 words, cases',ts:['gs','eth']},{n:'Optionals',s:'PSIR and Statistics',ts:['psir','stat']},{n:'Essay and Telugu',s:'Essay, Paper A',ts:['essay','tel']}];
+const mk=(r,max)=>Math.round(r.reduce((a,b)=>a+b,0)/12*max*0.7*2)/2; /* full rubric = 7 of 10: Mains rarely gives more, and toppers average about 5 */
+/* Sample history: [days ago, question, rubric, guessed mark /10] */
+const SAMPLE=[[40,'q03',[1,1,1,0,0,1],5],[38,'q07',[1,0,1,1,0,1],4],[36,'q05',[1,1,1,0,0,2],5],[34,'q09',[1,1,1,1,1,1],5],[33,'q11',[2,1,1,1,2,1],5],[31,'q01',[1,1,1,1,0,1],6],[29,'q08',[1,1,2,1,0,2],6],[27,'q04',[1,1,1,1,1,1],6],[24,'q10',[2,1,1,1,1,2],6],[22,'q02',[1,2,1,1,0,2],6],[19,'q07',[2,1,2,1,0,2],5],[17,'q03',[2,1,1,1,1,2],6],[15,'q09',[2,2,1,1,1,2],6],[12,'q05',[1,2,2,1,0,2],5],[10,'q08',[2,1,2,1,1,2],5],[8,'q12',[2,1,1,1,2,1],5],[6,'q01',[2,2,1,2,0,2],6],[4,'q10',[2,1,1,1,1,2],6],[2,'q04',[2,1,1,2,1,2],5],[1,'q02',[2,2,2,1,0,2],5]];
+const mine=load('aw-hist',[]);
+const hist=()=>SAMPLE.map(([a,id,r,g])=>({day:dayNo()-a,id,r,g,sample:1})).concat(mine).map(h=>{const q=QM[h.id];return{...h,t:q.t,mk:mk(h.r,q.m),s10:mk(h.r,q.m)/q.m*10}});
+let focus=load('aw-focus',{t:'gs',i:4});
+let deck=load('hub-deck',[]);
+
+/* week ring */
+function drawWeek(){const wd=(new Date(Date.now()+IST).getUTCDay()+6)%7,start=dayNo()-wd,n=hist().filter(h=>h.day>=start).length,f=Math.min(1,n/7),R=14,C=2*Math.PI*R;
+$('g-week').innerHTML='<circle cx="18" cy="18" r="'+R+'" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="18" cy="18" r="'+R+'" fill="none" stroke="'+(n>=7?'var(--done)':'var(--band)')+'" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+(C*f)+' '+C+'" transform="rotate(-90 18 18)"/>';
+$('n-week').textContent=n+' of 7';$('b-week').dataset.n=n}
+$('b-week').onclick=()=>{const n=+$('b-week').dataset.n;sheet('This week','<p style="margin:0 0 8px;font-size:15px">'+n+' answer'+(n===1?'':'s')+' since Monday. The goal is seven: one per day, the theme\'s closing answer.</p><p style="margin:0;font-size:14px;color:var(--mute)">The count starts again every Monday, so a missed day never wipes out a good week.</p>')};
+
+/* hero */
+const mark=(q)=>{const s=esc(q.q),d=esc(q.d);return q.te||q.t==='essay'||q.d==='Case study'?s:s.replace(new RegExp('('+d+')','i'),'<mark>$1</mark>')};
+const fText=()=>RUB[TY[focus.t].r][focus.i];
+function drawHero(){const q=QS.find(x=>x.today),f=fText();
+$('hero').innerHTML='<div class="kick">Today\'s answer · from '+esc(q.from)+'</div><div class="q">'+mark(q)+'</div><div class="meta"><span>'+q.p+'</span><span>'+q.w+' words</span><span>'+q.m+' marks</span><button class="dw" data-dir="'+esc(q.d)+'">'+esc(q.d)+'?</button></div>'+
+'<div class="focus"><i>1</i><div><b>Your fix: '+esc(f[0])+'.</b> '+esc(f[1])+'</div></div><button class="go" data-start="'+q.id+'">&#9654; Start<small>'+q.min+' min</small></button>'}
+
+/* trend */
+let flt='all';
+const FL=[['all','All'],['gs','GS'],['eth','Ethics'],['essay','Essay'],['psir','PSIR'],['stat','Statistics'],['tel','Telugu']];
+function drawFilt(){$('filt').innerHTML=FL.map(([k,l])=>'<button data-f="'+k+'" aria-pressed="'+(flt===k)+'">'+l+'</button>').join('')}
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const f1=x=>(Math.round(x*10)/10).toFixed(1);
+function drawChart(newId){const H=hist().filter(h=>flt==='all'||h.t===flt).slice(-16),W=340,X0=28,X1=330,Y0=150,Y1=12,ymax=8,y=v=>Y0-(v/ymax)*(Y0-Y1);
+let s='';[0,2,4,6,8].forEach(v=>{s+='<line x1="'+X0+'" x2="'+X1+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/><text x="'+(X0-6)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="10.5" fill="var(--mute)">'+v+'</text>'});
+if(flt==='tel'){s+='<line x1="'+X0+'" x2="'+X1+'" y1="'+y(2.5)+'" y2="'+y(2.5)+'" stroke="var(--done)" stroke-width="2" stroke-dasharray="5 4"/><text x="'+X1+'" y="'+(y(2.5)-5)+'" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--done)" stroke="var(--bg)" stroke-width="4" paint-order="stroke">Qualifying 25%</text>'}
+else{s+='<rect x="'+X0+'" width="'+(X1-X0)+'" y="'+y(5.5)+'" height="'+(y(4.5)-y(5.5))+'" fill="var(--done)" opacity=".14"/>'}
+$('ckey').innerHTML=flt==='tel'?'<span style="--c:var(--done)">Qualifying line: 75 of 300 (25%)</span>':'<span style="--c:color-mix(in srgb,var(--done) 30%,transparent)">Toppers\' band ≈ 4.5–5.5 of 10 (approx.)</span><span style="--c:var(--band)">Your 3-answer average</span>';
+if(!H.length){s+='<text x="'+(W/2)+'" y="90" text-anchor="middle" font-size="14" fill="var(--mute)">No answers here yet</text>';$('chart').innerHTML=s;$('stat3').innerHTML='';$('tavg').textContent='';return}
+const ago=d=>{const k=dayNo()-d;return k===0?'today':k===1?'yesterday':k+' days ago'};
+const xs=i=>H.length===1?(X0+X1)/2:X0+12+i*((X1-X0-24)/(H.length-1));
+const ma=H.map((h,i)=>avg(H.slice(Math.max(0,i-2),i+1).map(z=>z.s10)));
+s+='<polyline fill="none" stroke="var(--band)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="'+ma.map((v,i)=>xs(i)+','+y(v)).join(' ')+'"/>';
+H.forEach((h,i)=>{const nw=newId&&i===H.length-1&&!h.sample;s+='<circle'+(nw?' class="pop"':'')+' cx="'+xs(i)+'" cy="'+y(h.s10)+'" r="'+(nw?7:4.5)+'" fill="'+TY[h.t].c+'" stroke="var(--bg)" stroke-width="1.5"><title>'+TY[h.t].n+': '+h.mk+' of '+QM[h.id].m+'</title></circle>'});
+s+='<text x="'+X0+'" y="170" font-size="10.5" fill="var(--mute)">'+ago(H[0].day)+'</text><text x="'+X1+'" y="170" text-anchor="end" font-size="10.5" fill="var(--mute)">'+ago(H.at(-1).day)+'</text>';
+$('chart').innerHTML=s;
+const last=H.slice(-5).map(h=>h.s10),prev=H.slice(-10,-5).map(h=>h.s10),d=prev.length?avg(last)-avg(prev):0;
+const cal=avg(H.slice(-5).map(h=>h.g-h.s10));
+$('tavg').textContent=H.length+' answers';
+$('stat3').innerHTML='<div><b>'+f1(avg(last))+'<small> /10</small></b><span>average, last 5</span></div><div><b class="'+(d>=0?'up':'dn')+'">'+(d>=0?'+':'−')+f1(Math.abs(d))+'</b><span>vs the 5 before</span></div><div><b>'+(cal>=0?'+':'−')+f1(Math.abs(cal))+'</b><span>your guess vs the mark</span></div>';
+}
+
+/* heat */
+function drawHeat(){const H=hist().filter(h=>flt==='all'||h.t===flt).slice(-8),labs=flt==='all'?ALLRUB:RUB[TY[flt].r].map(x=>x[0]);
+if(!H.length){$('heat').innerHTML='<p class="hint">Write one to see this.</p>';return}
+const av=labs.map((_,i)=>avg(H.map(h=>h.r[i]))),wk=av.indexOf(Math.min(...av));
+$('heat').innerHTML=labs.map((l,i)=>'<button data-hr="'+i+'" class="'+(i===wk?'weak':'')+'"><span class="l">'+esc(l)+'</span><span class="cs">'+Array.from({length:8},(_,j)=>{const h=H[j-(8-H.length)];return'<i class="'+(h?'s'+h.r[i]:'')+'"></i>'}).join('')+'</span><span class="v">'+Math.round(av[i]/2*100)+'%</span></button>').join('')}
+function openHeat(i){const ty=flt==='all'?null:TY[flt].r;
+const rows=ty?[[TY[flt].n,RUB[ty][i]]]:['gs','eth','essay','psir','stat','tel'].map(t=>[TY[t].n,RUB[TY[t].r][i]]);
+sheet(flt==='all'?ALLRUB[i]:RUB[ty][i][0],'<div class="dl">'+rows.map(([n,r])=>'<b>'+esc(n)+(ty?'':' · '+esc(r[0]))+'</b><span>'+esc(r[1])+'</span>').join('')+'</div>'+
+'<p style="margin:14px 0 0"><button class="btn sm" data-setfocus="'+i+'">Make this my fix</button></p>')}
+
+/* optional duel */
+function drawDuel(){const H=hist(),o=[['psir','PSIR'],['stat','Statistics']].map(([t,n])=>{const a=H.filter(h=>h.t===t),l=a.slice(-4);return{t,n,v:avg(l.map(h=>h.s10)),k:a.length}});
+$('lockd').textContent=Math.max(0,Math.ceil((LOCK-Date.now())/DAY))+' days left';
+$('duel').innerHTML=o.map(x=>'<div class="r" style="--c:'+TY[x.t].c+'"><b>'+x.n+'</b><div class="bar"><i style="width:'+(x.v/8*100)+'%"></i></div><span>'+f1(x.v)+'<small>'+x.k+' answers</small></span></div>').join('')+
+'<p class="note">Average of the last four, out of 10. Oct to Dec 2027 adds full mock papers in both; the lock-in is 25 Jan 2028.</p>'}
+
+/* tiles */
+function drawTiles(){$('tiles').innerHTML=GROUPS.map((g,i)=>'<button data-g="'+i+'"><span class="ic">'+g.ts.map(t=>'<i style="--c:'+TY[t].c+'"></i>').join('')+'</span><b>'+g.n+'</b><small>'+g.s+'</small></button>').join('')}
+function openGroup(i){const g=GROUPS[i];sheet(g.n,QS.filter(q=>g.ts.includes(q.t)).map(q=>'<button class="ql" data-start="'+q.id+'"><div><span class="tag" style="--c:'+TY[q.t].c+'">'+esc(q.p)+'</span><div class="t'+(q.te?' te':'')+'">'+esc(q.q)+'</div></div><span class="r">'+(q.w?q.w+' w':'Working')+'<br>'+q.min+' min</span></button>').join(''))}
+
+function drawHome(newId){drawWeek();drawHero();drawFilt();drawChart(newId);drawHeat();drawDuel();drawTiles()}
+
+/* views */
+function view(v){['home','write','review'].forEach(k=>$('v-'+k).hidden=k!==v);$('tabbar').hidden=v!=='home';$('bar').hidden=v==='home';scrollTo(0,0)}
+
+/* WRITE */
+let cur=null,mode='paper',tLeft=0,tRun=false,tInt=null,over=0,pages=[],started=false;
+function startQ(id){cur=QM[id];mode=cur.t==='stat'?'paper':(load('aw-mode','paper'));tLeft=cur.min*60;tRun=false;over=0;pages=[];started=false;clearInterval(tInt);
+$('w-sub').textContent=TY[cur.t].n+' · '+cur.m+' marks';
+$('w-q').innerHTML='<div class="tg"><span class="tag" style="--c:'+TY[cur.t].c+'">'+esc(cur.p)+'</span><span class="tag">'+(cur.w?cur.w+' words':'Full working')+'</span><span class="tag">'+cur.min+' min</span></div><div class="q'+(cur.te?' te':'')+'">'+mark(cur)+'</div><button class="dwb" data-dir="'+esc(cur.d)+'">What does “'+esc(cur.d)+'” want?</button>'+
+(focus.t===cur.t||(TY[focus.t].r!=='tel'&&cur.t!=='tel'&&cur.t!=='stat')?'<div class="fpill"><i>1</i><span>Your fix: <b>'+esc(RUB[TY[cur.t].r][focus.i][0])+'</b>. '+esc(RUB[TY[cur.t].r][focus.i][1])+'</span></div>':'');
+const PL=cur.t==='eth'?['Stakeholders','Issues','Options','Decision']:cur.t==='stat'?['Model','Steps','Result','Meaning']:cur.t==='tel'?['Key words','Order','Idioms','Check']:['Intro','Body','Example','Way forward'];
+$('w-pl').innerHTML=PL.map(l=>'<label>'+l+'<input type="text" autocomplete="off"></label>').join('');
+$('w-plan').open=cur.min<=15;
+$('w-ta').value='';$('w-ta').classList.toggle('te',!!cur.te);
+$('w-ta').placeholder=cur.te?'తెలుగు కీబోర్డ్‌తో రాయండి (Gboard: Telugu)':'Start with one line: a fact, a definition or the context.';
+$('w-sample-t').hidden=!['q01','q11'].includes(cur.id);
+$('w-ptx').textContent=cur.t==='stat'?'Statistics is answered with full working on paper. Photograph each page when you stop.':'Write on paper, as in the exam. When you stop, photograph each page.';
+setMode(mode);drawPages();drawWords();drawClock();view('write')}
+function setMode(m){mode=m;$('m-paper').setAttribute('aria-pressed',m==='paper');$('m-type').setAttribute('aria-pressed',m==='type');$('w-paper').hidden=m!=='paper';$('w-type').hidden=m!=='type';$('m-type').disabled=cur.t==='stat';drawBar()}
+const words=s=>(s.trim().match(/\S+/g)||[]).length;
+function drawWords(){const n=words($('w-ta').value),T=cur.w||1;$('w-n').textContent=n;
+if(!cur.w){$('w-tgt').textContent='';return}
+const mx=T*1.5,lo=T*.9,hi=T*1.1;$('w-tgt').textContent='aim '+Math.round(lo)+'–'+Math.round(hi);
+$('w-z').style.left=lo/mx*100+'%';$('w-z').style.width=(hi-lo)/mx*100+'%';
+const b=$('w-wb');b.style.width=Math.min(100,n/mx*100)+'%';b.className=n>hi?'over':n>=lo?'ok':'';drawBar()}
+function fmtT(s){s=Math.abs(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function drawClock(){const T=cur.min*60,f=Math.max(0,tLeft)/T,R=50,C=2*Math.PI*R,ovr=tLeft<0,col=ovr?'var(--amb)':tLeft<=60&&started?'var(--amb)':'var(--band)';
+$('w-ring').innerHTML='<circle cx="60" cy="60" r="'+R+'" fill="none" stroke="var(--soft)" stroke-width="10"/><circle cx="60" cy="60" r="'+R+'" fill="none" stroke="'+col+'" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+(ovr?C:C*f)+' '+C+'" transform="rotate(-90 60 60)"'+(ovr?' opacity=".5"':'')+'/>'+
+'<text x="60" y="64" text-anchor="middle" class="tt" fill="'+(ovr?'var(--amb)':'var(--ink)')+'">'+(ovr?'+':'')+fmtT(tLeft)+'</text><text x="60" y="84" text-anchor="middle" class="ts">'+(ovr?'over time':tRun?'left':started?'paused':'ready')+'</text>';
+$('w-msg').innerHTML=!started?'<b>'+cur.min+' minutes.</b> '+(cur.t==='essay'?'The exam gives about 90 minutes per essay, plan included.':'About '+Math.round(cur.min*60/Math.max(1,cur.m))+' seconds a mark, the exam\'s pace. Plan inside this time.'):ovr?'<b>Time.</b> Write one closing line and stop. In the hall, the next question is waiting.':tLeft<=60?'<b>One minute.</b> Move to your way forward.':'<b>Writing.</b> '+(cur.t==='stat'?'Show every step.':'Headings and short paragraphs.');drawBar()}
+function tick(){tLeft--;drawClock()}
+function toggleT(){if(tRun){clearInterval(tInt);tRun=false}else{tInt=setInterval(tick,1000);tRun=true;started=true}drawClock()}
+function drawBar(){if($('v-write').hidden)return;$('b-s').onclick=null;$('b-m').onclick=null;$('b-s').hidden=false;$('b-m').hidden=false;const ready=mode==='paper'?pages.length>0:words($('w-ta').value)>=15;
+$('b-s').innerHTML=!started?'&#9654; Start clock':tRun?'&#10074;&#10074; Pause':'&#9654; Resume';$('b-s').className='s';
+$('b-m').innerHTML=ready?'Get it marked':mode==='paper'?'Add a page photo first':'Write a little first';$('b-m').disabled=!ready;$('b-m').className='m'}
+function drawPages(){$('w-pages').innerHTML=pages.map((p,i)=>'<figure>'+(p?'<img src="'+p+'" alt="Page '+(i+1)+'">':'<div class="fake"></div>')+'<figcaption>p'+(i+1)+'</figcaption></figure>').join('');drawBar()}
+$('w-file').onchange=e=>{[...e.target.files].forEach(f=>pages.push(URL.createObjectURL(f)));e.target.value='';drawPages()};
+$('w-sample-p').onclick=()=>{pages.push('');drawPages()};
+$('w-sample-t').onclick=()=>{$('w-ta').value=cur.id==='q11'?'ఋతుపవనాలే భారతదేశానికి నిజమైన ఆర్థిక మంత్రి. వర్షాలు విఫలమైనప్పుడు రైతులు కష్టాలు పడతారు, ఆహార ధరలు పెరుగుతాయి.':
+'Colonial officials called every Indian budget “a gamble on the rains”. Today the bet is smaller, but it has not gone away.\n\nStill true\nAbout half of net sown area is rainfed, so kharif output follows the monsoon. A weak monsoon lifts food prices, and food is nearly half of the CPI basket, which shapes RBI policy. Rural demand, and with it tractor and FMCG sales, also tracks the rains.\n\nLess true\nIrrigation has grown, buffer stocks and the PDS cushion prices, and services are now over half of GDP, so growth is far less exposed than in 1950.\n\nWay forward\nThe government should do more for farmers and reduce this dependence.\n\nSo the budget is no longer a pure gamble on the rains, but the monsoon is still a key risk to food, prices and rural incomes.';drawWords()};
+$('w-ta').oninput=drawWords;
+$('m-paper').onclick=()=>{setMode('paper');save('aw-mode','paper')};
+$('m-type').onclick=()=>{setMode('type');save('aw-mode','type')};
+$('w-back').onclick=()=>{clearInterval(tInt);tRun=false;view('home')};
+
+/* REVIEW (mocked: a real build sends the text or page photos to the AI marker with this rubric) */
+let rv=null;
+function has(t,ks){return ks.filter(k=>t.includes(k.toLowerCase())).length}
+function mockReview(){const used=cur.min*60-tLeft,overT=Math.max(0,-tLeft);
+if(mode==='paper'){const r=cur.mock.slice();if(overT>60)r[5]=Math.min(r[5],1);return{r,covered:null,read:pages.length+' page'+(pages.length>1?'s':''),used}}
+const raw=$('w-ta').value,t=raw.toLowerCase(),n=words(raw),T=cur.w||n,paras=raw.split(/\n\s*\n/).filter(x=>x.trim()),first=(raw.split(/[.!?।]/)[0]||''),tail=t.slice(Math.floor(t.length*.7));
+const covered=cur.pts.map(p=>has(t,p[1])>0),cv=covered.filter(Boolean).length;
+const nums=(raw.match(/\d/g)||[]).length,named=has(t,['scheme','report','survey','act','article','committee','index','pmksy','pmfby','rbi','cpi','gdp','e.g.','for example']);
+const r=cur.te?[n>3?2:0,1,1,paras.length>1||n<60?2:1,cv>=cur.pts.length-1?2:cv?1:0,n>=T*.7&&n<=T*1.4?2:1]:[
+has(t,cur.dk)>=2?2:has(t,cur.dk)?1:0,
+!first.trim()?0:words(first)<=30&&(/\d/.test(first)||has(first.toLowerCase(),cur.pts.flatMap(p=>p[1]).concat(['“','"','called','defined','means'])))?2:1,
+cv>=Math.min(4,cur.pts.length-1)?2:cv>=2?1:0,
+nums+named*2>=6?2:nums+named>=2?1:0,
+has(tail,cur.wf.filter(k=>!['should','need','must','will','thus','hence','therefore'].includes(k)))&&has(tail,['way forward','should','need','must','will'])?2:has(tail,cur.wf.concat(['way forward','should','need','must','thus','hence','so ']))?1:0,
+(!cur.w||n>=T*.9&&n<=T*1.1)&&overT<=30?2:(!cur.w||n>=T*.75&&n<=T*1.3)?1:0];
+return{r,covered,read:n+' words',used}}
+function finish(){clearInterval(tInt);tRun=false;rv={...mockReview(),q:cur,guess:null};view('review');$('r-sub').textContent=TY[cur.t].n+' · '+rv.read;
+$('r-body').innerHTML='<div class="chk"><h2>Marking against the rubric</h2><p class="hint">'+(mode==='paper'?'Reading your handwriting, then checking six things.':'Checking six things.')+'</p><div class="dots"><i></i><i></i><i></i></div></div>';
+$('b-s').hidden=true;$('b-m').hidden=true;
+setTimeout(drawGuess,1100)}
+function drawGuess(){const m=cur.m,steps=m===10?[2,3,4,5,6,7,8]:[2,3,4,5,6,7,8].map(x=>Math.round(x/10*m*2)/2);
+$('r-body').innerHTML='<div class="guess"><h2>Your guess first</h2><p class="hint">Out of '+m+', what would an examiner give this?</p><div class="gg">'+steps.map(s=>'<button data-guess="'+s+'">'+s+'</button>').join('')+'</div></div><p class="proto">Guessing first trains the judgement you\'ll need alone in the hall.</p>';
+$('b-s').hidden=false;$('b-s').textContent='Skip';$('b-s').onclick=()=>{rv.guess=null;drawReview()};$('b-m').hidden=true}
+function drawReview(){const q=rv.q,R=RUB[TY[q.t].r],r=rv.r,m=mk(r,q.m),s10=m/q.m*10,H=hist().filter(h=>h.t===q.t).slice(-5),pa=avg(H.map(h=>h.s10)),dd=s10-pa;
+const wins=r.map((v,i)=>[v,i]).filter(([v])=>v===2).slice(0,2),lo=Math.min(...r),fixI=[4,3,2,1,0,5].find(i=>r[i]===lo);
+rv.fix=lo<2?fixI:focus.i;rv.mk=m;
+const tip={0:'Missing. ',1:'Partly there. ',2:'Done well. '};
+const missed=q.pts.map((p,i)=>[p[0],i]).filter(([,i])=>rv.covered?!rv.covered[i]:true);
+$('r-body').innerHTML='<div class="score"><div class="big pop">'+m+'<small> /'+q.m+'</small></div><p>'+(s10>=4.5?'<b>In the toppers\' band.</b> ':s10>=3.5?'<b>Close to the toppers\' band</b> (4.5–5.5 of 10). ':'<b>A base to build on.</b> ')+(H.length?(dd>=0?'Up ':'Down ')+f1(Math.abs(dd*q.m/10))+' on your last '+TY[q.t].n+' answers.':'Your first '+TY[q.t].n+' answer.')+'</p></div>'+
+(rv.guess!=null?'<div class="cal">You guessed <b>'+rv.guess+'</b>. '+(Math.abs(rv.guess-m)<=q.m*.05?'Spot on: your judgement is calibrated.':rv.guess>m?'You marked yourself '+f1(rv.guess-m)+' higher than the rubric. Read the amber rows twice.':'You were '+f1(m-rv.guess)+' harder on yourself than the rubric.')+'</div>':'')+
+(wins.length?'<div class="win"><b>What worked</b><p>'+wins.map(([,i])=>esc(R[i][0])).join(' and ')+'.</p></div>':'')+
+(lo<2?'<div class="fix"><b>One fix for next time</b><p><strong>'+esc(R[fixI][0])+'.</strong> '+esc(R[fixI][1])+'</p></div>':'<div class="win"><b>Nothing to fix</b><p>Every row is full. Keep the same plan, and try a 250-word question next.</p></div>')+
+'<div class="rub">'+R.map((c,i)=>'<div class="rr" data-rr="'+i+'"><button aria-expanded="false"><span class="n">'+esc(c[0])+'<small>'+tip[r[i]]+(i===0&&r[i]<2?esc(DIR[q.d]||''):r[i]<2?esc(c[1]):'')+'</small></span><span class="pips3 s'+r[i]+'" aria-label="'+r[i]+' of 2"><i></i><i></i></span><span class="ch">&#8250;</span></button><div class="body">'+tryLine(q,i,r[i])+'</div></div>').join('')+'</div>'+
+(missed.length?'<div class="miss"><h3>'+(rv.covered?'Points you missed':'Did you cover these?')+'</h3><p class="hint">'+(rv.covered?'Turn a missed point into a revision card.':'Tap the ones you left out to make them cards.')+'</p>'+missed.map(([t,i])=>{const id='aw-'+q.id+'-'+i,on=deck.some(c=>c.id===id);return'<div class="li"><div'+(q.te?' class="te"':'')+'>'+esc(t)+'</div><button class="mini" data-card="'+i+'" aria-pressed="'+on+'">'+(on?'&#10003; Card':'+ Card')+'</button></div>'}).join('')+'</div>':'')+
+'<p class="proto">Prototype: this review is a sample, not a real AI check. The real one reads your '+(rv.covered?'text':'page photos')+' against the same six rows.</p>';
+$('b-s').hidden=false;$('b-s').innerHTML='Model outline';$('b-s').onclick=openModel;
+$('b-m').hidden=false;$('b-m').disabled=false;$('b-m').className='m g';$('b-m').innerHTML='Save &amp; see your trend';$('b-m').onclick=saveRv}
+function tryLine(q,i,v){const L={gs:['Open with the verdict: “Largely true, but less than before.”','“About half of India\'s net sown area is still rainfed (Agriculture Census).”','Two headings: “Still true” and “Less true”, two points each.','Name one: CPI food weight ≈ 46%; PMKSY; Economic Survey.','“Expand micro-irrigation (PMKSY), widen PMFBY, use IMD extended forecasts.”','Cut the second example in your longest paragraph.'],
+eth:['Answer the parts in the order asked.','List them in one line each: who, and what they lose.','“Impartiality vs political pressure; right to life (Art. 21).”','Three options, one line of merit and flaw each.','“I will route by need, cholera villages first, and record the MLA\'s request.”','Keep each option to one line.'],
+essay:['Paraphrase the topic in your own words in paragraph two.','Start with a village well, a treaty or a dam.','Run the PESTLE check before you write.','One Indian story and one from abroad.','Return to your opening image in the last line.','Link every paragraph to the one before it.'],
+psir:['Say your view in the first two lines.','Place the thinker in one line: who, when, which school.','Quote one line, then a supporting and an opposing thinker.','One Indian case, one from abroad.','A critique, then a balanced verdict.','Trim theory you can\'t link to the question.'],
+stat:['State the model and assumptions before the first equation.','Number each step.','Box the final answer.','One line: what λ̂ means for the data.','Leave margins; draw a line between parts.','Move on at time; come back if left.'],
+tel:['Re-read the task line before you start.','Check verb endings against the subject.','Use the plainest correct word.','One idea per paragraph.','Read the source again, line by line, against yours.','Count lines, not words: about 10 words a line.']}[TY[q.t].r];
+return v===2?'Keep doing this.':'<div class="try"><b>Try this</b>'+esc(L[i])+'</div>'}
+function openModel(){const q=rv.q;sheet('Model outline','<p class="hint" style="margin-top:0">The points a strong answer covers. '+(q.d?'Directive: '+esc(q.d)+'.':'')+'</p>'+q.pts.map((p,i)=>'<div class="li"><div'+(q.te?' class="te"':'')+'>'+(i+1)+'. '+esc(p[0])+'</div></div>').join('')+'<p class="proto">Sample outline for the prototype.</p>')}
+function saveRv(){const q=rv.q;mine.push({day:dayNo(),id:q.id,r:rv.r,g:rv.guess!=null?rv.guess/q.m*10:mk(rv.r,q.m)/q.m*10});save('aw-hist',mine);
+focus={t:q.t,i:rv.fix};save('aw-focus',focus);
+$('b-s').onclick=null;flt='all';view('home');drawHome(true);document.getElementById('chart').scrollIntoView({block:'center'})}
+$('r-back').onclick=()=>{view('write');drawBar()};
+
+/* sheets and clicks */
+const sh=$('sheet'),shc=$('shc');
+function sheet(t,b){shc.innerHTML='<div class="shh"><h3>'+esc(t)+'</h3><button class="x" data-close aria-label="Close">×</button></div>'+b;if(!sh.open)sh.showModal()}
+sh.addEventListener('click',e=>{if(e.target===sh)sh.close()});
+function openDir(d){sheet('“'+d+'”','<p style="margin:0 0 12px;font-size:16px"'+(/[ఀ-౿]/.test(d)?' class="te"':'')+'>'+esc(DIR[d]||'')+'</p><div class="dl">'+Object.entries(DIR).filter(([k])=>k!==d&&!/[ఀ-౿]/.test(k)).map(([k,v])=>'<b>'+esc(k)+'</b><span>'+esc(v)+'</span>').join('')+'</div>')}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+if('close' in D)sh.close();
+else if(D.start){sh.open&&sh.close();startQ(D.start)}
+else if(D.dir)openDir(D.dir);
+else if(D.f){flt=D.f;drawFilt();drawChart();drawHeat()}
+else if(D.hr)openHeat(+D.hr);
+else if(D.setfocus){focus={t:flt==='all'?'gs':flt,i:+D.setfocus};save('aw-focus',focus);drawHero();sh.close()}
+else if(D.g)openGroup(+D.g);
+else if(D.guess){rv.guess=+D.guess;drawReview()}
+else if(D.card){const q=rv.q,i=+D.card,id='aw-'+q.id+'-'+i,k=deck.findIndex(c=>c.id===id);
+if(k>=0)deck.splice(k,1);else deck.push({id,sj:'Answer · '+TY[q.t].n,q:'A strong answer to “'+q.q.slice(0,70)+(q.q.length>70?'…':'')+'” includes which point?',a:q.pts[i][0],iv:0,due:dayNo()+1});
+save('hub-deck',deck);const on=k<0;b.setAttribute('aria-pressed',on);b.innerHTML=on?'&#10003; Card':'+ Card'}
+else if(b.parentElement&&b.parentElement.classList.contains('rr')){const rr=b.parentElement,o=!rr.hasAttribute('open');rr.toggleAttribute('open',o);b.setAttribute('aria-expanded',o)}
+});
+$('b-s').addEventListener('click',()=>{if(!$('v-write').hidden)toggleT()});
+$('b-m').addEventListener('click',()=>{if(!$('v-write').hidden&&!$('b-m').disabled)finish()});
+
+drawHome();
+}
+</script>
+</body>
+</html>
