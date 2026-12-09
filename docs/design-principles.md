@@ -71,3 +71,28 @@ This is where the day's anchor theme is actually studied. It walks one theme thr
 | Ring pill (Ring 1 · Foundation) opens the four rings | Spiral curriculum (Bruner) | Each theme comes round four times, deeper each time. |
 
 Still no red: missed answers are amber with an explanation. The NCERT list follows the NCERT track (anchors[].ncert_all, with the ncert_daily chapters marked "reread this morning" so the hub and this screen agree).
+
+## Screen: Quiz and PYQ practice
+
+Prototype: `prototype/screens/quiz-practice.html`. Opened from the hub's Quiz tile and Practice tab.
+
+Prelims is a marking game as much as a knowledge test: +2 for a right GS answer, a third of that off for a wrong one (CSAT: +2.5 and −0.83, qualifying at 33%). This screen practises both: the facts, and the judgement of when to answer.
+
+| Element | Principle | Reasoning |
+| --- | --- | --- |
+| One recommended set on top (today's theme), three other ways in below: Topic, Past papers, Mock | Default effect, Hick's law | The app picks the set that matches today's anchor, so starting costs no decision. The other modes stay one tap away, three choices only. |
+| Learn mode (theme, topic) shows the answer after each question; exam mode (past papers, mock) only at the end | Immediate feedback for learning, transfer-appropriate processing | Right after an attempt is when correction sticks best. Mocks copy exam conditions so the skill carries over to the hall. |
+| Every question tagged with syllabus topic IDs, real PYQs labelled by year, app items labelled "Practice" | Certainty, schema building | The aspirant always knows what a question tests and where it came from. Results feed back to the same IDs as the syllabus map. |
+| Strike-out (✕) on every option | Offloading working memory, active elimination | Crossing out what you can disprove frees memory for what is left, exactly as aspirants do on the paper. It also records how options were cut. |
+| "How sure?" after each answer: Sure, 50:50, Guess (set to 50:50 automatically after two cuts) | Metacognition, calibration | Knowing what you know is a separate skill from knowing. One tap, prefilled, so it adds almost no effort. |
+| "Guess only when it pays" card on the home screen, with the expected-value table one tap away | Decision under risk, framing | A blind guess is worth 0 on average; cutting two makes it worth +0.67. Shown as dots being crossed out, not formulas. |
+| Result: net marks first, "Negatives cost" chip beside it | Loss aversion, salience | Seeing the marks thrown away makes the cost of careless answers concrete. |
+| Guessing table (net marks by confidence) with a one-line verdict | Feedback specificity | Tells the aspirant which kind of answering helped and which hurt, not just a total. |
+| Elimination accuracy: share of cuts that removed a wrong option, with the questions where the right answer was cut | Calibration, error awareness | 50:50 guessing pays only if cuts are reliable. This shows whether they are. |
+| Topic bars sorted weakest first | Attention to gaps, Zeigarnik | The weak IDs are the first thing read and the next things studied. |
+| Time per question against exam pace (72 s GS, 90 s CSAT) | Pacing, implementation intentions | Shows which questions ate time, with the rule for the hall: mark it and come back. |
+| Wrong, blank and right-but-guessed answers sent straight to revision cards (shared hub deck), no tap needed | Hypercorrection, testing effect, removing friction | Corrected errors are remembered well, and a lucky guess is not knowledge. Automatic sending means no miss is lost. |
+| Timer turns saffron in the last 15% (or 5 minutes) of a mock, never red | Yerkes–Dodson | Enough urgency to speed up, not enough to panic. Misses stay amber. |
+| Leaving a set saves nothing; "Retry these" replays only the misses | Low cost of quitting, spaced retrieval | A half set does not count against you; a short retry of only the misses is an easy next step. |
+
+Sample bank: 14 real UPSC Prelims GS questions (2013, 2014, 2015, 2017, 2020), answers checked against published keys, plus one GS and eight CSAT practice items written for the app. CSAT PYQs and the full 2013–2026 bank are still to be tagged.
