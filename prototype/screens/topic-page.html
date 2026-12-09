@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPSC Topic: Fundamental Rights</title>
+<meta name="claude:search" content="Topic page of a UPSC Civil Services study app: everything about one syllabus topic (GS2 Fundamental Rights) in one place. Shows four depth rings with progress and the next step, an explain-in-your-own-words check with AI scores, quick quiz and answer outline, a web of linked themes and topics, NCERT chapters, standard books, past exam questions, recent court judgments, the aspirant's revision cards, explanations and answers. Similar to a course topic hub or knowledge base entry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, resolute study coach; labels, not paragraphs
+   IDEA one home per syllabus topic: where you stand, what to do next, everything you need, everything you made
+   PICTURE four concentric rings (Orbit), a small web of linked themes (Constellation), three tabs below
+   COLOUR white ground, chakra blue, saffron only for the next action, violet PSIR, teal Statistics, green done, amber for gaps, no red
+   TYPE Archivo for figures and labels, Source Sans 3 for the few lines of text
+   LAYOUT phone first, one column; wide screens centre the column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1024);--ink:light-dark(#121629,#eef0fa);--mute:light-dark(#585e78,#a6acc8);--line:light-dark(#e3e5ef,#232a4a);--soft:light-dark(#f2f3fa,#141c3a);--band:light-dark(#1b2a8c,#8fa0ff);--bandbg:#1b2a8c;--sun:#ff8a1f;--est:light-dark(#8a5a00,#ffc27a);--done:light-dark(#1f9d6b,#3cc98f);--gs:light-dark(#4c5fd6,#7d8ff0);--psir:light-dark(#5a3fb0,#b9a6ff);--stat:light-dark(#0b6f80,#5fd0dc);--es:light-dark(#6b7088,#a6acc8);--pre:light-dark(#8a5a00,#ffc27a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;padding-bottom:40px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.wrap{max-width:620px;margin:0 auto;padding:14px max(4vw,16px) 0}
+.top{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:10px;align-items:center}
+.back,.ic{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--ink);text-decoration:none;font-size:22px;border:0}
+.top h1{font:800 22px/1.1 Archivo,sans-serif;margin:0;letter-spacing:-.01em}
+.top small{display:block;font:600 13px "Source Sans 3",sans-serif;color:var(--mute);margin-top:3px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pill{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 10px;border-radius:99px;background:var(--soft);font:700 12px Archivo,sans-serif;color:var(--mute);border:0}
+.pill i{font-style:normal;width:8px;height:8px;border-radius:50%;background:var(--c,var(--mute))}
+.pill.hot{background:color-mix(in srgb,var(--sun) 14%,transparent);color:var(--est)}
+/* hero: rings */
+.hero{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:22px}
+.orb{position:relative;width:150px;border:0;background:none;padding:0}
+.orb svg{display:block;width:100%;height:auto}
+.orb .in{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.orb .in b{font:800 30px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.orb .in span{font:700 11px Archivo,sans-serif;color:var(--mute)}
+.st{display:grid;gap:6px}
+.st .rn{font:800 18px/1.15 Archivo,sans-serif}
+.st .rn small{display:block;font:600 13px "Source Sans 3",sans-serif;color:var(--mute)}
+.gate{height:8px;border-radius:9px;background:var(--soft);position:relative;overflow:visible;margin-top:4px}
+.gate i{display:block;height:100%;border-radius:9px;background:var(--band);width:var(--f);transition:width .6s}
+.gate em{position:absolute;left:70%;top:-4px;bottom:-4px;width:2px;background:var(--sun)}
+.gl{font:600 13px "Source Sans 3",sans-serif;color:var(--mute)}
+.gl b{color:var(--ink);font-family:Archivo,sans-serif}
+.nextb{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;min-height:56px;border:0;border-radius:16px;background:var(--sun);color:#1b1205;text-align:left;padding:8px 16px;font:700 16px Archivo,sans-serif}
+.nextb small{display:block;font:600 13px "Source Sans 3",sans-serif;opacity:.8}
+.nextb span{font-size:22px}
+/* actions */
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.acts button{min-height:78px;border-radius:16px;border:1.5px solid var(--line);background:none;display:grid;place-items:center;gap:2px;padding:8px 4px;font:700 14px Archivo,sans-serif}
+.acts svg{width:24px;height:24px;color:var(--band)}
+.acts small{font:600 12px "Source Sans 3",sans-serif;color:var(--mute)}
+.acts .usp{border-color:var(--band)}
+/* sections */
+h2{font:800 19px/1.2 Archivo,sans-serif;margin:24px 0 2px;letter-spacing:-.01em}
+h3{font:700 16px/1.25 Archivo,sans-serif;margin:0}
+.hint{font-size:14px;color:var(--mute);margin:0 0 8px}
+.web{max-width:440px;margin:0 auto}
+.web svg{display:block;width:100%;height:auto}
+.web svg text{font-family:Archivo,sans-serif;pointer-events:none}
+.web .nd{cursor:pointer}
+svg g:focus{outline:none}svg g:focus-visible circle,svg g:focus-visible rect{stroke:var(--sun);stroke-width:3}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font:600 12px "Source Sans 3",sans-serif;color:var(--mute)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:4px}
+/* tabs */
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:var(--soft);margin-top:24px;position:sticky;top:0;z-index:3}
+.tabs button{min-height:44px;border:0;border-radius:11px;background:none;font:700 14px Archivo,sans-serif;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(10,15,40,.12)}
+.tabs b{font-size:11px;color:var(--mute);margin-left:4px;font-weight:700}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .lb{font:800 13px Archivo,sans-serif;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--c,var(--band));text-align:center;line-height:1.05}
+.row .w{font-weight:600;line-height:1.25}
+.row .w small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:2px}
+.ok{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--done);color:#fff;font:700 14px Archivo,sans-serif}
+.part{width:28px;height:28px;border-radius:50%;background:conic-gradient(var(--band) calc(var(--p)*1%),var(--soft) 0)}
+.lock{font:700 12px Archivo,sans-serif;color:var(--mute)}
+.grp{margin-top:14px}
+.grp>h3{font:700 13px Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.box{border:1px solid var(--line);border-radius:18px;padding:4px 14px;margin-top:6px}
+.yrs{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px;margin:8px 0 2px}
+.yrs div{display:grid;gap:3px;justify-items:center}
+.yrs i{width:100%;height:10px;border-radius:3px;background:var(--soft)}
+.yrs i.m{background:var(--band)}.yrs i.p{background:var(--pre)}
+.yrs span{font:700 9.5px Archivo,sans-serif;color:var(--mute)}
+.pq{padding:12px 0;border-top:1px solid var(--line)}
+.pq:first-child{border-top:0}
+.pq .h{display:flex;justify-content:space-between;gap:8px;font:700 12px Archivo,sans-serif;color:var(--mute)}
+.pq p{margin:4px 0 6px;font-weight:600;line-height:1.35}
+.pq .ft{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;min-height:26px;padding:0 9px;border-radius:99px;font:700 12px Archivo,sans-serif;background:var(--soft);color:var(--mute)}
+.chip.g{background:color-mix(in srgb,var(--done) 14%,transparent);color:var(--done)}
+.chip.a{background:color-mix(in srgb,var(--sun) 14%,transparent);color:var(--est)}
+.chip.b{background:color-mix(in srgb,var(--band) 12%,transparent);color:var(--band)}
+.sm{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:none;font:700 13px Archivo,sans-serif}
+.deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.deck div{border-radius:16px;background:var(--soft);padding:10px;text-align:center}
+.deck b{display:block;font:800 26px/1.1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.deck span{font:600 12px "Source Sans 3",sans-serif;color:var(--mute)}
+.deck .due b{color:var(--est)}.deck .sol b{color:var(--done)}
+.sbar{display:flex;height:8px;border-radius:9px;overflow:hidden;margin-top:8px;gap:2px}
+.sbar i{display:block;height:100%}
+.fc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.fc:first-child{border-top:0}
+.fc .q{font-weight:600;line-height:1.3}
+.fc .q small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.ca{padding:10px 0;border-top:1px solid var(--line)}
+.ca:first-child{border-top:0}
+.ca .d{font:700 12px Archivo,sans-serif;color:var(--mute)}
+.ca p{margin:2px 0 4px;font-weight:600;line-height:1.3}
+.trend{display:flex;align-items:stretch;gap:10px;height:132px;margin:14px 0 2px;padding:0 58px 0 4px;position:relative}
+.trend .bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;border:0;background:none;padding:0}
+.trend .bar i{display:block;width:100%;max-width:46px;border-radius:9px 9px 4px 4px;background:color-mix(in srgb,var(--band) 35%,transparent);height:var(--h)}
+.trend .bar.r2 i{background:var(--band)}
+.trend .bar b{font:800 14px Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.trend .bar span{height:16px;line-height:16px;font:600 11px "Source Sans 3",sans-serif;color:var(--mute);white-space:nowrap}
+.trend .bar[aria-pressed=true] i{outline:2px solid var(--sun);outline-offset:2px}
+.tgt{position:absolute;left:0;right:0;border-top:2px dashed var(--sun);pointer-events:none}
+.tgt span{position:absolute;right:0;top:-10px;font:700 11px Archivo,sans-serif;color:var(--est);background:var(--bg);padding:0 4px}
+.axes{display:grid;gap:8px;margin:10px 0}
+.ax{display:grid;grid-template-columns:86px minmax(0,1fr) 42px;gap:10px;align-items:center;font:700 13px Archivo,sans-serif}
+.ax .t{height:8px;border-radius:9px;background:var(--soft);overflow:hidden}
+.ax .t i{display:block;height:100%;background:var(--band);width:var(--f)}
+.ax b{text-align:right;font-variant-numeric:tabular-nums}
+.fb{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;padding:6px 0;line-height:1.35;font-size:15px}
+.fb em{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 12px Archivo,sans-serif;margin-top:1px}
+.fb.y em{background:var(--done);color:#fff}.fb.n em{background:color-mix(in srgb,var(--sun) 22%,transparent);color:var(--est)}.fb.fx em{background:var(--sun);color:#1b1205}
+.fb small{display:block;color:var(--mute);font-size:13px}
+.quote{border-left:3px solid var(--line);padding:2px 0 2px 12px;color:var(--mute);font-size:15px;margin:8px 0}
+.empty{font-size:14px;color:var(--mute);padding:10px 0}
+/* sheet */
+dialog{border:0;padding:0;width:min(560px,100%);max-height:92vh;margin:auto auto 0;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(5,8,30,.55)}
+@media(min-width:700px){dialog{margin:auto;border-radius:22px}}
+.shc{padding:16px 18px 22px}
+.shh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.shh h3{font:700 20px Archivo,sans-serif;margin:0}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:22px;line-height:1;flex:none}
+.endq{border-radius:16px;background:var(--bandbg);color:#fff;padding:12px 14px;margin:4px 0 10px}
+.endq .k{font:700 12px Archivo,sans-serif;color:#ffd2a8;letter-spacing:.03em}
+.endq p{margin:4px 0 0;font:600 16px/1.35 "Source Sans 3",sans-serif}
+textarea{width:100%;min-height:180px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",sans-serif;padding:12px;resize:vertical}
+textarea.s{min-height:64px}
+.wc{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 10px;font:600 13px "Source Sans 3",sans-serif;color:var(--mute)}
+.btn{min-height:52px;width:100%;border-radius:14px;border:1px solid var(--line);background:none;font:700 16px Archivo,sans-serif;padding:0 14px}
+.btn.p{background:var(--sun);border-color:var(--sun);color:#1b1205}
+.btn.g{background:var(--done);border-color:var(--done);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.lnk{border:0;background:none;padding:0;min-height:36px;font:600 14px "Source Sans 3",sans-serif;color:var(--band);text-decoration:underline;text-underline-offset:3px}
+.big{font:800 56px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;text-align:center;margin:6px 0 0}
+.big small{font-size:18px;color:var(--mute)}
+.delta{text-align:center;font:700 14px Archivo,sans-serif;color:var(--done);margin-bottom:6px}
+.mcq .q{font:700 17px/1.3 Archivo,sans-serif;margin:6px 0 10px}
+.opts{display:grid;gap:6px}
+.opts button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:none;text-align:left;padding:8px 12px;font:600 15px "Source Sans 3",sans-serif}
+.opts button:disabled{cursor:default}
+.opts .y{border-color:var(--done);background:color-mix(in srgb,var(--done) 14%,transparent)}
+.opts .n{border-color:var(--est);background:color-mix(in srgb,var(--sun) 12%,transparent)}
+.expl{margin-top:8px;font-size:15px;border-radius:12px;background:var(--soft);padding:10px 12px}
+.dots{display:flex;gap:4px;margin:2px 0 6px}.dots i{flex:1;height:5px;border-radius:9px;background:var(--soft)}.dots i.y{background:var(--done)}.dots i.n{background:var(--est)}.dots i.c{background:var(--sun)}
+.rg{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.rg b{font:800 16px Archivo,sans-serif;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft)}
+.rg.on b{background:var(--sun);color:#1b1205}.rg.dn b{background:var(--done);color:#fff}
+.rg small{display:block;color:var(--mute);font-size:13px}
+.ol{display:grid;gap:8px;margin:6px 0 10px}
+.ol label{font:700 13px Archivo,sans-serif;color:var(--mute)}
+.why{margin-top:30px;border-top:1px solid var(--line);padding-top:8px}
+.why summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font:700 16px Archivo,sans-serif}
+.why ul{padding-left:18px;margin:4px 0 0;font-size:15px}.why li{margin-bottom:8px}
+.sample{font:600 12px "Source Sans 3",sans-serif;color:var(--mute);text-align:center;margin-top:18px}
+@media(max-width:380px){.hero{grid-template-columns:120px minmax(0,1fr)}.orb{width:120px}.orb .in b{font-size:24px}}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(.7);opacity:0}}.pulse{animation:pl 2.2s ease-in-out infinite}@keyframes pl{50%{opacity:.45}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="back" href="syllabus-map.html" aria-label="Back">&#8249;</a>
+<h1>Fundamental Rights<small>GS2.CON.03 · GS II · Constitution</small></h1>
+<button class="ic" id="b-theme" aria-label="Switch light or dark">&#9680;</button>
+</header>
+<div class="pills" id="pills"></div>
+
+<section class="hero" aria-label="Where you stand">
+<button class="orb" id="b-orb" aria-label="Open the four rings"></button>
+<div class="st" id="st"></div>
+<button class="nextb" id="nextb"></button>
+</section>
+
+<div class="acts">
+<button class="usp" data-act="explain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Explain it<small>5 min · AI check</small></button>
+<button data-act="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>Quiz it<small>3 questions</small></button>
+<button data-act="write"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>Outline<small>150-word answer</small></button>
+</div>
+
+<h2>Where it connects</h2>
+<p class="hint">Tap a dot.</p>
+<div class="web" id="web"></div>
+<div class="legend" id="legend"></div>
+
+<nav class="tabs" role="tablist" id="tabs"></nav>
+<main id="pan" role="tabpanel" aria-live="polite"></main>
+
+<details class="why"><summary>Why it looks like this</summary><ul>
+<li><b>Rings, then one next step.</b> Four rings show depth at a glance; the bar shows the 70% gate to the next ring. One saffron button picks the step that closes the gap fastest (goal-gradient, decision fatigue).</li>
+<li><b>Explain it comes first.</b> Saying it in your own words shows what you really know (generation effect, illusion of competence). The AI names gaps, not just a score, and each gap can become a card (error correction).</li>
+<li><b>Three actions, three tabs.</b> Explain, quiz, outline; Sources, Practice, Yours. Few choices start faster (Hick's law, chunking).</li>
+<li><b>The web of links.</b> The topic is drawn with the themes and papers it touches, so it sits in one connected picture (schema building, elaboration).</li>
+<li><b>PYQ years as a strip.</b> Seeing how often it was asked tells you how much it matters, without reading a list (salience, picture superiority).</li>
+<li><b>Your work kept here.</b> Your explanations, scores and answers rise over time on one chart (visible progress, IKEA effect). Gaps are amber, never red.</li>
+</ul></details>
+<p class="sample">Sample data for one topic, as it might look in April 2027 (Round 2). PYQ list and dates to be checked against the official papers.</p>
+</div>
+
+<dialog id="sheet" aria-labelledby="shh"><div class="shc" id="shc"></div></dialog>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- sample data (from syllabus/syllabus-map.json, GS2.CON.03) ---------- */
+const T={id:"GS2.CON.03",title:"Fundamental Rights",serves:[["GS II","--gs"],["Prelims","--pre"],["PSIR I","--psir"]],pyq:"H",depth:true};
+const PAPER={GS1:"--gs",GS2:"--gs",GS3:"--gs",GS4:"--gs",PSIR1:"--psir",PSIR2:"--psir",STAT1:"--stat",ESSAY:"--es",PRE:"--pre"};
+const RINGS=[
+ {n:1,name:"Foundation",what:"NCERT, in plain words",when:"You can explain it to a Class 10 student without notes"},
+ {n:2,name:"Core",what:"Standard books",when:"You can answer a Prelims MCQ and outline a 150-word answer"},
+ {n:3,name:"Advanced",what:"PYQs and timed answers",when:"You have solved its PYQs and written two timed answers"},
+ {n:4,name:"Mastery",what:"Current affairs and cross-links",when:"You can bring one current example and one cross-subject link into an answer"}];
+const S={ring:2,mcq:14,mcqOf:20,best2:66,outlined:false,
+ r1:1, /* ring 1 done */
+ basu:.4};
+function ring2Tasks(){return[
+ {k:"Laxmikanth · Fundamental Rights",f:1},
+ {k:"DD Basu · Part III chapters",f:S.basu,note:Math.round(S.basu*100)+"% read"},
+ {k:"Prelims MCQs, 70%+ right",f:Math.min(1,S.mcq/S.mcqOf),note:S.mcq+" of "+S.mcqOf},
+ {k:"Explain at Core level, 70+",f:S.best2>=70?1:0,note:"best "+S.best2},
+ {k:"Outline a 150-word answer",f:S.outlined?1:0}]}
+function ringPct(n){if(n===1)return 100;if(n===2){const t=ring2Tasks();return Math.round(t.reduce((a,b)=>a+b.f,0)/t.length*100)}return 0}
+
+const NCERT=[
+ {cl:"XI",book:"Indian Constitution at Work",ch:"Rights in the Indian Constitution",min:35,cards:8,daily:true},
+ {cl:"XI",book:"Political Theory",ch:"Rights",min:25,cards:5,daily:true},
+ {cl:"IX",book:"Democratic Politics I",ch:"Democratic Rights",min:25,cards:5}];
+const BOOKS=[
+ {r:2,t:"M. Laxmikanth, Indian Polity",s:"Fundamental Rights chapter",f:1},
+ {r:2,t:"DD Basu, Introduction to the Constitution",s:"Part III chapters",f:.4},
+ {r:3,t:"UPSC GS II PYQs, 2013 onward",s:"Opens at Ring 3",lock:true},
+ {r:4,t:"PRS Legislative Research",s:"Bills that touch Part III",lock:true}];
+const CA=[
+ {d:"13 Nov 2024",t:"Supreme Court sets guidelines against punitive \"bulldozer\" demolitions",a:"Art 21"},
+ {d:"1 Aug 2024",t:"States may sub-classify Scheduled Castes within quotas",a:"Art 14, 15, 16"},
+ {d:"15 Feb 2024",t:"Electoral bonds scheme struck down: voters' right to know",a:"Art 19(1)(a)"},
+ {d:"3 Jan 2023",t:"Kaushal Kishor: Art 19 and 21 can be enforced against private persons too",a:"Art 19, 21"}];
+const PYQ=[
+ {y:2023,p:"Mains",m:15,q:"Explain the constitutional perspectives of Gender Justice with the help of relevant constitutional provisions and case laws.",st:""},
+ {y:2022,p:"Mains",m:10,q:"Right of movement and residence throughout the territory of India are freely available to the Indian citizens, but these rights are not absolute. Comment.",st:"written",sc:"6/10"},
+ {y:2021,p:"Mains",m:10,q:"Analyse the distinguishing features of the notion of Equality in the Constitutions of the USA and India.",st:""},
+ {y:2017,p:"Mains",m:10,q:"Examine the scope of Fundamental Rights in the light of the latest judgement of the Supreme Court on Right to Privacy.",st:"outlined"},
+ {y:2013,p:"Mains",m:10,q:"Discuss Section 66A of IT Act, with reference to its alleged violation of Article 19 of the Constitution.",st:""},
+ {y:2021,p:"Prelims",q:"A law giving the executive unguided, uncontrolled discretionary power violates which Article?",st:"right"},
+ {y:2019,p:"Prelims",q:"Which Article safeguards one's right to marry the person of one's choice?",st:"right"},
+ {y:2018,p:"Prelims",q:"Right to Privacy is protected as an intrinsic part of which right?",st:"missed"}];
+const CARDS={total:18,solid:11,learning:5,due:2,list:[
+ {q:"Writ ordering a public official to do a duty?",a:"Mandamus",s:"due"},
+ {q:"Rights that survive a National Emergency?",a:"Art 20 and 21 (44th Amendment, 1978)",s:"due"},
+ {q:"Who called Art 32 the \"heart and soul\" of the Constitution?",a:"B. R. Ambedkar",s:"learning"},
+ {q:"Which amendment removed the right to property from Part III?",a:"44th Amendment, 1978",s:"solid"},
+ {q:"Which Article defines \"the State\" for Part III?",a:"Article 12",s:"solid"}]};
+const EXP=[
+ {d:"14 Jan",r:1,s:58},{d:"21 Jan",r:1,s:76},{d:"6 Apr",r:2,s:61},{d:"11 Apr",r:2,s:66,
+  ax:{Accuracy:20,Coverage:14,Clarity:19,Links:13},
+  got:["Article 12: rights bind \"the State\"","Six freedoms of Art 19, with reasonable restrictions","Art 32 as the remedy, with writs"],
+  miss:["Art 13: a law that breaks a right is void (judicial review)","Basic structure (Kesavananda, 1973) limits how far Parliament can amend"],
+  wrong:["You said every right is suspended in an Emergency. Art 20 and 21 never are (44th Amendment)."],
+  words:"Fundamental Rights are rights the Constitution guarantees against the State, which under Article 12 means government and its bodies. Article 19 gives six freedoms, but the State can put reasonable restrictions on them... In an Emergency all these rights are suspended..."}];
+const WEB={nodes:[
+ {id:"A22",k:"anchor",t:"Fundamental rights in court",x:95,y:70,s:"done",q:"How far can the state limit your freedom?",d:"Studied 19 Jan · Round 1"},
+ {id:"A29",k:"anchor",t:"Secularism and communalism",x:345,y:70,s:"next",q:"What does secular mean in India?",d:"Next: Round 2, week 9"},
+ {id:"GS2.CON.02",p:"GS2",t:"Preamble, basic structure",x:40,y:190},
+ {id:"GS2.CON.04",p:"GS2",t:"DPSP and Fundamental Duties",x:85,y:300},
+ {id:"GS2.STR.05",p:"GS2",t:"Judiciary, judicial review, PIL",x:220,y:340},
+ {id:"PSIR1.A.05",p:"PSIR1",t:"Rights: meaning, theories, kinds",x:355,y:300},
+ {id:"PSIR1.B.04",p:"PSIR1",t:"Salient features of the Constitution",x:400,y:190},
+ {id:"GS4.ETH.12",p:"GS4",t:"Laws, rules and conscience",x:150,y:395},
+ {id:"ESSAY.TH.04",p:"ESSAY",t:"Polity, governance and democracy",x:290,y:395}]};
+
+/* ---------- header pills ---------- */
+$("#pills").innerHTML=T.serves.map(([n,c])=>`<span class="pill" style="--c:var(${c})"><i></i>${n}</span>`).join("")
+ +`<span class="pill hot">PYQ: asked most years</span><span class="pill">Depth slot ✓</span>`;
+
+/* ---------- rings ---------- */
+function orbSVG(){
+ const R=[66,52,38,24],cx=75,cy=75;let s=`<svg viewBox="0 0 150 150" role="img" aria-label="Rings: 1 done, 2 at ${ringPct(2)} percent, 3 and 4 not open">`;
+ R.forEach((r,i)=>{const n=i+1,p=ringPct(n),L=2*Math.PI*r;
+  const col=n<S.ring?"var(--done)":n===S.ring?"var(--band)":"var(--line)";
+  s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--soft)" stroke-width="9"/>`;
+  if(p>0)s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${L*p/100} ${L}" transform="rotate(-90 ${cx} ${cy})" style="transition:stroke-dasharray .6s"/>`;
+  else s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="2 4"/>`});
+ /* 70% gate tick on the current ring */
+ const r=R[S.ring-1],a=-Math.PI/2+2*Math.PI*.7;
+ s+=`<line x1="${cx+(r-7)*Math.cos(a)}" y1="${cy+(r-7)*Math.sin(a)}" x2="${cx+(r+7)*Math.cos(a)}" y2="${cy+(r+7)*Math.sin(a)}" stroke="var(--sun)" stroke-width="3" stroke-linecap="round"/>`;
+ return s+`</svg>`}
+function nextStep(){
+ const t=ring2Tasks();
+ if(S.best2<70)return{a:"explain",t:"Explain it again",s:`${70-S.best2} points to pass Core`};
+ if(!S.outlined)return{a:"write",t:"Outline the 2021 PYQ",s:"3 lines · 6 min"};
+ if(S.mcq<S.mcqOf)return{a:"quiz",t:"Quiz it",s:`${S.mcqOf-S.mcq} MCQs left`};
+ return{a:"rings",t:"Finish DD Basu",s:"Part III · 40 min"}}
+function drawHero(){
+ const p=ringPct(S.ring),rg=RINGS[S.ring-1],ns=nextStep();
+ $("#b-orb").innerHTML=orbSVG()+`<div class="in"><b>${p}%</b><span>RING ${S.ring}</span></div>`;
+ $("#st").innerHTML=`<div class="rn">Ring ${S.ring} · ${rg.name}<small>${rg.what}</small></div>
+  <div class="gate" style="--f:${p}%"><i></i><em></em></div>
+  <div class="gl">${p>=70?`<b>Ring 3 open</b>`:`<b>${70-p}%</b> to open Ring 3`}</div>
+  <div class="gl">Coverage: <b>linked</b> by 2 themes · <b>deep</b> 1×</div>`;
+ $("#nextb").innerHTML=`<div>${ns.t}<small>${ns.s}</small></div><span>&#8250;</span>`;
+ $("#nextb").dataset.act=ns.a}
+
+/* ---------- web ---------- */
+function drawWeb(){
+ const C={x:220,y:200};let s=`<svg viewBox="0 36 440 392" role="group" aria-label="Linked themes and topics">`;
+ WEB.nodes.forEach(n=>{const c=n.k==="anchor"?"var(--sun)":`var(${PAPER[n.p]})`;
+  s+=`<line x1="${C.x}" y1="${C.y}" x2="${n.x}" y2="${n.y}" stroke="${c}" stroke-width="${n.k==="anchor"?3:1.6}" stroke-opacity=".55" ${n.k==="anchor"&&n.s==="next"?'stroke-dasharray="6 5"':""}/>`});
+ s+=`<circle cx="${C.x}" cy="${C.y}" r="58" fill="var(--bandbg)"/><text x="${C.x}" y="${C.y-6}" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">Fundamental</text><text x="${C.x}" y="${C.y+12}" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">Rights</text><text x="${C.x}" y="${C.y+29}" text-anchor="middle" fill="#ffd2a8" font-size="10" font-weight="700">GS2.CON.03</text>`;
+ WEB.nodes.forEach((n,i)=>{
+  if(n.k==="anchor"){const done=n.s==="done";
+   s+=`<g class="nd" tabindex="0" role="button" data-n="${i}" aria-label="Theme ${n.id}: ${esc(n.t)}"><rect x="${n.x-74}" y="${n.y-24}" width="148" height="48" rx="24" fill="${done?"var(--sun)":"var(--bg)"}" stroke="var(--sun)" stroke-width="2"/><text x="${n.x}" y="${n.y-3}" text-anchor="middle" font-size="13" font-weight="800" fill="${done?"#1b1205":"var(--est)"}">${n.id} ${done?"✓":"· next"}</text><text x="${n.x}" y="${n.y+13}" text-anchor="middle" font-size="10" font-weight="700" fill="${done?"#1b1205":"var(--mute)"}">${esc(n.t.length>26?n.t.slice(0,25)+"…":n.t)}</text></g>`}
+  else{const c=`var(${PAPER[n.p]})`,lab=n.id.split(".");
+   s+=`<g class="nd" tabindex="0" role="button" data-n="${i}" aria-label="Topic ${n.id}: ${esc(n.t)}"><circle cx="${n.x}" cy="${n.y}" r="26" fill="var(--bg)" stroke="${c}" stroke-width="2.5"/><text x="${n.x}" y="${n.y-2}" text-anchor="middle" font-size="10" font-weight="800" fill="${c}">${lab[0]}</text><text x="${n.x}" y="${n.y+11}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--mute)">${lab[1]}.${lab[2]}</text></g>`}});
+ $("#web").innerHTML=s+`</svg>`;
+ $("#legend").innerHTML=[["Theme","--sun"],["GS","--gs"],["PSIR","--psir"],["Essay","--es"]].map(([t,c])=>`<span><i style="--c:var(${c})"></i>${t}</span>`).join("");
+ $("#web").querySelectorAll(".nd").forEach(g=>{const f=()=>nodeSheet(WEB.nodes[+g.dataset.n]);g.addEventListener("click",f);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}})})}
+
+/* ---------- tabs ---------- */
+let tab="sources";
+const TABS=[["sources","Sources"],["practice","Practice",()=>CARDS.due],["yours","Yours",()=>EXP.length]];
+function drawTabs(){
+ $("#tabs").innerHTML=TABS.map(([k,l,n])=>`<button role="tab" aria-selected="${tab===k}" data-t="${k}">${l}${n?`<b>${n()}</b>`:""}</button>`).join("");
+ $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;drawTabs();drawPan()})}
+function drawPan(){$("#pan").innerHTML=tab==="sources"?pSources():tab==="practice"?pPractice():pYours();wirePan()}
+
+function pSources(){
+ return `<div class="grp"><h3>NCERT · Ring 1</h3><div class="box">${NCERT.map(n=>`<div class="row"><div class="lb">${n.cl}</div><div class="w">${n.ch}<small>${n.book} · ${n.min} min · ${n.cards} cards made${n.daily?" · in the theme reread":""}</small></div><span class="ok" aria-label="Read">✓</span></div>`).join("")}</div></div>
+ <div class="grp"><h3>Books · Rings 2 to 4</h3><div class="box">${BOOKS.map(b=>`<div class="row"><div class="lb">R${b.r}</div><div class="w">${b.t}<small>${b.s}</small></div>${b.lock?`<span class="lock">later</span>`:b.f>=1?`<span class="ok" aria-label="Done">✓</span>`:`<span class="part" style="--p:${Math.round(b.f*100)}" aria-label="${Math.round(b.f*100)}% read"></span>`}</div>`).join("")}</div></div>
+ <div class="grp"><h3>In the news · Ring 4</h3><p class="hint">Judgments to quote in answers.</p><div class="box">${CA.map(c=>`<div class="ca"><div class="d">${c.d}</div><p>${esc(c.t)}</p><span class="chip b">${c.a}</span></div>`).join("")}</div></div>`}
+
+function pPractice(){
+ const yrs=[];for(let y=2013;y<=2025;y++){const m=PYQ.some(p=>p.y===y&&p.p==="Mains"),pr=PYQ.some(p=>p.y===y&&p.p==="Prelims");yrs.push(`<div><i class="${m?"m":pr?"p":""}" title="${y}"></i><span>${String(y).slice(2)}</span></div>`)}
+ const st=p=>p.st==="written"?`<span class="chip g">Written · ${p.sc}</span>`:p.st==="outlined"?`<span class="chip b">Outlined</span>`:p.st==="right"?`<span class="chip g">Right</span>`:p.st==="missed"?`<span class="chip a">Missed · now a card</span>`:`<span class="chip">Not tried</span>`;
+ const sw=[["solid","--done"],["learning","--band"],["due","--sun"]];
+ return `<div class="grp"><h3>Past questions</h3><p class="hint">Asked in <b>${new Set(PYQ.map(p=>p.y)).size}</b> of 13 years. <span style="color:var(--band)">■</span> Mains <span style="color:var(--pre)">■</span> Prelims</p>
+ <div class="yrs" aria-label="Years asked">${yrs.join("")}</div>
+ <div class="box">${PYQ.map((p,i)=>`<div class="pq"><div class="h"><span>${p.y} · ${p.p}${p.m?" · "+p.m+" marks":""}</span></div><p>${esc(p.q)}</p><div class="ft">${st(p)}${p.p==="Mains"&&!p.st?`<button class="sm" data-pq="${i}">Outline</button>`:""}</div></div>`).join("")}</div></div>
+ <div class="grp"><h3>Your cards</h3>
+ <div class="deck"><div class="sol"><b>${CARDS.solid}</b><span>solid</span></div><div><b>${CARDS.learning}</b><span>learning</span></div><div class="due"><b>${CARDS.due}</b><span>due today</span></div></div>
+ <div class="sbar" aria-hidden="true">${sw.map(([k,c])=>`<i style="flex:${CARDS[k]};background:var(${c})"></i>`).join("")}</div>
+ <div class="box" style="margin-top:10px">${CARDS.list.map(c=>`<div class="fc"><div class="q">${esc(c.q)}<small>${esc(c.a)}</small></div><span class="chip ${c.s==="due"?"a":c.s==="solid"?"g":"b"}">${c.s}</span></div>`).join("")}</div>
+ <div class="two"><button class="btn p" data-act="revise">Revise ${CARDS.due} due</button><button class="btn" data-act="quiz">Quiz it</button></div></div>`}
+
+function trendHTML(sel){
+ const max=100;return `<div class="trend">${EXP.map((e,i)=>`<button class="bar ${e.r===2?"r2":""}" data-e="${i}" aria-pressed="${i===sel}" aria-label="${e.d}, ring ${e.r}, score ${e.s}"><b>${e.s}</b><i style="height:${e.s*.9}px"></i><span>${e.d} · R${e.r}</span></button>`).join("")}<div class="tgt" style="bottom:${20+70*.9}px"><span>70 pass</span></div></div>`}
+function evalHTML(e){
+ if(!e.ax)return `<p class="empty">Score ${e.s} at Ring ${e.r}. ${e.s>=70?"Passed.":"Below the pass mark."} Tap the latest bar for full feedback.</p>`;
+ return `<div class="axes">${Object.entries(e.ax).map(([k,v])=>`<div class="ax"><span>${k}</span><div class="t"><i style="--f:${v*4}%"></i></div><b>${v}/25</b></div>`).join("")}</div>
+ ${e.got.map(g=>`<div class="fb y"><em>✓</em><div>${esc(g)}</div></div>`).join("")}
+ ${e.miss.map(g=>`<div class="fb n"><em>+</em><div>${esc(g)}<small>Missing</small></div></div>`).join("")}
+ ${e.wrong.map(g=>`<div class="fb fx"><em>!</em><div>${esc(g)}<small>Fix this</small></div></div>`).join("")}`}
+let selE=EXP.length-1;
+function pYours(){
+ const e=EXP[selE];
+ return `<div class="grp"><h3>Your explanations</h3><p class="hint">AI-checked. Each ring asks for more, so scores dip, then climb.</p>
+ ${trendHTML(selE)}
+ <div class="box" style="padding:10px 14px">${evalHTML(e)}${e.words?`<div class="quote">“${esc(e.words)}”</div>`:""}
+ ${e.miss?`<div class="two"><button class="btn" data-act="gapcards">Gaps → cards</button><button class="btn p" data-act="explain">Explain again</button></div>`:""}</div></div>
+ <div class="grp"><h3>Your answers</h3><div class="box">
+ <div class="row"><div class="lb">'22</div><div class="w">Movement and residence: not absolute<small>150 words · 7 min · self-score 6/10 · 11 Apr</small></div><span class="chip g">6/10</span></div>
+ <div class="row"><div class="lb">'17</div><div class="w">Privacy judgment and Part III<small>Outline · 3 lines · 2 Apr</small></div><span class="chip b">outline</span></div>
+ ${S.outlined?`<div class="row pop"><div class="lb">'21</div><div class="w">Equality: USA and India<small>Outline · just now</small></div><span class="chip b">outline</span></div>`:""}
+ </div></div>
+ <div class="grp"><h3>Notes</h3><div class="box">
+ <div class="row"><div class="lb">✎</div><div class="w">Art 19 restrictions, grouped<small>Note · from the depth slot</small></div><span class="chip">1</span></div>
+ <div class="row"><div class="lb">✳</div><div class="w">Mind map: rights, writs, limits<small>From theme A22</small></div><span class="chip">1</span></div>
+ </div></div>`}
+
+function wirePan(){
+ $("#pan").querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>act(b.dataset.act));
+ $("#pan").querySelectorAll("[data-pq]").forEach(b=>b.onclick=()=>outlineSheet(PYQ[+b.dataset.pq]));
+ $("#pan").querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{selE=+b.dataset.e;drawPan()})}
+
+/* ---------- sheets ---------- */
+const dlg=$("#sheet");
+function sheet(title,body,after){$("#shc").innerHTML=`<div class="shh"><h3 id="shh">${title}</h3><button class="x" aria-label="Close" onclick="sheet.close()">&times;</button></div>${body}`;if(!dlg.open)dlg.showModal();after&&after()}
+sheet.close=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+
+function ringSheet(){
+ sheet("Four rings",`<p class="hint">Each ring goes deeper. ${Math.round(70)}% opens the next.</p>${RINGS.map(r=>{const p=ringPct(r.n);return `<div class="rg ${r.n<S.ring?"dn":r.n===S.ring?"on":""}"><b>${r.n<S.ring?"✓":r.n}</b><div><b style="all:unset;font:700 16px Archivo,sans-serif">${r.name}</b> · ${r.what}<small>Done when: ${r.when}</small></div><span class="lock">${r.n<=S.ring?p+"%":"later"}</span></div>`}).join("")}
+ <div class="grp"><h3>Ring 2 steps</h3><div class="box">${ring2Tasks().map(t=>`<div class="row"><div class="lb">${Math.round(t.f*100)}%</div><div class="w">${t.k}${t.note?`<small>${t.note}</small>`:""}</div>${t.f>=1?`<span class="ok">✓</span>`:`<span class="part" style="--p:${Math.round(t.f*100)}"></span>`}</div>`).join("")}</div></div>`)}
+
+function nodeSheet(n){
+ if(n.k==="anchor")sheet(`Theme ${n.id}`,`<div class="endq"><div class="k">${esc(n.t.toUpperCase())}</div><p>${esc(n.q)}</p></div><p class="hint">${n.d}</p><a class="btn ${n.s==="done"?"":"p"}" style="display:grid;place-items:center;text-decoration:none;color:inherit" href="learn-anchor.html">${n.s==="done"?"Open the theme":"Preview the theme"}</a>`);
+ else sheet(n.id,`<p style="font:700 18px/1.3 Archivo,sans-serif;margin:0 0 6px">${esc(n.t)}</p><span class="chip" style="color:var(${PAPER[n.p]})">${n.p}</span><p class="hint" style="margin-top:10px">Linked through theme A22.</p><a class="btn" style="display:grid;place-items:center;text-decoration:none;color:inherit" href="topic-page.html?id=${n.id}">Open its topic page</a>`)}
+
+/* Explain it: the USP. The prototype simulates the AI check with a keyword rubric. */
+const RUB=[
+ {k:"Article 12: rights bind the State",re:/article\s*12|art\.?\s*12|\bthe state\b/i},
+ {k:"Article 13: laws that break a right are void",re:/article\s*13|art\.?\s*13|\bvoid\b|judicial review/i},
+ {k:"Reasonable restrictions",re:/reasonable restriction|restrict/i},
+ {k:"Article 32: the remedy, through writs",re:/article\s*32|art\.?\s*32|writ|habeas|mandamus/i},
+ {k:"Basic structure limits amendment",re:/basic structure|kesavananda/i},
+ {k:"Art 20 and 21 survive an Emergency",re:/(20|21)[^.]*emergency|emergency[^.]*(20|21)|44th/i},
+ {k:"A case or example",re:/maneka|puttaswamy|privacy|shreya|66a|for example|e\.g\./i}];
+const SAMPLE="Fundamental Rights are rights the Constitution guarantees against the State. Article 12 says the State means the government, Parliament and other authorities. Article 13 makes any law that takes away these rights void, which is the root of judicial review. Article 19 gives six freedoms, but the State can impose reasonable restrictions, for example for public order. If a right is violated you can go straight to the Supreme Court under Article 32, which issues writs like habeas corpus and mandamus. Parliament can amend these rights but not the basic structure, as Kesavananda Bharati held in 1973. In an Emergency most rights can be suspended, but Articles 20 and 21 cannot, after the 44th Amendment. Puttaswamy in 2017 read privacy into Article 21.";
+function explainSheet(){
+ sheet("Explain it",`<div class="endq"><div class="k">RING 2 · CORE · PASS AT 70</div><p>How far can Parliament limit a Fundamental Right? Explain in your own words.</p></div>
+ <textarea id="ex" placeholder="Type or dictate. No notes. Plain words."></textarea>
+ <div class="wc"><span id="exn">0 words · aim 120 to 200</span><button class="lnk" id="exs">Use a sample</button></div>
+ <button class="btn p" id="exgo" disabled>Check my explanation</button>`,()=>{
+  const ta=$("#ex"),go=$("#exgo"),upd=()=>{const n=(ta.value.match(/\S+/g)||[]).length;$("#exn").textContent=n+" words · aim 120 to 200";go.disabled=n<25};
+  ta.oninput=upd;$("#exs").onclick=()=>{ta.value=SAMPLE;upd()};go.onclick=()=>runCheck(ta.value);ta.focus()})}
+function runCheck(txt){
+ sheet("Checking",`<p class="big pulse" style="font-size:22px;margin:30px 0">Reading your explanation…</p>`);
+ setTimeout(()=>{
+  const got=RUB.filter(r=>r.re.test(txt)),miss=RUB.filter(r=>!r.re.test(txt));
+  const words=(txt.match(/\S+/g)||[]).length,sents=Math.max(1,(txt.match(/[.!?](\s|$)/g)||[]).length),avg=words/sents;
+  const cov=Math.round(got.length/RUB.length*25),acc=Math.min(25,16+got.length),cla=avg<=24?22:avg<=32?18:13,lnk=/article|art\./i.test(txt)&&/case|held|kesavananda|puttaswamy|maneka/i.test(txt)?20:12;
+  const s=Math.min(100,cov+acc+cla+lnk),prev=S.best2;
+  const e={d:"today",r:2,s,ax:{Accuracy:acc,Coverage:cov,Clarity:cla,Links:lnk},got:got.map(r=>r.k),miss:miss.map(r=>r.k),wrong:/all[^.]*suspend|suspend[^.]*all/i.test(txt)?["Not every right is suspended in an Emergency: Art 20 and 21 never are."]:[],words:txt.slice(0,180)+(txt.length>180?"…":"")};
+  EXP.push(e);selE=EXP.length-1;if(s>S.best2)S.best2=s;
+  const passed=s>=70;
+  sheet(passed?"Passed":"Good attempt",`<p class="big pop">${s}<small>/100</small></p>
+   <div class="delta" style="${passed?"":"color:var(--est)"}">${s>prev?`+${s-prev} on your best`:`Best stays ${prev}`} · ${passed?"Core step done":`${70-s} to pass`}</div>
+   ${evalHTML(e)}
+   <p class="hint" style="margin-top:8px">Simulated check in this prototype. The app sends your words to the AI with the topic's rubric.</p>
+   <div class="two"><button class="btn" id="gc" ${e.miss.length?"":"disabled"}>${e.miss.length?"Gaps → cards":"No gaps"}</button><button class="btn ${passed?"g":"p"}" id="dn">${passed?"Done":"Try again"}</button></div>`,()=>{
+    $("#gc").onclick=()=>{CARDS.learning+=e.miss.length;CARDS.total+=e.miss.length;$("#gc").textContent=`${e.miss.length} cards added`;$("#gc").disabled=true};
+    $("#dn").onclick=()=>passed?(dlg.close()):explainSheet()});
+  refresh()},900)}
+
+const QZ=[
+ {q:"Which writ orders a public official to perform a duty?",o:["Habeas corpus","Mandamus","Certiorari","Quo warranto"],a:1,x:"Mandamus means \"we command\"."},
+ {q:"During a National Emergency, which Articles cannot be suspended?",o:["19 and 21","20 and 21","14 and 21","32 only"],a:1,x:"Art 20 and 21 stay in force (44th Amendment, 1978)."},
+ {q:"The right to marry a person of one's choice is protected under (PYQ 2019):",o:["Article 19","Article 21","Article 25","Article 29"],a:1,x:"It is part of the right to life and personal liberty."}];
+function quizSheet(i=0,res=[]){
+ if(i>=QZ.length){const r=res.filter(Boolean).length;S.mcq=Math.min(S.mcqOf,S.mcq+r);refresh();
+  return sheet("Quiz done",`<p class="big pop">${r}<small>/3</small></p><div class="delta">${S.mcq} of ${S.mcqOf} toward Ring 2</div>${res.includes(false)?`<p class="hint" style="text-align:center">Misses join your revision deck.</p>`:""}<button class="btn g" onclick="sheet.close()">Done</button>`)}
+ const z=QZ[i];
+ sheet(`Question ${i+1} of 3`,`<div class="dots">${QZ.map((_,j)=>`<i class="${j<i?(res[j]?"y":"n"):j===i?"c":""}"></i>`).join("")}</div><div class="mcq"><div class="q">${esc(z.q)}</div><div class="opts">${z.o.map((o,j)=>`<button data-o="${j}">${esc(o)}</button>`).join("")}</div><div id="qx"></div></div>`,()=>{
+  $("#shc").querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const j=+b.dataset.o,ok=j===z.a;
+   $("#shc").querySelectorAll("[data-o]").forEach(c=>{c.disabled=true;if(+c.dataset.o===z.a)c.classList.add("y");else if(c===b)c.classList.add("n")});
+   $("#qx").innerHTML=`<div class="expl">${ok?"Right. ":"Not quite. "}${esc(z.x)}</div><button class="btn p" style="margin-top:10px" id="qn">${i<2?"Next":"See result"}</button>`;
+   $("#qn").onclick=()=>quizSheet(i+1,[...res,ok]);$("#qn").focus()})})}
+
+function outlineSheet(p){
+ p=p||PYQ[2];
+ sheet("Outline",`<div class="endq"><div class="k">${p.y} · GS II · ${p.m} MARKS</div><p>${esc(p.q)}</p></div>
+ <p class="hint">Three lines. The full answer can wait.</p>
+ <div class="ol"><label for="o1">Open with</label><textarea class="s" id="o1" placeholder="A definition, a fact or a case"></textarea>
+ <label for="o2">Two or three points</label><textarea class="s" id="o2" placeholder="Articles, cases, contrasts"></textarea>
+ <label for="o3">End with</label><textarea class="s" id="o3" placeholder="A way forward or a balanced view"></textarea></div>
+ <button class="btn p" id="osv" disabled>Save outline</button>
+ <a class="lnk" style="display:inline-flex;align-items:center;margin-top:6px" href="answer-writing.html?topic=GS2.CON.03">Write the full answer · 7 min</a>`,()=>{
+  const fs=["#o1","#o2","#o3"].map(s=>$(s)),b=$("#osv");fs.forEach(f=>f.oninput=()=>{b.disabled=!fs.every(x=>x.value.trim().length>2)});
+  b.onclick=()=>{S.outlined=true;refresh();sheet("Outline saved",`<p class="big pop" style="color:var(--done)">✓</p><div class="delta">Ring 2 step done</div><button class="btn g" onclick="sheet.close()">Done</button>`)}})}
+
+function act(a){({explain:explainSheet,quiz:()=>quizSheet(),write:()=>outlineSheet(),rings:ringSheet,
+ revise:()=>sheet("Revise",`<p class="hint">Opens the revision deck with this topic's ${CARDS.due} due cards.</p><a class="btn p" style="display:grid;place-items:center;text-decoration:none;color:#1b1205" href="revision-deck.html?topic=GS2.CON.03">Open the deck</a>`),
+ gapcards:()=>{const e=EXP[selE];CARDS.learning+=e.miss.length;CARDS.total+=e.miss.length;sheet("Cards added",`<p class="big pop">+${e.miss.length}</p><div class="delta">Gaps are now cards in your deck</div><button class="btn g" onclick="sheet.close()">Done</button>`);drawPan()}})[a]()}
+
+document.querySelectorAll(".acts [data-act]").forEach(b=>b.onclick=()=>act(b.dataset.act));
+$("#nextb").onclick=()=>act($("#nextb").dataset.act);
+$("#b-orb").onclick=ringSheet;
+$("#b-theme").onclick=()=>{const r=document.documentElement,d=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.dataset.theme=d==="dark"?"light":"dark"};
+function refresh(){drawHero();drawTabs();drawPan()}
+drawWeb();refresh();
+</script>
+</body>
+</html>
