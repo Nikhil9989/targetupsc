@@ -9,7 +9,7 @@ import { load, save } from '@/data/kv';
 import * as FSRS from './fsrs';
 import { dayNo } from './time';
 
-export type Source = 'theme' | 'ncert' | 'quiz' | 'news' | 'lecture' | 'explain';
+export type Source = 'theme' | 'ncert' | 'quiz' | 'news' | 'lecture' | 'explain' | 'map';
 export type DeckPaper = 'GS1' | 'GS2' | 'GS3' | 'GS4' | 'PSIR' | 'STAT' | 'PRE' | 'CSAT' | 'ESSAY';
 
 export interface Card extends FSRS.Sched {
@@ -37,6 +37,7 @@ export const SOURCES: Record<Source, string> = {
   news: 'News',
   lecture: 'Lecture',
   explain: 'Explain gap',
+  map: 'Map miss',
 };
 
 /** Topic paper (GS1, PSIR2, STAT1…) to the deck's coarser paper filter. */
