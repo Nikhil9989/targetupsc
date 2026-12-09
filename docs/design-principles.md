@@ -71,3 +71,28 @@ This is where the day's anchor theme is actually studied. It walks one theme thr
 | Ring pill (Ring 1 · Foundation) opens the four rings | Spiral curriculum (Bruner) | Each theme comes round four times, deeper each time. |
 
 Still no red: missed answers are amber with an explanation. The NCERT list follows the NCERT track (anchors[].ncert_all, with the ncert_daily chapters marked "reread this morning" so the hub and this screen agree).
+
+## Screen: Progress and Sunday review
+
+Prototype: `prototype/screens/progress-review.html`, opened from the Progress tab. Sample data: Sunday 7 Feb 2027, week 8 of anchor Round 1. Coverage comes from the real syllabus map (anchors A01 to A44 studied, plus depth, drill and earlier sweep topics); scores are made up for the preview.
+
+It does two jobs: show where the aspirant stands, and run a short weekly ritual every Sunday. The screen is one column in four steps, **Look, Sweep, Reflect, Commit**, with a sticky step bar that ticks off as each is done.
+
+| Element | Principle | Reasoning |
+| --- | --- | --- |
+| Four steps, "about 10 min", a step bar that ticks | Chunking, goal-gradient, ostrich effect | People avoid looking at progress in a bad week. A short, bounded ritual with visible steps is easier to start and finish. |
+| Concentric rings, Foundation innermost; one big number (% of 314 topics reached at Ring 1) | Spiral curriculum (Bruner), endowed progress, visual hierarchy | The same picture as the learning model. One dominant figure; the outer rings show what's still ahead and how many papers have passed the 70% gate into Core. |
+| Three tiles: days studied (dots for each day), themes this week, cards recalled | Self-monitoring, cognitive load | The week in three numbers before any chart. |
+| Pace as a road from Dec 2026 to Prelims 21 May 2028 with "You" and a dashed "plan" mark | Goal-gradient, certainty | The four rounds, Optional mocks (Oct to Dec 2027), the lock-in (25 Jan 2028) and Prelims on one line. |
+| "3 themes behind" in amber, with the projected date at the actual pace and a concrete fix | Planning fallacy, Yerkes–Dodson, implementation intentions | The projection uses the real rate, not the plan. Behind is never red; it always comes with a way to catch up. |
+| Coverage bars by paper, grouped (Prelims, GS Mains and Essay, Optionals, Qualifying), this week in saffron, "Core open" or "N to Core" | Chunking, visible progress, goal-gradient | Thirteen papers in four named groups. The saffron slice is this week's gain. "N to Core" turns a percentage into a small, countable target. Tap opens the untouched topics. |
+| Quiz and answer trends, labelled "vs 4-week average" | Self-referenced feedback, mastery orientation | Only your own past is the yardstick. Ranking against others breeds anxiety and performance goals. |
+| Revision retention with an 85–90% band | Illusion of competence, desirable difficulty | Recall measured at the due date, not felt. Below the band means intervals are too long; above 95% means cards are too easy. Leeches (missed 3+ times) are flagged to be rewritten. |
+| Study days per week as bars with a goal line at 6, never a streak | Abstinence-violation effect, fresh-start effect | A broken streak tempts quitting. A weekly count lets one bad week (here Sankranti) stay one bad week. |
+| PSIR vs Statistics: coverage, hours, and a toggle for quiz, answers and interest | Decision hygiene, precommitment | The January 2028 choice rests on months of evidence, including how much you enjoyed each, rated every Sunday. Labelled "evidence so far": the call is made on Oct to Dec 2027 mocks. |
+| Gap sweep: six topics, tick each, bar fills | Zeigarnik effect, closure | A finite list of gaps from the least-covered papers. Closing each one releases the open loop. |
+| Reflect: one win, obstacle chips, interest 1–5 for each Optional | Reflection improves performance, low friction | Starting with a win builds self-efficacy. Chips instead of typing keep it under a minute. Interest ratings feed the Optional chart straight away. |
+| Commit: study days, one focus out of three suggestions, an if-then plan prefilled from the obstacle | Implementation intentions (Gollwitzer), Hick's law, commitment devices | Monday has nothing left to decide. Three focus choices, each drawn from the week's data. The if-then plan names the obstacle you chose. |
+| Signed card: "Week 8 closed. Week 9 starts Monday, fresh." | Peak-end rule, fresh-start effect | The review ends on a clear, positive moment. The commitment is saved (`review-commit` in localStorage) for the Today hub to show each morning. |
+
+Still no red: behind and misses are amber. Optional colours stay violet (PSIR) and teal (Statistics).
