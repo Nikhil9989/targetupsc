@@ -82,6 +82,18 @@ export default function Practice() {
         </Row>
       </Pressable>
 
+      <Pressable onPress={() => router.push('/maps')} accessibilityRole="button">
+        <Row style={{ marginTop: space.sm, padding: space.lg, borderRadius: radius.md, borderWidth: 1, borderColor: p.line }}>
+          <View style={{ flex: 1 }}>
+            <T v="h3">Maps</T>
+            <T v="small">Rivers, passes, parks, ports, straits: tap where it is</T>
+          </View>
+          <T v="h3" color={p.band}>
+            ›
+          </T>
+        </Row>
+      </Pressable>
+
       <Pressable onPress={() => router.push('/interview')} accessibilityRole="button">
         <Row style={{ marginTop: space.lg, padding: space.lg, borderRadius: radius.md, borderWidth: 1, borderStyle: 'dashed', borderColor: p.line }}>
           <View style={{ flex: 1 }}>
