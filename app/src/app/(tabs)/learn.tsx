@@ -62,6 +62,7 @@ export default function Learn() {
   const p = usePalette();
   const params = useLocalSearchParams<{ anchor?: string }>();
   const t = today();
+  useKV('tmb-packs', {}); // re-read the lesson when a Studio pack arrives
   const L = lessonFor(params.anchor || t.anchor.id);
   const key = 'learn-' + L.anchor.id;
   const [stored, setStored] = useKV<Partial<LearnState>>(key, {});
@@ -90,6 +91,7 @@ export default function Learn() {
       </Row>
       <T v="h1">{L.anchor.title}</T>
       {!L.written ? <T v="small">Built from the syllabus map. Claude grades your explanations when a server is set up in Settings.</T> : null}
+      {L.studio ? <T v="small">With notes and cards from your lecture: {L.studio.packs.map((x) => x.title).join(', ')}</T> : null}
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: space.md }}>
         {STEPS.map((s, i) => (
@@ -197,7 +199,7 @@ function Ask({ L, S, put }: P) {
       )}
       {(S.guess || S.guessText.trim()) && L.chain ? (
         <View style={{ marginTop: space.lg }}>
-          <T v="small">All three. It’s one chain:</T>
+          <T v="small">{L.guess && L.guess.length === 3 ? 'All three' : 'All of them'}. It’s one chain:</T>
           {L.chain.map((c, i) => (
             <Row key={i} style={{ marginTop: 8, padding: 10, borderRadius: radius.sm, backgroundColor: c.k && c.k === S.guess ? p.amberSoft : p.soft }}>
               <T v="h2">{c.e}</T>
@@ -215,6 +217,22 @@ function Ask({ L, S, put }: P) {
           <T v="h3" style={{ marginTop: 4 }}>
             {L.answerQ}
           </T>
+        </Box>
+      ) : null}
+      {L.studio && L.studio.notes.length ? (
+        <Box tone="soft" style={{ marginTop: space.lg }}>
+          <T v="label">From your lecture · {L.studio.packs[0].title}</T>
+          {L.studio.notes.slice(0, 4).map((n, i) => (
+            <View key={i} style={{ marginTop: space.sm }}>
+              <T v="h3">{n.title}</T>
+              {n.summary ? <T v="small">{n.summary}</T> : null}
+              {n.keyIdeas.slice(0, 3).map((k, j) => (
+                <T key={j} v="small">
+                  · {k}
+                </T>
+              ))}
+            </View>
+          ))}
         </Box>
       ) : null}
     </View>
@@ -261,12 +279,12 @@ function Papers({ L, S, put }: P) {
         </Row>
         {a.di && L.di ? (
           <View style={{ marginTop: space.md }}>
-            <T v="label">Rainfall, mm · sample</T>
+            <T v="label">{L.di.title ?? 'Sample data'}</T>
             {L.di.rows.map((r) => (
               <Row key={r[0]} style={{ justifyContent: 'space-between' }}>
                 <T v="body">{r[0]}</T>
                 <T v="body">
-                  {r[1]} / normal {r[2]}
+                  {r[1]} / {(L.di!.cols?.[1] ?? 'normal').toLowerCase()} {r[2]}
                 </T>
               </Row>
             ))}
@@ -275,10 +293,11 @@ function Papers({ L, S, put }: P) {
             </T>
             <Row style={{ marginTop: 6 }}>
               {L.di.rows.map((r, i) => (
-                <Button key={r[0]} small kind={S.di < 0 ? 'quiet' : i === L.di!.a ? 'done' : i === S.di ? 'ghost' : 'quiet'} disabled={S.di >= 0} label={r[0].slice(0, 3)} onPress={() => put({ di: i })} />
+                <Button key={r[0]} small kind={S.di < 0 ? 'quiet' : i === L.di!.a ? 'done' : i === S.di ? 'ghost' : 'quiet'} disabled={S.di >= 0} label={r[0].length <= 9 ? r[0] : r[0].slice(0, 8) + '…'} onPress={() => put({ di: i })} />
               ))}
             </Row>
-            {S.di >= 0 ? <T v="small">{S.di === L.di.a ? 'Right. ' : 'Not quite. '}August: 200 against 255 is about 22% below. June is about 10% below.</T> : null}
+            {S.di >= 0 ? <T v="small">{S.di === L.di.a ? 'Right. ' : 'Not quite. '}
+                {L.di.why ?? ''}</T> : null}
           </View>
         ) : a.sq ? (
           <Box tone="soft" style={{ marginTop: space.md }}>
