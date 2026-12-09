@@ -10,6 +10,7 @@ It is being built one screen at a time. Each screen starts as a mobile-first HTM
 | --- | --- | --- |
 | Home: countdown and full CSE 2028 cycle | Prototype | [prototype/screens/home-countdown.html](prototype/screens/home-countdown.html) |
 | Today hub: next block, revision cards, day plan, quiz, concentric learning, current affairs, daily anchor theme, coverage map and Sunday gap sweep, two Optionals (PSIR and Statistics) with a lock-in date | Prototype | [prototype/screens/today-hub.html](prototype/screens/today-hub.html) |
+| Learn a theme (core learning module): opening question, the theme across every paper, linked NCERT chapters and fact cards, a 90-minute depth slot, then closing with a mind map, five cards and a 150-word answer while the coverage map lights up | Prototype | [prototype/screens/learn-anchor.html](prototype/screens/learn-anchor.html) |
 | Syllabus coverage map: every topic as a square, anchor themes lighting up the papers they reach, gap sweep and depth queue | Prototype | [prototype/screens/syllabus-map.html](prototype/screens/syllabus-map.html) |
 
 Open a prototype in any browser, or on your phone, to try it.

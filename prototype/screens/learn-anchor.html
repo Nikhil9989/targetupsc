@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPSC Learn: The monsoon</title>
+<meta name="claude:search" content="Core learning screen of a UPSC Civil Services study app. One day's theme, the monsoon, is studied in five steps: an opening question to guess, the theme seen from each exam paper as a web, the linked NCERT chapters with fact cards, a 90-minute focus timer for one deep topic, and closing with a mind map, five revision cards and a timed 150-word answer, while a small syllabus map lights up. Similar to a guided lesson or course module player.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, resolute study coach; labels, not paragraphs
+   IDEA a guided walk around one idea: ask, see it from every paper, read the source, go deep, close it
+   PICTURE five-step path on top, a tiny syllabus map that lights up, one step on screen at a time
+   COLOUR white ground, chakra blue, saffron only for the next action, violet PSIR, teal Statistics, green done, no red
+   TYPE Archivo for figures and labels, Source Sans 3 for the few lines of text
+   LAYOUT phone first, one column, sticky Next bar; wide screens centre the column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1024);--ink:light-dark(#121629,#eef0fa);--mute:light-dark(#585e78,#a6acc8);--line:light-dark(#e3e5ef,#232a4a);--soft:light-dark(#f2f3fa,#141c3a);--band:light-dark(#1b2a8c,#8fa0ff);--bandbg:#1b2a8c;--sun:#ff8a1f;--est:light-dark(#8a5a00,#ffc27a);--done:light-dark(#1f9d6b,#3cc98f);--gs:light-dark(#4c5fd6,#7d8ff0);--psir:light-dark(#5a3fb0,#b9a6ff);--stat:light-dark(#0b6f80,#5fd0dc);--es:light-dark(#6b7088,#a6acc8);--pre:light-dark(#8a5a00,#ffc27a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default;opacity:.45}
+button:focus-visible,[tabindex]:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.wrap{max-width:620px;margin:0 auto;padding:14px max(4vw,16px) 0}
+.top{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center}
+.back{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--ink);text-decoration:none;font-size:22px}
+.top h1{font:800 22px/1.1 Archivo,sans-serif;margin:0;letter-spacing:-.01em}
+.top small{display:block;font:400 13px "Source Sans 3",sans-serif;color:var(--mute);margin-top:2px}
+.ring{min-height:40px;padding:0 12px;border-radius:99px;border:0;background:var(--soft);color:var(--band);font:700 13px Archivo,sans-serif;white-space:nowrap}
+.ring i{font-style:normal;display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid currentColor;margin-right:6px;vertical-align:-1px}
+/* mini syllabus map */
+.mini{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:none;text-align:left}
+.mini .sq{display:flex;gap:10px;flex-wrap:wrap;flex:1}
+.mini .grp{display:flex;flex-direction:column;gap:3px}
+.mini .grp span{font:700 10.5px Archivo,sans-serif;color:var(--mute)}
+.mini .grp div{display:flex;gap:3px}
+.cell{width:16px;height:16px;border-radius:4px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line);position:relative;transition:background .4s}
+.cell.s1{background:color-mix(in srgb,var(--c) 45%,transparent);box-shadow:none}
+.cell.s3{background:var(--done);box-shadow:none}
+.cell.dp::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--bg)}
+.cell.str{background:none;box-shadow:inset 0 0 0 1.5px var(--psir);border-radius:4px;opacity:.8}
+.mini b{font:800 18px Archivo,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mini b small{display:block;font:600 11px "Source Sans 3",sans-serif;color:var(--mute);text-align:right}
+/* stepper */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:14px}
+.steps button{border:0;background:none;padding:4px 0 0;display:grid;justify-items:center;gap:4px;font:700 12px Archivo,sans-serif;color:var(--mute);min-height:58px}
+.steps .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:13px}
+.steps .bar{width:100%;height:4px;border-radius:9px;background:var(--soft);overflow:hidden}
+.steps .bar i{display:block;height:100%;background:var(--done);width:var(--f)}
+.steps button[aria-current=step]{color:var(--ink)}
+.steps button[aria-current=step] .dot{background:var(--sun);color:#1b1205}
+.steps button.ok .dot{background:var(--done);color:#fff}
+/* panels */
+.pan{margin-top:16px}
+.kick{font:700 12px Archivo,sans-serif;letter-spacing:.04em;color:var(--est);text-transform:uppercase}
+h2{font:800 clamp(22px,6vw,27px)/1.15 Archivo,sans-serif;margin:4px 0 6px;letter-spacing:-.015em;text-wrap:balance}
+h3{font:700 17px/1.25 Archivo,sans-serif;margin:0}
+.hint{font-size:14px;color:var(--mute);margin:2px 0 10px}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font:700 11px Archivo,sans-serif;background:var(--soft);color:var(--mute);vertical-align:2px}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chips button{min-height:64px;border-radius:16px;border:1.5px solid var(--line);background:none;font:700 15px Archivo,sans-serif;display:grid;place-items:center;gap:2px;padding:6px}
+.chips button span{font-size:22px;line-height:1}
+.chips button[aria-pressed=true]{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 12%,transparent)}
+.chain{display:grid;gap:0;margin:14px 0 6px}
+.chain div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center}
+.chain em{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:17px}
+.chain p{margin:0;padding:8px 0;font-weight:600;line-height:1.3}
+.chain p small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.chain .on em{background:var(--sun)}
+.chain .ar{height:14px;margin-left:16px;border-left:2px dashed var(--line)}
+.endq{border-radius:16px;background:var(--bandbg);color:#fff;padding:14px 16px;margin-top:14px}
+.endq .k{font:700 12px Archivo,sans-serif;color:#ffd2a8;letter-spacing:.03em}
+.endq p{margin:4px 0 0;font:600 16px/1.35 "Source Sans 3",sans-serif}
+.web{max-width:420px;margin:0 auto}
+.web svg{display:block;width:100%;height:auto}
+.web svg text{font-family:Archivo,sans-serif;pointer-events:none}
+.web .nd{cursor:pointer}
+svg g:focus{outline:none}svg g:focus-visible circle:first-child,svg g:focus-visible rect{stroke:var(--sun);stroke-width:4}
+.card{border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:8px}
+.card .ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card .ph h3{color:var(--c)}
+.card .ph span{font:700 12px Archivo,sans-serif;color:var(--mute);white-space:nowrap}
+.card ul{margin:8px 0 0;padding-left:18px}.card li{margin-bottom:6px;line-height:1.4}
+.ids{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ids button{border:0;border-radius:8px;padding:3px 8px;font:700 12px Archivo,sans-serif;background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--c);min-height:30px}
+.self{margin-top:10px;border-radius:12px;background:var(--soft);padding:10px 12px}
+.self .q{font-weight:600;line-height:1.35}
+.self .a{margin-top:6px;border-top:1px dashed var(--line);padding-top:6px;font-size:15px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.btn{min-height:50px;border-radius:14px;border:1px solid var(--line);background:none;font:700 15px Archivo,sans-serif;padding:0 14px}
+.btn.p{background:var(--sun);border-color:var(--sun);color:#1b1205}
+.btn.g,.btn[aria-pressed=true]{background:color-mix(in srgb,var(--done) 14%,transparent);border-color:transparent;color:var(--done)}
+.btn.sm{min-height:40px;font-size:14px;border-radius:10px}
+.lnk{border:0;background:none;padding:0;min-height:36px;font:600 14px "Source Sans 3",sans-serif;color:var(--band);text-decoration:underline;text-underline-offset:3px}
+table.di{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.di td,.di th{padding:5px 4px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.di th{font:700 12px Archivo,sans-serif;color:var(--mute)}.di td:first-child,.di th:first-child{text-align:left}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.opts button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:none;font:700 14px Archivo,sans-serif}
+.opts button:disabled{opacity:1}
+.opts .ok{border-color:var(--done);background:color-mix(in srgb,var(--done) 14%,transparent)}
+.opts .no{border-color:var(--est);background:color-mix(in srgb,var(--sun) 12%,transparent)}
+.ch{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.ch .cl{font:800 15px Archivo,sans-serif;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--band)}
+.ch .w{font-weight:600;line-height:1.25}.ch .w small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.ck{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:none;display:grid;place-items:center;color:transparent;font-weight:700}
+.ck[aria-pressed=true]{background:var(--done);border-color:var(--done);color:#fff}
+.fc{border:1px solid var(--line);border-radius:16px;padding:16px;min-height:170px;display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.fc .sj{font:700 12px Archivo,sans-serif;color:var(--mute)}
+.fc .q{font:700 18px/1.3 Archivo,sans-serif}
+.fc .a{border-top:1px dashed var(--line);padding-top:8px}
+.pips{display:flex;gap:4px;margin:8px 0 0}.pips i{flex:1;height:6px;border-radius:9px;background:var(--soft)}.pips i.d{background:var(--done)}.pips i.c{background:var(--sun)}.pips i.m{background:var(--est)}
+.timer{position:relative;max-width:260px;margin:6px auto 0}
+.timer svg{display:block;width:100%;height:auto}
+.timer .in{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.timer .in b{font:800 44px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.timer .in span{font-size:13px;color:var(--mute)}
+.cps{display:grid;gap:0;margin-top:12px}
+.cps .ch{grid-template-columns:44px minmax(0,1fr) auto}
+.park{display:flex;gap:8px;margin-top:12px}
+.park input{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;padding:0 12px}
+.parked{font-size:14px;color:var(--mute);margin-top:6px}
+.outs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.outs button{min-height:72px;border-radius:16px;border:1.5px solid var(--line);background:none;font:700 14px Archivo,sans-serif;display:grid;place-items:center;gap:4px;padding:8px 4px}
+.outs svg{width:22px;height:22px}
+.outs button[aria-current=true]{border-color:var(--sun)}
+.outs button.ok{background:color-mix(in srgb,var(--done) 14%,transparent);border-color:transparent;color:var(--done)}
+.mm{max-width:420px;margin:0 auto}
+.mm svg{display:block;width:100%;height:auto}
+.mm svg text{font-family:Archivo,sans-serif;pointer-events:none}
+.mm .br{cursor:pointer}
+.pick{display:grid;gap:6px;margin-top:8px}
+.pick button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;text-align:left;border:1px solid var(--line);border-radius:12px;background:none;padding:10px 12px;min-height:52px}
+.pick button i{font-style:normal;width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;color:transparent;margin-top:1px}
+.pick button[aria-pressed=true]{border-color:var(--done)}
+.pick button[aria-pressed=true] i{background:var(--done);border-color:var(--done);color:#fff}
+.pick small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+textarea{width:100%;min-height:200px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",sans-serif;padding:12px;resize:vertical}
+.wc{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}
+.wc b{font:800 20px Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.wc b small{font:600 13px "Source Sans 3",sans-serif;color:var(--mute)}
+.wbar{height:6px;border-radius:9px;background:var(--soft);overflow:hidden;margin-bottom:6px}.wbar i{display:block;height:100%;background:var(--band);transition:width .2s}
+.rub{display:grid;gap:0;margin-top:6px}
+.next{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom));z-index:5}
+.next div{max-width:620px;margin:0 auto;display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px}
+.next button{min-height:54px;border-radius:14px;border:0;font:700 16px Archivo,sans-serif}
+.next .pv{background:var(--soft);font-size:22px}
+.next .nx{background:var(--sun);color:#1b1205}
+.next .nx small{font:600 13px "Source Sans 3",sans-serif;opacity:.75;margin-left:6px}
+.next .nx.cl{background:var(--done);color:#fff}
+dialog{border:0;padding:0;width:min(560px,100%);max-height:90vh;margin:auto auto 0;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(5,8,30,.55)}
+@media(min-width:700px){dialog{margin:auto;border-radius:22px}}
+.shc{padding:16px 18px 22px}
+.shh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.shh h3{font:700 20px Archivo,sans-serif;margin:0}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:22px;line-height:1}
+.tl{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);align-items:start}
+.tl .cell{margin-top:3px}
+.tl small{display:block;color:var(--mute);font-size:13px}
+.rg{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.rg b{font:800 16px Archivo,sans-serif;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft)}
+.rg.on b{background:var(--sun);color:#1b1205}
+.rg small{display:block;color:var(--mute);font-size:13px}
+.win{text-align:center;padding:8px 0}
+.win .big{font:800 54px/1 Archivo,sans-serif;color:var(--done)}
+.win .sq{display:flex;justify-content:center;gap:5px;margin:14px 0}
+.win .sq .cell{width:26px;height:26px;border-radius:7px}
+.tmr{border-radius:16px;background:var(--soft);padding:12px 14px;text-align:left;margin-top:12px}
+.tmr .k{font:700 12px Archivo,sans-serif;color:var(--mute)}
+.why{margin-top:28px;border-top:1px solid var(--line);padding-top:8px}
+.why summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font:700 16px Archivo,sans-serif}
+.why ul{padding-left:18px;margin:4px 0 0;font-size:15px}.why li{margin-bottom:8px}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:pl 2.2s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}.pop{animation:pp .5s ease-out both}@keyframes pp{from{transform:scale(.4);opacity:0}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="back" href="today-hub.html" aria-label="Back to Today">&#8249;</a>
+<h1 id="atitle">The monsoon<small id="asub"></small></h1>
+<button class="ring" id="b-ring"><i></i>Ring 1</button>
+</header>
+<button class="mini" id="b-mini" aria-label="Today's syllabus topics"><div class="sq" id="mini"></div><b id="minin"></b></button>
+<nav class="steps" id="steps" aria-label="Steps"></nav>
+<main class="pan" id="pan" aria-live="polite"></main>
+<details class="why"><summary>Why it looks like this</summary><ul>
+<li><b>A guess before the lesson.</b> Trying to answer before you learn, even wrongly, makes the real answer stick better (pretesting effect). An open question creates a gap you want to close (curiosity gap).</li>
+<li><b>Five steps, one on screen.</b> One step at a time keeps working memory free (cognitive load, chunking). Bars under each step fill as you go (goal-gradient).</li>
+<li><b>The theme as a web of papers.</b> The same idea seen from each paper builds one connected picture (elaboration, schema building). Each paper ends in a self-question (retrieval practice).</li>
+<li><b>NCERT, then fact cards.</b> Reread the base first, then test yourself straight away (Foundation ring, testing effect). Cards you miss come back tomorrow.</li>
+<li><b>Depth: one topic, one timer.</b> A single topic with no switching avoids attention residue. "Park a thought" moves stray tasks out of your head (Zeigarnik offload).</li>
+<li><b>Close: map, cards, answer.</b> Producing something fixes it far better than finishing the reading (generation effect). Closing ends on a high point: the map lights up and tomorrow's question appears (peak-end rule, Zeigarnik).</li>
+<li><b>The mini map up top.</b> Every topic you touch lights up, so progress is visible at every step (endowed progress). No red anywhere.</li>
+</ul></details>
+</div>
+<div class="next"><div><button class="pv" id="pv" aria-label="Previous step">&#8249;</button><button class="nx" id="nx"></button></div></div>
+<dialog id="sheet"><div class="shc" id="shc"></div></dialog>
+<script>
+{
+/* ANCHOR: shape matches syllabus/syllabus-map.json anchors + topics. Content is sample text for A01 until the materials are generated. */
+const ANCHOR={id:'A01',n:1,of:71,cluster:'Land, water and sky',title:'The monsoon',
+question:'Why does one wind system decide India’s food, prices and politics?',
+answerQ:'“Every budget is a gamble on the rains.” How far is this still true of India? (150 words)',
+next:{id:'A02',title:'The Himalaya',q:'How did a collision of plates shape India’s rivers, borders and risks?'},
+topics:{
+'GS1.GEO.04':{p:'GS1',t:'Atmosphere: heat budget, pressure belts, winds',pyq:'H',depth:true},
+'GS1.GEO.05':{p:'GS1',t:'Climate systems: jet streams, El Niño, La Niña, IOD',pyq:'H'},
+'GS1.GEO.07':{p:'GS1',t:'Indian monsoon: mechanism and variability',pyq:'H'},
+'GS3.AGR.01':{p:'GS3',t:'Major crops, cropping patterns, irrigation',pyq:'H'},
+'GS3.ECO.06':{p:'GS3',t:'Inflation: measures, causes, control',pyq:'H'},
+'GS3.DM.01':{p:'GS3',t:'Disaster management: framework and cases',pyq:'H'},
+'STAT2.QES.01':{p:'STAT2',t:'Time series: trend, seasonal, cyclical; ARIMA, forecasting',pyq:'H'},
+'CSAT.SK.09':{p:'CSAT',t:'Data interpretation and data sufficiency',pyq:'M'},
+'ESSAY.TH.07':{p:'ESSAY',t:'Environment and sustainability',pyq:'M'}},
+stretch:{'PSIR1.B.09':{p:'PSIR1',t:'Federalism: Centre-state relations, disputes',pyq:'H'}}};
+const PCOL={GS1:'var(--gs)',GS3:'var(--gs)',PRE:'var(--pre)',CSAT:'var(--es)',STAT2:'var(--stat)',ESSAY:'var(--es)',PSIR1:'var(--psir)'};
+const PNAME={GS1:'GS I',GS3:'GS III',PRE:'Prelims',CSAT:'CSAT',STAT2:'Stats II',ESSAY:'Essay',PSIR1:'PSIR I'};
+const GUESS=[{k:'food',t:'Food',e:'🌾'},{k:'prices',t:'Prices',e:'₹'},{k:'politics',t:'Politics',e:'🏛'}];
+const CHAIN=[{e:'🌧',t:'Rain',s:'June to September brings about three quarters of the year’s rain'},{e:'🌾',t:'Kharif harvest',s:'About half of farmland is rainfed',k:'food'},{e:'₹',t:'Food prices',s:'Weak rains, less output, dearer food',k:'prices'},{e:'🏦',t:'RBI and the Budget',s:'Inflation sets interest rates; relief costs money'},{e:'🏛',t:'Votes and relief',s:'Farm distress is a political test',k:'politics'}];
+const ANG=[
+{p:'GS1',ids:['GS1.GEO.04','GS1.GEO.05','GS1.GEO.07'],pts:['Land heats faster than sea. Low pressure over north-west India and Tibet pulls in moist south-west winds.','The ITCZ moves north, the westerly jet shifts north of the Himalaya, an easterly jet sets in.','El Niño usually weakens the monsoon. A positive Indian Ocean Dipole can offset it.'],sq:'Why does the monsoon “break” for days in mid-season?',sa:'The monsoon trough moves up to the Himalayan foothills: rain falls there and the plains go dry. The MJO also drives active and break spells.'},
+{p:'GS3',ids:['GS3.AGR.01','GS3.ECO.06','GS3.DM.01'],pts:['About half of net sown area is rainfed. Kharif sowing follows the onset.','Weak rains cut output and push up food prices, a large part of CPI inflation.','Floods and droughts: Disaster Management Act 2005, NDMA, SDRF and NDRF.'],sq:'Name four kharif crops whose sowing waits for the monsoon.',sa:'Rice, cotton, soybean, tur (pigeon pea), groundnut, maize.'},
+{p:'PRE',ids:[],pts:['Local winds: mango showers (Kerala, Karnataka), kalbaisakhi (Bengal), loo (northern plains).','Tamil Nadu’s coast gets most rain in October to December, from the retreating monsoon.'],sq:'Which place gets the highest average rainfall in the world?',sa:'Mawsynram, in Meghalaya.'},
+{p:'CSAT',ids:['CSAT.SK.09'],di:1,pts:['Read a rainfall table fast: compare each month with its normal.'],sq:'',sa:''},
+{p:'STAT2',ids:['STAT2.QES.01'],pts:['Rainfall over years = trend + seasonal + cyclical + irregular.','Forecasting a season from past seasons is a time-series problem; Box-Jenkins (ARIMA) is the textbook method.'],sq:'Rain peaks every June to September and falls after. Which component is that?',sa:'Seasonal. A slow change over decades would be trend; El Niño years show up as cyclical or irregular swings.'},
+{p:'ESSAY',ids:['ESSAY.TH.07'],pts:['Colonial finance officials called every budget “a gamble on the rains”. Still true?','Collect two facts, one story, one counter-view.'],sq:'One counter-argument to “India still depends on the monsoon”?',sa:'Irrigation now covers about half of net sown area, buffer stocks and the PDS cushion prices, and services are now the largest part of GDP.'},
+{p:'PSIR1',ids:[],str:['PSIR1.B.09'],pts:['Not in today’s map yet. Stretch link: who pays when the rains fail? Disaster relief as cooperative federalism.'],sq:'Cooperative or competitive federalism: which does disaster relief need?',sa:'Cooperative: the Centre tops up state disaster funds (NDRF over SDRF) on Finance Commission norms.'}];
+const DI={rows:[['June',148,165],['July',300,281],['August',200,255],['September',170,168]],q:'Which month was furthest below normal?',a:2};
+/* NCERT: sample list until the NCERT revision track lands; then read it from the anchor's ncert field */
+const NCERT=[
+{cl:'IX',b:'Contemporary India I',t:'Climate',m:25},
+{cl:'XI',b:'Fundamentals of Physical Geography',t:'Atmospheric Circulation and Weather Systems',m:25},
+{cl:'XI',b:'India: Physical Environment',t:'Climate',m:30},
+{cl:'XI',b:'India: Physical Environment',t:'Natural Hazards and Disasters',m:20},
+{cl:'X',b:'Contemporary India II',t:'Agriculture',m:15}];
+const FACTS=[
+{id:'n1',q:'When does the monsoon usually reach Kerala, and when does it cover all of India?',a:'Around 1 June. It covers the whole country by about 8 July.'},
+{id:'n2',q:'Name the two branches of the south-west monsoon.',a:'The Arabian Sea branch and the Bay of Bengal branch. They meet over the north-western Ganga plains.'},
+{id:'n3',q:'What are “mango showers”?',a:'Pre-monsoon showers in Kerala and Karnataka that help mangoes ripen early.'},
+{id:'n4',q:'Why does the Coromandel coast stay fairly dry in July?',a:'It lies in the rain shadow of the south-west winds. It gets most of its rain from the retreating monsoon, October to December.'},
+{id:'n5',q:'What is the “loo”?',a:'Hot, dry, gusty winds over the northern plains on May and June afternoons.'}];
+const DEPTH={id:'GS1.GEO.04',mins:90,src:'NCERT XI Fundamentals of Physical Geography, then GC Leong',cps:['Heat budget: why the earth neither heats up nor cools down','Pressure belts and how they shift with the sun','Winds: planetary, seasonal, local']};
+const MAP=[{k:'Mechanism',a:'Land–sea heating, ITCZ, jets'},{k:'Variability',a:'El Niño, IOD, breaks'},{k:'Farms',a:'Rainfed half, kharif'},{k:'Prices',a:'Food inflation, RBI'},{k:'Disasters',a:'DM Act 2005, NDRF/SDRF'},{k:'Data',a:'LPA, 96–104% normal'}];
+const CARDS=[
+{id:'m1',q:'What range of the long period average counts as a “normal” monsoon?',a:'96% to 104% of the LPA (about 87 cm for 1971–2020).'},
+{id:'m2',q:'How does El Niño usually affect the Indian monsoon?',a:'It tends to weaken it. A positive IOD can offset part of the effect.'},
+{id:'m3',q:'Which funds pay for disaster relief?',a:'Each state’s SDRF, topped up by the NDRF in severe events, sized on Finance Commission advice.'},
+{id:'m4',q:'Why does a weak monsoon raise food inflation?',a:'About half of net sown area is rainfed, so kharif output falls and food prices rise.'},
+{id:'m5',q:'What causes a “break” in the monsoon?',a:'The monsoon trough shifts to the Himalayan foothills; the MJO drives active and break spells.'},
+{id:'m6',q:'Four components of a time series?',a:'Trend, seasonal, cyclical, irregular.'},
+{id:'m7',q:'Which Act set up the NDMA?',a:'The Disaster Management Act, 2005. The Prime Minister chairs the NDMA.'},
+{id:'m8',q:'Which coast gets most rain from the retreating monsoon?',a:'The Coromandel (Tamil Nadu) coast, October to December.'}];
+const RUB=['Intro states the link in one line','Angles from two or more papers','One number or example','A way forward to end'];
+const RINGS=[['Foundation','NCERT: what it is, in plain words'],['Core','Standard books: full concept and facts'],['Advanced','PYQs and timed answers'],['Mastery','Link to news and other papers']];
+const STEPS=[{k:'ask',t:'Ask',m:5},{k:'papers',t:'Papers',m:60},{k:'ncert',t:'NCERT',m:75},{k:'depth',t:'Depth',m:90},{k:'close',t:'Close',m:45}];
+
+const $=id=>document.getElementById(id);
+const IST=330*60000,DAY=86400000;
+const nowIST=()=>new Date(Date.now()+IST);
+const dkey=()=>{const d=nowIST();return d.getUTCFullYear()+'-'+(d.getUTCMonth()+1)+'-'+d.getUTCDate()};
+const dayNo=()=>Math.floor((Date.now()+IST)/DAY);
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='learn-'+ANCHOR.id;
+const S=Object.assign({step:0,guess:null,seen:[],shown:[],di:-1,read:[],facts:{},fi:0,flip:false,cps:[],park:[],tLeft:DEPTH.mins*60,tRun:0,tAt:0,out:'map',mm:[],mmDone:false,cards:[],cardsDone:false,ans:'',aLeft:420,aRun:0,aAt:0,rub:[],ansDone:false,closed:false,sel:0},load(KEY,{}));
+const put=()=>save(KEY,S);
+
+/* coverage state per topic: 0 none, 1 seen today, 3 closed; depth flag adds a ring marker */
+function cstate(id){if(S.closed)return 3;const a=ANG.find(x=>x.ids.includes(id));return a&&S.seen.includes(a.p)?1:0}
+const tids=Object.keys(ANCHOR.topics);
+function renderMini(){
+const groups={};tids.forEach(id=>{const p=ANCHOR.topics[id].p;(groups[p]=groups[p]||[]).push(id)});
+let h=Object.entries(groups).map(([p,ids])=>'<div class="grp"><div>'+ids.map(id=>'<i class="cell s'+cstate(id)+(id===DEPTH.id&&S.cps.length===DEPTH.cps.length?' dp':'')+'" style="--c:'+PCOL[p]+'"></i>').join('')+'</div><span>'+PNAME[p]+'</span></div>').join('');
+h+='<div class="grp"><div>'+Object.keys(ANCHOR.stretch).map(()=>'<i class="cell str"></i>').join('')+'</div><span style="color:var(--psir)">PSIR</span></div>';
+$('mini').innerHTML=h;
+const n=tids.filter(id=>cstate(id)).length;$('minin').innerHTML=n+'/'+tids.length+'<small>topics</small>'}
+
+/* step progress 0..1 */
+function prog(i){const k=STEPS[i].k;
+if(k==='ask')return S.guess?1:0;
+if(k==='papers')return S.seen.filter(p=>p!=='PSIR1').length/6;
+if(k==='ncert')return (S.read.length+Object.keys(S.facts).length)/(NCERT.length+FACTS.length);
+if(k==='depth')return S.cps.length/DEPTH.cps.length;
+return ([S.mmDone,S.cardsDone,S.ansDone].filter(Boolean).length+(S.closed?1:0))/4}
+const icons=['?','◎','📖','⏱','✎'];
+function renderSteps(){$('steps').innerHTML=STEPS.map((s,i)=>{const f=prog(i);return'<button data-s="'+i+'" class="'+(f>=1?'ok':'')+'"'+(i===S.step?' aria-current="step"':'')+'><span class="dot">'+(f>=1?'✓':icons[i])+'</span>'+s.t+'<span class="bar"><i style="--f:'+Math.round(f*100)+'%"></i></span></button>'}).join('')}
+
+/* panels */
+function pAsk(){
+let h='<div class="kick">Opening question</div><h2>'+esc(ANCHOR.question)+'</h2>';
+h+='<p class="hint">Guess first. Which link is strongest?</p><div class="chips">'+GUESS.map(g=>'<button data-guess="'+g.k+'" aria-pressed="'+(S.guess===g.k)+'"><span>'+g.e+'</span>'+g.t+'</button>').join('')+'</div>';
+if(S.guess){h+='<p class="hint" style="margin-top:14px">All three. It’s one chain:</p><div class="chain">'+CHAIN.map((c,i)=>(i?'<span class="ar"></span>':'')+'<div class="'+(c.k===S.guess?'on':'')+'"><em>'+c.e+'</em><p>'+esc(c.t)+'<small>'+esc(c.s)+'</small></p></div>').join('')+'</div>';
+h+='<div class="endq"><div class="k">WHERE TODAY ENDS · 150 WORDS</div><p>'+esc(ANCHOR.answerQ)+'</p></div>'}
+return h}
+function webSVG(){const N=ANG.length,wx=170,wy=148;let g='';
+const pos=ANG.map((a,i)=>{const t=i/N*2*Math.PI-Math.PI/2;return[wx+Math.cos(t)*122,wy+Math.sin(t)*108]});
+pos.forEach((p,i)=>{const a=ANG[i],w=1.5+(a.ids.length||1)*1.6,on=i===S.sel;g+='<line x1="'+wx+'" y1="'+wy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="'+(S.seen.includes(a.p)?'var(--done)':PCOL[a.p])+'" stroke-width="'+w+'" stroke-opacity="'+(on?.9:.35)+'"'+(a.str?' stroke-dasharray="5 5"':'')+'/>'});
+g+='<circle cx="'+wx+'" cy="'+wy+'" r="54" fill="none" stroke="var(--sun)" stroke-width="2" class="pulse"/><circle cx="'+wx+'" cy="'+wy+'" r="47" fill="var(--bandbg)"/><text x="'+wx+'" y="'+(wy+5)+'" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">Monsoon</text>';
+pos.forEach((p,i)=>{const a=ANG[i],on=i===S.sel,sn=S.seen.includes(a.p),c=sn?'var(--done)':PCOL[a.p],nm=PNAME[a.p];
+g+='<g class="nd" tabindex="0" role="button" data-n="'+i+'" aria-label="'+esc(nm)+(sn?', done':'')+'" aria-pressed="'+on+'"><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(on?31:28)+'" fill="'+(on?c:'var(--bg)')+'" stroke="'+c+'" stroke-width="3"'+(a.str?' stroke-dasharray="5 4"':'')+'/><text x="'+p[0].toFixed(1)+'" y="'+(p[1]+4).toFixed(1)+'" text-anchor="middle" font-size="'+(nm.length>5?10.5:12)+'" font-weight="800" fill="'+(on?'var(--bg)':c)+'">'+esc(nm)+'</text>'+(sn&&!on?'<circle cx="'+(p[0]+20).toFixed(1)+'" cy="'+(p[1]-20).toFixed(1)+'" r="9" fill="var(--done)"/><text x="'+(p[0]+20).toFixed(1)+'" y="'+(p[1]-16).toFixed(1)+'" text-anchor="middle" font-size="11" fill="#fff">✓</text>':'')+'</g>'});
+return'<svg viewBox="0 0 340 296" role="group" aria-label="The monsoon linked to each paper">'+g+'</svg>'}
+function pPapers(){const a=ANG[S.sel],sn=S.seen.includes(a.p),shown=S.shown.includes(a.p),c=PCOL[a.p];
+let h='<div class="kick">'+S.seen.filter(p=>p!=='PSIR1').length+' of 6 papers</div><h2>One idea, every paper</h2><p class="hint">Tap a circle. Answer its question, then tick it.</p><div class="web">'+webSVG()+'</div>';
+h+='<div class="card" style="--c:'+c+'"><div class="ph"><h3>'+PNAME[a.p]+(a.str?' <span class="tag">stretch</span>':'')+'</h3><span>'+(a.ids.length?a.ids.length+' topic'+(a.ids.length>1?'s':''):a.str?'not counted':'facts')+'</span></div>';
+h+='<ul>'+a.pts.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
+const ids=[...a.ids,...(a.str||[])];if(ids.length)h+='<div class="ids">'+ids.map(id=>'<button data-tid="'+id+'">'+id+'</button>').join('')+'</div>';
+if(a.di){h+='<table class="di"><tr><th>Rainfall, mm <span class="tag">sample</span></th><th>Actual</th><th>Normal</th></tr>'+DI.rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</table><div class="self"><div class="q">'+esc(DI.q)+'</div><div class="opts">'+DI.rows.map((r,i)=>'<button data-di="'+i+'" class="'+(S.di<0?'':i===DI.a?'ok':i===S.di?'no':'')+'"'+(S.di<0?'':' disabled')+'>'+r[0].slice(0,3)+'</button>').join('')+'</div>'+(S.di<0?'':'<div class="a">'+(S.di===DI.a?'Right. ':'Not quite. ')+'August: 200 against 255 is about 22% below. June is about 10% below.</div>')+'</div>'}
+else h+='<div class="self"><div class="q">'+esc(a.sq)+'</div>'+(shown?'<div class="a">'+esc(a.sa)+'</div>':'<button class="lnk" data-show="'+a.p+'">Answer in your head, then show</button>')+'</div>';
+h+='<div class="row2"><button class="btn'+(sn?' g':'')+'" data-seen="'+a.p+'" aria-pressed="'+sn+'">'+(sn?'✓ Got it':'Got it')+'</button><button class="btn" data-nextp>Next paper ›</button></div></div>';
+return h}
+function pNcert(){const fr=Object.keys(S.facts).length,f=FACTS[S.fi];
+let h='<div class="kick">Foundation ring</div><h2>Reread the NCERT base</h2><p class="hint">Skim, don’t study. Then test yourself on the facts. <span class="tag">sample list</span></p>';
+h+=NCERT.map((c,i)=>{const r=S.read.includes(i);return'<div class="ch"><span class="cl">'+c.cl+'</span><span class="w">'+esc(c.t)+'<small>'+esc(c.b)+' · '+c.m+' min</small></span><button class="ck" data-read="'+i+'" aria-pressed="'+r+'" aria-label="Reread: '+esc(c.t)+'">✓</button></div>'}).join('');
+h+='<h3 style="margin-top:22px">NCERT fact cards <span class="tag">'+fr+'/'+FACTS.length+'</span></h3><div class="pips">'+FACTS.map((x,i)=>'<i class="'+(S.facts[x.id]==='k'?'d':S.facts[x.id]==='n'?'m':i===S.fi?'c':'')+'"></i>').join('')+'</div>';
+if(fr>=FACTS.length&&S.fi>=FACTS.length){const miss=FACTS.filter(x=>S.facts[x.id]==='n').length;h+='<div class="fc"><div class="q">'+(FACTS.length-miss)+' of '+FACTS.length+' known</div><p style="margin:0">'+(miss?miss+' missed: they’re in tomorrow’s revision.':'Clean. On to depth.')+'</p><button class="lnk" data-fagain style="align-self:start">Go through again</button></div>'}
+else h+='<div class="fc"><div class="sj">NCERT · '+(S.fi+1)+'/'+FACTS.length+'</div><div class="q">'+esc(f.q)+'</div>'+(S.flip?'<div class="a">'+esc(f.a)+'</div>':'<p style="color:var(--mute);margin:auto 0 0">Answer in your head first.</p>')+'</div>'+(S.flip?'<div class="row2"><button class="btn" data-fact="n">Not yet<small style="display:block;font:400 12px Source Sans 3,sans-serif;color:var(--mute)">back tomorrow</small></button><button class="btn g" data-fact="k">Knew it</button></div>':'<div class="row2" style="grid-template-columns:1fr"><button class="btn" data-flip>Show answer</button></div>');
+return h}
+function tLeft(){return S.tRun?Math.max(0,S.tLeft-Math.floor((Date.now()-S.tAt)/1000)):S.tLeft}
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function pDepth(){const t=ANCHOR.topics[DEPTH.id],L=tLeft(),f=1-L/(DEPTH.mins*60),r=96,C=2*Math.PI*r;
+let h='<div class="kick">Depth slot · '+DEPTH.mins+' min</div><h2>'+esc(t.t)+'</h2><p class="hint">One topic. Phone face down. <span class="tag">'+DEPTH.id+'</span></p>';
+h+='<div class="timer"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="'+r+'" fill="none" stroke="var(--soft)" stroke-width="14"/><circle id="tarc" cx="110" cy="110" r="'+r+'" fill="none" stroke="'+(L===0?'var(--done)':'var(--band)')+'" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+(C*f).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 110 110)"/></svg><div class="in"><b id="tnum">'+mmss(L)+'</b><span>'+(L===0?'time’s up':S.tRun?'focus':'ready')+'</span></div></div>';
+h+='<div class="row2"><button class="btn p" data-trun>'+(S.tRun?'Pause':L<DEPTH.mins*60?'Resume':'▶ Start')+'</button><button class="btn" data-treset'+(L===DEPTH.mins*60?' disabled':'')+'>Reset</button></div>';
+h+='<div class="cps">'+DEPTH.cps.map((c,i)=>{const d=S.cps.includes(i);return'<div class="ch"><span class="cl">'+(i*30+30)+'′</span><span class="w">'+esc(c)+'</span><button class="ck" data-cp="'+i+'" aria-pressed="'+d+'" aria-label="Done: '+esc(c)+'">✓</button></div>'}).join('')+'</div>';
+h+='<form class="park" id="parkf"><input id="parki" placeholder="Park a stray thought" aria-label="Park a stray thought" maxlength="120"><button class="btn sm">Park</button></form>';
+if(S.park.length)h+='<div class="parked">'+S.park.length+' parked for later: '+S.park.map(esc).join(' · ')+'</div>';
+h+='<p class="hint" style="margin-top:10px">Source: '+esc(DEPTH.src)+'</p>';
+return h}
+function aLeft(){return S.aRun?Math.max(0,S.aLeft-Math.floor((Date.now()-S.aAt)/1000)):S.aLeft}
+const OUTI={map:'<circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="12" cy="21" r="2"/><path d="M10 10 5.5 6.5M14 10l4.5-3.5M12 15v4"/>',cards:'<rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/>',ans:'<path d="M4 20h4L19 9l-4-4L4 16z"/>'};
+function mmSVG(){const cx=170,cy=150;let g='';
+const pos=MAP.map((m,i)=>[i%2?272:68,[40,150,260][i>>1]]);
+pos.forEach(p=>{g+='<path d="M'+cx+' '+cy+' Q'+((cx+p[0])/2+8).toFixed(1)+' '+((cy+p[1])/2-8).toFixed(1)+' '+p[0].toFixed(1)+' '+p[1].toFixed(1)+'" fill="none" stroke="var(--line)" stroke-width="3"/>'});
+g+='<circle cx="'+cx+'" cy="'+cy+'" r="40" fill="var(--bandbg)"/><text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Monsoon</text>';
+pos.forEach((p,i)=>{const on=S.mm.includes(i);g+='<g class="br" tabindex="0" role="button" data-mm="'+i+'" aria-label="'+esc(MAP[i].k)+(on?': '+esc(MAP[i].a):', tap to check')+'"><rect x="'+(p[0]-59).toFixed(1)+'" y="'+(p[1]-22).toFixed(1)+'" width="118" height="44" rx="12" fill="'+(on?'color-mix(in srgb,var(--done) 14%,var(--bg))':'var(--soft)')+'" stroke="'+(on?'var(--done)':'var(--line)')+'"/><text x="'+p[0].toFixed(1)+'" y="'+(p[1]-(on?3:-4)).toFixed(1)+'" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">'+esc(MAP[i].k)+'</text>'+(on?'<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+12).toFixed(1)+'" text-anchor="middle" font-size="9" font-weight="500" fill="var(--mute)">'+esc(MAP[i].a)+'</text>':'')+'</g>'});
+return'<svg viewBox="0 0 340 300" role="group" aria-label="Mind map of the monsoon">'+g+'</svg>'}
+function pClose(){const done={map:S.mmDone,cards:S.cardsDone,ans:S.ansDone},n=Object.values(done).filter(Boolean).length;
+let h='<div class="kick">Close the theme · '+n+' of 3</div><h2>Make it yours</h2><p class="hint">Produce three things. That’s what makes it stick.</p>';
+h+='<div class="outs">'+[['map','Mind map'],['cards','5 cards'],['ans','Answer']].map(([k,t])=>'<button data-out="'+k+'" class="'+(done[k]?'ok':'')+'" aria-current="'+(S.out===k)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+(done[k]?'<path d="m5 12 5 5 9-10"/>':OUTI[k])+'</svg>'+t+'</button>').join('')+'</div>';
+if(S.out==='map'){h+='<p class="hint" style="margin-top:14px">Draw it on paper first. Then tap each branch to check.</p><div class="mm">'+mmSVG()+'</div><button class="btn'+(S.mmDone?' g':'')+'" style="width:100%" data-mmdone aria-pressed="'+S.mmDone+'"'+(S.mm.length<MAP.length&&!S.mmDone?' disabled':'')+'>'+(S.mmDone?'✓ Map drawn':S.mm.length<MAP.length?S.mm.length+' of '+MAP.length+' checked':'My map is drawn')+'</button>'}
+if(S.out==='cards'){h+='<p class="hint" style="margin-top:14px">Pick the five you most want to remember. <b>'+S.cards.length+'/5</b></p><div class="pick">'+CARDS.map(c=>{const on=S.cards.includes(c.id);return'<button data-card="'+c.id+'" aria-pressed="'+on+'"'+(!on&&S.cards.length>=5||S.cardsDone?' disabled':'')+'><i>✓</i><span>'+esc(c.q)+'<small>'+esc(c.a)+'</small></span></button>'}).join('')+'</div><button class="btn'+(S.cardsDone?' g':' p')+'" style="width:100%;margin-top:10px" data-cardsdone'+(S.cards.length<5||S.cardsDone?' disabled':'')+'>'+(S.cardsDone?'✓ Added to revision':'Add 5 to revision')+'</button>'}
+if(S.out==='ans'){const L=aLeft(),w=(S.ans.trim().match(/\S+/g)||[]).length;
+h+='<div class="tmr"><div class="k">GS III · 150 WORDS · 7 MIN</div><div style="font:700 16px/1.35 Archivo,sans-serif;margin-top:2px">'+esc(ANCHOR.answerQ)+'</div></div>';
+h+='<div class="wc"><b id="wcn">'+w+'<small> / 150 words</small></b><button class="btn sm'+(S.aRun?'':' p')+'" data-arun><span id="anum">'+mmss(L)+'</span> '+(S.aRun?'Pause':L<420?'Resume':'Start')+'</button></div><div class="wbar"><i id="wbar" style="width:'+Math.min(100,w/1.5)+'%"></i></div>';
+h+='<textarea id="ansb" placeholder="Or write on paper and tick below." aria-label="Your answer">'+esc(S.ans)+'</textarea>';
+h+='<h3 style="margin-top:14px">Check it yourself</h3><div class="rub">'+RUB.map((r,i)=>{const d=S.rub.includes(i);return'<div class="ch" style="grid-template-columns:minmax(0,1fr) auto"><span class="w">'+esc(r)+'</span><button class="ck" data-rub="'+i+'" aria-pressed="'+d+'" aria-label="'+esc(r)+'">✓</button></div>'}).join('')+'</div>';
+h+='<button class="btn'+(S.ansDone?' g':'')+'" style="width:100%;margin-top:10px" data-ansdone aria-pressed="'+S.ansDone+'">'+(S.ansDone?'✓ Answer written · '+S.rub.length+'/4':'I’ve written it')+'</button>'}
+return h}
+const PANELS=[pAsk,pPapers,pNcert,pDepth,pClose];
+function render(){renderMini();renderSteps();$('pan').innerHTML=PANELS[S.step]();
+$('asub').textContent='Theme '+ANCHOR.n+' of '+ANCHOR.of+' · '+ANCHOR.cluster;
+const last=S.step===STEPS.length-1,nx=$('nx');$('pv').disabled=S.step===0;
+if(last){const ok=S.mmDone&&S.cardsDone&&S.ansDone;nx.className='nx cl';nx.disabled=!ok&&!S.closed;nx.innerHTML=S.closed?'✓ Theme closed':ok?'Close the theme':'Close the theme <small>'+[S.mmDone,S.cardsDone,S.ansDone].filter(Boolean).length+'/3</small>'}
+else{nx.className='nx';nx.disabled=false;nx.innerHTML='Next: '+STEPS[S.step+1].t+' <small>'+STEPS[S.step+1].m+' min</small>'}
+put()}
+const go=i=>{S.step=i;S.flip=false;render();window.scrollTo({top:0,behavior:'smooth'})};
+
+/* events */
+$('steps').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)go(+b.dataset.s)});
+$('pv').addEventListener('click',()=>S.step>0&&go(S.step-1));
+$('nx').addEventListener('click',()=>{if(S.step<STEPS.length-1)go(S.step+1);else closeTheme()});
+function pickNode(i){S.sel=i;render();const n=$('pan').querySelector('[data-n="'+i+'"]');if(n)n.focus({preventScroll:true})}
+$('pan').addEventListener('keydown',e=>{const g=e.target.closest('.nd,.br');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+$('pan').addEventListener('click',e=>{const t=e.target.closest('[data-guess],.nd,[data-show],[data-seen],[data-nextp],[data-di],[data-tid],[data-read],[data-flip],[data-fact],[data-fagain],[data-trun],[data-treset],[data-cp],[data-out],.br,[data-mmdone],[data-card],[data-cardsdone],[data-arun],[data-rub],[data-ansdone]');if(!t)return;const d=t.dataset;
+if(d.guess){S.guess=d.guess;render();return}
+if(t.classList.contains('nd')){pickNode(+d.n);return}
+if(d.show){S.shown.push(d.show);render();return}
+if(d.seen){S.seen=S.seen.includes(d.seen)?S.seen.filter(x=>x!==d.seen):[...S.seen,d.seen];render();return}
+if('nextp' in d){const i=ANG.findIndex((a,j)=>j>S.sel&&!S.seen.includes(a.p));pickNode(i>=0?i:(S.sel+1)%ANG.length);return}
+if(d.di){S.di=+d.di;render();return}
+if(d.tid){openTopic(d.tid);return}
+if(d.read){const i=+d.read;S.read=S.read.includes(i)?S.read.filter(x=>x!==i):[...S.read,i];render();return}
+if('flip' in d){S.flip=true;render();return}
+if(d.fact){const f=FACTS[S.fi];S.facts[f.id]=d.fact;if(d.fact==='n')addDeck([{id:'nc-'+f.id,sj:'NCERT · monsoon',q:f.q,a:f.a}],1);S.fi++;S.flip=false;render();return}
+if('fagain' in d){S.fi=0;S.facts={};render();return}
+if('trun' in d){if(S.tRun){S.tLeft=tLeft();S.tRun=0}else if(tLeft()>0){S.tRun=1;S.tAt=Date.now()}render();return}
+if('treset' in d){S.tRun=0;S.tLeft=DEPTH.mins*60;render();return}
+if(d.cp){const i=+d.cp;S.cps=S.cps.includes(i)?S.cps.filter(x=>x!==i):[...S.cps,i];render();return}
+if(d.out){S.out=d.out;render();return}
+if(t.classList.contains('br')){const i=+d.mm;if(!S.mm.includes(i))S.mm.push(i);render();const n=$('pan').querySelector('[data-mm="'+i+'"]');if(n)n.focus({preventScroll:true});return}
+if('mmdone' in d){S.mmDone=!S.mmDone;hubOut('map',S.mmDone);if(S.mmDone&&!S.cardsDone)S.out='cards';render();return}
+if(d.card){S.cards=S.cards.includes(d.card)?S.cards.filter(x=>x!==d.card):[...S.cards,d.card];render();return}
+if('cardsdone' in d){addDeck(CARDS.filter(c=>S.cards.includes(c.id)).map(c=>({...c,sj:'Theme · monsoon'})),1);S.cardsDone=true;hubOut('cards',true);if(!S.ansDone)S.out='ans';render();return}
+if('arun' in d){if(S.aRun){S.aLeft=aLeft();S.aRun=0}else if(aLeft()>0){S.aRun=1;S.aAt=Date.now()}render();return}
+if(d.rub){const i=+d.rub;S.rub=S.rub.includes(i)?S.rub.filter(x=>x!==i):[...S.rub,i];render();return}
+if('ansdone' in d){S.ansDone=!S.ansDone;if(S.ansDone&&S.aRun){S.aLeft=aLeft();S.aRun=0}hubOut('ans',S.ansDone);render();return}
+});
+$('pan').addEventListener('input',e=>{if(e.target.id!=='ansb')return;S.ans=e.target.value;const w=(S.ans.trim().match(/\S+/g)||[]).length;$('wcn').firstChild.textContent=w;$('wbar').style.width=Math.min(100,w/1.5)+'%';put()});
+$('pan').addEventListener('submit',e=>{if(e.target.id!=='parkf')return;e.preventDefault();const v=$('parki').value.trim();if(v){S.park.push(v);render();$('parki').focus()}});
+/* shared with the Today hub: same deck and same "close the theme" ticks */
+function addDeck(cs,inDays){const deck=load('hub-deck',[]);cs.forEach(c=>{if(!deck.some(d=>d.id===c.id))deck.push({...c,iv:0,due:dayNo()+inDays})});save('hub-deck',deck)}
+function hubOut(k,on){let o=load('hub-anchor-'+dkey(),[]);o=on?[...new Set([...o,k])]:o.filter(x=>x!==k);save('hub-anchor-'+dkey(),o)}
+/* timers tick without re-rendering the panel */
+setInterval(()=>{if(S.step===3&&S.tRun){const L=tLeft(),r=96,C=2*Math.PI*r;if($('tnum'))$('tnum').textContent=mmss(L);if($('tarc'))$('tarc').setAttribute('stroke-dasharray',(C*(1-L/(DEPTH.mins*60))).toFixed(1)+' '+C.toFixed(1));if(L===0){S.tLeft=0;S.tRun=0;render()}}
+if(S.step===4&&S.aRun&&$('anum')){const L=aLeft();$('anum').textContent=mmss(L);if(L===0){S.aLeft=0;S.aRun=0;render()}}},1000);
+
+/* sheets */
+const sh=$('sheet'),shc=$('shc');
+const head=t=>'<div class="shh"><h3>'+t+'</h3><button class="x" data-close aria-label="Close">×</button></div>';
+sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('[data-close]'))sh.close()});
+function openTopic(id){const t=ANCHOR.topics[id]||ANCHOR.stretch[id];shc.innerHTML=head(id)+'<p style="margin:0 0 8px;font-weight:600">'+esc(t.t)+'</p><div class="tl"><span class="tag">PYQ</span><span>'+({H:'Asked most years',M:'Asked every few years',L:'Rarely asked'}[t.pyq])+'</span></div>'+(t.depth?'<div class="tl"><span class="tag">D</span><span>Dense: gets today’s depth slot</span></div>':'')+(ANCHOR.stretch[id]?'<div class="tl"><span class="tag">!</span><span>Not linked to this theme in the map yet</span></div>':'');sh.showModal()}
+$('b-mini').addEventListener('click',()=>{shc.innerHTML=head('Today’s topics')+tids.map(id=>{const t=ANCHOR.topics[id],s=cstate(id);return'<div class="tl"><i class="cell s'+s+'" style="--c:'+PCOL[t.p]+'"></i><span>'+esc(t.t)+'<small>'+id+' · '+(s===3?'closed':s?'seen today':'not yet')+(t.depth?' · depth':'')+'</small></span></div>'}).join('')+'<div class="tl"><i class="cell str"></i><span>'+esc(ANCHOR.stretch['PSIR1.B.09'].t)+'<small>PSIR1.B.09 · stretch link, not counted</small></span></div><p class="hint" style="margin-top:10px">Grey: not yet · Blue: seen today · Green: closed. Closing ticks them on your syllabus map.</p>';sh.showModal()});
+$('b-ring').addEventListener('click',()=>{shc.innerHTML=head('Rings')+'<p class="hint">Every theme comes round four times, each ring deeper. The next ring opens at 70%.</p>'+RINGS.map((r,i)=>'<div class="rg'+(i===0?' on':'')+'"><b>'+(i+1)+'</b><span><b style="all:unset;font:700 15px Archivo,sans-serif">'+r[0]+'</b><small>'+r[1]+'</small></span></div>').join('');sh.showModal()});
+function closeTheme(){if(!S.closed){S.closed=true;const cov=load('learn-cov',{});tids.forEach(id=>{cov[id]=Math.max(cov[id]||0,id===DEPTH.id&&S.cps.length===DEPTH.cps.length?2:1)});save('learn-cov',cov);render()}
+shc.innerHTML=head('Theme closed')+'<div class="win"><div class="big">+'+tids.length+'</div><div style="font:700 15px Archivo,sans-serif;color:var(--mute)">topics ticked · Ring 1</div><div class="sq">'+tids.map((id,i)=>'<i class="cell s3 pop" style="animation-delay:'+(i*70)+'ms"></i>').join('')+'</div></div><div class="endq"><div class="k">TOMORROW · '+esc(ANCHOR.next.title.toUpperCase())+'</div><p>'+esc(ANCHOR.next.q)+'</p></div><div class="row2"><a class="btn p" href="today-hub.html" style="display:grid;place-items:center;text-decoration:none;color:#1b1205">Back to Today</a><button class="btn" data-close>Stay here</button></div>';sh.showModal()}
+render();
+}
+</script>
+</body>
+</html>

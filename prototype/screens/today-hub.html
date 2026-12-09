@@ -199,7 +199,7 @@ td.s{text-align:center;font-weight:700;white-space:nowrap}
 </main>
 <nav class="tabbar" aria-label="Main">
 <a href="#" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Today</a>
-<a href="#ah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Learn</a>
+<a href="learn-anchor.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Learn</a>
 <a href="#" id="t-prac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg>Practice</a>
 <a href="home-countdown.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Countdown</a>
 </nav>
@@ -322,7 +322,7 @@ $('ring').addEventListener('click',e=>{const a=e.target.closest('.arc');if(a)pic
 $('ring').addEventListener('keydown',e=>{const a=e.target.closest('.arc');if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const i=+a.dataset.i;pickArc(i);$('ring').querySelector('[data-i="'+i+'"]').focus()}});
 $('cdone').addEventListener('click',()=>toggle(+$('cdone').dataset.i));
 $('list').addEventListener('click',e=>{const b=e.target.closest('.ck');if(b)toggle(+b.dataset.i)});
-$('cgo').addEventListener('click',()=>{const b=PLAN[+$('cgo').dataset.i];if(b.act==='rev')openRev();else if(b.act==='quiz')openQuiz();else if(b.act==='news')openNews();else $('ah').scrollIntoView({behavior:'smooth'})});
+$('cgo').addEventListener('click',()=>{const b=PLAN[+$('cgo').dataset.i];if(b.act==='rev')openRev();else if(b.act==='quiz')openQuiz();else if(b.act==='news')openNews();else if(b.anc)location.href='learn-anchor.html';else $('ah').scrollIntoView({behavior:'smooth'})});
 
 /* counters */
 const donut=(id,v,t,c)=>{const r=19,C=2*Math.PI*r,f=t?Math.min(1,v/t):1;$(id).innerHTML='<circle cx="25" cy="25" r="'+r+'" fill="none" stroke="var(--line)" stroke-width="5"/>'+(f>0?'<circle cx="25" cy="25" r="'+r+'" fill="none" stroke="'+c+'" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+(C*f).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 25 25)"/>':'')};
