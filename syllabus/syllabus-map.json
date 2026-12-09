@@ -68,6 +68,22 @@
       "note": "Qualifying: 33% needed, marks not counted."
     },
     {
+      "id": "LANG",
+      "name": "Mains Paper A: Indian language (qualifying)",
+      "stage": "Mains",
+      "marks": 300,
+      "counts": false,
+      "note": "Qualifying: 25% needed, marks not counted. One of the Eighth Schedule languages."
+    },
+    {
+      "id": "ENG",
+      "name": "Mains Paper B: English (qualifying)",
+      "stage": "Mains",
+      "marks": 300,
+      "counts": false,
+      "note": "Qualifying: 25% needed, marks not counted."
+    },
+    {
       "id": "ESSAY",
       "name": "Essay",
       "stage": "Mains",
@@ -202,6 +218,29 @@
         "CSAT.SK.08",
         "CSAT.SK.09",
         "CSAT.SK.10"
+      ]
+    },
+    {
+      "paper": "LANG",
+      "code": "QL",
+      "heading": "Paper A: comprehension, précis, usage and vocabulary, short essays, translation (Class X level)",
+      "topics": [
+        "LANG.QL.01",
+        "LANG.QL.02",
+        "LANG.QL.03",
+        "LANG.QL.04",
+        "LANG.QL.05"
+      ]
+    },
+    {
+      "paper": "ENG",
+      "code": "QL",
+      "heading": "Paper B: comprehension, précis, usage and vocabulary, short essays (Class X level)",
+      "topics": [
+        "ENG.QL.01",
+        "ENG.QL.02",
+        "ENG.QL.03",
+        "ENG.QL.04"
       ]
     },
     {
@@ -426,7 +465,8 @@
         "GS3.AGR.05",
         "GS3.AGR.06",
         "GS3.AGR.07",
-        "GS3.AGR.08"
+        "GS3.AGR.08",
+        "GS3.AGR.09"
       ]
     },
     {
@@ -656,7 +696,8 @@
         "STAT2.OPT.03",
         "STAT2.OPT.04",
         "STAT2.OPT.05",
-        "STAT2.OPT.06"
+        "STAT2.OPT.06",
+        "STAT2.OPT.07"
       ]
     },
     {
@@ -1826,6 +1867,285 @@
         ]
       },
       "pyq": "L",
+      "depth": false,
+      "track": "drill",
+      "anchors": [],
+      "coverage": "drill"
+    },
+    {
+      "id": "LANG.QL.01",
+      "paper": "LANG",
+      "section": "QL",
+      "title": "Comprehension of given passages",
+      "serves": [
+        "LANG"
+      ],
+      "optional": null,
+      "entry_ring": 1,
+      "rings": {
+        "1": [
+          "Class X textbook in the chosen language"
+        ],
+        "2": [
+          "A standard grammar of the chosen language"
+        ],
+        "3": [
+          "UPSC Paper A PYQs in your language",
+          "One timed paper a month"
+        ],
+        "4": [
+          "A newspaper in your language"
+        ]
+      },
+      "pyq": "H",
+      "depth": false,
+      "track": "drill",
+      "anchors": [],
+      "coverage": "drill"
+    },
+    {
+      "id": "LANG.QL.02",
+      "paper": "LANG",
+      "section": "QL",
+      "title": "Précis writing",
+      "serves": [
+        "LANG"
+      ],
+      "optional": null,
+      "entry_ring": 1,
+      "rings": {
+        "1": [
+          "Class X textbook in the chosen language"
+        ],
+        "2": [
+          "A standard grammar of the chosen language"
+        ],
+        "3": [
+          "UPSC Paper A PYQs in your language",
+          "One timed paper a month"
+        ],
+        "4": [
+          "A newspaper in your language"
+        ]
+      },
+      "pyq": "H",
+      "depth": false,
+      "track": "drill",
+      "anchors": [],
+      "coverage": "drill"
+    },
+    {
+      "id": "LANG.QL.03",
+      "paper": "LANG",
+      "section": "QL",
+      "title": "Usage and vocabulary",
+      "serves": [
+        "LANG"
+      ],
+      "optional": null,
+      "entry_ring": 1,
+      "rings": {
+        "1": [
+          "Class X textbook in the chosen language"
+        ],
+        "2": [
+          "A standard grammar of the chosen language"
+        ],
+        "3": [
+          "UPSC Paper A PYQs in your language",
+          "One timed paper a month"
+        ],
+        "4": [
+          "A newspaper in your language"
+        ]
+      },
+      "pyq": "H",
+      "depth": false,
+      "track": "drill",
+      "anchors": [],
+      "coverage": "drill"
+    },
+    {
+      "id": "LANG.QL.04",
+      "paper": "LANG",
+      "section": "QL",
+      "title": "Short essays",
+      "serves": [
+        "LANG"
+      ],
+      "optional": null,
+      "entry_ring": 1,
+      "rings": {
+        "1": [
+          "Class X textbook in the chosen language"
+        ],
+        "2": [
+          "A standard grammar of the chosen language"
+        ],
+        "3": [
+          "UPSC Paper A PYQs in your language",
+          "One timed paper a month"
+        ],
+        "4": [
+          "A newspaper in your language"
+        ]
+      },
+      "pyq": "M",
+      "depth": false,
+      "track": "drill",
+      "anchors": [],
+      "coverage": "drill"
+    },
+    {
+      "id": "LANG.QL.05",
+      "paper": "LANG",
+      "section": "QL",
+      "title": "Translation: English to the language, and the language to English",
+      "serves": [
+        "LANG"
+      ],
+      "optional": null,
+      "entry_ring": 1,
+      "rings": {
+        "1": [
+          "Class X textbook in the chosen language"
+        ],
+        "2": [
+          "A standard grammar of the chosen language"
+        ],
+        "3": [
+          "UPSC Paper A PYQs in your language",
+          "One timed paper a month"
+        ],
+        "4": [
+          "A newspaper in your language"
+        ]
+      },
+      "pyq": "H",
+      "depth": false,
+      "track": "drill",
+      "anchors": [],
+      "coverage": "drill"
+    },
+    {
+      "id": "ENG.QL.01",
+      "paper": "ENG",
+      "section": "QL",
+      "title": "Comprehension of given passages",
+      "serves": [
+        "ENG"
+      ],
+      "optional": null,
+      "entry_ring": 1,
+      "rings": {
+        "1": [
+          "NCERT IX-X English"
+        ],
+        "2": [
+          "Wren and Martin, High School English Grammar and Composition"
+        ],
+        "3": [
+          "UPSC Paper B (English) PYQs",
+          "One timed paper a month"
+        ],
+        "4": [
+          "Editorials for précis practice"
+        ]
+      },
+      "pyq": "H",
+      "depth": false,
+      "track": "drill",
+      "anchors": [],
+      "coverage": "drill"
+    },
+    {
+      "id": "ENG.QL.02",
+      "paper": "ENG",
+      "section": "QL",
+      "title": "Précis writing",
+      "serves": [
+        "ENG"
+      ],
+      "optional": null,
+      "entry_ring": 1,
+      "rings": {
+        "1": [
+          "NCERT IX-X English"
+        ],
+        "2": [
+          "Wren and Martin, High School English Grammar and Composition"
+        ],
+        "3": [
+          "UPSC Paper B (English) PYQs",
+          "One timed paper a month"
+        ],
+        "4": [
+          "Editorials for précis practice"
+        ]
+      },
+      "pyq": "H",
+      "depth": false,
+      "track": "drill",
+      "anchors": [],
+      "coverage": "drill"
+    },
+    {
+      "id": "ENG.QL.03",
+      "paper": "ENG",
+      "section": "QL",
+      "title": "Usage and vocabulary",
+      "serves": [
+        "ENG"
+      ],
+      "optional": null,
+      "entry_ring": 1,
+      "rings": {
+        "1": [
+          "NCERT IX-X English"
+        ],
+        "2": [
+          "Wren and Martin, High School English Grammar and Composition"
+        ],
+        "3": [
+          "UPSC Paper B (English) PYQs",
+          "One timed paper a month"
+        ],
+        "4": [
+          "Editorials for précis practice"
+        ]
+      },
+      "pyq": "H",
+      "depth": false,
+      "track": "drill",
+      "anchors": [],
+      "coverage": "drill"
+    },
+    {
+      "id": "ENG.QL.04",
+      "paper": "ENG",
+      "section": "QL",
+      "title": "Short essays",
+      "serves": [
+        "ENG"
+      ],
+      "optional": null,
+      "entry_ring": 1,
+      "rings": {
+        "1": [
+          "NCERT IX-X English"
+        ],
+        "2": [
+          "Wren and Martin, High School English Grammar and Composition"
+        ],
+        "3": [
+          "UPSC Paper B (English) PYQs",
+          "One timed paper a month"
+        ],
+        "4": [
+          "Editorials for précis practice"
+        ]
+      },
+      "pyq": "M",
       "depth": false,
       "track": "drill",
       "anchors": [],
@@ -4577,7 +4897,7 @@
       "id": "GS1.GEO.11",
       "paper": "GS1",
       "section": "GEO",
-      "title": "World physiography and distribution of key natural resources",
+      "title": "World physiography; key natural resources across the world, South Asia and the subcontinent",
       "serves": [
         "GS1",
         "PRE"
@@ -5057,7 +5377,7 @@
       "id": "GS2.CON.06",
       "paper": "GS2",
       "section": "CON",
-      "title": "Federalism: Centre-state relations, devolution of powers and finances",
+      "title": "Federalism: Centre-state relations, devolution of powers and finances up to local levels",
       "serves": [
         "GS2",
         "PRE",
@@ -6722,7 +7042,7 @@
       "id": "GS3.AGR.02",
       "paper": "GS3",
       "section": "AGR",
-      "title": "Farm inputs: seeds, fertiliser, credit, technology",
+      "title": "Farm inputs: seeds, fertiliser, credit, technology missions",
       "serves": [
         "GS3",
         "PRE"
@@ -6912,7 +7232,7 @@
       "id": "GS3.AGR.07",
       "paper": "GS3",
       "section": "AGR",
-      "title": "Animal rearing, fisheries and allied sectors",
+      "title": "Economics of animal rearing; fisheries and allied sectors",
       "serves": [
         "GS3",
         "PRE"
@@ -6980,6 +7300,44 @@
       "track": "anchor",
       "anchors": [],
       "coverage": "gap_sweep"
+    },
+    {
+      "id": "GS3.AGR.09",
+      "paper": "GS3",
+      "section": "AGR",
+      "title": "Storage, transport and marketing of farm produce (APMC, e-NAM, warehousing)",
+      "serves": [
+        "GS3",
+        "PRE"
+      ],
+      "optional": null,
+      "entry_ring": 1,
+      "rings": {
+        "1": [
+          "NCERT XII India People and Economy (agriculture)"
+        ],
+        "2": [
+          "Ramesh Singh (agriculture chapters)",
+          "Economic Survey agriculture chapter"
+        ],
+        "3": [
+          "UPSC Mains GS3 PYQs 2013 onward",
+          "Timed 150 and 250-word answers"
+        ],
+        "4": [
+          "Economic Survey",
+          "Union Budget",
+          "RBI Monetary Policy Reports",
+          "PIB"
+        ]
+      },
+      "pyq": "H",
+      "depth": false,
+      "track": "anchor",
+      "anchors": [
+        "A17"
+      ],
+      "coverage": "anchor"
     },
     {
       "id": "GS3.SCI.01",
@@ -10755,7 +11113,7 @@
       "id": "STAT1.INF.07",
       "paper": "STAT1",
       "section": "INF",
-      "title": "Non-parametric tests: Kolmogorov-Smirnov, sign, Wilcoxon, runs",
+      "title": "Non-parametric tests: Kolmogorov goodness of fit, sign, Wilcoxon signed-rank, runs, K-S two-sample, Mann-Whitney, median",
       "serves": [
         "STAT1"
       ],
@@ -10789,7 +11147,7 @@
       "id": "STAT1.INF.08",
       "paper": "STAT1",
       "section": "INF",
-      "title": "Wald's SPRT: OC and ASN functions",
+      "title": "Wald's SPRT: OC and ASN functions, Wald's fundamental identity",
       "serves": [
         "STAT1"
       ],
@@ -11213,7 +11571,7 @@
       "id": "STAT2.IND.01",
       "paper": "STAT2",
       "section": "IND",
-      "title": "Control charts for variables and attributes; CUSUM",
+      "title": "Control charts: X, R, s, p, np, c; CUSUM",
       "serves": [
         "STAT2"
       ],
@@ -11455,7 +11813,7 @@
       "id": "STAT2.OPT.04",
       "paper": "STAT2",
       "section": "OPT",
-      "title": "Replacement and inventory models",
+      "title": "Replacement policies; inventory with deterministic and stochastic demand",
       "serves": [
         "STAT2"
       ],
@@ -11488,7 +11846,7 @@
       "id": "STAT2.OPT.05",
       "paper": "STAT2",
       "section": "OPT",
-      "title": "Markov chains and queueing models",
+      "title": "Markov chains (discrete and continuous time), Poisson process, queues M/M/1, M/M/K, G/M/1, M/G/1",
       "serves": [
         "STAT2"
       ],
@@ -11521,7 +11879,7 @@
       "id": "STAT2.OPT.06",
       "paper": "STAT2",
       "section": "OPT",
-      "title": "Sequencing and scheduling problems",
+      "title": "Storage models (dam type)",
       "serves": [
         "STAT2"
       ],
@@ -11542,14 +11900,46 @@
           "SRS and Census data"
         ]
       },
-      "pyq": "M",
+      "pyq": "L",
       "depth": false,
       "track": "anchor",
       "anchors": [
-        "A19",
-        "A54"
+        "A03"
       ],
       "coverage": "anchor"
+    },
+    {
+      "id": "STAT2.OPT.07",
+      "paper": "STAT2",
+      "section": "OPT",
+      "title": "Solving statistical problems on a computer with packages such as SPSS",
+      "serves": [
+        "STAT2"
+      ],
+      "optional": "Statistics",
+      "entry_ring": 1,
+      "rings": {
+        "1": [
+          "NCERT XII Mathematics (linear programming)"
+        ],
+        "2": [
+          "HA Taha, Operations Research",
+          "Kanti Swarup, Gupta and Man Mohan, Operations Research"
+        ],
+        "3": [
+          "UPSC Statistics Paper 2 PYQs (and IES/ISS papers)",
+          "Timed derivations and numericals"
+        ],
+        "4": [
+          "MoSPI releases (CPI, IIP, GDP, PLFS)",
+          "SRS and Census data"
+        ]
+      },
+      "pyq": "M",
+      "depth": false,
+      "track": "drill",
+      "anchors": [],
+      "coverage": "drill"
     },
     {
       "id": "STAT2.QES.01",
@@ -12114,6 +12504,7 @@
         "PSIR1.B.09",
         "PSIR2.B.03",
         "GS3.ECO.11",
+        "STAT2.OPT.06",
         "PRE.CUR.03"
       ],
       "by_paper": {
@@ -12134,6 +12525,9 @@
         "PSIR2": [
           "PSIR2.B.03"
         ],
+        "STAT2": [
+          "STAT2.OPT.06"
+        ],
         "PRE": [
           "PRE.CUR.03"
         ]
@@ -12144,7 +12538,8 @@
         "GS2",
         "GS3",
         "PSIR1",
-        "PSIR2"
+        "PSIR2",
+        "STAT2"
       ]
     },
     {
@@ -12860,6 +13255,7 @@
         "GS3.AGR.03",
         "GS3.AGR.04",
         "GS3.AGR.05",
+        "GS3.AGR.09",
         "GS2.GOV.07",
         "STAT2.OPT.04",
         "STAT2.QES.02",
@@ -12870,7 +13266,8 @@
         "GS3": [
           "GS3.AGR.03",
           "GS3.AGR.04",
-          "GS3.AGR.05"
+          "GS3.AGR.05",
+          "GS3.AGR.09"
         ],
         "GS2": [
           "GS2.GOV.07"
@@ -12955,7 +13352,6 @@
         "GS3.ECO.12",
         "GS1.GEO.13",
         "STAT2.OPT.01",
-        "STAT2.OPT.06",
         "GS4.ETH.20",
         "ESSAY.TH.05"
       ],
@@ -12968,8 +13364,7 @@
           "GS1.GEO.13"
         ],
         "STAT2": [
-          "STAT2.OPT.01",
-          "STAT2.OPT.06"
+          "STAT2.OPT.01"
         ],
         "GS4": [
           "GS4.ETH.20"
@@ -14599,7 +14994,6 @@
         "STAT2.OPT.05",
         "STAT2.OPT.01",
         "STAT2.OPT.03",
-        "STAT2.OPT.06",
         "GS2.GOV.08",
         "GS4.ETH.19",
         "CSAT.SK.08"
@@ -14608,8 +15002,7 @@
         "STAT2": [
           "STAT2.OPT.05",
           "STAT2.OPT.01",
-          "STAT2.OPT.03",
-          "STAT2.OPT.06"
+          "STAT2.OPT.03"
         ],
         "GS2": [
           "GS2.GOV.08"
@@ -15447,16 +15840,26 @@
     "CSAT.SK.06",
     "CSAT.SK.07",
     "CSAT.SK.10",
+    "LANG.QL.01",
+    "LANG.QL.02",
+    "LANG.QL.03",
+    "LANG.QL.04",
+    "LANG.QL.05",
+    "ENG.QL.01",
+    "ENG.QL.02",
+    "ENG.QL.03",
+    "ENG.QL.04",
     "ESSAY.TH.01",
     "ESSAY.TH.10",
-    "GS4.ETH.21"
+    "GS4.ETH.21",
+    "STAT2.OPT.07"
   ],
   "stats": {
-    "topics": 303,
+    "topics": 314,
     "anchors": 71,
-    "anchored": 278,
+    "anchored": 279,
     "depth_slot_only": 7,
-    "drill_only": 9,
+    "drill_only": 19,
     "gap_sweep": 9,
     "depth_flagged": 41,
     "per_paper": {
@@ -15477,6 +15880,24 @@
         "gap_sweep": 0,
         "depth_flagged": 0,
         "pyq_high": 4
+      },
+      "LANG": {
+        "topics": 5,
+        "anchored": 0,
+        "depth_slot": 0,
+        "drill": 5,
+        "gap_sweep": 0,
+        "depth_flagged": 0,
+        "pyq_high": 4
+      },
+      "ENG": {
+        "topics": 4,
+        "anchored": 0,
+        "depth_slot": 0,
+        "drill": 4,
+        "gap_sweep": 0,
+        "depth_flagged": 0,
+        "pyq_high": 3
       },
       "ESSAY": {
         "topics": 10,
@@ -15506,13 +15927,13 @@
         "pyq_high": 20
       },
       "GS3": {
-        "topics": 42,
-        "anchored": 40,
+        "topics": 43,
+        "anchored": 41,
         "depth_slot": 0,
         "drill": 0,
         "gap_sweep": 2,
         "depth_flagged": 3,
-        "pyq_high": 22
+        "pyq_high": 23
       },
       "GS4": {
         "topics": 21,
@@ -15551,10 +15972,10 @@
         "pyq_high": 13
       },
       "STAT2": {
-        "topics": 22,
+        "topics": 23,
         "anchored": 21,
         "depth_slot": 0,
-        "drill": 0,
+        "drill": 1,
         "gap_sweep": 1,
         "depth_flagged": 3,
         "pyq_high": 11

@@ -43,6 +43,10 @@ PAPERS = {
               "note": "Objective. Decides the Prelims cut-off."},
     "CSAT":  {"name": "Prelims GS Paper II (CSAT)", "stage": "Prelims", "marks": 200, "counts": False,
               "note": "Qualifying: 33% needed, marks not counted."},
+    "LANG":  {"name": "Mains Paper A: Indian language (qualifying)", "stage": "Mains", "marks": 300, "counts": False,
+              "note": "Qualifying: 25% needed, marks not counted. One of the Eighth Schedule languages."},
+    "ENG":   {"name": "Mains Paper B: English (qualifying)", "stage": "Mains", "marks": 300, "counts": False,
+              "note": "Qualifying: 25% needed, marks not counted."},
     "ESSAY": {"name": "Essay", "stage": "Mains", "marks": 250, "counts": True,
               "note": "Two essays, one from each section."},
     "GS1":   {"name": "GS Paper I: Heritage, culture, history, geography, society", "stage": "Mains", "marks": 250, "counts": True},
@@ -59,6 +63,8 @@ PAPERS = {
 R3 = {
     "PRE": ["UPSC Prelims GS PYQs 2013 onward (topic-wise)", "Sectional MCQ tests"],
     "CSAT": ["UPSC CSAT PYQs 2011 onward", "Timed sectional sets"],
+    "LANG": ["UPSC Paper A PYQs in your language", "One timed paper a month"],
+    "ENG": ["UPSC Paper B (English) PYQs", "One timed paper a month"],
     "ESSAY": ["UPSC Essay PYQs 1993 onward", "One full essay a week, self-scored"],
     "GS1": ["UPSC Mains GS1 PYQs 2013 onward", "Timed 150 and 250-word answers"],
     "GS2": ["UPSC Mains GS2 PYQs 2013 onward", "Timed 150 and 250-word answers"],
@@ -72,6 +78,8 @@ R3 = {
 R4 = {
     "PRE": ["The Hindu / Indian Express", "PIB", "Monthly current affairs compilation"],
     "CSAT": ["Editorials as reading-comprehension practice"],
+    "LANG": ["A newspaper in your language"],
+    "ENG": ["Editorials for précis practice"],
     "ESSAY": ["Editorials and Yojana for examples", "Your own anchor notes"],
     "GS1": ["The Hindu / Indian Express", "Yojana, Kurukshetra"],
     "GS2": ["The Hindu / Indian Express", "PRS Legislative Research", "Supreme Court judgments in the news"],
@@ -143,6 +151,22 @@ SECTIONS = [
         t("Permutation, combination and probability", "M", also="STAT1"),
         t("Data interpretation and data sufficiency", "M", also="STAT2"),
         t("Geometry and mensuration", "L", track="drill"),
+    ]),
+    # ===================== MAINS QUALIFYING LANGUAGE PAPERS =====================
+    ("LANG", "QL", "Paper A: comprehension, précis, usage and vocabulary, short essays, translation (Class X level)",
+     ["Class X textbook in the chosen language"], ["A standard grammar of the chosen language"], [
+        t("Comprehension of given passages", "H", track="drill"),
+        t("Précis writing", "H", track="drill"),
+        t("Usage and vocabulary", "H", track="drill"),
+        t("Short essays", "M", track="drill"),
+        t("Translation: English to the language, and the language to English", "H", track="drill"),
+    ]),
+    ("ENG", "QL", "Paper B: comprehension, précis, usage and vocabulary, short essays (Class X level)",
+     [f"{N} IX-X English"], ["Wren and Martin, High School English Grammar and Composition"], [
+        t("Comprehension of given passages", "H", track="drill"),
+        t("Précis writing", "H", track="drill"),
+        t("Usage and vocabulary", "H", track="drill"),
+        t("Short essays", "M", track="drill"),
     ]),
     # ===================== ESSAY =====================
     ("ESSAY", "TH", "Essays on multiple topics: coherent, organised, concise",
@@ -243,7 +267,7 @@ SECTIONS = [
         t("Physiography of India: Himalaya, plains, peninsula, coasts, islands", "H", also="PRE"),
         t("Drainage systems and river basins of India", "H", also="PRE"),
         t("Soils and natural vegetation of India", "M", also="PRE"),
-        t("World physiography and distribution of key natural resources", "M", also="PRE"),
+        t("World physiography; key natural resources across the world, South Asia and the subcontinent", "M", also="PRE"),
         t("Mineral and energy resources: world and India", "M", also="PRE GS3"),
         t("Location factors of primary, secondary and tertiary industries", "M"),
         t("Agricultural geography and cropping patterns", "M", also="GS3 PRE"),
@@ -259,7 +283,7 @@ SECTIONS = [
         t("Fundamental Rights", "H", also="PRE PSIR1", depth=True),
         t("Directive Principles and Fundamental Duties", "M", also="PRE PSIR1"),
         t("Amendment procedure and landmark amendments", "H", also="PRE PSIR1"),
-        t("Federalism: Centre-state relations, devolution of powers and finances", "H", also="PRE PSIR1", depth=True),
+        t("Federalism: Centre-state relations, devolution of powers and finances up to local levels", "H", also="PRE PSIR1", depth=True),
         t("Emergency provisions", "M", also="PRE"),
         t("Comparing India's constitution with others", "M", also="PSIR2"),
         t("Fifth and Sixth Schedules; special provisions (Art 370, 371)", "M", also="PRE"),
@@ -318,13 +342,14 @@ SECTIONS = [
     ("GS3", "AGR", "Agriculture: crops, irrigation, inputs, subsidies, MSP, PDS, food processing, land reforms",
      [f"{N} XII India People and Economy (agriculture)"], ["Ramesh Singh (agriculture chapters)", "Economic Survey agriculture chapter"], [
         t("Major crops, cropping patterns, irrigation systems", "H", also="PRE GS1"),
-        t("Farm inputs: seeds, fertiliser, credit, technology", "M", also="PRE"),
+        t("Farm inputs: seeds, fertiliser, credit, technology missions", "M", also="PRE"),
         t("Farm subsidies and MSP", "H", also="PRE"),
         t("PDS, buffer stocks and food security", "H", also="PRE"),
         t("Food processing and supply chains", "M"),
         t("Land reforms", "M", also="PSIR1"),
-        t("Animal rearing, fisheries and allied sectors", "L", also="PRE"),
+        t("Economics of animal rearing; fisheries and allied sectors", "L", also="PRE"),
         t("e-technology for farmers", "M"),
+        t("Storage, transport and marketing of farm produce (APMC, e-NAM, warehousing)", "H", also="PRE"),
     ]),
     ("GS3", "SCI", "Science and technology: developments, applications, indigenisation, IT, space, biotech, IPR",
      [f"{N} VI-X Science"], ["The Hindu S&T page", "ISRO, DBT, MeitY annual reports"], [
@@ -469,8 +494,8 @@ SECTIONS = [
         t("Prior and posterior; loss and risk; minimax and Bayes estimators", "M"),
         t("Tests: Neyman-Pearson lemma, UMP and UMPU tests, likelihood ratio tests", "H", depth=True, ring=2),
         t("Confidence intervals and their link with tests", "M"),
-        t("Non-parametric tests: Kolmogorov-Smirnov, sign, Wilcoxon, runs", "M"),
-        t("Wald's SPRT: OC and ASN functions", "M", ring=2),
+        t("Non-parametric tests: Kolmogorov goodness of fit, sign, Wilcoxon signed-rank, runs, K-S two-sample, Mann-Whitney, median", "M"),
+        t("Wald's SPRT: OC and ASN functions, Wald's fundamental identity", "M", ring=2),
     ]),
     ("STAT1", "LMA", "Linear inference and multivariate analysis",
      [f"{N} XII Mathematics (matrices)"],
@@ -495,7 +520,7 @@ SECTIONS = [
     # ===================== STATISTICS 2 =====================
     ("STAT2", "IND", "Industrial statistics",
      [f"{N} XI Statistics for Economics"], ["Douglas Montgomery, Introduction to Statistical Quality Control", "Gupta and Kapoor, Fundamentals of Applied Statistics"], [
-        t("Control charts for variables and attributes; CUSUM", "H"),
+        t("Control charts: X, R, s, p, np, c; CUSUM", "H"),
         t("Acceptance sampling: plans, OC/ASN/AOQ/ATI curves, AQL, LTPD, Dodge-Romig tables", "H"),
         t("Reliability, maintainability, availability; series and parallel systems; failure models", "M", ring=2),
         t("Life testing: censored and truncated experiments", "L", ring=2),
@@ -505,9 +530,10 @@ SECTIONS = [
         t("OR models, simulation and Monte Carlo methods", "M"),
         t("Linear programming: simplex, two-phase, duality, sensitivity; transportation and assignment", "H", depth=True),
         t("Game theory: two-person zero-sum games", "M"),
-        t("Replacement and inventory models", "M", ring=2),
-        t("Markov chains and queueing models", "H", ring=2),
-        t("Sequencing and scheduling problems", "M", ring=2),
+        t("Replacement policies; inventory with deterministic and stochastic demand", "M", ring=2),
+        t("Markov chains (discrete and continuous time), Poisson process, queues M/M/1, M/M/K, G/M/1, M/G/1", "H", ring=2),
+        t("Storage models (dam type)", "L", ring=2),
+        t("Solving statistical problems on a computer with packages such as SPSS", "M", track="drill"),
     ]),
     ("STAT2", "QES", "Quantitative economics and official statistics",
      [f"{N} XI Statistics for Economics (index numbers)"],
@@ -550,7 +576,7 @@ anchor(LW, "The Himalaya", "How did a collision of plates shape India's rivers, 
        "GS1.GEO.01 GS1.GEO.02 GS1.GEO.08 GS1.GEO.15 GS3.DM.01 GS3.ENV.02 GS3.SEC.06 GS2.IR.01 PSIR2.B.05")
 anchor(LW, "Rivers and who gets the water", "Why do Indian states and neighbours fight over rivers?",
        ["Inter-state water tribunal verdicts", "Indus Waters Treaty news", "River-linking projects"], [],
-       "GS1.GEO.09 GS3.AGR.01 GS2.CON.06 GS2.STR.06 PSIR1.B.09 PSIR2.B.03 GS3.ECO.11 PRE.CUR.03")
+       "GS1.GEO.09 GS3.AGR.01 GS2.CON.06 GS2.STR.06 PSIR1.B.09 PSIR2.B.03 GS3.ECO.11 STAT2.OPT.06 PRE.CUR.03")
 anchor(LW, "Earthquakes, cyclones and disasters", "Can a country prepare for what it cannot predict?",
        ["Cyclone landfall", "Earthquake anywhere in Asia", "NDMA advisories"], [4, 5, 10, 11],
        "GS1.GEO.03 GS1.GEO.06 GS3.DM.01 GS2.STR.10 STAT1.PROB.07 GS4.ETH.11 ESSAY.TH.07")
@@ -593,13 +619,13 @@ anchor(MM, "GST and cooperative federalism", "Can one tax make the states and th
        "GS3.ECO.08 GS2.CON.06 GS2.CON.05 PSIR1.B.09 GS2.STR.09 PRE.CUR.05")
 anchor(MM, "MSP, food stocks and the ration shop", "How does India feed 80 crore people every month?",
        ["MSP announcement", "Farmer protests", "Food inflation"], [6, 10],
-       "GS3.AGR.03 GS3.AGR.04 GS3.AGR.05 GS2.GOV.07 STAT2.OPT.04 STAT2.QES.02 GS1.SOC.04 ESSAY.TH.05")
+       "GS3.AGR.03 GS3.AGR.04 GS3.AGR.05 GS3.AGR.09 GS2.GOV.07 STAT2.OPT.04 STAT2.QES.02 GS1.SOC.04 ESSAY.TH.05")
 anchor(MM, "Banks, bad loans and fraud", "Why do banks fail, and who pays when they do?",
        ["RBI Financial Stability Report", "Bank fraud or insolvency news"], [6, 12],
        "GS3.ECO.05 GS3.ECO.07 GS3.SEC.05 GS4.ETH.16 GS4.ETH.20 STAT1.LMA.03 STAT1.INF.05")
 anchor(MM, "Roads, ports and PPP", "Who should build infrastructure, the state or the market?",
        ["National Infrastructure Pipeline", "Gati Shakti", "Port and airport privatisation"], [],
-       "GS3.ECO.11 GS3.ECO.12 GS1.GEO.13 STAT2.OPT.01 STAT2.OPT.06 GS4.ETH.20 ESSAY.TH.05")
+       "GS3.ECO.11 GS3.ECO.12 GS1.GEO.13 STAT2.OPT.01 GS4.ETH.20 ESSAY.TH.05")
 anchor(MM, "1991 and liberalisation", "What changed in India when the licence raj ended?",
        ["Reform anniversaries", "New industrial or PLI policy"], [7],
        "GS3.ECO.10 GS1.POST.04 PSIR1.B.10 PSIR2.A.04 PSIR2.A.10 GS1.SOC.06 ESSAY.TH.05")
@@ -707,7 +733,7 @@ anchor(SF, "Cyber security and social media", "Who controls what you see and bel
        "GS3.SEC.03 GS3.SEC.04 GS2.GOV.08 GS4.ETH.06 GS4.ETH.05 ESSAY.TH.06")
 anchor(SF, "Modelling a queue: from ration shops to hospitals", "How do you make a system people wait less in?",
        ["Hospital wait times", "Railway reservation", "Passport Seva"], [],
-       "STAT2.OPT.05 STAT2.OPT.01 STAT2.OPT.03 STAT2.OPT.06 GS2.GOV.08 GS4.ETH.19 CSAT.SK.08")
+       "STAT2.OPT.05 STAT2.OPT.01 STAT2.OPT.03 GS2.GOV.08 GS4.ETH.19 CSAT.SK.08")
 
 anchor(PS, "Colonial economy and its legacy", "How did India go from a quarter of world output to a poor colony?",
        ["Debates on colonial reparations", "Anniversaries"], [],
@@ -909,9 +935,11 @@ def write_markdown(d):
     w(f"Source: {d['meta']['source']['document']} ([PDF]({d['meta']['source']['url']})). "
       "Topic titles paraphrase the official lines and split them into study-sized units. "
       "Re-check against the CSE 2028 notice when it comes out (expected January 2028).\n")
+    w("Audit (9 Dec 2026): checked line by line against the GS topic list (GS I topics 1-12, GS II 1-20, GS III 1-20, "
+      "GS IV 1-8), the Prelims and CSAT lines, and the full PSIR and Statistics syllabus text. Every line maps to at least one topic.\n")
     w("Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.json).\n")
     w("## At a glance\n")
-    w(f"- **{s['topics']} topics** across 11 papers (Prelims GS, CSAT, Essay, GS1-4, PSIR 1-2, Statistics 1-2)")
+    w(f"- **{s['topics']} topics** across {len(d['papers'])} papers (Prelims GS, CSAT, Mains Papers A and B, Essay, GS1-4, PSIR 1-2, Statistics 1-2)")
     w(f"- **{s['anchors']} anchor themes**, each fanning out to an average of "
       f"{sum(len(a['papers_reached']) for a in d['anchors'])/s['anchors']:.1f} papers")
     w(f"- **{s['anchored']} topics ({100*s['anchored']/s['topics']:.0f}%) are reached by at least one anchor**")
@@ -986,7 +1014,7 @@ def write_markdown(d):
     return "\n".join(L) + "\n"
 
 
-SHORT = {"PRE": "Prelims GS", "CSAT": "CSAT", "ESSAY": "Essay", "GS1": "GS 1", "GS2": "GS 2", "GS3": "GS 3",
+SHORT = {"PRE": "Prelims GS", "CSAT": "CSAT", "LANG": "Paper A", "ENG": "Paper B", "ESSAY": "Essay", "GS1": "GS 1", "GS2": "GS 2", "GS3": "GS 3",
          "GS4": "GS 4", "PSIR1": "PSIR 1", "PSIR2": "PSIR 2", "STAT1": "Stats 1", "STAT2": "Stats 2"}
 
 

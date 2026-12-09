@@ -6,15 +6,17 @@ This is the map the study materials are built from. It breaks the official UPSC 
 
 Source: UPSC Examination Notice No. 05/2026-CSE (4 Feb 2026), Appendix I, Section III ([PDF](https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf)). Topic titles paraphrase the official lines and split them into study-sized units. Re-check against the CSE 2028 notice when it comes out (expected January 2028).
 
+Audit (9 Dec 2026): checked line by line against the GS topic list (GS I topics 1-12, GS II 1-20, GS III 1-20, GS IV 1-8), the Prelims and CSAT lines, and the full PSIR and Statistics syllabus text. Every line maps to at least one topic.
+
 Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.json).
 
 ## At a glance
 
-- **303 topics** across 11 papers (Prelims GS, CSAT, Essay, GS1-4, PSIR 1-2, Statistics 1-2)
-- **71 anchor themes**, each fanning out to an average of 5.4 papers
-- **278 topics (92%) are reached by at least one anchor**
+- **314 topics** across 13 papers (Prelims GS, CSAT, Mains Papers A and B, Essay, GS1-4, PSIR 1-2, Statistics 1-2)
+- **71 anchor themes**, each fanning out to an average of 5.5 papers
+- **279 topics (89%) are reached by at least one anchor**
 - 41 topics are flagged for the depth slot; 7 of them are reached only there
-- 9 topics are skills built by drills (CSAT quant and reasoning, essay craft, ethics case studies)
+- 19 topics are skills built by drills (CSAT quant and reasoning, essay craft, ethics case studies)
 - **9 topics are left for the weekly gap sweep**, listed below
 
 ## How the pieces fit
@@ -37,15 +39,17 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Prelims GS Paper I | 22 | 21 | 0 | 0 | 1 | 0 | 6 |
 | Prelims GS Paper II (CSAT) | 10 | 4 | 0 | 6 | 0 | 0 | 4 |
+| Mains Paper A: Indian language (qualifying) | 5 | 0 | 0 | 5 | 0 | 0 | 4 |
+| Mains Paper B: English (qualifying) | 4 | 0 | 0 | 4 | 0 | 0 | 3 |
 | Essay | 10 | 8 | 0 | 2 | 0 | 1 | 2 |
 | GS Paper I: Heritage, culture, history, geography, society | 69 | 69 | 0 | 0 | 0 | 6 | 26 |
 | GS Paper II: Polity, governance, constitution, social justice, IR | 35 | 35 | 0 | 0 | 0 | 5 | 20 |
-| GS Paper III: Economy, technology, environment, security, disasters | 42 | 40 | 0 | 0 | 2 | 3 | 22 |
+| GS Paper III: Economy, technology, environment, security, disasters | 43 | 41 | 0 | 0 | 2 | 3 | 23 |
 | GS Paper IV: Ethics, integrity and aptitude | 21 | 20 | 0 | 1 | 0 | 3 | 8 |
 | PSIR Paper 1: Political theory and Indian politics | 24 | 24 | 0 | 0 | 0 | 6 | 20 |
 | PSIR Paper 2: Comparative politics, IR, India and the world | 21 | 21 | 0 | 0 | 0 | 4 | 12 |
 | Statistics Paper 1: Probability, inference, linear models, sampling and design | 27 | 15 | 7 | 0 | 5 | 10 | 13 |
-| Statistics Paper 2: Industrial stats, optimisation, quantitative economics, demography | 22 | 21 | 0 | 0 | 1 | 3 | 11 |
+| Statistics Paper 2: Industrial stats, optimisation, quantitative economics, demography | 23 | 21 | 0 | 1 | 1 | 3 | 11 |
 
 ## Anchor themes
 
@@ -68,13 +72,14 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - PSIR2: `PSIR2.B.05` India and the centres of power: USA, EU, Japan, China, Russia
 - News hooks: Glacial lake outburst; Landslides; Border infrastructure news
 
-**A03 Rivers and who gets the water.** _Why do Indian states and neighbours fight over rivers?_ Reaches PRE, GS1, GS2, GS3, PSIR1, PSIR2.
+**A03 Rivers and who gets the water.** _Why do Indian states and neighbours fight over rivers?_ Reaches PRE, GS1, GS2, GS3, PSIR1, PSIR2, STAT2.
 
 - GS1: `GS1.GEO.09` Drainage systems and river basins of India
 - GS3: `GS3.AGR.01` Major crops, cropping patterns, irrigation systems; `GS3.ECO.11` Infrastructure: energy, ports, roads, airports, railways
-- GS2: `GS2.CON.06` Federalism: Centre-state relations, devolution of powers and finances; `GS2.STR.06` Separation of powers; dispute redressal mechanisms
+- GS2: `GS2.CON.06` Federalism: Centre-state relations, devolution of powers and finances up to local levels; `GS2.STR.06` Separation of powers; dispute redressal mechanisms
 - PSIR1: `PSIR1.B.09` Federalism: changing Centre-state relations, regional aspirations, inter-state disputes
 - PSIR2: `PSIR2.B.03` India and South Asia: SAARC, SAFTA, Act East, rivers, migration, borders, insurgency
+- STAT2: `STAT2.OPT.06` Storage models (dam type)
 - PRE: `PRE.CUR.03` Places, species and features in the news (maps)
 - News hooks: Inter-state water tribunal verdicts; Indus Waters Treaty news; River-linking projects
 
@@ -93,7 +98,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS1: `GS1.GEO.06` Oceans: relief, currents, tides, salinity; `GS1.GEO.16` Mapping: straits, borders, places in the news
 - GS2: `GS2.IR.02` Bilateral, regional and global groupings and agreements
 - PSIR2: `PSIR2.B.05` India and the centres of power: USA, EU, Japan, China, Russia; `PSIR2.A.06` Key IR concepts: national interest, power, balance of power, deterrence, collective security
-- GS3: `GS3.SEC.06` Border management; organised crime and terrorism; `GS3.AGR.07` Animal rearing, fisheries and allied sectors
+- GS3: `GS3.SEC.06` Border management; organised crime and terrorism; `GS3.AGR.07` Economics of animal rearing; fisheries and allied sectors
 - PRE: `PRE.CUR.03` Places, species and features in the news (maps)
 - News hooks: Quad or IORA meetings; Naval exercises; Deep Ocean Mission
 
@@ -132,7 +137,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 **A09 The energy transition.** _Can India grow fast and cut carbon at the same time?_ Reaches PRE, ESSAY, GS1, GS2, GS3, PSIR2, STAT2.
 
 - GS3: `GS3.ENV.07` Renewable energy and conservation; `GS3.ECO.11` Infrastructure: energy, ports, roads, airports, railways; `GS3.SCI.07` Nuclear technology and energy
-- GS1: `GS1.GEO.12` Mineral and energy resources: world and India; `GS1.GEO.11` World physiography and distribution of key natural resources
+- GS1: `GS1.GEO.12` Mineral and energy resources: world and India; `GS1.GEO.11` World physiography; key natural resources across the world, South Asia and the subcontinent
 - GS2: `GS2.IR.03` Effect of other countries' policies and politics on India
 - STAT2: `STAT2.OPT.02` Linear programming: simplex, two-phase, duality, sensitivity; transportation and assignment
 - ESSAY: `ESSAY.TH.06` Science, technology and society
@@ -141,7 +146,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 **A10 Soil, seeds and the Green Revolution.** _What did the Green Revolution give, and what did it cost?_ Reaches PRE, GS1, GS3, PSIR1, STAT1. Best in: Jun, Jul, Oct, Nov.
 
 - GS1: `GS1.GEO.14` Agricultural geography and cropping patterns; `GS1.GEO.10` Soils and natural vegetation of India; `GS1.POST.03` Land reforms and the Green Revolution
-- GS3: `GS3.AGR.02` Farm inputs: seeds, fertiliser, credit, technology; `GS3.AGR.06` Land reforms
+- GS3: `GS3.AGR.02` Farm inputs: seeds, fertiliser, credit, technology missions; `GS3.AGR.06` Land reforms
 - PSIR1: `PSIR1.B.10` Planning and development: Nehruvian and Gandhian views, public sector, Green Revolution, liberalisation
 - STAT1: `STAT1.SDE.08` CRD, RBD, LSD; incomplete blocks; BIBD; missing plot; `STAT1.SDE.09` Factorial experiments, confounding, split-plot and lattice designs
 - PRE: `PRE.ENV.03` Soil health, organic and natural farming, agro-ecology
@@ -161,7 +166,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 **A12 The Union Budget.** _Where does the government's money come from, and where does it go?_ Reaches PRE, GS2, GS3, GS4, PSIR1, STAT2. Best in: Jan, Feb.
 
 - GS3: `GS3.ECO.04` Government budgeting and fiscal policy; `GS3.ECO.08` Taxation and GST; `GS3.ECO.02` Planning, resource mobilisation, growth and development
-- GS2: `GS2.CON.06` Federalism: Centre-state relations, devolution of powers and finances; `GS2.STR.09` Constitutional bodies: CAG, Finance Commission, UPSC, NCSC, NCST
+- GS2: `GS2.CON.06` Federalism: Centre-state relations, devolution of powers and finances up to local levels; `GS2.STR.09` Constitutional bodies: CAG, Finance Commission, UPSC, NCSC, NCST
 - PSIR1: `PSIR1.B.08` Statutory and constitutional commissions: ECI, CAG, FC, UPSC, NCSC, NCST, NCW, NHRC, NCM, NCBC
 - GS4: `GS4.ETH.20` Use of public funds; challenges of corruption
 - STAT2: `STAT2.QES.05` Official statistical system of India: agencies, sources, publications, reliability
@@ -201,16 +206,16 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 **A16 GST and cooperative federalism.** _Can one tax make the states and the Centre partners?_ Reaches PRE, GS2, GS3, PSIR1.
 
 - GS3: `GS3.ECO.08` Taxation and GST
-- GS2: `GS2.CON.06` Federalism: Centre-state relations, devolution of powers and finances; `GS2.CON.05` Amendment procedure and landmark amendments; `GS2.STR.09` Constitutional bodies: CAG, Finance Commission, UPSC, NCSC, NCST
+- GS2: `GS2.CON.06` Federalism: Centre-state relations, devolution of powers and finances up to local levels; `GS2.CON.05` Amendment procedure and landmark amendments; `GS2.STR.09` Constitutional bodies: CAG, Finance Commission, UPSC, NCSC, NCST
 - PSIR1: `PSIR1.B.09` Federalism: changing Centre-state relations, regional aspirations, inter-state disputes
 - PRE: `PRE.CUR.05` Economic and social data: Survey and Budget numbers
 - News hooks: GST Council meeting; GST collection data
 
 **A17 MSP, food stocks and the ration shop.** _How does India feed 80 crore people every month?_ Reaches PRE, ESSAY, GS1, GS2, GS3, STAT2. Best in: Jun, Oct.
 
-- GS3: `GS3.AGR.03` Farm subsidies and MSP; `GS3.AGR.04` PDS, buffer stocks and food security; `GS3.AGR.05` Food processing and supply chains
+- GS3: `GS3.AGR.03` Farm subsidies and MSP; `GS3.AGR.04` PDS, buffer stocks and food security; `GS3.AGR.05` Food processing and supply chains; `GS3.AGR.09` Storage, transport and marketing of farm produce (APMC, e-NAM, warehousing)
 - GS2: `GS2.GOV.07` Poverty and hunger
-- STAT2: `STAT2.OPT.04` Replacement and inventory models; `STAT2.QES.02` Index numbers: Laspeyres, Paasche, Fisher; chain base; WPI, CPI, IIP; tests
+- STAT2: `STAT2.OPT.04` Replacement policies; inventory with deterministic and stochastic demand; `STAT2.QES.02` Index numbers: Laspeyres, Paasche, Fisher; chain base; WPI, CPI, IIP; tests
 - GS1: `GS1.SOC.04` Poverty and developmental issues
 - ESSAY: `ESSAY.TH.05` Economy and development
 - News hooks: MSP announcement; Farmer protests; Food inflation
@@ -226,7 +231,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 
 - GS3: `GS3.ECO.11` Infrastructure: energy, ports, roads, airports, railways; `GS3.ECO.12` Investment models: PPP, InvIT, hybrid annuity
 - GS1: `GS1.GEO.13` Location factors of primary, secondary and tertiary industries
-- STAT2: `STAT2.OPT.01` OR models, simulation and Monte Carlo methods; `STAT2.OPT.06` Sequencing and scheduling problems
+- STAT2: `STAT2.OPT.01` OR models, simulation and Monte Carlo methods
 - GS4: `GS4.ETH.20` Use of public funds; challenges of corruption
 - ESSAY: `ESSAY.TH.05` Economy and development
 - News hooks: National Infrastructure Pipeline; Gati Shakti; Port and airport privatisation
@@ -244,7 +249,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 
 **A21 Federalism and the Governor.** _Is India a union of states or a Centre with branches?_ Reaches PRE, ESSAY, GS2, PSIR1.
 
-- GS2: `GS2.CON.06` Federalism: Centre-state relations, devolution of powers and finances; `GS2.CON.07` Emergency provisions; `GS2.STR.03` President and Governor: powers and controversies; `GS2.STR.06` Separation of powers; dispute redressal mechanisms
+- GS2: `GS2.CON.06` Federalism: Centre-state relations, devolution of powers and finances up to local levels; `GS2.CON.07` Emergency provisions; `GS2.STR.03` President and Governor: powers and controversies; `GS2.STR.06` Separation of powers; dispute redressal mechanisms
 - PSIR1: `PSIR1.B.09` Federalism: changing Centre-state relations, regional aspirations, inter-state disputes; `PSIR1.B.05` Union organs: executive, Parliament, Supreme Court, envisaged and actual; `PSIR1.B.06` State organs: executive, legislature, High Courts
 - ESSAY: `ESSAY.TH.04` Polity, governance and democracy
 - News hooks: Governor-state disputes; Supreme Court on Governor's assent
@@ -333,7 +338,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 - GS2: `GS2.GOV.05` Health: issues and services
 - GS3: `GS3.SCI.05` Biotechnology and health technology; `GS3.DM.01` Disaster management: framework, cycle and case studies
 - STAT2: `STAT2.DEM.05` Cause-of-death classification; health surveys; hospital statistics
-- STAT1: `STAT1.PROB.07` Standard discrete and continuous distributions; `STAT1.INF.07` Non-parametric tests: Kolmogorov-Smirnov, sign, Wilcoxon, runs
+- STAT1: `STAT1.PROB.07` Standard discrete and continuous distributions; `STAT1.INF.07` Non-parametric tests: Kolmogorov goodness of fit, sign, Wilcoxon signed-rank, runs, K-S two-sample, Mann-Whitney, median
 - PRE: `PRE.SCI.03` Human body, diseases, nutrition, vaccines
 - GS4: `GS4.ETH.11` Ethical concerns and dilemmas in government and private institutions
 - News hooks: Outbreaks; National Health Accounts; Vaccine approvals
@@ -497,7 +502,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 
 **A51 Biotech, GM crops and vaccines.** _Who should decide what we eat and inject?_ Reaches PRE, ESSAY, GS3, STAT1.
 
-- GS3: `GS3.SCI.05` Biotechnology and health technology; `GS3.SCI.06` Nanotech, robotics and intellectual property; `GS3.AGR.02` Farm inputs: seeds, fertiliser, credit, technology
+- GS3: `GS3.SCI.05` Biotechnology and health technology; `GS3.SCI.06` Nanotech, robotics and intellectual property; `GS3.AGR.02` Farm inputs: seeds, fertiliser, credit, technology missions
 - PRE: `PRE.SCI.03` Human body, diseases, nutrition, vaccines; `PRE.SCI.04` Plant and animal biology, genetics basics
 - STAT1: `STAT1.SDE.07` Fixed, random and mixed effects models; `STAT1.SDE.08` CRD, RBD, LSD; incomplete blocks; BIBD; missing plot
 - ESSAY: `ESSAY.TH.06` Science, technology and society
@@ -507,7 +512,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 
 - GS3: `GS3.ECO.10` Liberalisation, industrial policy and their effects; `GS3.SCI.06` Nanotech, robotics and intellectual property; `GS3.SCI.02` Indian achievements in S&T; indigenisation
 - GS1: `GS1.GEO.13` Location factors of primary, secondary and tertiary industries; `GS1.WH.01` Industrial Revolution
-- STAT2: `STAT2.IND.01` Control charts for variables and attributes; CUSUM; `STAT2.IND.02` Acceptance sampling: plans, OC/ASN/AOQ/ATI curves, AQL, LTPD, Dodge-Romig tables; `STAT2.QES.02` Index numbers: Laspeyres, Paasche, Fisher; chain base; WPI, CPI, IIP; tests
+- STAT2: `STAT2.IND.01` Control charts: X, R, s, p, np, c; CUSUM; `STAT2.IND.02` Acceptance sampling: plans, OC/ASN/AOQ/ATI curves, AQL, LTPD, Dodge-Romig tables; `STAT2.QES.02` Index numbers: Laspeyres, Paasche, Fisher; chain base; WPI, CPI, IIP; tests
 - News hooks: PLI scheme results; Semiconductor fabs; IIP release
 
 **A53 Cyber security and social media.** _Who controls what you see and believe online?_ Reaches PRE, ESSAY, GS2, GS3, GS4.
@@ -520,7 +525,7 @@ Machine-readable version: [syllabus/syllabus-map.json](../syllabus/syllabus-map.
 
 **A54 Modelling a queue: from ration shops to hospitals.** _How do you make a system people wait less in?_ Reaches CSAT, GS2, GS4, STAT1, STAT2.
 
-- STAT2: `STAT2.OPT.05` Markov chains and queueing models; `STAT2.OPT.01` OR models, simulation and Monte Carlo methods; `STAT2.OPT.03` Game theory: two-person zero-sum games; `STAT2.OPT.06` Sequencing and scheduling problems
+- STAT2: `STAT2.OPT.05` Markov chains (discrete and continuous time), Poisson process, queues M/M/1, M/M/K, G/M/1, M/G/1; `STAT2.OPT.01` OR models, simulation and Monte Carlo methods; `STAT2.OPT.03` Game theory: two-person zero-sum games
 - GS2: `GS2.GOV.08` Transparency, accountability, e-governance, citizens' charters
 - GS4: `GS4.ETH.19` Codes of ethics and conduct, citizens' charters, work culture, service delivery
 - CSAT: `CSAT.SK.08` Permutation, combination and probability
@@ -666,7 +671,7 @@ No anchor reaches these. The Sunday sweep picks them up, so the coverage map has
 - `GS3.SCI.01` S&T in everyday life (PYQ M)
 - `STAT1.PROB.03` Expectation, moments, conditional expectation (PYQ H)
 - `STAT1.PROB.05` Chebyshev's inequality; weak and strong laws of large numbers (PYQ H)
-- `STAT1.INF.08` Wald's SPRT: OC and ASN functions (PYQ M)
+- `STAT1.INF.08` Wald's SPRT: OC and ASN functions, Wald's fundamental identity (PYQ M)
 - `STAT1.SDE.04` Ratio and regression estimators; two-phase sampling (PYQ H)
 - `STAT1.SDE.05` PPS sampling: Hansen-Hurwitz and Horvitz-Thompson estimators (PYQ M)
 - `STAT2.QES.04` Simultaneous equations: identification, rank and order conditions, 2SLS (PYQ M)
@@ -684,7 +689,7 @@ Topics flagged for the depth slot, in suggested order: lower entry ring first, t
 - `GS1.GEO.04` Atmosphere: composition, heat budget, pressure belts, winds (ring 1, PYQ H) (anchor too)
 - `GS2.CON.02` Preamble, salient features, basic structure (ring 1, PYQ H) (anchor too)
 - `GS2.CON.03` Fundamental Rights (ring 1, PYQ H) (anchor too)
-- `GS2.CON.06` Federalism: Centre-state relations, devolution of powers and finances (ring 1, PYQ H) (anchor too)
+- `GS2.CON.06` Federalism: Centre-state relations, devolution of powers and finances up to local levels (ring 1, PYQ H) (anchor too)
 - `GS2.STR.01` Parliament: structure, functioning, conduct of business, privileges (ring 1, PYQ H) (anchor too)
 - `GS2.STR.05` Judiciary: Supreme Court, High Courts, judicial review, PIL, appointments (ring 1, PYQ H) (anchor too)
 - `GS3.ECO.01` National income and measuring growth (ring 1, PYQ H) (anchor too)
@@ -727,9 +732,19 @@ Skills that grow by steady practice rather than by theme days.
 - `CSAT.SK.06` Number system and arithmetic: percentages, ratio, averages
 - `CSAT.SK.07` Time, speed, work; profit and loss; interest
 - `CSAT.SK.10` Geometry and mensuration
+- `LANG.QL.01` Comprehension of given passages
+- `LANG.QL.02` Précis writing
+- `LANG.QL.03` Usage and vocabulary
+- `LANG.QL.04` Short essays
+- `LANG.QL.05` Translation: English to the language, and the language to English
+- `ENG.QL.01` Comprehension of given passages
+- `ENG.QL.02` Précis writing
+- `ENG.QL.03` Usage and vocabulary
+- `ENG.QL.04` Short essays
 - `ESSAY.TH.01` Essay craft: structure, introductions, conclusions, flow
 - `ESSAY.TH.10` Toolkit: quotes, stories, data, multi-dimensional framing
 - `GS4.ETH.21` Case studies on all of the above
+- `STAT2.OPT.07` Solving statistical problems on a computer with packages such as SPSS
 
 ## All topics
 
@@ -799,6 +814,29 @@ Foundation: NCERT VI-X Mathematics. Core: RS Aggarwal, Quantitative Aptitude; MK
 | `CSAT.SK.08` | Permutation, combination and probability | 1 | M |  | A54 |
 | `CSAT.SK.09` | Data interpretation and data sufficiency | 1 | M |  | A01, A08, A13 |
 | `CSAT.SK.10` | Geometry and mensuration | 1 | L |  | drill |
+
+### LANG · Paper A: comprehension, précis, usage and vocabulary, short essays, translation (Class X level)
+
+Foundation: Class X textbook in the chosen language. Core: A standard grammar of the chosen language.
+
+| ID | Topic | Ring | PYQ | Depth | Anchors |
+| --- | --- | :-: | :-: | :-: | --- |
+| `LANG.QL.01` | Comprehension of given passages | 1 | H |  | drill |
+| `LANG.QL.02` | Précis writing | 1 | H |  | drill |
+| `LANG.QL.03` | Usage and vocabulary | 1 | H |  | drill |
+| `LANG.QL.04` | Short essays | 1 | M |  | drill |
+| `LANG.QL.05` | Translation: English to the language, and the language to English | 1 | H |  | drill |
+
+### ENG · Paper B: comprehension, précis, usage and vocabulary, short essays (Class X level)
+
+Foundation: NCERT IX-X English. Core: Wren and Martin, High School English Grammar and Composition.
+
+| ID | Topic | Ring | PYQ | Depth | Anchors |
+| --- | --- | :-: | :-: | :-: | --- |
+| `ENG.QL.01` | Comprehension of given passages | 1 | H |  | drill |
+| `ENG.QL.02` | Précis writing | 1 | H |  | drill |
+| `ENG.QL.03` | Usage and vocabulary | 1 | H |  | drill |
+| `ENG.QL.04` | Short essays | 1 | M |  | drill |
 
 ### ESSAY · Essays on multiple topics: coherent, organised, concise
 
@@ -920,7 +958,7 @@ Foundation: NCERT XI Fundamentals of Physical Geography; NCERT XI India Physical
 | `GS1.GEO.08` | Physiography of India: Himalaya, plains, peninsula, coasts, islands | 1 | H |  | A02, A38 |
 | `GS1.GEO.09` | Drainage systems and river basins of India | 1 | H |  | A03 |
 | `GS1.GEO.10` | Soils and natural vegetation of India | 1 | M |  | A07, A10 |
-| `GS1.GEO.11` | World physiography and distribution of key natural resources | 1 | M |  | A09 |
+| `GS1.GEO.11` | World physiography; key natural resources across the world, South Asia and the subcontinent | 1 | M |  | A09 |
 | `GS1.GEO.12` | Mineral and energy resources: world and India | 1 | M |  | A09, A41 |
 | `GS1.GEO.13` | Location factors of primary, secondary and tertiary industries | 1 | M |  | A19, A52 |
 | `GS1.GEO.14` | Agricultural geography and cropping patterns | 1 | M |  | A10 |
@@ -939,7 +977,7 @@ Foundation: NCERT XI Indian Constitution at Work. Core: M. Laxmikanth, Indian Po
 | `GS2.CON.03` | Fundamental Rights | 1 | H | yes | A22, A29 |
 | `GS2.CON.04` | Directive Principles and Fundamental Duties | 1 | M |  | A22 |
 | `GS2.CON.05` | Amendment procedure and landmark amendments | 1 | H |  | A16, A24 |
-| `GS2.CON.06` | Federalism: Centre-state relations, devolution of powers and finances | 1 | H | yes | A03, A12, A16, A21 |
+| `GS2.CON.06` | Federalism: Centre-state relations, devolution of powers and finances up to local levels | 1 | H | yes | A03, A12, A16, A21 |
 | `GS2.CON.07` | Emergency provisions | 1 | M |  | A21 |
 | `GS2.CON.08` | Comparing India's constitution with others | 1 | M |  | A24, A57 |
 | `GS2.CON.09` | Fifth and Sixth Schedules; special provisions (Art 370, 371) | 1 | M |  | A07, A46, A47 |
@@ -1017,13 +1055,14 @@ Foundation: NCERT XII India People and Economy (agriculture). Core: Ramesh Singh
 | ID | Topic | Ring | PYQ | Depth | Anchors |
 | --- | --- | :-: | :-: | :-: | --- |
 | `GS3.AGR.01` | Major crops, cropping patterns, irrigation systems | 1 | H |  | A01, A03 |
-| `GS3.AGR.02` | Farm inputs: seeds, fertiliser, credit, technology | 1 | M |  | A10, A51 |
+| `GS3.AGR.02` | Farm inputs: seeds, fertiliser, credit, technology missions | 1 | M |  | A10, A51 |
 | `GS3.AGR.03` | Farm subsidies and MSP | 1 | H |  | A17 |
 | `GS3.AGR.04` | PDS, buffer stocks and food security | 1 | H |  | A17 |
 | `GS3.AGR.05` | Food processing and supply chains | 1 | M |  | A17 |
 | `GS3.AGR.06` | Land reforms | 1 | M |  | A10 |
-| `GS3.AGR.07` | Animal rearing, fisheries and allied sectors | 1 | L |  | A05 |
+| `GS3.AGR.07` | Economics of animal rearing; fisheries and allied sectors | 1 | L |  | A05 |
 | `GS3.AGR.08` | e-technology for farmers | 1 | M |  | **gap sweep** |
+| `GS3.AGR.09` | Storage, transport and marketing of farm produce (APMC, e-NAM, warehousing) | 1 | H |  | A17 |
 
 ### GS3 · Science and technology: developments, applications, indigenisation, IT, space, biotech, IPR
 
@@ -1202,8 +1241,8 @@ Foundation: starts at Core. Core: Hogg, McKean and Craig, Introduction to Mathem
 | `STAT1.INF.04` | Prior and posterior; loss and risk; minimax and Bayes estimators | 1 | M |  | A49 |
 | `STAT1.INF.05` | Tests: Neyman-Pearson lemma, UMP and UMPU tests, likelihood ratio tests | 2 | H | yes | A18 |
 | `STAT1.INF.06` | Confidence intervals and their link with tests | 1 | M |  | A23 |
-| `STAT1.INF.07` | Non-parametric tests: Kolmogorov-Smirnov, sign, Wilcoxon, runs | 1 | M |  | A32 |
-| `STAT1.INF.08` | Wald's SPRT: OC and ASN functions | 2 | M |  | **gap sweep** |
+| `STAT1.INF.07` | Non-parametric tests: Kolmogorov goodness of fit, sign, Wilcoxon signed-rank, runs, K-S two-sample, Mann-Whitney, median | 1 | M |  | A32 |
+| `STAT1.INF.08` | Wald's SPRT: OC and ASN functions, Wald's fundamental identity | 2 | M |  | **gap sweep** |
 
 ### STAT1 · Linear inference and multivariate analysis
 
@@ -1237,7 +1276,7 @@ Foundation: NCERT XI Statistics for Economics. Core: Douglas Montgomery, Introdu
 
 | ID | Topic | Ring | PYQ | Depth | Anchors |
 | --- | --- | :-: | :-: | :-: | --- |
-| `STAT2.IND.01` | Control charts for variables and attributes; CUSUM | 1 | H |  | A52 |
+| `STAT2.IND.01` | Control charts: X, R, s, p, np, c; CUSUM | 1 | H |  | A52 |
 | `STAT2.IND.02` | Acceptance sampling: plans, OC/ASN/AOQ/ATI curves, AQL, LTPD, Dodge-Romig tables | 1 | H |  | A52 |
 | `STAT2.IND.03` | Reliability, maintainability, availability; series and parallel systems; failure models | 2 | M |  | A50 |
 | `STAT2.IND.04` | Life testing: censored and truncated experiments | 2 | L |  | A50 |
@@ -1251,9 +1290,10 @@ Foundation: NCERT XII Mathematics (linear programming). Core: HA Taha, Operation
 | `STAT2.OPT.01` | OR models, simulation and Monte Carlo methods | 1 | M |  | A19, A54 |
 | `STAT2.OPT.02` | Linear programming: simplex, two-phase, duality, sensitivity; transportation and assignment | 1 | H | yes | A09 |
 | `STAT2.OPT.03` | Game theory: two-person zero-sum games | 1 | M |  | A54 |
-| `STAT2.OPT.04` | Replacement and inventory models | 2 | M |  | A17 |
-| `STAT2.OPT.05` | Markov chains and queueing models | 2 | H |  | A54 |
-| `STAT2.OPT.06` | Sequencing and scheduling problems | 2 | M |  | A19, A54 |
+| `STAT2.OPT.04` | Replacement policies; inventory with deterministic and stochastic demand | 2 | M |  | A17 |
+| `STAT2.OPT.05` | Markov chains (discrete and continuous time), Poisson process, queues M/M/1, M/M/K, G/M/1, M/G/1 | 2 | H |  | A54 |
+| `STAT2.OPT.06` | Storage models (dam type) | 2 | L |  | A03 |
+| `STAT2.OPT.07` | Solving statistical problems on a computer with packages such as SPSS | 1 | M |  | drill |
 
 ### STAT2 · Quantitative economics and official statistics
 
