@@ -1,6 +1,6 @@
 # targetupsc server
 
-A small Node server that holds the Claude API key, so the key never ships inside the phone app. The app calls it for:
+A small Node server that makes the app's Claude calls, so no credential ships inside the phone app. **It runs on Nikhil's PC with his `ant auth login` sign-in: see [pc/README.md](pc/README.md) for the one-command setup.** The app calls it for:
 
 | Route | What it does |
 | --- | --- |

@@ -8,9 +8,12 @@
  */
 import { timingSafeEqual } from 'node:crypto';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { pathToFileURL } from 'node:url';
 
+import Anthropic from '@anthropic-ai/sdk';
 import { z } from 'zod';
 
+import { aiReady, aiSource, detectLogin, envCredential } from './auth.js';
 import { EthicsInput, ethicsBreakdown } from './ethics.js';
 import { LessonInput, writeLesson } from './lesson.js';
 import { PageInput, TagInput, readPage, tagQuestions } from './pyq.js';
@@ -106,9 +109,9 @@ export function handler(req: IncomingMessage, res: ServerResponse): Promise<void
   return (async () => {
     if (req.method === 'OPTIONS') return send(res, 204, null);
     const url = routePath(req.url);
-    if (url === '/health') return send(res, 200, { ok: true, model: MODEL, ai: !!process.env.ANTHROPIC_API_KEY || !!process.env.ANTHROPIC_AUTH_TOKEN });
+    if (url === '/health') return send(res, 200, { ok: true, model: MODEL, ai: aiReady(), auth: aiSource() });
     if (!keyOk(req.headers['x-app-key'])) return send(res, 401, { error: 'Wrong or missing app key' });
-    if (url === '/v1/ping') return send(res, 200, { ok: true, model: MODEL, ai: !!process.env.ANTHROPIC_API_KEY || !!process.env.ANTHROPIC_AUTH_TOKEN });
+    if (url === '/v1/ping') return send(res, 200, { ok: true, model: MODEL, ai: aiReady(), auth: aiSource() });
     const route = routes[url] ?? backupRoutes[url];
     if (!route || req.method !== 'POST') return send(res, 404, { error: 'Not found' });
     if (routes[url]) {
@@ -125,6 +128,10 @@ export function handler(req: IncomingMessage, res: ServerResponse): Promise<void
       if (e instanceof z.ZodError) return send(res, 400, { error: 'Bad request', issues: e.issues.slice(0, 5) });
       if (e instanceof Declined) return send(res, 422, { error: e.message });
       if (e instanceof TooLarge) return send(res, 413, { error: 'Request too large' });
+      if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) {
+        if (!envCredential()) void detectLogin();
+        return send(res, 503, { error: 'Claude sign-in on the PC has expired. On the PC run: ant auth login' });
+      }
       if (e instanceof SyntaxError) return send(res, 400, { error: 'Body is not JSON' });
       console.error(e);
       send(res, 502, { error: e instanceof Error ? e.message : 'AI call failed' });
@@ -135,7 +142,13 @@ export function handler(req: IncomingMessage, res: ServerResponse): Promise<void
   });
 }
 
-if (!process.env.VERCEL && process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()!)) {
+if (!process.env.VERCEL && process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (!APP_KEY) console.warn('APP_KEY is not set: every AI call will be refused. Set a long random string.');
-  createServer(handler).listen(PORT, () => console.log(`targetupsc server on :${PORT}, model ${MODEL}`));
+  // HOST=127.0.0.1 on the PC: only Tailscale Funnel (and this computer) can reach it.
+  const host = process.env.HOST || '0.0.0.0';
+  createServer(handler).listen(PORT, host, () => console.log(`targetupsc server on ${host}:${PORT}, model ${MODEL}`));
+  if (!envCredential()) {
+    setInterval(() => void detectLogin(), 30 * 60_000).unref();
+    detectLogin().then((ok) => console.log(ok ? 'Claude: using your `ant auth login` sign-in.' : 'Claude: no sign-in found. Run `ant auth login`; this server notices within 30 minutes. Until then the app uses its offline checks.'));
+  }
 }

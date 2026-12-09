@@ -11,7 +11,7 @@ describe('FSRS port matches ts-fsrs and the prototype rules', () => {
     const n = F.step(c.m, c.t, c.g);
     near(n.s, c.s);
     near(n.d, c.d);
-    expect(F.gap(n.s)).toBe(Math.min(c.iv, 540));
+    expect(F.gap(n.s, F.FSRS_MAX)).toBe(Math.min(c.iv, 540));
   });
 
   const T = 1000;
@@ -29,7 +29,9 @@ describe('FSRS port matches ts-fsrs and the prototype rules', () => {
     expect(lap.due).toBe(T);
     expect(F.next({ iv: 0, due: T }, 0, T).lapses).toBe(0);
     near(F.chance(old, T)!, 0.9);
+    F.setMaxGap(F.FSRS_MAX);
     expect(F.next({ ...old }, 1, T).iv).toBeGreaterThan(30);
+    F.setMaxGap(F.MAX_GAP_DEFAULT);
     expect(F.migrate({ iv: 10, ef: 1.3, due: T }).d!).toBeGreaterThan(F.migrate({ iv: 10, ef: 2.8, due: T }).d!);
   });
 
@@ -45,4 +47,19 @@ describe('FSRS port matches ts-fsrs and the prototype rules', () => {
       t = c.due!;
     }
   });
+});
+
+test('the longest gap between reviews is capped (30 days unless changed in Settings)', () => {
+  const strong = { s: 400, d: 3, last: 100, iv: 200, due: 300, reps: 8, lapses: 0, seen: true };
+  expect(F.getMaxGap()).toBe(30);
+  expect(F.next({ ...strong }, 2, 300).iv).toBe(30);
+  expect(Math.max(...F.preview({ ...strong }, 300))).toBe(30);
+  F.setMaxGap(7);
+  expect(F.next({ ...strong }, 1, 300).iv).toBe(7);
+  expect(F.next({ ...strong }, 0, 300).iv).toBe(0); // Again still means today
+  F.setMaxGap(0);
+  expect(F.getMaxGap()).toBe(F.MAX_GAP_DEFAULT); // nonsense falls back to the default
+  // Stability keeps growing behind the cap, so lifting the cap later restores long gaps.
+  const after = F.next({ ...strong }, 1, 300);
+  expect(after.s).toBeGreaterThan(strong.s);
 });

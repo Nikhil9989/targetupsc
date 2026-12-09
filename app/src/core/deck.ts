@@ -58,9 +58,40 @@ function saveDeck(deck: Card[]) {
   save(DECK_KEY, deck);
 }
 
+/**
+ * Applies the longest-gap cap (Settings → Revision cards) to cards already scheduled further out.
+ * Cards that are now overdue are spread over the next few days instead of all landing today.
+ */
+export function capDue(deck: Card[], today: number, cap = FSRS.getMaxGap()): Card[] {
+  let late = 0;
+  const spread = Math.max(1, Math.min(cap, 7));
+  return deck.map((c) => {
+    if (c.last == null || c.due == null || c.due - c.last <= cap) return c;
+    const due = c.last + cap >= today ? c.last + cap : today + (late++ % spread);
+    return { ...c, due, iv: due - c.last };
+  });
+}
+
+/** Rough reviews per day once the deck settles: each seen card comes back at least once per cap, plus new cards. */
+export function reviewLoad(deck: Card[], cap: number) {
+  const seen = deck.filter((c) => c.seen && !c.sus).length;
+  return Math.round(seen / cap) + NEW_CAP;
+}
+
+/** Settings: change the cap and pull far-off cards in. */
+export function setDeckMaxGap(days: number, today = dayNo()) {
+  FSRS.setMaxGap(days);
+  save(FSRS.MAX_GAP_KEY, FSRS.getMaxGap());
+  saveDeck(capDue(getDeck(), today));
+}
+
 /** First open: the starter cards join as new cards. Old SM-2 cards convert to FSRS. */
 export function ensureDeck(today = dayNo()) {
-  const deck = getDeck().map((c) => FSRS.migrate({ ...c }));
+  FSRS.setMaxGap(load(FSRS.MAX_GAP_KEY, FSRS.MAX_GAP_DEFAULT));
+  const deck = capDue(
+    getDeck().map((c) => FSRS.migrate({ ...c })),
+    today,
+  );
   if (!load('deck-seeded-v1', false)) {
     for (const c of STARTER_CARDS) if (!deck.some((d) => d.id === c.id)) deck.push({ ...c, iv: 0, due: today, seen: false });
     save('deck-seeded-v1', true);

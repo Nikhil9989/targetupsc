@@ -2,11 +2,12 @@
   "name": "targetupsc-server",
   "version": "0.1.0",
   "private": true,
-  "description": "Small backend that holds the Claude API key, so the key never ships inside the phone app.",
+  "description": "Small backend that makes the app's Claude calls (on Nikhil's PC, with his ant auth login), so no credential ships inside the phone app.",
   "type": "module",
   "scripts": {
     "build": "tsc -p .",
     "start": "node dist/index.js",
+    "pair": "node scripts/pair.mjs",
     "dev": "tsc -p . && node dist/index.js",
     "test": "tsc -p . && node --test dist/test/*.test.js"
   },
@@ -16,10 +17,12 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0",
     "@vercel/blob": "^2.9.0",
+    "qrcode": "^1.5.4",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
+    "@types/qrcode": "^1.5.6",
     "typescript": "^7.0.2"
   }
 }
