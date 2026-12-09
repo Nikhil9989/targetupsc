@@ -80,3 +80,36 @@ test('mapping an article needs its text (signed in) or at least a teaser', async
     assert.equal(r.status, 400);
   });
 });
+
+test('PIB feed: releases keep their PRID, courtesy releases are dropped, all PIB items rank high', async () => {
+  setFetcher(async (url) => {
+    assert.match(url, /pib\.gov\.in\/RssMain\.aspx\?ModId=6&Lang=1/);
+    return rss(
+      item('Cabinet approves Rs 1,000 crore scheme to raise inflation-indexed farm credit', 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2101') +
+        item('Cabinet approves extension of climate change mission on emissions', 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2102') +
+        item('PM greets citizens on the festival', 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2103'),
+    );
+  });
+  await withServer(async (base) => {
+    const r = await post(base, '/v1/feed/govt', { syllabus: SYL });
+    assert.equal(r.status, 200);
+    const d = (await r.json()) as { items: { id: string; link: string; feedName: string; relevance: number }[] };
+    assert.equal(d.items.length, 2); // two PRIDs on the same page path are two items; the greeting is gone
+    assert.notEqual(d.items[0].id, d.items[1].id);
+    assert.ok(d.items.every((i) => i.feedName === 'PIB' && i.relevance >= 4 && i.id.startsWith('pib-')));
+  });
+  setFetcher(null);
+});
+
+test('govt document mapping: needs text or an official PDF, except 2nd ARC reports', async () => {
+  const { OFFICIAL } = await import('../govt.js');
+  assert.ok(OFFICIAL.test('https://www.indiabudget.gov.in/economicsurvey/doc/eschapter/echap05.pdf'));
+  assert.ok(!OFFICIAL.test('https://example.com/echap05.pdf'));
+  assert.ok(!OFFICIAL.test('https://indiabudget.gov.in.evil.com/x.pdf'));
+  await withServer(async (base) => {
+    const notOfficial = await post(base, '/v1/govt/map', { kind: 'survey', title: 'Inflation', url: 'https://example.com/a.pdf' });
+    assert.equal(notOfficial.status, 400);
+    const badKind = await post(base, '/v1/govt/map', { kind: 'novel', title: 'x' });
+    assert.equal(badKind.status, 400);
+  });
+});

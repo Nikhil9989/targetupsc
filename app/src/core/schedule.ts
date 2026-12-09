@@ -67,7 +67,7 @@ export interface Block {
   detail: string;
   kind: 'rec' | 'anc' | 'gs' | 'psir' | 'stat';
   /** Where Start goes. */
-  act?: 'revise' | 'ncert' | 'learn' | 'news' | 'quiz' | 'depth' | 'sweep' | 'optional';
+  act?: 'revise' | 'ncert' | 'learn' | 'news' | 'quiz' | 'depth' | 'sweep' | 'optional' | 'prepare';
 }
 
 /**
@@ -88,7 +88,9 @@ export function dayPlan(t: Today, profile: Profile = getProfile(), iso = isoDay(
     ['14:00', '15:00', { what: 'News', detail: 'Five stories, linked to the theme', kind: 'gs', act: 'news' }],
     ['15:30', '17:00', { what: 'Depth: ' + (depth?.title ?? 'one topic'), detail: 'One topic, no switching', kind: 'gs', act: 'depth' }],
     ['17:15', '18:00', { what: 'Close the theme', detail: 'Mind map, cards, one answer', kind: 'gs', act: 'learn' }],
-    ['20:00', '20:30', { what: 'Quiz', detail: 'Five questions, then plan tomorrow', kind: 'gs', act: 'quiz' }],
+    ['20:00', '20:30', { what: 'Quiz', detail: 'Five questions', kind: 'gs', act: 'quiz' }],
+    // The daily material loop: get tomorrow's theme ready in Studio (gaps filled, lesson written), then sync.
+    ['20:30', '21:00', { what: 'Prepare tomorrow', detail: 'Material for tomorrow’s theme, in Studio', kind: 'anc', act: 'prepare' }],
   ];
   return rows
     .filter(([, , b]) => !(b.kind === 'psir' && !opts.includes('PSIR')) && !(b.kind === 'stat' && !opts.includes('Statistics')))

@@ -1,0 +1,457 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Nikhil9989/teachmebetter/contracts/upsc-lesson-pack.schema.json#1.2.0",
+  "title": "UPSC lesson pack 1.2.0",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "const": "lesson"
+    },
+    "anchorId": {
+      "type": "string",
+      "description": "Anchor theme ID from the syllabus map, e.g. A05"
+    },
+    "title": {
+      "type": "string"
+    },
+    "syllabusVersion": {
+      "type": "string"
+    },
+    "rev": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "updatedAt": {
+      "type": "string"
+    },
+    "builtFrom": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sourceId": {
+            "type": "string"
+          },
+          "section": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sourceId",
+          "section",
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "description": "The pack sections the lesson was written from"
+    },
+    "missingTopics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Theme topics no material covered when the lesson was written"
+    },
+    "answerQ": {
+      "type": "string",
+      "description": "The Mains-style question the session closes with"
+    },
+    "angles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "p": {
+            "type": "string",
+            "description": "Paper id, e.g. GS1"
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "pts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "p",
+          "ids",
+          "pts"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "q": {
+            "type": "string"
+          },
+          "a": {
+            "type": "string"
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "\"<sourceId>:<section>\" the fact comes from; [] for standard textbook knowledge"
+          }
+        },
+        "required": [
+          "id",
+          "q",
+          "a",
+          "refs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "depth": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "mins": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "src": {
+          "type": "string"
+        },
+        "cps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "mins",
+        "src",
+        "cps"
+      ],
+      "additionalProperties": false
+    },
+    "map": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "k": {
+            "type": "string"
+          },
+          "a": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "k",
+          "a"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Mind-map branches"
+    },
+    "cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "q": {
+            "type": "string"
+          },
+          "a": {
+            "type": "string"
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "q",
+          "a",
+          "topics",
+          "refs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "explain": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "t": {
+            "type": "string",
+            "description": "Short title"
+          },
+          "home": {
+            "type": "string",
+            "description": "The paper this explanation belongs to, e.g. GS I"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "What the learner is asked to explain in their own words"
+          },
+          "topicIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "keys": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "k": {
+                  "type": "string",
+                  "description": "A key idea a good explanation contains"
+                },
+                "words": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Short words or phrases (any one present in the learner's explanation counts as a match), lower case"
+                },
+                "card": {
+                  "type": "object",
+                  "properties": {
+                    "q": {
+                      "type": "string"
+                    },
+                    "a": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "q",
+                    "a"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "k",
+                "words",
+                "card"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "mis": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "words": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Short words or phrases (any one present in the learner's explanation counts as a match), lower case"
+                },
+                "fix": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "words",
+                "fix"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Common misconceptions: words that signal one, and the correction"
+          },
+          "model": {
+            "type": "string",
+            "description": "A model explanation in plain words"
+          }
+        },
+        "required": [
+          "id",
+          "t",
+          "home",
+          "prompt",
+          "topicIds",
+          "keys",
+          "mis",
+          "model"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "teach": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "t": {
+          "type": "string",
+          "description": "Short title"
+        },
+        "home": {
+          "type": "string",
+          "description": "The paper this explanation belongs to, e.g. GS I"
+        },
+        "prompt": {
+          "type": "string",
+          "description": "What the learner is asked to explain in their own words"
+        },
+        "topicIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "k": {
+                "type": "string",
+                "description": "A key idea a good explanation contains"
+              },
+              "words": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Short words or phrases (any one present in the learner's explanation counts as a match), lower case"
+              },
+              "card": {
+                "type": "object",
+                "properties": {
+                  "q": {
+                    "type": "string"
+                  },
+                  "a": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "q",
+                  "a"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "k",
+              "words",
+              "card"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "mis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "words": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Short words or phrases (any one present in the learner's explanation counts as a match), lower case"
+              },
+              "fix": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "words",
+              "fix"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Common misconceptions: words that signal one, and the correction"
+        },
+        "model": {
+          "type": "string",
+          "description": "A model explanation in plain words"
+        }
+      },
+      "required": [
+        "id",
+        "t",
+        "home",
+        "prompt",
+        "topicIds",
+        "keys",
+        "mis",
+        "model"
+      ],
+      "additionalProperties": false
+    },
+    "rubric": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "contract",
+    "kind",
+    "anchorId",
+    "title",
+    "syllabusVersion",
+    "rev",
+    "updatedAt",
+    "builtFrom",
+    "missingTopics",
+    "answerQ",
+    "angles",
+    "facts",
+    "depth",
+    "map",
+    "cards",
+    "explain",
+    "teach",
+    "rubric"
+  ],
+  "additionalProperties": false
+}

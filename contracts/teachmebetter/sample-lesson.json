@@ -1,0 +1,179 @@
+{
+  "contract": "1.2.0",
+  "kind": "lesson",
+  "anchorId": "A01",
+  "title": "The monsoon",
+  "syllabusVersion": "1.1.0",
+  "rev": 1,
+  "updatedAt": "2026-12-09T00:00:00.000Z",
+  "builtFrom": [
+    {
+      "sourceId": "sample-monsoon",
+      "section": "000",
+      "title": "The ITCZ shifts north"
+    }
+  ],
+  "missingTopics": [
+    "GS1.GEO.05",
+    "GS1.GEO.07",
+    "GS3.AGR.01",
+    "GS3.ECO.06",
+    "GS3.DM.01",
+    "STAT2.QES.01",
+    "CSAT.SK.09",
+    "ESSAY.TH.07"
+  ],
+  "answerQ": "“Every budget is a gamble on the rains.” How far is this still true of India? (150 words)",
+  "angles": [
+    {
+      "p": "GS1",
+      "ids": [
+        "GS1.GEO.04",
+        "GS1.GEO.05"
+      ],
+      "pts": [
+        "Land heats faster than sea; low pressure pulls in moist south-west winds.",
+        "The ITCZ sits near 25°N in July, over the Gangetic plain."
+      ]
+    },
+    {
+      "p": "GS3",
+      "ids": [
+        "GS3.AGR.01",
+        "GS3.ECO.06"
+      ],
+      "pts": [
+        "About half of net sown area is rainfed.",
+        "Weak rains raise food prices and CPI inflation."
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "f6e761d2f3c",
+      "q": "Where is the ITCZ in July?",
+      "a": "About 25°N, over the Gangetic plain (the monsoon trough).",
+      "refs": [
+        "sample-monsoon:000"
+      ]
+    },
+    {
+      "id": "fe4d1f723a8",
+      "q": "Which jet sets in at the monsoon burst?",
+      "a": "The tropical easterly jet.",
+      "refs": []
+    }
+  ],
+  "depth": {
+    "id": "GS1.GEO.04",
+    "mins": 90,
+    "src": "Your lecture “Indian monsoon: mechanism and onset”, then NCERT XI Physical Geography",
+    "cps": [
+      "Pressure belts and their shift",
+      "ITCZ and the jets",
+      "Onset and burst"
+    ]
+  },
+  "map": [
+    {
+      "k": "Mechanism",
+      "a": "Land–sea heating, ITCZ, jets"
+    },
+    {
+      "k": "Farms",
+      "a": "Rainfed half, kharif"
+    }
+  ],
+  "cards": [
+    {
+      "id": "ce208ea96e8",
+      "q": "What draws the south-west winds towards India?",
+      "a": "Duplicate question, merged.",
+      "topics": [
+        "GS1.GEO.04",
+        "GS1.GEO.05",
+        "GS1.GEO.07"
+      ],
+      "refs": []
+    }
+  ],
+  "explain": [
+    {
+      "id": "x1",
+      "t": "How it works",
+      "home": "GS I",
+      "prompt": "How does the monsoon work?",
+      "topicIds": [
+        "GS1.GEO.04",
+        "GS1.GEO.07"
+      ],
+      "keys": [
+        {
+          "k": "Land heats faster than the sea",
+          "words": [
+            "land heats",
+            "differential heating",
+            "heats faster"
+          ],
+          "card": {
+            "q": "Why does the land pull in the monsoon?",
+            "a": "Land heats faster than the sea, making low pressure over land."
+          }
+        },
+        {
+          "k": "The ITCZ moves north",
+          "words": [
+            "itcz",
+            "convergence zone",
+            "monsoon trough"
+          ],
+          "card": {
+            "q": "Where does the ITCZ sit in July?",
+            "a": "About 25°N."
+          }
+        }
+      ],
+      "mis": [
+        {
+          "words": [
+            "sea heats faster"
+          ],
+          "fix": "The land heats faster than the sea, not the other way round."
+        }
+      ],
+      "model": "In summer the land heats faster than the sea, so low pressure forms over north-west India and Tibet. Moist south-west winds blow in from the sea towards it, and the ITCZ moves north over the Gangetic plain."
+    }
+  ],
+  "teach": {
+    "id": "whole",
+    "t": "The whole theme",
+    "home": "Essay",
+    "prompt": "How far is the budget still a gamble on the rains?",
+    "topicIds": [
+      "GS3.AGR.01",
+      "GS3.ECO.06"
+    ],
+    "keys": [
+      {
+        "k": "About half of net sown area is rainfed",
+        "words": [
+          "rainfed",
+          "half",
+          "irrigat"
+        ],
+        "card": {
+          "q": "How much of India’s net sown area is rainfed?",
+          "a": "About half."
+        }
+      }
+    ],
+    "mis": [],
+    "model": "Less than before: irrigation, buffer stocks and a services-led economy soften a bad monsoon, but rainfed farms and food inflation still tie growth and politics to the rains."
+  },
+  "rubric": [
+    "Intro states the link in one line",
+    "Angles from two or more papers",
+    "One number or example",
+    "A way forward to end"
+  ]
+}

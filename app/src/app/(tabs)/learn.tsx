@@ -90,7 +90,13 @@ export default function Learn() {
         </Pressable>
       </Row>
       <T v="h1">{L.anchor.title}</T>
-      {!L.written ? <T v="small">Built from the syllabus map. Claude grades your explanations when a server is set up in Settings.</T> : null}
+      {L.lessonPack ? (
+        <T v="small">
+          Written from your material: {L.lessonPack.sections} section{L.lessonPack.sections === 1 ? '' : 's'} from Studio{L.lessonPack.missing ? `, ${L.lessonPack.missing} topic${L.lessonPack.missing === 1 ? '' : 's'} from textbook knowledge` : ''}.
+        </T>
+      ) : !L.written ? (
+        <T v="small">Built from the syllabus map. Claude grades your explanations when a server is set up in Settings. Prepare it in Studio the evening before for a full lesson.</T>
+      ) : null}
       {L.studio ? <T v="small">With notes and cards from your lecture: {L.studio.packs.map((x) => x.title).join(', ')}</T> : null}
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: space.md }}>

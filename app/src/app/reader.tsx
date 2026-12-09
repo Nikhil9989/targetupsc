@@ -3,11 +3,12 @@ import { useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { aiConfigured, mapArticle, noteAiCall, type ArticleMap } from '@/ai/client';
+import { aiConfigured, mapArticle, mapGovtDoc, noteAiCall, type ArticleMap } from '@/ai/client';
 import { ArticleMapView } from '@/components/article-map';
 import { Box, Button, Row, Sheet, T } from '@/components/ui';
 import { WebReader, type Nav, type ReaderHandle } from '@/components/web-reader';
 import { today as todayPlan } from '@/core/schedule';
+import { isPib } from '@/content/govt';
 import { anchorsForAi, canon, IE_HOME, isArticle, noteByUrl, optionalsNow, saveArticle, syllabusForAi } from '@/content/reading';
 import { useKV } from '@/data/kv';
 import { space, usePalette } from '@/theme/tokens';
@@ -41,16 +42,12 @@ export default function Reader() {
       const page = await web.current!.extract();
       const title = page.title || nav.title || params.title || 'Article';
       const sameAsStart = canon(page.url || nav.url) === canon(start);
-      const map = await mapArticle({
-        url: page.url || nav.url,
-        title,
-        text: page.text,
-        teaser: sameAsStart && params.teaser ? params.teaser : undefined,
-        syllabus: syllabusForAi(),
-        anchors: anchorsForAi(),
-        todayAnchor: plan.anchor.id,
-        optionals: optionalsNow(),
-      });
+      const url = page.url || nav.url;
+      const ctx = { syllabus: syllabusForAi(), anchors: anchorsForAi(), todayAnchor: plan.anchor.id, optionals: optionalsNow() };
+      // PIB releases are public government text: mapped as a government source and labelled PIB.
+      const map = isPib(url)
+        ? await mapGovtDoc({ kind: 'pib', title, url, text: page.text, ...ctx })
+        : await mapArticle({ url, title, text: page.text, teaser: sameAsStart && params.teaser ? params.teaser : undefined, ...ctx });
       noteAiCall('article-map');
       setResult({ url: page.url || nav.url, title, map });
     } catch (e) {
@@ -99,8 +96,8 @@ export default function Reader() {
           </Row>
         ) : (
           <Button
-            kind={isArticle(nav.url) || existing ? 'next' : 'quiet'}
-            label={existing ? '✓ Mapped · open notes' : 'Map this article'}
+            kind={isArticle(nav.url) || /PRID=/i.test(nav.url) || existing ? 'next' : 'quiet'}
+            label={existing ? '✓ Mapped · open notes' : isPib(nav.url) ? 'Map this release' : 'Map this article'}
             disabled={!existing && !isArticle(nav.url) && nav.url === IE_HOME}
             onPress={doMap}
           />
@@ -121,7 +118,7 @@ export default function Reader() {
               todayAnchor={plan.anchor.id}
               saved={existing ? { cards: savedIdx('c'), drills: savedIdx('d') } : undefined}
               onSave={(c, d) => {
-                saveArticle({ url: result.url, title: result.title, map: result.map, keepCards: c, keepDrills: d });
+                saveArticle({ url: result.url, title: result.title, map: result.map, keepCards: c, keepDrills: d, src: isPib(result.url) ? 'PIB' : undefined });
                 setResult(null);
               }}
             />

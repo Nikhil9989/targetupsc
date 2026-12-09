@@ -150,9 +150,29 @@ def main() -> int:
         if int(str(pack.get("contract", "0")).split(".")[0]) != READER_MAJOR:
             fail(f"{name}: written with contract {pack.get('contract')}")
 
+    # Lesson packs (since 1.2.0): the sample must match its schema and use known topic and anchor IDs.
+    lschema_file = CONTRACT / "upsc-lesson-pack.schema.json"
+    if lschema_file.exists():
+        lschema = json.loads(lschema_file.read_text())
+        lesson = json.loads((CONTRACT / "sample-lesson.json").read_text())
+        out = []
+        validate(lesson, lschema, lschema, "lesson", out)
+        for e in out[:10]:
+            fail(f"contracts/teachmebetter/sample-lesson.json: {e}")
+        anchors = {a["id"] for a in syllabus["anchors"]}
+        if lesson.get("anchorId") not in anchors:
+            fail(f"sample-lesson.json: anchor {lesson.get('anchorId')} not in the syllabus map")
+        lids = {t for a in lesson.get("angles", []) for t in a["ids"]} | {t for c in lesson.get("cards", []) for t in c["topics"]}
+        lids |= {t for c in lesson.get("explain", []) + [lesson.get("teach", {})] for t in c.get("topicIds", [])}
+        if lids - known:
+            fail(f"sample-lesson.json: topic IDs not in the syllabus map: {', '.join(sorted(lids - known))}")
+        packs_note = " + sample lesson"
+    else:
+        packs_note = ""
+
     if args.engine:
         eng = pathlib.Path(args.engine)
-        for f in ("upsc-content-pack.schema.json", "sample-pack.json", "CHANGELOG.md"):
+        for f in ("upsc-content-pack.schema.json", "sample-pack.json", "upsc-lesson-pack.schema.json", "sample-lesson.json", "CHANGELOG.md"):
             theirs = eng / "contracts" / f
             if not theirs.exists() or theirs.read_bytes() != (CONTRACT / f).read_bytes():
                 fail(f"contracts/teachmebetter/{f} differs from {theirs}: run scripts/sync-teachmebetter.sh {eng}")
@@ -167,7 +187,7 @@ def main() -> int:
         for e in errors:
             print(f"  - {e}")
         return 1
-    print(f"Contract check passed: contract {version}, {len(packs)} pack(s) valid, {readers} screen(s) reading major {READER_MAJOR}, syllabus map {syllabus['meta']['version']}.")
+    print(f"Contract check passed: contract {version}, {len(packs)} pack(s){packs_note} valid, {readers} screen(s) reading major {READER_MAJOR}, syllabus map {syllabus['meta']['version']}.")
     return 0
 
 

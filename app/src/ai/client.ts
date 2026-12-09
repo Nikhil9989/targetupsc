@@ -217,3 +217,20 @@ export const mapArticle = (input: {
   todayAnchor?: string;
   optionals: string[];
 }) => call<ArticleMap>('/v1/article/map', input, 180_000);
+
+/* ---------- Government sources: PIB feed and official documents ---------- */
+
+export const fetchGovtFeed = (input: { syllabus: { id: string; title: string }[]; optionals: string[] }) =>
+  call<{ items: FeedItem[]; fetchedAt: string; tagger: 'claude' | 'keywords'; failed: string[] }>('/v1/feed/govt', input, 120_000);
+
+/** An official PDF is read by the server from its government link; pasted text works for anything else. */
+export const mapGovtDoc = (input: {
+  kind: 'survey' | 'budget' | 'arc' | 'yojana' | 'pib' | 'other';
+  title: string;
+  url?: string;
+  text?: string;
+  syllabus: { id: string; title: string }[];
+  anchors: { id: string; title: string }[];
+  todayAnchor?: string;
+  optionals: string[];
+}) => call<ArticleMap & { source: 'pdf' | 'text' | 'knowledge' }>('/v1/govt/map', input, 240_000);
