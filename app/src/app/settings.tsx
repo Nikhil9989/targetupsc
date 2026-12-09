@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Pressable, Share, TextInput, View } from 'react-native';
 
 import { AiError, aiConfigured, getAiServer, ping, setAiServer } from '@/ai/client';
+import { CloudBackupSection } from '@/components/cloud-backup';
 import { Box, Button, Chip, Row, Screen, Section, T } from '@/components/ui';
 import { useProfile } from '@/core/profile';
 import { getSync, OUTBOX_KEY, parseLink, setLink, syncStudio, type SyncState } from '@/content/studio';
@@ -77,6 +78,8 @@ export default function Settings() {
         </Row>
       </Section>
 
+      <CloudBackupSection />
+
       <StudioSection />
 
       <Section title="Setup">
@@ -87,10 +90,10 @@ export default function Settings() {
         </Pressable>
       </Section>
 
-      <Section title="Your data" hint="Everything is stored on this phone. Export a backup now and then.">
+      <Section title="Your data" hint="A plain copy you keep yourself, besides the cloud backup. Device settings and keys are left out.">
         <Pressable accessibilityRole="button" onPress={() => Share.share({ message: JSON.stringify(exportAll()), title: 'UPSC Prepare backup' })}>
           <T v="h3" color={p.band}>
-            Export a backup
+            Export a copy
           </T>
         </Pressable>
       </Section>
