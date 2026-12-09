@@ -659,6 +659,7 @@ const sh=$('sh'),shc=$('shc');
 const head=t=>'<div class="shh"><h3>'+t+'</h3><button class="x" data-close aria-label="Close">×</button></div>';
 sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('[data-close]'))sh.close()});
 const VIEWS=['home','check','seal','hall','res','mains','mres'];
+function ask(t,msg,ok,cb){shc.innerHTML=head(t)+'<p class="math">'+msg+'</p><div class="row2"><button class="btn" data-close>Cancel</button><button class="btn p" id="ask-ok">'+ok+'</button></div>';sh.showModal();$('ask-ok').onclick=()=>{sh.close();cb()}}
 function show(v){VIEWS.forEach(k=>$('v-'+k).hidden=k!==v);scrollTo(0,0)}
 let toastT;function toast(t,ms){const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,ms||3200)}
 function qBody(q){
@@ -819,8 +820,8 @@ $('h-opts').addEventListener('click',e=>{const a=H.book[H.i];const pk=e.target.c
 $('h-conf').addEventListener('click',e=>{const b=e.target.closest('[data-cf]');if(!b)return;const a=H.book[H.i];a.cf=a.cf===b.dataset.cf?null:b.dataset.cf;drawHall()});
 $('omr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.q,j=+b.dataset.j,f=H.omr[i];
   if(f.includes(j)){toast('Shaded bubbles cannot be erased.');return}
-  if(f.length){if(!confirm('Question '+(i+1)+' already has ('+LET[f[0]]+') shaded. A second bubble makes it wrong. Shade anyway?'))return}
-  f.push(j);if(H.omrAt[i]==null)H.omrAt[i]=(Date.now()-H.t0)/1000;drawHall()});
+  const go=()=>{f.push(j);if(H.omrAt[i]==null)H.omrAt[i]=(Date.now()-H.t0)/1000;drawHall()};
+  if(f.length)ask('Shade a second bubble?','Question '+(i+1)+' already has ('+LET[f[0]]+') shaded. Two bubbles make it wrong, and neither can be erased.','Shade anyway',go);else go()});
 $('hb-prev').addEventListener('click',()=>{bank();H.i=Math.max(0,H.i-1);drawHall();scrollTo(0,0)});
 $('hb-next').addEventListener('click',()=>{bank();if(H.view==='omr'){setView('bk');return}if(H.i===H.ids.length-1){setView('omr');return}H.i++;drawHall();scrollTo(0,0)});
 $('hb-hand').addEventListener('click',()=>{
@@ -1006,9 +1007,9 @@ function mBank(){M.time[M.i]+=(Date.now()-M.qT)/1000;M.qT=Date.now()}
 $('m-list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mBank();M.i=+b.dataset.i;drawMains();scrollTo({top:0,behavior:'smooth'})});
 $('mb-next').addEventListener('click',()=>{if(!mtick){drawMres();return}mBank();M.done[M.i]=true;M.i=(M.i+1)%20;drawMains();scrollTo({top:0,behavior:'smooth'})});
 function mPens(){if(!mtick)return;mBank();clearInterval(mtick);mtick=null;$('m-upl').hidden=false;$('mb-next').textContent='Send for marking';$('mb-hand').hidden=true;toast('Pens down. Photograph your pages.');$('m-upl').scrollIntoView({behavior:'smooth'})}
-$('mb-hand').addEventListener('click',()=>{if(confirm('Put pens down now? The clock stops for good.'))mPens()});
+$('mb-hand').addEventListener('click',()=>ask('Pens down now?','The clock stops for good, as when the invigilator collects the booklet.','Pens down',mPens));
 $('m-file').addEventListener('change',e=>{M.pages+=e.target.files.length;$('m-files').textContent=M.pages+' page'+(M.pages===1?'':'s')+' added'});
-$('m-quit').addEventListener('click',()=>{if(confirm('Leave the hall? This paper will not be saved.')){clearInterval(mtick);mtick=null;drawHome();show('home')}});
+$('m-quit').addEventListener('click',()=>ask('Leave the hall?','This paper will not be saved.','Leave',()=>{clearInterval(mtick);mtick=null;drawHome();show('home')}));
 
 /* ---------- Mains analysis (sample marks; real ones come from the AI evaluator) ---------- */
 const MS={papers:[['Essay',250,118],['GS I',250,96],['GS II',250,102],['GS III',250,88],['GS IV',250,108],['Optional I',250,132],['Optional II',250,125]],
