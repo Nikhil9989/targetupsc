@@ -11,6 +11,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 
 import { z } from 'zod';
 
+import { LessonInput, writeLesson } from './lesson.js';
 import { PageInput, TagInput, readPage, tagQuestions } from './pyq.js';
 import { GetInput, PutInput, VaultInput, deleteVault, getBackup, listBackups, putBackup } from './backup.js';
 import { AnswerInput, CardsInput, Declined, GradeInput, InterviewInput, MODEL, NewsInput, TutorInput, gradeExplanation, interviewFeedback, makeCards, news, reviewAnswer, tutor } from './claude.js';
@@ -33,6 +34,8 @@ const routes: Record<string, Handler> = {
   // Build-time tools for the PYQ bank (scripts/pyq/build_pyq.py), not called by the app.
   '/v1/pyq/page': (b) => readPage(PageInput.parse(b)),
   '/v1/pyq/tag': (b) => tagQuestions(TagInput.parse(b)),
+  // Build-time: anchor lessons (scripts/lessons/build_lessons.py).
+  '/v1/lesson/write': (b) => writeLesson(LessonInput.parse(b)),
 };
 /** Encrypted backup mailbox: no AI call, so these don't count against DAILY_LIMIT. */
 const backupRoutes: Record<string, Handler> = {
@@ -42,7 +45,7 @@ const backupRoutes: Record<string, Handler> = {
   '/v1/backup/delete': (b) => deleteVault(VaultInput.parse(b)),
 };
 /** Page photos make answer reviews large; backups carry the whole encrypted store. Vercel caps bodies at 4.5 MB. */
-const MAX_BODY: Record<string, number> = { '/v1/answer/review': 4_500_000, '/v1/backup/put': 4_500_000, '/v1/pyq/page': 4_500_000, '/v1/pyq/tag': 1_000_000 };
+const MAX_BODY: Record<string, number> = { '/v1/answer/review': 4_500_000, '/v1/backup/put': 4_500_000, '/v1/pyq/page': 4_500_000, '/v1/pyq/tag': 1_000_000, '/v1/lesson/write': 1_000_000 };
 
 function send(res: ServerResponse, status: number, data: unknown) {
   res.writeHead(status, {

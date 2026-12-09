@@ -199,7 +199,7 @@ export default function LightDay() {
           <MiniRevise ids={revQ} onDone={() => complete('rev')} />
         </Sheet>
         <Sheet open={open === 'ncert'} onClose={() => setOpen(null)} title="One NCERT section">
-          <NcertTask src={ncert ? `NCERT · ${ncert.b} (${ncert.cl}) · ${ncert.t}` : t.anchor.title} written={L.written} q={recall?.q} a={recall?.a} onDone={() => complete('ncert')} />
+          <NcertTask src={ncert ? `NCERT · ${ncert.b} (${ncert.cl}) · ${ncert.t}` : t.anchor.title} focus={L.written && L.map[0] ? `${L.map[0].k}: ${L.map[0].a}` : undefined} q={recall?.q} a={recall?.a} onDone={() => complete('ncert')} />
         </Sheet>
         <Sheet open={open === 'news'} onClose={() => setOpen(null)} title="One news story">
           <T v="h3">{story.h}</T>
@@ -339,13 +339,13 @@ function MiniRevise({ ids, onDone }: { ids: string[]; onDone: () => void }) {
   );
 }
 
-function NcertTask({ src, written, q, a, onDone }: { src: string; written: boolean; q?: string; a?: string; onDone: () => void }) {
+function NcertTask({ src, focus, q, a, onDone }: { src: string; focus?: string; q?: string; a?: string; onDone: () => void }) {
   const [show, setShow] = useState(false);
   return (
     <>
       <T v="small">{src}</T>
       <T v="body" style={{ marginTop: space.sm }}>
-        Read one section of this chapter, about four pages. {written ? 'The monsoon mechanism is the one for today.' : 'Pick the section closest to today’s theme.'} Then one quick recall, book closed.
+        Read one section of this chapter, about four pages. {focus ? `The one on ${focus.charAt(0).toLowerCase() + focus.slice(1)}.` : 'Pick the section closest to today’s theme.'} Then one quick recall, book closed.
       </T>
       {q ? (
         <Box tone="soft" style={{ marginTop: space.md }}>

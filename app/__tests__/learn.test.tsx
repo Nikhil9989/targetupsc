@@ -4,7 +4,10 @@ import Learn from '@/app/(tabs)/learn';
 import SyllabusMap from '@/app/syllabus';
 import Library from '@/app/library';
 import { evaluateOffline } from '@/core/explain';
-import { builtLesson, lessonFor } from '@/content/lessons';
+import { builtLesson, lessonFor, withStudio, writtenLesson } from '@/content/lessons';
+import { LESSON_JSON } from '@/content/lessons/index';
+import { storePack, type Pack } from '@/content/packs';
+import { topic } from '@/content/syllabus';
 import { ANCHORS } from '@/content/syllabus';
 import { load, memoryBackend, setBackend } from '@/data/kv';
 import { getCov } from '@/core/coverage';
@@ -35,6 +38,43 @@ describe('lessons', () => {
       expect(L.depth.cps).toHaveLength(3);
     }
     expect(builtLesson(ANCHORS[5]).written).toBe(false);
+  });
+  test('every written lesson JSON is sound: topic ids from its anchor, regexes compile, data answer is a row', () => {
+    for (const [id, raw] of Object.entries(LESSON_JSON)) {
+      const L = writtenLesson(raw);
+      expect(L.anchor.id).toBe(id);
+      const mine = new Set(L.anchor.topics);
+      for (const c of [...L.explain, L.teach]) {
+        expect(c.keys.length).toBeGreaterThan(2);
+        c.keys.forEach((k) => expect(k.re).toBeInstanceOf(RegExp));
+        c.topicIds.forEach((t) => expect(mine.has(t)).toBe(true));
+      }
+      L.angles.forEach((a) => a.ids.forEach((t) => expect(topic(t)).toBeTruthy()));
+      if (L.di) expect(L.di.a).toBeLessThan(L.di.rows.length);
+      expect(L.depth.cps).toHaveLength(3);
+    }
+  });
+  test('a Studio pack tagged with today’s topics overrides the cards and adds lecture notes', () => {
+    const base = lessonFor('A01');
+    expect(base.studio).toBeUndefined();
+    const pack: Pack = {
+      contract: '1.0',
+      sourceId: 'lec-monsoon',
+      kind: 'lecture',
+      title: 'Monsoon lecture',
+      sections: [
+        { id: 's1', title: 'ITCZ and the trough', topics: [{ id: 'GS1.GEO.07', conf: 0.9 }], summary: 'The trough sits over the Ganga plain.', keyIdeas: ['ITCZ moves north'] },
+        { id: 's2', title: 'Off topic', topics: [{ id: 'GS2.IR.01', conf: 0.9 }] },
+        { id: 's3', title: 'Weak tag', topics: [{ id: 'GS1.GEO.04', conf: 0.2 }] },
+      ],
+      cards: ['a', 'b', 'c'].map((k) => ({ key: k, front: 'Q ' + k, back: 'A ' + k, topics: ['GS1.GEO.07'] })),
+    };
+    const L = withStudio(base, [pack]);
+    expect(L.studio?.notes.map((n) => n.title)).toEqual(['ITCZ and the trough']);
+    expect(L.cards.map((c) => c.q)).toEqual(['Q a', 'Q b', 'Q c']);
+    expect(withStudio(base, [{ ...pack, cards: pack.cards.slice(0, 2) }]).cards).toBe(base.cards); // too few cards: keep the lesson's own
+    storePack(pack);
+    expect(lessonFor('A01').studio?.packs[0].sourceId).toBe('lec-monsoon');
   });
 });
 

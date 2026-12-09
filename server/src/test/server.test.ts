@@ -86,3 +86,13 @@ test('PYQ build tools validate before any AI call', async () => {
     assert.equal(tooMany.status, 400);
   });
 });
+
+test('Lesson writer validates before any AI call', async () => {
+  await withServer(async (base) => {
+    const h = { 'x-app-key': 'test-key' };
+    const noTopics = await fetch(base + '/v1/lesson/write', { method: 'POST', headers: h, body: JSON.stringify({ anchor: { id: 'A02', cluster: 'c', title: 't', question: 'q' }, topics: [], ncert: [], depthId: 'x', depthSrc: '', exemplar: '{}' }) });
+    assert.equal(noTopics.status, 400);
+    const badId = await fetch(base + '/v1/lesson/write', { method: 'POST', headers: h, body: JSON.stringify({ anchor: { id: 'Z9', cluster: 'c', title: 't', question: 'q' }, topics: [{ id: 'GS1.GEO.01', paper: 'GS1', title: 'x' }], ncert: [], depthId: 'x', depthSrc: '', exemplar: '{}' }) });
+    assert.equal(badId.status, 400);
+  });
+});
