@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPSC Practice</title>
+<meta name="claude:search" content="Practice chooser of a UPSC Civil Services study app. One recommended practice on top, then four ways to practise: revise flashcards, Prelims quiz and past questions, Mains answer writing, and full mock tests, with the interview prep locked until Mains results.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm and resolute; labels, not paragraphs
+   IDEA one door picked for you, four doors beside it
+   COLOUR white ground, chakra blue, saffron only for the pick, green done, no red */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1024);--ink:light-dark(#121629,#eef0fa);--mute:light-dark(#585e78,#a6acc8);--line:light-dark(#e3e5ef,#232a4a);--soft:light-dark(#f2f3fa,#141c3a);--band:light-dark(#1b2a8c,#8fa0ff);--bandbg:#1b2a8c;--sun:#ff8a1f;--done:light-dark(#1f9d6b,#3cc98f);--gs:light-dark(#4c5fd6,#7d8ff0);--psir:light-dark(#5a3fb0,#b9a6ff);--stat:light-dark(#0b6f80,#5fd0dc)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+a:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.band{padding:clamp(16px,3vw,36px) max(5vw,16px)}
+.wrap{max-width:640px;margin:0 auto}
+h1{font:700 22px/1.1 Archivo,sans-serif;margin:0}
+h1 small{display:block;font:400 14px "Source Sans 3",sans-serif;color:var(--mute);margin-top:4px}
+.k{font:700 12px Archivo,sans-serif;letter-spacing:.06em;color:var(--mute);margin:24px 0 8px}
+.pick{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:18px;border-radius:20px;background:var(--bandbg);color:#fff;text-decoration:none;margin-top:18px}
+.pick .ic{width:52px;height:52px;border-radius:16px;background:var(--sun);color:#1b1205;display:grid;place-items:center}
+.pick b{display:block;font:700 19px/1.2 Archivo,sans-serif}
+.pick small{display:block;font-size:14px;opacity:.85;margin-top:2px}
+.pick i{font-style:normal;font-size:28px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{display:grid;gap:6px;align-content:start;min-height:124px;padding:14px;border-radius:18px;background:var(--soft);color:inherit;text-decoration:none}
+.tile svg{width:26px;height:26px;color:var(--band)}
+.tile b{font:700 16px Archivo,sans-serif}
+.tile span{font-size:13px;color:var(--mute);line-height:1.35}
+.tile em{font:800 13px Archivo,sans-serif;font-style:normal;color:var(--band)}
+.lock{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;min-height:60px;margin-top:10px;padding:10px 14px;border-radius:16px;border:1.5px dashed var(--line);color:var(--mute);text-decoration:none}
+.lock b{color:var(--ink);font:700 15px Archivo,sans-serif;display:block}
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px 6px calc(4px + env(safe-area-inset-bottom));z-index:5}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;color:var(--mute);text-decoration:none;font-size:12px;font-weight:600}
+.tabbar svg{width:22px;height:22px}
+.tabbar a[aria-current]{color:var(--band)}
+.why{margin-top:28px;border-top:1px solid var(--line);padding-top:8px}
+.why summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font:700 16px Archivo,sans-serif}
+.why ul{padding-left:18px;margin:4px 0 0;font-size:15px}.why li{margin-bottom:8px}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+<h1>Practice<small>Recall it, test it, write it.</small></h1>
+
+<a class="pick" id="pick" href="revision-deck.html">
+<span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 5v14l11-7z"/></svg></span>
+<span><b id="pick-t">Revise due cards</b><small id="pick-s">Start here</small></span><i aria-hidden="true">&#8250;</i></a>
+
+<div class="k">OR CHOOSE</div>
+<div class="grid">
+<a class="tile" href="revision-deck.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="13" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/></svg><b>Revise cards</b><span>Spaced repetition</span><em id="n-due">0 due</em></a>
+<a class="tile" href="quiz-practice.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg><b>Quiz &amp; PYQs</b><span>Prelims, with negative marking</span><em>Today&rsquo;s set</em></a>
+<a class="tile" href="answer-writing.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg><b>Write an answer</b><span>Mains, timed and reviewed</span><em>7 or 11 min</em></a>
+<a class="tile" href="mock-series.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg><b>Mock tests</b><span>Full papers, exam hall</span><em id="n-mock">Next mock</em></a>
+</div>
+<a class="lock" href="interview-prep.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Interview prep</b>Opens after the Mains result</span><span aria-hidden="true">&#8250;</span></a>
+
+<details class="why"><summary>Why it looks like this</summary><ul>
+<li><b>One pick on top.</b> The app chooses the practice that matters most right now (due cards first, since they decay), so starting costs no decision (default effect, Hick's law).</li>
+<li><b>Four doors, never more.</b> Recall, Prelims, Mains, full mocks: each a different exam skill, each one tap away (chunking).</li>
+<li><b>A number on each door.</b> Due cards and the next mock date make each choice concrete and finite (goal-gradient).</li>
+<li><b>Interview shown but locked.</b> The last stage stays in sight as the goal, without adding a choice today (goal visibility).</li>
+</ul></details>
+</div></main>
+<nav class="tabbar" aria-label="Main">
+<a href="today-hub.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Today</a>
+<a href="learn-anchor.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Learn</a>
+<a href="practice.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg>Practice</a>
+<a href="home-countdown.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Countdown</a>
+</nav>
+<script>
+{
+const $=id=>document.getElementById(id);
+const IST=330*60000,DAY=86400000,dayNo=()=>Math.floor((Date.now()+IST)/DAY);
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const deck=load('hub-deck',[]),due=Array.isArray(deck)?deck.filter(c=>c&&c.due!=null&&c.due<=dayNo()).length:0;
+$('n-due').textContent=due+' due';
+/* first dates of the mock schedule (mock-series.html SCH) */
+const MOCKS=[['2026-12-13','Diagnostic'],['2027-01-31','Mock 1'],['2027-02-28','Mock 2'],['2027-03-28','Mock 3'],['2027-04-25','Mock 4'],['2027-05-23','CSE 2027 Prelims, live']];
+const today=new Date(Date.now()+IST).toISOString().slice(0,10),nx=MOCKS.find(m=>m[0]>=today);
+const fd=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+const dIn=s=>Math.round((Date.parse(s)-Date.parse(today))/DAY);
+if(nx)$('n-mock').textContent=nx[1]+' · '+fd(nx[0]);
+/* the pick: due cards decay first; a mock within 2 days next; else today's quiz */
+const P=$('pick');
+if(due>0){$('pick-t').textContent='Revise '+due+' due card'+(due===1?'':'s');$('pick-s').textContent='About '+Math.max(1,Math.round(due*0.4))+' min · they fade if left';P.href='revision-deck.html'}
+else if(nx&&dIn(nx[0])<=2){$('pick-t').textContent=nx[1]+(dIn(nx[0])===0?' is today':' in '+dIn(nx[0])+' day'+(dIn(nx[0])===1?'':'s'));$('pick-s').textContent='Check the hall rules and timings';P.href='mock-series.html'}
+else{$('pick-t').textContent='Today’s quiz set';$('pick-s').textContent='On today’s theme · about 10 min';P.href='quiz-practice.html'}
+}
+</script>
+</body>
+</html>

@@ -373,3 +373,19 @@ Prototype: `prototype/screens/teach-me-better.html`, sample topic: how the monso
 | Profile adapts from outcomes, never from a "learning style" quiz | Evidence over the meshing hypothesis | Matching self-declared styles does not improve learning; measured results do. 10–30% of explanations still try other formats. |
 | Minutes-to-understand line falling over time | Visible progress, reinforcement | Seeing time to understand drop is the payoff that keeps the habit. |
 | Finish: your time vs your usual, then "Explain it again" | Peak-end rule, generation effect | Ends on a win, then sends you back to the own-words check, which proves it and feeds the profile. |
+
+## Connecting the screens (navigation)
+
+Every prototype screen is now reachable from the hub in one or two taps, and the tab bar is the same everywhere: Today · Learn · Practice · Countdown.
+
+| Element | Principle | Reasoning |
+| --- | --- | --- |
+| Practice tab opens a chooser (`practice.html`): one recommended practice on top, four doors below (Revise cards, Quiz & PYQs, Write an answer, Mock tests), Interview shown locked | Default effect, Hick's law, goal visibility | The app picks first (due cards, since they decay; a mock within two days; otherwise today's quiz), so starting costs no decision. Four doors map to four exam skills. The locked interview keeps the final stage in sight. |
+| Hub counters: Revise and Quiz keep their quick in-sheet sessions, with a "full screen" link at the foot; News opens the current affairs feed | Low friction, progressive disclosure | A five-minute session stays one tap away; depth is there when wanted. The news feed shares `hub-ca-<date>`, so the counter stays in step. |
+| Progress and Settings as two icons in the hub header | Recognition over recall, low clutter | Used weekly, not hourly, so icons rather than tabs. |
+| "Low on energy? Make it a light day" under the counters | What-the-hell effect, self-compassion | The way out is visible before a bad day turns into a skipped day. |
+| Welcome-back card the morning after a light or rest day, or after days away | Fresh-start effect | Greets with a clean page, never a tally of what was missed. Dismissed once per day (`hub-wb`). |
+| Ticking any block writes `full` to the shared `study-days` log | Consistency across screens | Light day, progress review and the hub read one log of study days. |
+| Library topic sheet links to the topic page and Teach Me Better (`?from=library`) | Information scent | From a topic you can go deeper or get it re-explained without hunting. Teach Me Better's back button returns to where it was opened from. |
+
+The ten light-day screenshots that were in `prototype/screens/` moved to `docs/screenshots/light-day/`.

@@ -355,7 +355,8 @@ const lvOf=id=>S.lv[id]||(S.adapt.lvl?W[S.stage].lv:'c10');
 const FROM={
 explain:{i:'💬',t:'From Learn · Explain: 2 gaps found',start:'itcz',m:'Your explanation of "How it works" scored 9 of 15 and missed the ITCZ and the jets.'},
 topic:{i:'◎',t:'From the topic page · Break it down',start:null,m:'Opened on the topic itself, so the whole breakdown is shown and you pick.'},
-quiz:{i:'?',t:'From a quiz miss · Why?',start:'jet',m:'You picked "the westerly jet strengthens". Starting on that piece.'}};
+quiz:{i:'?',t:'From a quiz miss · Why?',start:'jet',m:'You picked "the westerly jet strengthens". Starting on that piece.'},
+library:{i:'▤',t:'From the library · Teach me better',start:null,m:'Opened from the topic in your library, so the whole breakdown is shown and you pick.'}};
 
 /* ---------- render ---------- */
 function renderTail(){
@@ -482,6 +483,7 @@ function setFrom(){$('#fromI').textContent=FROM[S.from].i;$('#fromT').textConten
 /* ---------- start ---------- */
 const q=new URLSearchParams(location.search);
 if(FROM[q.get('from')])S.from=q.get('from');
+{const BK={explain:'learn-anchor.html',topic:'topic-page.html',quiz:'quiz-practice.html',library:'library-notes.html'},b=document.querySelector('a.back');if(b&&BK[q.get('from')])b.href=BK[q.get('from')]}
 const tp=q.get('theme');if(tp==='dark'||tp==='light')document.documentElement.dataset.theme=tp;
 setFrom();S.cur=FROM[S.from].start;all();if(S.cur)renderEx();
 </script>
