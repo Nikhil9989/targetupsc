@@ -1,0 +1,4 @@
+{
+  "_format": "paper id -> { source: where the official key came from, series: booklet series of the paper on upsc.gov.in, answers: { question number: a|b|c|d|dropped } }. Only UPSC's own keys belong here.",
+  "_status": "Empty: UPSC removes its answer keys two months after publishing them, and this workspace can't reach web.archive.org yet. Add keys here and re-run build_pyq.py; nothing else changes."
+}

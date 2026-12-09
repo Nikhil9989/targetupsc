@@ -35,6 +35,12 @@
       ],
       "expo-sqlite",
       [
+        "expo-notifications",
+        {
+          "color": "#1b2a8c"
+        }
+      ],
+      [
         "expo-build-properties",
         {
           "android": {

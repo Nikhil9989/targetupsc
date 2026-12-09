@@ -1,4 +1,7 @@
 {
+  "meta": {
+    "src": "hand"
+  },
   "ANCHOR": {
     "id": "A01",
     "n": 1,
@@ -229,7 +232,13 @@
       ]
     ],
     "q": "Which month was furthest below normal?",
-    "a": 2
+    "a": 2,
+    "why": "August: 200 against 255 is about 22% below. June is about 10% below.",
+    "title": "Monsoon rainfall, mm (illustrative)",
+    "cols": [
+      "Actual",
+      "Normal"
+    ]
   },
   "NCERT": [
     {

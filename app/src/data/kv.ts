@@ -21,6 +21,7 @@ const stable = <T,>(key: string, fb: T): T => {
 /** Tests swap in an in-memory backend. */
 export function setBackend(b: Backend) {
   backend = b;
+  mtimes = null;
   cache.clear();
   fallbacks.clear();
 }
@@ -33,6 +34,40 @@ export function memoryBackend(seed: Record<string, unknown> = {}): Backend {
     remove: (k) => void m.delete(k),
     keys: () => [...m.keys()],
   };
+}
+
+/* ---------- Change times, for cloud sync ---------- */
+
+/** Per-key last-change time in ms; negative = deleted at that time. Lives on this device only. */
+export const MTIMES = '__mtimes';
+/** Keys that describe this device and never leave it in a backup. */
+export const LOCAL_KEYS = new Set([MTIMES, 'sync-cfg', 'sync-state', 'ai-server']);
+let mtimes: Record<string, number> | null = null;
+
+export function getMtimes(): Record<string, number> {
+  if (!mtimes) {
+    try {
+      mtimes = JSON.parse(backend.get(MTIMES) ?? '{}') ?? {};
+    } catch {
+      mtimes = {};
+    }
+  }
+  return mtimes!;
+}
+function stamp(key: string, t: number) {
+  if (LOCAL_KEYS.has(key)) return;
+  const m = getMtimes();
+  m[key] = t;
+  try {
+    backend.set(MTIMES, JSON.stringify(m));
+  } catch {
+    /* best effort */
+  }
+}
+/** Set every change time at once (restore, first link of a new phone). */
+export function setMtimes(m: Record<string, number>) {
+  mtimes = { ...m };
+  backend.set(MTIMES, JSON.stringify(mtimes));
 }
 
 export function load<T>(key: string, fallback: T): T {
@@ -48,7 +83,8 @@ export function load<T>(key: string, fallback: T): T {
   return v ?? stable(key, fallback);
 }
 
-export function save<T>(key: string, value: T) {
+export function save<T>(key: string, value: T, changedAt = Date.now()) {
+  stamp(key, changedAt);
   cache.set(key, value);
   try {
     backend.set(key, JSON.stringify(value));
@@ -58,7 +94,8 @@ export function save<T>(key: string, value: T) {
   listeners.get(key)?.forEach((l) => l());
 }
 
-export function remove(key: string) {
+export function remove(key: string, changedAt = Date.now()) {
+  stamp(key, -changedAt);
   cache.delete(key);
   backend.remove(key);
   listeners.get(key)?.forEach((l) => l());
@@ -98,7 +135,7 @@ export function useKV<T>(key: string, fallback: T): [T, (v: T | ((prev: T) => T)
 /** Export everything (backup to a file, or move to a new phone). */
 export function exportAll(): Record<string, unknown> {
   const out: Record<string, unknown> = {};
-  for (const k of backend.keys()) out[k] = load(k, null);
+  for (const k of backend.keys()) if (!LOCAL_KEYS.has(k)) out[k] = load(k, null);
   return out;
 }
 

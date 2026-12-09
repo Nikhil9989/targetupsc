@@ -1,11 +1,13 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { TextInput, View } from 'react-native';
+import { useState } from 'react';
+import { Pressable, TextInput, View } from 'react-native';
 
 import { Box, Button, Chip, LinkRow, Row, Screen, Section, T } from '@/components/ui';
 import { getCov, markDepth, markLinked } from '@/core/coverage';
-import { anchor, ncertChapter, paper, paperShort, RINGS, topic } from '@/content/syllabus';
 import { sectionsForTopic } from '@/content/packs';
+import { byTopic, paperLabel } from '@/content/pyq';
 import { notesForTopic } from '@/content/reading';
+import { anchor, ncertChapter, paper, paperShort, RINGS, topic } from '@/content/syllabus';
 import { useKV } from '@/data/kv';
 import { fonts, paperColor, radius, space, usePalette } from '@/theme/tokens';
 
@@ -57,6 +59,8 @@ export default function TopicPage() {
         <Button small kind="next" label="✦ Break it down" onPress={() => router.push({ pathname: '/tutor', params: { topic: t.id, from: 'topic' } })} />
         {t.anchors[0] ? <Button small kind="ghost" label="Learn its theme" onPress={() => router.push({ pathname: '/learn', params: { anchor: t.anchors[0] } })} /> : null}
       </Row>
+
+      <PastQuestions id={t.id} />
 
       <Section title="Your notes" hint="In your own words. Saved on this phone, searchable in the Library.">
         <TextInput
@@ -142,5 +146,34 @@ export default function TopicPage() {
         )}
       </Section>
     </Screen>
+  );
+}
+
+/** Real UPSC questions on this topic, newest first: what the examiner has actually asked. */
+function PastQuestions({ id }: { id: string }) {
+  const p = usePalette();
+  const [all, setAll] = useState(false);
+  const hits = byTopic(id);
+  if (!hits.length) return null;
+  const shown = all ? hits : hits.slice(0, 4);
+  return (
+    <Section title={`Asked by UPSC · ${hits.length}`} hint="From the official papers. Mains ones open in Write an answer.">
+      {shown.map(({ paper: pp, q }) => (
+        <Pressable
+          key={q.id}
+          accessibilityRole="button"
+          onPress={() => (pp.stage === 'mains' ? router.push({ pathname: '/answer', params: { q: q.id } }) : router.push('/pyq'))}
+          style={{ paddingVertical: 6, borderBottomWidth: 1, borderColor: p.line }}>
+          <T v="label">
+            {paperLabel(pp)} · Q{q.n}
+            {q.part ? ` (${q.part})` : ''}
+          </T>
+          <T v="body" numberOfLines={3}>
+            {q.q}
+          </T>
+        </Pressable>
+      ))}
+      {hits.length > 4 ? <Button small kind="quiet" label={all ? 'Show fewer' : `Show all ${hits.length}`} onPress={() => setAll(!all)} /> : null}
+    </Section>
   );
 }
