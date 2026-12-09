@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPSC Teach me better: How the monsoon works</title>
+<meta name="claude:search" content="Teach Me Better: a personal tutor screen in a UPSC Civil Services study app. It breaks a topic (how the monsoon works) into small pieces, skips the ones you already know, and re-explains your gaps with a diagram, an analogy from your own background, an example, a story or plain steps, ordered by what has worked for you before. A visible panel shows how the explanation is tailored, and a learner profile adapts from your scores, quiz answers, forgotten cards and time to understand. Similar to an adaptive tutor or personalised learning assistant.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm personal tutor; labels, not paragraphs
+   IDEA break a topic into pieces, skip what you know, explain each gap the way that works for you
+   PICTURE a ladder of pieces (green known, amber gap), one explanation card, a tailoring strip that shows its reasoning
+   COLOUR white ground, chakra blue, saffron only for the next action, green done, amber gaps, no red
+   TYPE Archivo for labels and figures, Source Sans 3 for text
+   LAYOUT phone first, one column, sticky three-button bar; wide screens centre the column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1024);--ink:light-dark(#121629,#eef0fa);--mute:light-dark(#585e78,#a6acc8);--line:light-dark(#e3e5ef,#232a4a);--soft:light-dark(#f2f3fa,#141c3a);--band:light-dark(#1b2a8c,#8fa0ff);--bandbg:#1b2a8c;--sun:#ff8a1f;--est:light-dark(#8a5a00,#ffc27a);--done:light-dark(#1f9d6b,#3cc98f);--gs:light-dark(#4c5fd6,#7d8ff0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.wrap{max-width:620px;margin:0 auto;padding:14px max(4vw,16px) 0}
+.top{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center}
+.back{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--ink);text-decoration:none;font-size:22px}
+.top h1{font:800 22px/1.1 Archivo,sans-serif;margin:0;letter-spacing:-.01em}
+.top small{display:block;font:400 13px "Source Sans 3",sans-serif;color:var(--mute);margin-top:2px}
+.from{display:flex;align-items:center;gap:8px;margin-top:10px;border:1px solid var(--line);background:none;border-radius:99px;padding:4px 12px 4px 6px;min-height:40px;font:600 14px "Source Sans 3",sans-serif;max-width:100%}
+.from i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:14px;flex:none}
+.from span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.from b{font:700 12px Archivo,sans-serif;color:var(--band);white-space:nowrap}
+h2{font:800 clamp(21px,5.6vw,25px)/1.15 Archivo,sans-serif;margin:4px 0 4px;letter-spacing:-.015em;text-wrap:balance}
+h3{font:700 17px/1.25 Archivo,sans-serif;margin:0}
+.kick{font:700 12px Archivo,sans-serif;letter-spacing:.04em;color:var(--est);text-transform:uppercase}
+.hint{font-size:14px;color:var(--mute);margin:2px 0 10px}
+.sec{margin-top:22px}
+/* tailoring strip */
+.tail{margin-top:14px;border-radius:18px;background:var(--bandbg);color:#fff;padding:12px 14px 12px}
+.tail .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tail .hd b{font:700 13px Archivo,sans-serif;letter-spacing:.03em;color:#ffd2a8}
+.tail .hd button{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:99px;min-height:34px;padding:0 12px;font:700 13px Archivo,sans-serif}
+.stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:10px;background:rgba(255,255,255,.1);border-radius:12px;padding:3px}
+.stage button{border:0;background:none;color:#cfd5ff;min-height:38px;border-radius:9px;font:700 13px Archivo,sans-serif}
+.stage button[aria-pressed=true]{background:#fff;color:#1b2a8c}
+.tchips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+.tchips div{background:rgba(255,255,255,.1);border-radius:12px;padding:7px 10px;line-height:1.2}
+.tchips small{display:block;font:600 11.5px "Source Sans 3",sans-serif;color:#b8c0f2}
+.tchips span{font:700 14px Archivo,sans-serif}
+.tchips div.chg{box-shadow:inset 0 0 0 2px var(--sun)}
+.tmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font:600 12.5px "Source Sans 3",sans-serif;color:#cfd5ff}
+.conf{display:inline-flex;gap:3px;vertical-align:-1px;margin-left:4px}.conf i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25)}.conf i.on{background:#ffd2a8}
+/* ladder */
+.lad{display:grid;gap:0;margin-top:6px}
+.pc{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:6px 0;min-height:52px}
+.pc em{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 14px Archivo,sans-serif;background:var(--soft);color:var(--mute)}
+.pc.known em{background:color-mix(in srgb,var(--done) 16%,transparent);color:var(--done)}
+.pc.gap em,.pc.shaky em{background:color-mix(in srgb,var(--sun) 18%,transparent);color:var(--est)}
+.pc.done em{background:var(--done);color:#fff}
+.pc[aria-current=true] em{background:var(--sun);color:#1b1205}
+.pc p{margin:0;font-weight:600;line-height:1.25}
+.pc p small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:1px}
+.pc .st{font:700 12px Archivo,sans-serif;color:var(--mute);white-space:nowrap}
+.pc.gap .st,.pc.shaky .st{color:var(--est)}.pc.done .st,.pc.known .st{color:var(--done)}
+.lad .ar{height:10px;margin-left:16px;border-left:2px dashed var(--line)}
+.save{display:flex;align-items:center;gap:10px;border-radius:14px;background:var(--soft);padding:10px 12px;margin-top:8px;font-size:14px}
+.save b{font:800 20px Archivo,sans-serif;color:var(--done);white-space:nowrap}
+/* explanation */
+.ex{border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-top:10px}
+.exh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.why1{font-size:13px;color:var(--est);font-weight:600;margin-top:2px}
+.lvl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center;margin-top:10px}
+.lvl button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:none;font:700 13px Archivo,sans-serif;padding:0 10px}
+.lvl .bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.lvl .bar span{text-align:center;font:700 11px Archivo,sans-serif;color:var(--mute);padding:4px 0;border-radius:8px}
+.lvl .bar span.on{background:var(--soft);color:var(--ink)}
+.blk{border-top:1px solid var(--line);padding:12px 0 4px;margin-top:10px}
+.blk:first-of-type{border-top:0}
+.bh{display:flex;align-items:center;gap:8px;font:700 12px Archivo,sans-serif;letter-spacing:.04em;color:var(--mute);text-transform:uppercase}
+.bh i{font-style:normal;font-size:15px}
+.bh .rk{margin-left:auto;text-transform:none;letter-spacing:0;font:600 12px "Source Sans 3",sans-serif;color:var(--band)}
+.blk p{margin:6px 0 0;line-height:1.5}
+.blk.lead{padding-top:4px}
+.blk svg{display:block;width:100%;height:auto;margin-top:6px}
+.blk svg text{font-family:Archivo,sans-serif}
+.more{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}
+.more span{font:700 12px Archivo,sans-serif;color:var(--mute);margin-right:2px}
+.more button{border:1px solid var(--line);background:none;border-radius:99px;min-height:38px;padding:0 12px;font:700 13px Archivo,sans-serif}
+.dom{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.dom button{border:0;background:var(--soft);border-radius:99px;min-height:32px;padding:0 10px;font:700 12px Archivo,sans-serif;color:var(--mute)}
+.dom button[aria-pressed=true]{background:color-mix(in srgb,var(--band) 16%,transparent);color:var(--band)}
+.loading{display:grid;gap:8px;padding:14px 0}.loading i{height:12px;border-radius:6px;background:var(--soft)}
+@media(prefers-reduced-motion:no-preference){.loading i{animation:sh 1s ease-in-out infinite alternate}@keyframes sh{to{opacity:.4}}.pop{animation:pp .45s ease-out both}@keyframes pp{from{transform:scale(.6);opacity:0}}}
+/* check */
+.chk{border-radius:16px;background:var(--soft);padding:12px 14px;margin-top:12px}
+.chk .q{font:700 16px/1.3 Archivo,sans-serif}
+.opts{display:grid;gap:6px;margin-top:8px}
+.opts button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);text-align:left;padding:0 12px;font-weight:600}
+.opts button.ok{border-color:var(--done);background:color-mix(in srgb,var(--done) 14%,var(--bg))}
+.opts button.no{border-color:var(--est);background:color-mix(in srgb,var(--sun) 12%,var(--bg))}
+.fb{margin-top:8px;font-size:15px}
+/* signals */
+.sig{list-style:none;padding:0;margin:6px 0 0}
+.sig li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.3;align-items:start}
+.sig li i{font-style:normal}
+.sig li b{font:700 12px Archivo,sans-serif;color:var(--done);white-space:nowrap}
+.sig li b.dn{color:var(--est)}
+.sig .empty{color:var(--mute);display:block;border:0}
+/* profile */
+.prof{border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-top:8px}
+.fw{display:grid;grid-template-columns:6.6em minmax(0,1fr) 2.6em;gap:10px;align-items:center;font:700 13px Archivo,sans-serif;margin-top:7px}
+.fw .bar{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}
+.fw .bar i{display:block;height:100%;background:var(--band);transition:width .5s}
+.fw.top .bar i{background:var(--sun)}
+.fw span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.ph{font:700 12px Archivo,sans-serif;color:var(--mute);letter-spacing:.03em;margin-top:14px}
+.ttu{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-top:6px}
+.ttu b{font:800 38px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;color:var(--done)}
+.ttu b small{display:block;font:600 12px "Source Sans 3",sans-serif;color:var(--mute);margin-top:4px}
+.ttu svg{width:100%;height:64px;display:block}
+.ttu svg text{font-family:Archivo,sans-serif}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.btn{min-height:48px;border-radius:14px;border:1px solid var(--line);background:none;font:700 15px Archivo,sans-serif;padding:0 14px}
+.btn.p{background:var(--sun);border-color:var(--sun);color:#1b1205}
+.btn.g{background:color-mix(in srgb,var(--done) 14%,transparent);border-color:transparent;color:var(--done)}
+.lnk{border:0;background:none;padding:0;min-height:40px;font:600 14px "Source Sans 3",sans-serif;color:var(--band);text-decoration:underline;text-underline-offset:3px}
+.priv{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:14px;color:var(--mute)}
+.priv i{font-style:normal;font-size:18px}
+/* sticky bar */
+.next{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:8px max(4vw,16px) calc(10px + env(safe-area-inset-bottom));z-index:5}
+.next .in{max-width:620px;margin:0 auto}
+.next .tm{font:600 12.5px "Source Sans 3",sans-serif;color:var(--mute);text-align:center;margin-bottom:6px}
+.next .tm b{font:700 12.5px Archivo,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.next .bt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr);gap:8px}
+.next button{min-height:52px;border-radius:14px;border:0;font:700 15px Archivo,sans-serif;background:var(--soft)}
+.next .ok{background:var(--sun);color:#1b1205}
+.next .nx{grid-column:1/-1;background:var(--done);color:#fff}
+/* sheets */
+dialog{border:0;padding:0;width:min(560px,100%);max-height:90vh;margin:auto auto 0;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(5,8,30,.55)}
+@media(min-width:700px){dialog{margin:auto;border-radius:22px}}
+.shc{padding:16px 18px 22px}
+.shh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.shh h3{font:700 20px Archivo,sans-serif;margin:0}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:22px;line-height:1;flex:none}
+.set{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.set b{font:700 15px Archivo,sans-serif;display:block}
+.set small{display:block;color:var(--mute);font-size:13.5px;line-height:1.35;margin-top:2px}
+.tg{min-height:36px;border-radius:99px;border:1px solid var(--line);background:none;padding:0 12px;font:700 12px Archivo,sans-serif;white-space:nowrap}
+.tg[aria-pressed=true]{background:color-mix(in srgb,var(--done) 14%,transparent);border-color:transparent;color:var(--done)}
+pre{background:var(--soft);border-radius:12px;padding:10px 12px;font:12.5px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;margin:6px 0 0}
+.ent{display:grid;gap:8px;margin-top:4px}
+.ent button{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;text-align:left;border:1.5px solid var(--line);border-radius:16px;background:none;padding:10px 12px;align-items:start}
+.ent button[aria-current=true]{border-color:var(--sun)}
+.ent i{font-style:normal;width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:18px}
+.ent b{font:700 15px Archivo,sans-serif;display:block}
+.ent small{display:block;color:var(--mute);font-size:13.5px;line-height:1.35}
+.mock{margin-top:8px;border-radius:12px;background:var(--soft);padding:8px 10px;font-size:13px}
+.mock .mb{display:inline-flex;align-items:center;gap:6px;margin-top:6px;border-radius:10px;border:1.5px solid var(--band);color:var(--band);font:700 12.5px Archivo,sans-serif;padding:5px 10px;background:var(--bg)}
+.sh ul{padding-left:18px;margin:6px 0 0;font-size:15px}.sh li{margin-bottom:6px}
+.win{text-align:center;padding:6px 0}
+.win .big{font:800 48px/1 Archivo,sans-serif;color:var(--done)}
+.win .vs{font:700 15px Archivo,sans-serif;color:var(--mute);margin-top:6px}
+.why{margin-top:28px;border-top:1px solid var(--line);padding-top:8px}
+.why summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font:700 16px Archivo,sans-serif}
+.why ul{padding-left:18px;margin:4px 0 0;font-size:15px}.why li{margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:128px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:9px 14px;font:700 13.5px Archivo,sans-serif;z-index:9;max-width:min(92vw,520px);opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="back" href="learn-anchor.html" aria-label="Back">&#8249;</a>
+<h1>Teach me better<small>How the monsoon works · GS1.GEO.04–05</small></h1>
+</header>
+<button class="from" id="fromBtn" aria-haspopup="dialog"><i id="fromI"></i><span id="fromT"></span><b>Change ›</b></button>
+
+<section class="tail" aria-label="How I'm tailoring this for you">
+<div class="hd"><b>HOW I'M TAILORING THIS</b><button id="whyBtn">Why? ›</button></div>
+<div class="stage" role="group" aria-label="See the profile at">
+<button data-stage="d1">Day 1</button><button data-stage="w3">Week 3</button><button data-stage="m3">Month 3</button>
+</div>
+<div class="tchips" id="tchips"></div>
+<div class="tmeta"><span id="tsig"></span><span>Confidence<span class="conf" id="tconf"></span></span></div>
+</section>
+
+<section class="sec" aria-labelledby="h-break">
+<div class="kick">Broken down</div>
+<h2 id="h-break">Six pieces. You have <span id="nKnown">3</span>.</h2>
+<p class="hint">Only your gaps open. Tap any piece.</p>
+<div class="lad" id="lad"></div>
+<div class="save" id="save"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-ex">
+<div class="ex" id="ex"></div>
+</section>
+
+<section class="sec" aria-labelledby="h-sig">
+<div class="kick">Learning you</div>
+<h2 id="h-sig">What this session told me</h2>
+<p class="hint">Every tap is a signal. Scores and cards confirm it later.</p>
+<ul class="sig" id="sig"></ul>
+</section>
+
+<section class="sec" aria-labelledby="h-prof">
+<div class="kick">Your profile · Geography</div>
+<h2 id="h-prof">What works for you</h2>
+<div class="prof">
+<div class="ph" style="margin-top:0">MINUTES TO UNDERSTAND ONE PIECE</div>
+<div class="ttu"><b id="ttuN"></b><svg id="ttuS" viewBox="0 0 220 64" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div class="ph">FORMATS THAT GET YOU THERE FASTEST</div>
+<div id="fw"></div>
+<div class="ph">ANALOGIES FROM</div>
+<div id="dw"></div>
+<div class="row2"><button class="btn" id="hoodBtn">What the tutor is told</button><button class="btn" id="resetBtn">Reset to default</button></div>
+<div class="priv"><i>🔒</i><span>Your profile stays on your phone. Only a short summary goes with each request. <button class="lnk" id="privBtn">Details</button></span></div>
+</div>
+</section>
+
+<details class="why">
+<summary>Why it's built this way</summary>
+<ul>
+<li><b>Break it down, skip what you know.</b> Working memory holds a few new elements at once (cognitive load theory). Pieces you already showed you know stay closed, so all the time goes to the gaps (expertise reversal effect: extra explanation of known material slows experts down).</li>
+<li><b>Picture plus words.</b> A diagram with a short explanation beats either alone (dual coding, multimedia principle), so a diagram is always near the top even when an analogy leads.</li>
+<li><b>Analogies from your world.</b> New ideas attach to what you already know (schema theory, analogical transfer). An AI student gets gradient descent and feature flags; the profile checks that they actually help.</li>
+<li><b>Measured, not guessed.</b> Matching teaching to self-declared "learning styles" does not improve learning. This tutor tracks what actually got you to understand and remember, per subject, and keeps trying other formats now and then (explore, then exploit).</li>
+<li><b>One quick check before moving on.</b> Feeling that you understood is not proof (illusion of competence). A one-question check confirms it, and the result feeds the profile (testing effect).</li>
+<li><b>You can see and change everything.</b> A visible reason for each choice and an off switch keep you in control (autonomy, self-determination theory), which keeps trust in the tutor.</li>
+<li><b>Simpler or deeper in one tap.</b> Start just above what you know (zone of proximal development). The level you settle at becomes the next starting point.</li>
+<li><b>Time saved, shown.</b> The finish screen compares your time with your usual. Seeing the payoff makes the habit stick (reinforcement, goal-gradient).</li>
+</ul>
+</details>
+<p class="hint" style="margin:18px 0 0">Prototype. The tutor's replies are written in advance; in the app Claude writes each one from your profile.</p>
+</div>
+
+<nav class="next" aria-label="How did that land?"><div class="in"><div class="tm" id="tm"></div><div class="bt" id="bt"></div></div></nav>
+<dialog id="dlg"><div class="shc sh" id="dlgc"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+
+/* ---------- formats and levels ---------- */
+const FMT={diagram:{t:'Diagram',i:'◐'},analogy:{t:'Analogy',i:'⇄'},example:{t:'Example',i:'#'},story:{t:'Story',i:'❝'},plain:{t:'Plain steps',i:'≡'},hook:{t:'UPSC link',i:'★'}};
+const LV=['c6','c10','grad','mains'],LVT={c6:'Class 6',c10:'Class 10',grad:'Graduate',mains:'Mains'};
+const DOM={tech:'Tech & AI',cricket:'Cricket',everyday:'Daily life'};
+
+/* ---------- the topic, broken into pieces ---------- */
+const P=[
+{id:'heat',t:'Land heats faster than the sea',st:'known',note:'In your explanation, 3 Dec'},
+{id:'low',t:'Low pressure over land pulls air in',st:'known',note:'In your explanation, 3 Dec'},
+{id:'sw',t:'Moist south-west winds arrive',st:'known',note:'Quiz: 4 of 4 right'},
+{id:'itcz',t:'The rain belt (ITCZ) moves north',st:'gap',note:'Missing from your explanation',m:5},
+{id:'jet',t:'The jet streams switch',st:'gap',note:'Quiz miss: "westerly jet strengthens"',m:6},
+{id:'enso',t:'El Niño and the IOD change its strength',st:'shaky',note:'Card forgotten twice this month',m:5}];
+
+const C={
+itcz:{plain:{
+c6:'Air rises where the ground is hottest, and rising air makes rain. In winter the hottest strip is near the equator. In summer it moves up over north India, and the rain belt moves with it.',
+c10:'Trade winds from both halves of the Earth meet in a belt of rising air and cloud: the ITCZ. It follows the strongest heating. By July the plains of north India are the hottest place around, so the belt sits at about 20–25°N over the Ganga plain. There it is called the monsoon trough, and it pulls the moist south-west winds across the country.',
+grad:'The ITCZ is the low-pressure zone where the north-east and south-east trades converge. Over India its summer shift is exaggerated by the Tibetan heat source: the trough reaches about 25°N, so south-east trades cross the equator and, turned by the Coriolis force, arrive as south-west winds. Active and break spells follow the trough: over the plains, wide rain; parked at the Himalayan foothills, a "break" with dry plains.',
+mains:'One line for an answer: "The northward migration of the ITCZ to about 25°N forms the monsoon trough, which draws the cross-equatorial south-west flow; its oscillation explains active and break spells." Add a sketch with the January and July positions.'},
+analogy:{tech:'Air behaves like gradient descent on a pressure surface: it always flows toward the lowest point. Summer heating moves that minimum north to the Ganga plain, so the whole flow re-converges there, like a loss landscape whose minimum has shifted.',
+cricket:'Like a field that moves when the bowler changes line. The fielders (the winds) go wherever the ball (the heating) is going. In July the ball is over the Ganga plain.',
+everyday:'Like a crowd moving to the stall that just opened. In summer the heat "opens" over north India, and the winds and rain crowd in there.'},
+example:'January: the ITCZ is near 5°S. July: about 25°N. In a "break" the trough hugs the Himalayan foothills, so the hills flood while the plains stay dry. 2002 had a long July break, and the season ended about 19% below normal.',
+story:'Follow one parcel of air. In May it drifts from near Mauritius as a south-east trade wind. It crosses the equator, the Earth\'s spin bends it to the right, and it becomes a south-west wind. Loaded with moisture from the Arabian Sea, it hits Kerala around 1 June and is pulled north, day by day, toward the trough over the Ganga plain.',
+hook:'Prelims: the position of the ITCZ in July. Mains GS I: "the mechanism of the Indian monsoon". Two dashed lines for January and July earn marks in ten seconds.',
+diagram:'itcz',
+chk:{q:'Where is the ITCZ in July?',o:['Near 5°S','On the equator','About 20–25°N, over the Ganga plain'],a:2,why:'That position is the monsoon trough, which pulls the south-west winds in.'}},
+jet:{plain:{
+c6:'High in the sky there is a very fast belt of wind. In winter it blows just south of the Himalaya and acts like a lid on the rain. In summer it jumps north of the mountains, the lid comes off, and the monsoon rushes in.',
+c10:'About 12 km up, a fast westerly jet stream flows south of the Himalaya in winter and keeps the monsoon out. In early June, as Tibet heats up, the jet jumps north of the plateau and an easterly jet sets in over the peninsula. That switch lets the monsoon arrive suddenly: the "burst".',
+grad:'In winter the subtropical westerly jet splits around the Tibetan plateau; its southern branch over north India keeps air sinking and steers western disturbances. Summer heating of the plateau builds an upper-level high: the westerly jet withdraws north and the Tropical Easterly Jet forms near 15°N. Withdrawal of the southern branch is closely tied to onset, and a strong easterly jet tends to come with good rain.',
+mains:'One line for an answer: "Tibetan heating pushes the subtropical westerly jet north of the Himalaya and sets up the Tropical Easterly Jet, which together trigger the burst of the monsoon." Sketch the Himalaya with both jets.'},
+analogy:{tech:'Think of a feature flag. The westerly jet south of the Himalaya is the flag set to OFF. When Tibet heats up, the flag flips: the jet jumps north, the easterly jet switches on, and the monsoon "deploys" across India in days, not weeks.',
+cricket:'Like the covers on the pitch. In winter the westerly jet is the cover. In June the cover is pulled off (the jet moves north) and play, the monsoon, starts at once.',
+everyday:'Like a pressure-cooker lid. The jet is the lid over the plains in winter. When Tibet heats, the lid lifts north and the moist air rushes in all at once.'},
+example:'The monsoon reaches Kerala around 1 June and covers all of India by about 8 July. In winter the same westerly jet carries western disturbances that bring Punjab\'s winter rain for wheat.',
+story:'All winter, storms from the Mediterranean ride the westerly jet into Punjab and bring rain for the wheat. In late May they stop coming: the jet has moved north of Tibet. Within days clouds pile up over Kerala. The door the jet was holding shut is open.',
+hook:'Prelims likes the jets: whose withdrawal brings onset, and that the Tropical Easterly Jet blows from the east. Mains: name both jets in one line of the mechanism.',
+diagram:'jet',
+chk:{q:'What happens to the westerly jet in early June?',o:['It strengthens over the plains','It jumps north of the Himalaya','It turns into an easterly'],a:1,why:'The lid comes off; the easterly jet then forms over the peninsula.'}},
+enso:{plain:{
+c6:'Sometimes the Pacific Ocean near South America gets unusually warm. This is El Niño. It moves the rising air and rain over there, and India often gets less rain that year.',
+c10:'In an El Niño year the eastern Pacific warms. Rising air and rain shift east toward it, and air sinks over the Indian region, so the monsoon usually weakens. The Indian Ocean Dipole (IOD) is a similar see-saw in our own ocean: when the western Indian Ocean is warmer (positive IOD), it helps the monsoon, even in an El Niño year.',
+grad:'ENSO shifts the Walker circulation: in El Niño the rising limb moves to the central and eastern Pacific and the sinking limb sits over the Indo-Pacific, suppressing convection over India. A positive IOD (warm west, cool east Indian Ocean) strengthens moisture flow toward India and can offset El Niño, as in 1997.',
+mains:'One line for an answer: "El Niño weakens the monsoon through a shifted Walker circulation, but a positive IOD can offset it (1997), so forecasts must read both." Link to GS III: food prices, MSP, crop contingency plans.'},
+analogy:{tech:'Load balancing. The tropics have a fixed budget of rising air. El Niño routes the traffic to the eastern Pacific server, so the India node gets less. A positive IOD is a local cache that keeps India served anyway.',
+cricket:'Like a captain moving the best fielders to the other side: El Niño moves the "rain fielders" to the Pacific. A positive IOD sends a substitute back to cover India.',
+everyday:'A shared water tank: open the far tap (the eastern Pacific) wide and less reaches the near tap (India). A positive IOD is a local booster pump.'},
+example:'2009: El Niño, rain 22% below normal, a severe drought. 1997: the strongest El Niño in decades, but a positive IOD, and rain came in near normal. 2019: a strong positive IOD, rain about 10% above normal.',
+story:'1997 looked like a disaster: the strongest El Niño in decades, and forecasters braced for drought. India\'s rain came in near normal. The rescuer was a strong positive IOD in the Indian Ocean, which is why every forecast now tracks both.',
+hook:'Prelims: El Niño means a warm eastern Pacific and a weaker monsoon; a positive IOD helps. Mains GS III: link to food inflation and crop contingency plans.',
+diagram:'enso',
+chk:{q:'An El Niño year with a strong positive IOD. The monsoon is most likely…',o:['Much weaker','Near normal','Much stronger'],a:1,why:'The IOD can offset El Niño, as in 1997.'}}};
+
+const SVG={
+itcz:`<svg viewBox="0 0 320 170" role="img" aria-label="The ITCZ sits near 5 degrees south in January and moves to about 25 degrees north over India in July, pulling south-west winds">
+<rect x="96" y="22" width="128" height="104" rx="18" fill="var(--soft)"/><text x="160" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="var(--mute)">INDIA</text>
+<line x1="10" y1="112" x2="310" y2="112" stroke="var(--line)" stroke-width="1.5"/><text x="12" y="107" font-size="10" fill="var(--mute)">Equator</text>
+<line x1="10" y1="58" x2="310" y2="58" stroke="var(--sun)" stroke-width="3.5"/><text x="232" y="52" font-size="11" font-weight="700" fill="var(--est)">July · 25°N</text>
+<line x1="10" y1="132" x2="310" y2="132" stroke="var(--band)" stroke-width="2.5" stroke-dasharray="7 5"/><text x="232" y="148" font-size="11" font-weight="700" fill="var(--band)">January · 5°S</text>
+<path d="M150 128 C150 112 150 104 152 96" stroke="var(--band)" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<g stroke="var(--gs)" stroke-width="2.5" fill="none" marker-end="url(#ar2)"><path d="M70 150 L118 96"/><path d="M110 158 L150 108"/></g>
+<text x="40" y="166" font-size="10.5" font-weight="700" fill="var(--gs)">south-west winds</text>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--band)"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--gs)"/></marker></defs></svg>`,
+jet:`<svg viewBox="0 0 320 170" role="img" aria-label="In winter the westerly jet blows south of the Himalaya; in June it jumps north of Tibet and an easterly jet forms over the peninsula">
+<path d="M120 150 L180 70 L240 150 Z" fill="var(--soft)" stroke="var(--line)"/><text x="180" y="132" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--mute)">HIMALAYA · TIBET</text>
+<text x="12" y="162" font-size="10" fill="var(--mute)">south</text><text x="282" y="162" font-size="10" fill="var(--mute)">north</text>
+<path d="M30 84 H112" stroke="var(--band)" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#j1)"/><text x="30" y="76" font-size="11" font-weight="700" fill="var(--band)">Winter: westerly jet = lid</text>
+<path d="M190 40 H300" stroke="var(--sun)" stroke-width="3.5" marker-end="url(#j2)"/><text x="190" y="30" font-size="11" font-weight="700" fill="var(--est)">June: jumps north</text>
+<path d="M100 118 H24" stroke="var(--done)" stroke-width="3" marker-end="url(#j3)"/><text x="22" y="110" font-size="11" font-weight="700" fill="var(--done)">easterly jet sets in</text>
+<defs><marker id="j1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--band)"/></marker><marker id="j2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--sun)"/></marker><marker id="j3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--done)"/></marker></defs></svg>`,
+enso:`<svg viewBox="0 0 320 170" role="img" aria-label="Normal year: air rises over the Indo-Pacific and India gets rain. El Nino year: air rises over the eastern Pacific and sinks over India">
+<text x="80" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="var(--mute)">NORMAL</text><text x="240" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="var(--est)">EL NIÑO</text>
+<line x1="160" y1="22" x2="160" y2="160" stroke="var(--line)"/>
+<rect x="10" y="132" width="140" height="20" rx="6" fill="color-mix(in srgb,var(--band) 18%,transparent)"/><rect x="170" y="132" width="140" height="20" rx="6" fill="color-mix(in srgb,var(--sun) 24%,transparent)"/>
+<text x="30" y="146" font-size="10" font-weight="700" fill="var(--ink)">India</text><text x="104" y="146" font-size="10" font-weight="700" fill="var(--ink)">Pacific</text><text x="190" y="146" font-size="10" font-weight="700" fill="var(--ink)">India</text><text x="262" y="146" font-size="10" font-weight="700" fill="var(--ink)">Pacific</text>
+<path d="M40 122 V50" stroke="var(--done)" stroke-width="3" marker-end="url(#e1)"/><text x="48" y="70" font-size="10.5" font-weight="700" fill="var(--done)">rises: rain</text>
+<path d="M200 46 V118" stroke="var(--est)" stroke-width="3" marker-end="url(#e2)"/><text x="206" y="84" font-size="10.5" font-weight="700" fill="var(--est)">sinks: dry</text>
+<path d="M285 122 V50" stroke="var(--done)" stroke-width="3" marker-end="url(#e1)"/>
+<defs><marker id="e1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--done)"/></marker><marker id="e2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--est)"/></marker></defs></svg>`};
+
+/* ---------- learner profile at three ages (Geography slice) ---------- */
+const STAGES={
+d1:{lab:'Day 1',sig:0,conf:1,k:4,lvl:'c10',chunk:'4 lines',explore:30,
+ w:{plain:.55,diagram:.55,example:.5,analogy:.5,story:.45,hook:.45},
+ d:{tech:.56,everyday:.5,cricket:.45},
+ ttu:[11],why:{lead:'Default: plain steps with a diagram suit most first-time learners (dual coding).',dom:'From your setup: you study AI, so tech gets a small head start. Not tested yet.',lvl:'Default start for Ring 1: "explain it to a Class 10 student".',chunk:'Default length until we see how far you read.'}},
+w3:{lab:'Week 3',sig:41,conf:2,k:20,lvl:'c10',chunk:'3 lines',explore:20,
+ w:{diagram:.74,analogy:.68,example:.6,plain:.5,hook:.48,story:.33},
+ d:{tech:.72,cricket:.51,everyday:.44},
+ ttu:[11,10,10,9,8,7,6],why:{lead:'Pieces that opened with a diagram reached "clicked" 35% faster (14 pieces).',dom:'Tech analogies: 9 of 11 checks right first time. Cricket: 3 of 6.',lvl:'You pressed Deeper on Class 6 four times and Simpler on Graduate twice.',chunk:'You stop reading after about three lines; longer blocks got skimmed.'}},
+m3:{lab:'Month 3',sig:312,conf:4,k:60,lvl:'grad',chunk:'3 lines',explore:10,
+ w:{analogy:.81,diagram:.77,hook:.66,example:.55,plain:.42,story:.22},
+ d:{tech:.83,cricket:.4,everyday:.35},
+ ttu:[11,10,9,8,7,7,6,5,5,4,4,4],why:{lead:'Analogy first, then diagram: own-words scores after these average 12.4 of 15 vs 9.1 after plain text (38 topics).',dom:'Tech analogies are your fastest route in every GS subject so far.',lvl:'Geography now starts at Graduate. Economy still starts at Class 10.',chunk:'Steady at three lines. Cards made from short blocks lapse half as often.'}}};
+
+let S={stage:'w3',from:'explain',cur:'itcz',lv:{},lead:{},dom:{},shown:{},done:{},t0:Date.now(),mode:'read',log:[],adapt:{lead:true,dom:true,lvl:true,chunk:true},saved:0,ttuUsed:[]};
+let W={}; // live Beta counts per stage
+function initW(){for(const k in STAGES){const s=STAGES[k];W[k]={f:{},d:{},lv:s.lvl,sig:s.sig};for(const f in s.w)W[k].f[f]={a:s.w[f]*s.k,b:(1-s.w[f])*s.k};for(const d in s.d)W[k].d[d]={a:s.d[d]*s.k,b:(1-s.d[d])*s.k}}}
+initW();
+const mean=o=>o.a/(o.a+o.b);
+const rankF=()=>Object.keys(W[S.stage].f).sort((x,y)=>mean(W[S.stage].f[y])-mean(W[S.stage].f[x]));
+const rankD=()=>Object.keys(W[S.stage].d).sort((x,y)=>mean(W[S.stage].d[y])-mean(W[S.stage].d[x]));
+function order(id){const r=rankF();const l=S.lead[id];if(l)return[l,...r.filter(x=>x!==l)];if(!S.adapt.lead)return['plain','diagram','example','analogy','story','hook'];return r}
+const domOf=id=>S.dom[id]||(S.adapt.dom?rankD()[0]:'everyday');
+const lvOf=id=>S.lv[id]||(S.adapt.lvl?W[S.stage].lv:'c10');
+
+const FROM={
+explain:{i:'💬',t:'From Learn · Explain: 2 gaps found',start:'itcz',m:'Your explanation of "How it works" scored 9 of 15 and missed the ITCZ and the jets.'},
+topic:{i:'◎',t:'From the topic page · Break it down',start:null,m:'Opened on the topic itself, so the whole breakdown is shown and you pick.'},
+quiz:{i:'?',t:'From a quiz miss · Why?',start:'jet',m:'You picked "the westerly jet strengthens". Starting on that piece.'}};
+
+/* ---------- render ---------- */
+function renderTail(){
+ const st=STAGES[S.stage],w=W[S.stage],r=rankF(),dm=rankD()[0];
+ document.querySelectorAll('[data-stage]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.stage===S.stage));
+ const lead=S.adapt.lead?FMT[r[0]].t+' first':'Fixed order';
+ $('#tchips').innerHTML=[['Leads with',lead,'lead'],['Analogies from',S.adapt.dom?DOM[dm]:'Daily life','dom'],['Starts at',S.adapt.lvl?LVT[w.lv]:'Class 10','lvl'],['Chunks of',S.adapt.chunk?st.chunk:'4 lines','chunk']].map(([s,v,k])=>`<div data-k="${k}"><small>${s}</small><span>${esc(v)}</span></div>`).join('');
+ $('#tsig').textContent=`${w.sig} signals · still trying others ${st.explore}% of the time`;
+ $('#tconf').innerHTML=[1,2,3,4].map(i=>`<i class="${i<=st.conf?'on':''}"></i>`).join('');
+}
+function renderLad(){
+ let h='';P.forEach((p,i)=>{const done=S.done[p.id];const cls=done?'done':p.st;
+  const st=done?'✓ '+fmt(done):p.st==='known'?'You have it':p.st==='gap'?'Gap · '+p.m+' min':'Shaky · '+p.m+' min';
+  h+=(i?'<div class="ar"></div>':'')+`<button class="pc ${cls}" data-p="${p.id}" aria-current="${S.cur===p.id}"><em>${done||p.st==='known'?'✓':i+1}</em><p>${esc(p.t)}<small>${esc(p.note)}</small></p><span class="st">${st}</span></button>`});
+ $('#lad').innerHTML=h;
+ const k=P.filter(p=>p.st==='known').length;$('#nKnown').textContent=k;
+ $('#save').innerHTML=`<b>−9 min</b><span>Skipping the ${k} pieces you already have. ${P.filter(p=>p.st!=='known').length} to go, about ${P.filter(p=>p.st!=='known').reduce((a,p)=>a+p.m,0)} min.</span>`;
+}
+function block(id,f,lead){
+ const c=C[id];let body='';
+ if(f==='diagram')body=SVG[c.diagram]+'<p style="font-size:14px;color:var(--mute)">'+(id==='itcz'?'Same belt, two seasons. India sits under the July line.':id==='jet'?'One jet leaves, the other arrives: the switch.':'Where the air rises, the rain falls.')+'</p>';
+ else if(f==='plain')body='<p>'+esc(c.plain[lvOf(id)])+'</p>';
+ else if(f==='analogy'){const d=domOf(id);body='<p>'+esc(c.analogy[d])+'</p><div class="dom" role="group" aria-label="Analogy from">'+Object.keys(DOM).map(k=>`<button data-dom="${k}" aria-pressed="${k===d}">${DOM[k]}</button>`).join('')+'</div>'}
+ else body='<p>'+esc(c[f])+'</p>';
+ const rk=lead?'<span class="rk">'+(S.lead[id]?'you asked for this':'works best for you')+'</span>':'';
+ return `<div class="blk ${lead?'lead':''}"><div class="bh"><i>${FMT[f].i}</i>${FMT[f].t}${f==='plain'?' · '+LVT[lvOf(id)]:''}${rk}</div>${body}</div>`;
+}
+function renderEx(loading){
+ const p=P.find(x=>x.id===S.cur);let h='';
+ if(!S.cur){h=`<div class="kick">Pick a piece</div><h2 id="h-ex">Start with any amber piece</h2><p class="hint">The tutor suggests the ITCZ: the jets make more sense after it.</p><button class="btn p" data-p="itcz" style="width:100%">Start: the ITCZ</button>`;$('#ex').innerHTML=h;return}
+ if(p.st==='known'&&!C[p.id]){h=`<div class="kick" style="color:var(--done)">Already yours</div><h2 id="h-ex">${esc(p.t)}</h2><p class="hint">${esc(p.note)}. Skipped to save time. It comes back as a card if you forget it.</p>`;$('#ex').innerHTML=h;return}
+ const o=order(p.id),show=S.shown[p.id]||[];
+ const lead=o.slice(0,2).concat(show.filter(f=>!o.slice(0,2).includes(f)));
+ h=`<div class="exh"><div><div class="kick">${p.st==='shaky'?'Shaky piece':'Your gap'} · ${P.indexOf(p)+1} of 6</div><h2 id="h-ex">${esc(p.t)}</h2><div class="why1">${esc(p.note)}</div></div></div>`;
+ h+=`<div class="lvl"><button data-lv="-1" aria-label="Simpler">Simpler</button><div class="bar">${LV.map(l=>`<span class="${l===lvOf(p.id)?'on':''}">${LVT[l]}</span>`).join('')}</div><button data-lv="1" aria-label="Deeper">Deeper</button></div>`;
+ if(loading)h+='<div class="loading" aria-label="Tailoring"><i style="width:90%"></i><i style="width:70%"></i><i style="width:80%"></i></div>';
+ else{h+=lead.map((f,i)=>block(p.id,f,i===0)).join('');
+  const rest=o.filter(f=>!lead.includes(f));
+  if(rest.length)h+='<div class="more"><span>More ways</span>'+rest.map(f=>`<button data-show="${f}">${FMT[f].i} ${FMT[f].t}</button>`).join('')+'</div>';
+  if(S.mode==='check'||S.mode==='after'){const k=C[p.id].chk;h+=`<div class="chk"><div class="q">${esc(k.q)}</div><div class="opts">${k.o.map((x,i)=>`<button data-opt="${i}" ${S.mode==='after'?'disabled':''} class="${S.mode==='after'&&i===k.a?'ok':S.picked===i&&i!==k.a?'no':''}">${esc(x)}</button>`).join('')}</div>${S.fb?'<div class="fb">'+S.fb+'</div>':''}</div>`}}
+ $('#ex').innerHTML=h;
+}
+function renderSig(){
+ $('#sig').innerHTML=S.log.length?S.log.slice().reverse().map(l=>`<li class="pop"><i>${l.i}</i><span>${esc(l.t)}</span><b class="${l.d<0?'dn':''}">${l.d>0?'▲ ':l.d<0?'▼ ':''}${esc(l.f||'')}</b></li>`).join(''):'<li class="empty">Nothing yet. Read the explanation, then tell me how it landed.</li>';
+}
+function renderProf(){
+ const st=STAGES[S.stage],w=W[S.stage],r=rankF();
+ const t=st.ttu.concat(S.ttuUsed.map(x=>Math.max(1,Math.round(x/60))));
+ const now=Math.round(t.slice(-3).reduce((a,b)=>a+b,0)/Math.min(3,t.length));$('#ttuN').innerHTML=now+'<small>min now · '+t[0]+' on day 1</small>';
+ const X=i=>t.length<2?110:10+i*(200/(t.length-1)),Y=v=>8+(1-v/12)*48;
+ $('#ttuS').innerHTML=`<line x1="0" y1="${Y(0)}" x2="220" y2="${Y(0)}" stroke="var(--line)"/><polyline points="${t.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="var(--done)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>${t.map((v,i)=>i===t.length-1?`<circle cx="${X(i)}" cy="${Y(v)}" r="4.5" fill="var(--done)"/>`:'').join('')}`;
+ $('#fw').innerHTML=r.map((f,i)=>`<div class="fw ${i===0?'top':''}"><span>${FMT[f].t}</span><span class="bar"><i style="width:${Math.round(mean(w.f[f])*100)}%"></i></span><span>${Math.round(mean(w.f[f])*100)}</span></div>`).join('');
+ $('#dw').innerHTML=rankD().map((d,i)=>`<div class="fw ${i===0?'top':''}"><span>${DOM[d]}</span><span class="bar"><i style="width:${Math.round(mean(w.d[d])*100)}%"></i></span><span>${Math.round(mean(w.d[d])*100)}</span></div>`).join('');
+}
+function renderBar(){
+ const p=P.find(x=>x.id===S.cur),u=STAGES[S.stage].ttu.slice(-1)[0];
+ if(!S.cur||!p||(p.st==='known'&&!C[p.id])){$('#tm').textContent='Pick an amber piece to start';$('#bt').innerHTML=`<button class="nx" data-p="${nextGap()||'itcz'}">Next gap ›</button>`;return}
+ if(S.mode==='after'){const n=nextGap();$('#tm').innerHTML='Understood in <b>'+fmt(S.done[S.cur]||0)+'</b> · your usual <b>'+u+':00</b>';$('#bt').innerHTML=n?`<button class="nx" data-p="${n}">Next: ${esc(P.find(x=>x.id===n).t)} ›</button>`:`<button class="nx" id="fin">See what you saved ›</button>`;return}
+ if(S.mode==='check'){$('#tm').innerHTML='One question to confirm it clicked';$('#bt').innerHTML=`<button class="nx" style="background:var(--soft);color:var(--ink)" id="back2">Back to the explanation</button>`;return}
+ $('#tm').innerHTML='<b id="clk">0:00</b> on this piece · you usually need <b>'+u+' min</b>';
+ $('#bt').innerHTML='<button id="fz">Still fuzzy</button><button id="aw">Another way</button><button class="ok" id="ck">It clicked ✓</button>';
+}
+function nextGap(){return P.find(p=>p.st!=='known'&&!S.done[p.id]&&p.id!==S.cur)?.id||P.find(p=>p.st!=='known'&&!S.done[p.id])?.id}
+function all(){renderTail();renderLad();renderEx();renderSig();renderProf();renderBar()}
+
+/* ---------- signals and updates ---------- */
+function upd(kind,key,r,wt=1){const o=W[S.stage][kind][key];o.a+=r*wt;o.b+=(1-r)*wt;W[S.stage].sig++}
+function log(i,t,f,d){S.log.push({i,t,f,d})}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2600)}
+function flash(k){const e=document.querySelector(`#tchips [data-k="${k}"]`);if(e){e.classList.add('chg');setTimeout(()=>e.classList.remove('chg'),1800)}}
+function tailor(cb){const before=rankF()[0],bd=rankD()[0];renderEx(true);setTimeout(()=>{renderEx();renderTail();if(rankF()[0]!==before)flash('lead');if(rankD()[0]!==bd)flash('dom');cb&&cb()},550)}
+function open(id){S.cur=id;S.mode='read';S.fb='';S.picked=null;S.t0=Date.now();all();if(id)tailor();document.getElementById('ex').scrollIntoView({behavior:'smooth',block:'start'})}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ const id=S.cur;
+ if(t.dataset.stage){S.stage=t.dataset.stage;S.lead={};S.dom={};S.lv={};S.shown={};all();if(S.cur)tailor();return}
+ if(t.dataset.p){open(t.dataset.p);return}
+ if(t.dataset.show){const f=t.dataset.show;(S.shown[id]=S.shown[id]||[]).push(f);upd('f',f,.6,.3);log('👀','Opened '+FMT[f].t+' yourself','+'+FMT[f].t,1);renderEx();renderSig();renderProf();return}
+ if(t.dataset.dom){const d=t.dataset.dom,old=domOf(id);if(d===old)return;S.dom[id]=d;upd('d',old,.25,.5);upd('d',d,.6,.3);log('⇄','Switched the analogy to '+DOM[d],DOM[d],1);renderEx();renderSig();renderProf();renderTail();return}
+ if(t.dataset.lv){const i=LV.indexOf(lvOf(id))+ +t.dataset.lv;if(i<0||i>3)return;S.lv[id]=LV[i];W[S.stage].lv=LV[Math.max(0,Math.min(3,i))];W[S.stage].sig++;log(+t.dataset.lv>0?'↑':'↓',(+t.dataset.lv>0?'Deeper':'Simpler')+': now '+LVT[LV[i]],'start '+LVT[LV[i]],+t.dataset.lv);toast('Next time Geography starts at '+LVT[LV[i]]);flash('lvl');renderTail();renderSig();tailor();return}
+ if(t.id==='fz'){const f=order(id)[0],d=domOf(id);upd('f',f,.1);if(order(id).includes('analogy'))upd('d',d,.2,.5);const i=LV.indexOf(lvOf(id));if(i>0)S.lv[id]=LV[i-1];const nd=rankD().find(x=>x!==d);S.dom[id]=nd;S.lead[id]=rankF().find(x=>x!==f);
+  log('○','Still fuzzy after '+FMT[f].t+' first',FMT[f].t,-1);toast('Simpler, with a '+DOM[nd]+' analogy this time');renderSig();renderProf();tailor();return}
+ if(t.id==='aw'){const f=order(id)[0];upd('f',f,.3);const cur2=order(id).slice(0,2),nf=rankF().find(x=>x!==f&&!cur2.includes(x))||rankF().find(x=>x!==f);S.lead[id]=nf;log('↻','Asked for another way after '+FMT[f].t,FMT[f].t,-1);toast('Leading with '+FMT[nf].t.toLowerCase()+' instead');renderSig();renderProf();tailor();return}
+ if(t.id==='ck'){S.mode='check';S.fb='';renderEx();renderBar();document.querySelector('.chk')?.scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(t.id==='back2'){S.mode='read';renderEx();renderBar();return}
+ if(t.dataset.opt!=null){const k=C[id].chk,i=+t.dataset.opt,f=order(id)[0];S.picked=i;
+  if(i===k.a){const sec=(Date.now()-S.t0)/1000,u=STAGES[S.stage].ttu.slice(-1)[0]*60,sp=Math.max(0,Math.min(1,1-sec/(2*u)));const r=.6+.4*sp;
+   upd('f',f,r);if(order(id).slice(0,2).includes('analogy'))upd('d',domOf(id),r,.6);S.done[id]=Math.max(1,Math.round(sec));S.ttuUsed.push(sec);S.mode='after';S.fb='✓ '+esc(k.why);
+   log('✓','Right first try, '+fmt(sec)+', '+FMT[f].t+' first','+'+FMT[f].t,1);toast('Noted: '+FMT[f].t.toLowerCase()+' first worked for this')}
+  else{upd('f',f,.3,.5);S.fb='Not quite. Look at the '+FMT[order(id)[1]].t.toLowerCase()+' again, then try once more.';log('○','Check missed once after '+FMT[f].t+' first',FMT[f].t,-1)}
+  renderEx();renderLad();renderSig();renderProf();renderBar();renderTail();return}
+ if(t.id==='fin'){finish();return}
+});
+setInterval(()=>{const c=$('#clk');if(c)c.textContent=fmt((Date.now()-S.t0)/1000)},1000);
+
+/* ---------- sheets ---------- */
+const dlg=$('#dlg');
+function sheet(title,html,after){$('#dlgc').innerHTML=`<div class="shh"><h3>${title}</h3><button class="x" aria-label="Close" onclick="dlg.close()">×</button></div>${html}`;dlg.showModal();after&&after()}
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('#whyBtn').onclick=()=>{const st=STAGES[S.stage],r=rankF();
+ const row=(k,b,s)=>`<div class="set"><div><b>${b}</b><small>${esc(s)}</small></div><button class="tg" data-adapt="${k}" aria-pressed="${S.adapt[k]}">${S.adapt[k]?'Adapting':'Fixed'}</button></div>`;
+ sheet('How I\'m tailoring this',`<p class="hint">Profile at ${st.lab}. Tap a switch to stop that one adapting.</p>`+
+ row('lead',FMT[r[0]].t+' first, then '+FMT[r[1]].t.toLowerCase(),st.why.lead)+row('dom','Analogies from '+DOM[rankD()[0]],st.why.dom)+row('lvl','Starts at '+LVT[W[S.stage].lv],st.why.lvl)+row('chunk','Chunks of '+st.chunk,st.why.chunk)+
+ `<div class="set"><div><b>Always kept</b><small>A diagram near the top, a one-question check, and the facts checked against your NCERT and standard books. Speed never beats accuracy.</small></div></div>`+
+ (S.stage!=='d1'?`<div class="ph">LATER PROOF THAT COUNTS MOST</div><ul><li>Own-words score on "Rain to prices": 7 → 12 of 15 after a diagram plus tech analogy.</li><li>Cards from analogy-led pieces: 2 forgotten in 30 days, vs 6 from plain text.</li><li>Geography quiz: 64% → 78% since week 1.</li></ul>`:'<p class="hint" style="margin-top:12px">No proof yet. After your first own-words scores, quiz answers and card reviews, this fills in.</p>'),
+ ()=>document.querySelectorAll('[data-adapt]').forEach(b=>b.onclick=()=>{const k=b.dataset.adapt;S.adapt[k]=!S.adapt[k];b.setAttribute('aria-pressed',S.adapt[k]);b.textContent=S.adapt[k]?'Adapting':'Fixed';S.lead={};S.dom={};S.lv={};renderTail();renderEx();renderBar()}))};
+$('#fromBtn').onclick=()=>sheet('Where Teach me better opens',`<p class="hint">Any topic, three doors. Pick one to see how it starts.</p><div class="ent">${[
+ ['explain','💬','Learn · Explain step','After the check, beside "Re-explain the gaps"','<div class="mock">Missing: the ITCZ, the jets<br><span class="mb">✦ Teach me better · 2 gaps</span></div>'],
+ ['topic','◎','Topic page','Under Explain it · Quiz it · Outline, one quiet link','<div class="mock">Fundamental Rights · Ring 2<br><span class="mb">✦ Break it down</span></div>'],
+ ['quiz','?','A quiz miss or a forgotten card','"Why?" on the answer opens the one piece behind it','<div class="mock">Not quite. The westerly jet moves north.<br><span class="mb">✦ Why? Teach me</span></div>']].map(([k,i,b,s,m])=>`<button data-from="${k}" aria-current="${S.from===k}"><i>${i}</i><span><b>${b}</b><small>${s}</small>${m}</span></button>`).join('')}</div>`,
+ ()=>document.querySelectorAll('[data-from]').forEach(b=>b.onclick=()=>{S.from=b.dataset.from;dlg.close();setFrom();open(FROM[S.from].start)}));
+$('#hoodBtn').onclick=()=>{const st=STAGES[S.stage],r=rankF(),p=P.find(x=>x.id===S.cur)||P[3];
+ const card={learner:{background:'Engineering student in AI; Telugu first language, studies in English',exam:'CSE 2028, Ring 1',subject:'Geography'},
+  format_order:S.adapt.lead?r.slice(0,4):['plain','diagram','example','analogy'],analogy_domain:S.adapt.dom?rankD()[0]:'everyday',start_level:S.adapt.lvl?LVT[W[S.stage].lv]:'Class 10',chunk:S.adapt.chunk?st.chunk:'4 lines',explore:st.explore+'%',
+  known:P.filter(x=>x.st==='known').map(x=>x.t),target_piece:p.t,why_target:p.note,avoid:['long blocks','story-led openings'].slice(0,S.stage==='d1'?0:2)};
+ sheet('What the tutor is told',`<p class="hint">Built fresh from your profile for every explanation. About 200 words; nothing else about you is sent.</p><div class="ph">LEARNER CARD</div><pre>${esc(JSON.stringify(card,null,1))}</pre><div class="ph">INSTRUCTION (FIXED)</div><pre>Explain only the target piece. Assume the known pieces. Give these blocks in format_order, each within the chunk size, at start_level. Draw analogies from analogy_domain. Never trade accuracy for simplicity; check every fact against the NCERT and standard-book sources given. End with one check question with three options. Return JSON.</pre>`)};
+$('#privBtn').onclick=()=>sheet('Your profile and privacy',`<ul><li>The profile lives on your phone, in the app's own storage.</li><li>Each request sends only the learner card (format order, analogy area, level, which pieces you know). Never your name, notes, answers or contacts.</li><li>Your own-words answers are sent only when you ask for them to be checked, and are not kept by the tutor.</li><li>Background from setup (AI student, Telugu) is used only to pick analogies and glosses. You can delete it.</li><li>See every setting under "Why?", pin or freeze any of them, or reset to default. Export or delete it all from Settings.</li></ul>`);
+$('#resetBtn').onclick=()=>{S.stage='d1';initW();S.log=[];S.done={};S.ttuUsed=[];S.lead={};S.dom={};S.lv={};S.shown={};S.adapt={lead:true,dom:true,lvl:true,chunk:true};all();if(S.cur)tailor();toast('Back to the default profile')};
+function finish(){const tot=Object.values(S.done).reduce((a,b)=>a+b,0),u=P.filter(p=>p.st!=='known').length*STAGES[S.stage].ttu.slice(-1)[0];
+ sheet('Three gaps closed',`<div class="win"><div class="big pop">${fmt(tot)}</div><div class="vs">your usual for three pieces: ${u} min</div></div><p class="hint" style="text-align:center">Now say it in your own words. That score tells the profile what really worked.</p><div class="row2"><button class="btn" onclick="dlg.close()">Stay here</button><a class="btn p" href="learn-anchor.html" style="display:grid;place-items:center;text-decoration:none">Explain it again ›</a></div>`)}
+function setFrom(){$('#fromI').textContent=FROM[S.from].i;$('#fromT').textContent=FROM[S.from].t}
+
+/* ---------- start ---------- */
+const q=new URLSearchParams(location.search);
+if(FROM[q.get('from')])S.from=q.get('from');
+const tp=q.get('theme');if(tp==='dark'||tp==='light')document.documentElement.dataset.theme=tp;
+setFrom();S.cur=FROM[S.from].start;all();if(S.cur)renderEx();
+</script>
+</body>
+</html>

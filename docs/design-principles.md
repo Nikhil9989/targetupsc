@@ -354,3 +354,22 @@ Prototype: `prototype/screens/mock-series.html`. Opened from the hub or the Prac
 | Mains result: seven papers against the cutoff pace line, Telugu and English papers as qualifying ticks, the weakest paper answer by answer on five checks | Goal clarity, specific feedback | Shows which paper and which habit (often examples and data) to lift first. |
 
 Still no red: wrong answers and slips are amber. Cutoffs and rank curves live in two constants (`CUT`, `RANK_PRE`, `RANK_MAINS`); update `CUT` each year when UPSC publishes the new marks.
+
+## Teach Me Better (personal tutor on any topic)
+
+Prototype: `prototype/screens/teach-me-better.html`, sample topic: how the monsoon works. Full model in `docs/teach-me-better.md`. Opens from the Explain step's gaps, the topic page ("Break it down") and "Why?" on a quiz miss or forgotten card.
+
+| Element | Principle | Reasoning |
+| --- | --- | --- |
+| The topic as a ladder of six pieces; pieces you already know are green and skipped, with the minutes saved shown | Cognitive load theory, expertise reversal effect, goal-gradient | Only the gaps take working memory. Re-explaining what you know slows you down. Seeing "−9 min" makes the shortcut feel earned. |
+| Gaps and shaky pieces in amber, each with the reason (missing from your explanation, quiz miss, card forgotten twice) | Feedback specificity, growth framing | You see why the app thinks it is a gap, which makes the suggestion credible. Still no red. |
+| Two blocks shown in the order that works for you; the rest behind "More ways" | Hick's law, progressive disclosure | One explanation, not six. Other formats are one tap away and opening one is itself a signal. |
+| A diagram always near the top | Dual coding, multimedia principle | Picture plus words beats either alone for nearly everyone, so it is never adapted away. |
+| Analogies from your own world (tech and AI for Nikhil), switchable | Schema theory, analogical transfer | New ideas attach to what you already know. The profile checks that the analogy actually helped. |
+| Simpler / Deeper across four levels | Zone of proximal development | Start just above what you know; where you settle becomes the next start level. |
+| Sticky bar: Still fuzzy · Another way · It clicked | Hick's law, low-friction feedback | Three choices, each a signal. "Still fuzzy" is framed as a request, not a failure. |
+| One-question check after "It clicked" | Illusion of competence, testing effect | Feeling you understood is not proof. The check confirms it and gives the profile its strongest instant signal. |
+| "How I'm tailoring this" strip with a Why? sheet, each setting switchable, and "What the tutor is told" | Autonomy (self-determination theory), transparency builds trust | A tutor that shows its reasoning and can be overruled is trusted and used. Nothing is hidden. |
+| Profile adapts from outcomes, never from a "learning style" quiz | Evidence over the meshing hypothesis | Matching self-declared styles does not improve learning; measured results do. 10–30% of explanations still try other formats. |
+| Minutes-to-understand line falling over time | Visible progress, reinforcement | Seeing time to understand drop is the payoff that keeps the habit. |
+| Finish: your time vs your usual, then "Explain it again" | Peak-end rule, generation effect | Ends on a win, then sends you back to the own-words check, which proves it and feeds the profile. |
