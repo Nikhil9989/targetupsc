@@ -71,3 +71,22 @@ This is where the day's anchor theme is actually studied. It walks one theme thr
 | Ring pill (Ring 1 · Foundation) opens the four rings | Spiral curriculum (Bruner) | Each theme comes round four times, deeper each time. |
 
 Still no red: missed answers are amber with an explanation. The NCERT list follows the NCERT track (anchors[].ncert_all, with the ncert_daily chapters marked "reread this morning" so the hub and this screen agree).
+
+## Topic page (one syllabus topic)
+
+Prototype: `prototype/screens/topic-page.html`, with sample data for GS2.CON.03, Fundamental Rights, as it might look in April 2027 (Round 2). Opened from the syllabus map, the library, a theme's topic IDs or any card tagged with the topic. The page is one home for everything about one topic ID: where you stand, what to do next, what to read, what to practise and what you have made.
+
+| Element | Principle | Reasoning |
+| --- | --- | --- |
+| Four concentric rings with the current ring's percentage in the centre, a 70% tick on the ring and a gate bar ("28% to open Ring 3") | Spiral curriculum, goal-gradient, endowed progress | Depth is seen at a glance and finished rings stay green. The gate shows how close the next ring is, and effort rises as the gap shrinks. |
+| One saffron "next step" button, chosen by the app (the Ring 2 step that closes the gap fastest) | Decision fatigue, implementation intentions | The aspirant never has to work out what to do on this topic; the step comes with its size ("4 points to pass Core", "3 lines · 6 min"). |
+| Three actions: Explain it, Quiz it, Outline | Hick's law, testing effect | Three ways to test the topic, each small and bounded. Explain it is first and outlined in blue because it is the app's core habit. |
+| Explain it: a ring-level prompt, own words, AI check on four axes (accuracy, coverage, clarity, links) with what you got, what is missing and what to fix | Generation effect, illusion of competence, error correction | Rereading feels like knowing; explaining shows the gaps. Feedback names the gaps rather than giving only a score, and a wrong belief is flagged so it can be corrected (hypercorrection). Each gap can become a card in one tap. The prototype simulates the AI with a keyword rubric. |
+| Explanation scores over time, coloured by ring, with a 70 pass line | Visible progress, growth framing | Scores dip when a new ring asks for more, then climb. Showing that pattern keeps a lower score from reading as failure. |
+| "Where it connects": the topic in the centre with its anchor themes (done solid, next dashed) and linked topics coloured by paper | Schema building, elaboration, picture superiority | The topic is seen as part of a web across GS II, PSIR, GS IV and the Essay, not as an isolated chapter. Each dot opens that theme or topic. |
+| Three tabs: Sources, Practice, Yours | Chunking, cognitive load | Everything is one tap away without one long page. The tab bar stays at the top while scrolling. |
+| Sources grouped by ring: NCERT chapters (Ring 1), standard books (Ring 2), PYQs and PRS (later rings), judgments in the news (Ring 4) | Advance organiser, mastery gating | The aspirant sees what each depth needs; later sources are shown but marked "later" so they don't compete for attention now. |
+| PYQ years drawn as a strip of 13 squares (Mains blue, Prelims amber), then the questions with your status | Salience, picture superiority | How often a topic is asked is read in one glance. "Not tried" questions offer a 3-line outline, the smallest useful step. |
+| Your cards as solid / learning / due counts and a split bar | Spacing effect, finite tasks | Shows how much of the topic is already held in memory and how little is due today. |
+| Yours: explanations, answers, notes and mind maps made on this topic | IKEA effect, endowment effect | Work you made yourself is valued more and is a reason to come back. Keeping it beside the topic makes it easy to revise from your own words. |
+| Gaps and misses in amber, never red | Yerkes–Dodson, growth framing | Same rule as every other screen. |
