@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, Share, TextInput, View } from 'react-native';
 
-import { aiConfigured, getAiServer, ping, pingError, pingMessage, setAiServer } from '@/ai/client';
+import { aiConfigured, getAiServer, parsePairLink, ping, pingError, pingMessage, setAiServer } from '@/ai/client';
 import { CloudBackupSection } from '@/components/cloud-backup';
 import { RemindersSection } from '@/components/reminders';
 import { Box, Button, Chip, Row, Screen, Section, T } from '@/components/ui';
@@ -59,7 +59,21 @@ export default function Settings() {
 
       <Section title="Claude (AI)" hint="Runs on your PC with your own Claude sign-in. Set it up by running server\pc\setup.ps1 on the PC and scanning the QR code it shows; or type the address and key here.">
         <T v="label">Server address</T>
-        <TextInput value={ai.url} onChangeText={(url) => setAi({ ...ai, url })} placeholder="https://your-pc.your-tailnet.ts.net" placeholderTextColor={p.mute} autoCapitalize="none" autoCorrect={false} style={input} />
+        <TextInput
+          value={ai.url}
+          onChangeText={(url) => {
+            const pair = parsePairLink(url);
+            if (pair) {
+              setAi(pair);
+              setStatus('Filled in from the pairing link. Tap Save and test.');
+            } else setAi({ ...ai, url });
+          }}
+          placeholder="https://your-pc.your-tailnet.ts.net, or paste the pairing link"
+          placeholderTextColor={p.mute}
+          autoCapitalize="none"
+          autoCorrect={false}
+          style={input}
+        />
         <T v="label">App key</T>
         <TextInput value={ai.key} onChangeText={(key) => setAi({ ...ai, key })} placeholder="APP_KEY from server\.env on the PC" placeholderTextColor={p.mute} autoCapitalize="none" autoCorrect={false} secureTextEntry style={input} />
         <Row>

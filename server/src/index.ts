@@ -14,6 +14,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { z } from 'zod';
 
 import { aiReady, aiSource, detectLogin, envCredential } from './auth.js';
+import { PAIR_HTML } from './pair-page.js';
 import { EthicsInput, ethicsBreakdown } from './ethics.js';
 import { LessonInput, writeLesson } from './lesson.js';
 import { PageInput, TagInput, readPage, tagQuestions } from './pyq.js';
@@ -109,6 +110,10 @@ export function handler(req: IncomingMessage, res: ServerResponse): Promise<void
   return (async () => {
     if (req.method === 'OPTIONS') return send(res, 204, null);
     const url = routePath(req.url);
+    if (url === '/pair' && req.method === 'GET') {
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' });
+      return void res.end(PAIR_HTML);
+    }
     if (url === '/health') return send(res, 200, { ok: true, model: MODEL, ai: aiReady(), auth: aiSource() });
     if (!keyOk(req.headers['x-app-key'])) return send(res, 401, { error: 'Wrong or missing app key' });
     if (url === '/v1/ping') return send(res, 200, { ok: true, model: MODEL, ai: aiReady(), auth: aiSource() });

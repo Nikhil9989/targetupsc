@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Prints a QR code that sets up the phone app: scan it with the phone camera and the app opens
- * Settings → Claude with this PC's address and app key filled in.
+ * Prints a QR code that sets up the phone app. The phone camera opens https://<pc>/pair (served by this
+ * server) in the browser; its button opens the app, which asks before connecting to this PC. The key is
+ * in the #fragment, which the browser never sends anywhere.
  *
  *   node scripts/pair.mjs https://my-pc.tailnet-name.ts.net
  *
@@ -25,7 +26,7 @@ if (!key) {
   console.error('No APP_KEY in server/.env. Run pc/setup.ps1 first.');
   process.exit(1);
 }
-const link = `targetupsc://pair?u=${encodeURIComponent(url)}&k=${encodeURIComponent(key)}`;
+const link = `${url}/pair#k=${encodeURIComponent(key)}`;
 console.log(await QRCode.toString(link, { type: 'terminal', small: true, errorCorrectionLevel: 'L' }));
-console.log('Scan this with the phone camera. It opens the app and connects it to this PC.');
+console.log('Scan this with the phone camera, open the link, and tap "Open in UPSC Prepare".');
 console.log(`Address: ${url}`);

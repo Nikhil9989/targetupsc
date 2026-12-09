@@ -20,6 +20,23 @@ export function parsePair(u?: string, k?: string): AiServer | null {
   if (!/^[A-Za-z0-9_-]{16,128}$/.test(k)) return null;
   return { url: `https://${m[1].toLowerCase()}${m[2] ?? ''}`, key: k };
 }
+/** The whole pairing link pasted as text (targetupsc://pair?u=…&k=… or the PC's https …/pair#u=…&k=… page). */
+export function parsePairLink(text: string): AiServer | null {
+  const m = /(?:targetupsc:\/\/pair\?|\/pair#)(.+)$/.exec(text.trim());
+  if (!m) return null;
+  const q: Record<string, string> = {};
+  for (const part of m[1].split('&')) {
+    const i = part.indexOf('=');
+    if (i > 0) {
+      try {
+        q[part.slice(0, i)] = decodeURIComponent(part.slice(i + 1));
+      } catch {
+        return null;
+      }
+    }
+  }
+  return parsePair(q.u, q.k);
+}
 export const setAiServer = (s: AiServer) => save(AI_KEY, { url: s.url.trim().replace(/\/+$/, ''), key: s.key.trim() });
 export const aiConfigured = () => !!getAiServer().url && !!getAiServer().key;
 
