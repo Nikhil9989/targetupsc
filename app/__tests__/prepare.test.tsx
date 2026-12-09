@@ -65,7 +65,7 @@ test('a lesson pack replaces the outline; its words become matchers that grade e
   expect(wordsRe(['c++ (x)', 'itcz'])!.test('The ITCZ moves')).toBe(true);
   const base = builtLesson(anchor('A01')!);
   const L = fromLessonPack(base, sampleLesson);
-  expect(L.studio).toEqual({ rev: 1, sections: 1, missing: sampleLesson.missingTopics.length, updatedAt: sampleLesson.updatedAt });
+  expect(L.lessonPack).toEqual({ rev: 1, sections: 1, missing: sampleLesson.missingTopics.length, updatedAt: sampleLesson.updatedAt });
   expect(L.ncert).toBe(base.ncert);
   expect(L.cards[0].q).toBe(sampleLesson.cards[0].q);
   const c = L.explain[0];
@@ -74,9 +74,9 @@ test('a lesson pack replaces the outline; its words become matchers that grade e
   expect(lessonSource('A02')).toBe('outline');
   save(LESSONS_KEY, { A02: { ...sampleLesson, anchorId: 'A02' } });
   expect(lessonSource('A02')).toBe('studio');
-  expect(lessonFor('A02').studio?.rev).toBe(1);
+  expect(lessonFor('A02').lessonPack?.rev).toBe(1);
   save(LESSONS_KEY, { A02: { ...sampleLesson, anchorId: 'A02', rev: 2 } });
-  expect(lessonFor('A02').studio?.rev).toBe(2);
+  expect(lessonFor('A02').lessonPack?.rev).toBe(2);
 });
 
 test('sync brings lesson packs listed in the manifest, skipping ones already held', async () => {

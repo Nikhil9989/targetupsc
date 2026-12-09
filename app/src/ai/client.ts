@@ -10,7 +10,12 @@ export interface AiServer {
   key: string;
 }
 export const AI_KEY = 'ai-server';
-export const getAiServer = () => load<AiServer>(AI_KEY, { url: '', key: '' });
+/** Nikhil's hosted server (Vercel). Only the app key has to be typed in Settings. */
+export const DEFAULT_AI_URL = 'https://targetupsc-server.vercel.app';
+export const getAiServer = (): AiServer => {
+  const s = load<AiServer>(AI_KEY, { url: '', key: '' });
+  return s.url ? s : { ...s, url: DEFAULT_AI_URL };
+};
 export const setAiServer = (s: AiServer) => save(AI_KEY, { url: s.url.trim().replace(/\/+$/, ''), key: s.key.trim() });
 export const aiConfigured = () => !!getAiServer().url && !!getAiServer().key;
 
@@ -52,6 +57,9 @@ export async function health(): Promise<{ ok: boolean; model: string; ai: boolea
   return res.json();
 }
 
+/** Checks the address and the app key together, without spending an AI call. */
+export const ping = () => call<{ ok: boolean; model: string; ai: boolean }>('/v1/ping', {}, 20_000);
+
 export interface GradeResult {
   accuracy: number;
   completeness: number;
@@ -90,6 +98,20 @@ export const tutor = (input: {
 }) => call<TutorReply>('/v1/tutor', input);
 
 export const makeCards = (input: { topic: string; text?: string; count?: number }) => call<{ cards: { q: string; a: string }[] }>('/v1/cards', input);
+
+/** Model breakdown of a UPSC GS IV case study, in the drill's shape (content/ethics.ts EthCase without id, title, text, topics). */
+export interface EthicsBreakdown {
+  role: string;
+  asks: string[];
+  stakeholders: { who: string; stake: string }[];
+  issues: { v: string; why: string }[];
+  options: { o: string; pro: string; con: string }[];
+  best: number;
+  course: string[];
+  cite: { name: string; line: string }[];
+  values: string[];
+}
+export const ethicsBreakdown = (input: { text: string }) => call<EthicsBreakdown>('/v1/ethics/breakdown', input);
 
 /** Log of AI usage, for the Settings screen. */
 export function noteAiCall(kind: string) {

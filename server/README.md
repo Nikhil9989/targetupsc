@@ -25,7 +25,30 @@ ANTHROPIC_API_KEY=sk-ant-...  APP_KEY=$(openssl rand -hex 24)  PORT=8787  npm st
 
 Every request from the app must carry `x-app-key: <APP_KEY>`. `DAILY_LIMIT` (default 300) caps AI calls per day.
 
-Where to run it:
+## Hosted on Vercel (live)
+
+The server runs as one Vercel Function in the `targetupsc-server` project on Nikhil's Vercel account (Hobby plan, free):
+**https://targetupsc-server.vercel.app** (`/health` is open; every other route needs the app key).
+
+- `vercel.json` rewrites every path to `api/index.js?p=<path>`; `routePath()` in `src/index.ts` reads it back, so the same code runs on Vercel and as a plain Node server.
+- Build: `npm run build` (tsc to `dist/`), output dir `public/` (just a robots file). Functions may run 300 s, enough for the news web search.
+- Environment variables, set in the Vercel dashboard, never in this repo or the app:
+  - `ANTHROPIC_API_KEY`: Nikhil's key (Sensitive).
+  - `APP_KEY`: the shared secret the phone sends as `x-app-key`. Readable in the dashboard, so it can be copied into the app's Settings.
+  - `DAILY_LIMIT`: 300 calls a day (per running instance).
+- Vercel limits request bodies to 4.5 MB. The app shrinks answer photos to ~1400 px JPEG (about 300 KB each), so six pages fit.
+- Redeploy: this repo uses SHA-256 git objects, which Vercel's Git integration can't clone, so pushes don't deploy on their own. Deploy with `npx vercel deploy --prod` from `server/` (after `vercel link` to `targetupsc-server`), or ask Claude to deploy it through the Vercel connector.
+
+### Live test
+
+```bash
+BASE=https://targetupsc-server.vercel.app APP_KEY=... node scripts/smoke.mjs        # every route
+BASE=... APP_KEY=... node scripts/smoke.mjs news                                       # just one
+```
+
+It calls each route with realistic input (including a photographed answer page from `scripts/fixtures/`) and checks the fields the app reads. A full run costs a few cents.
+
+## Other places to run it
 
 - **On the desktop next to TeachMeBetter Studio.** The phone reaches it over Wi-Fi at `http://<desktop-ip>:8787` (the app allows plain http on the local network).
 - **On any small host** (Render, Fly.io, a VPS) for use away from home. Put it behind https.

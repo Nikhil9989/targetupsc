@@ -14,6 +14,10 @@ jobs:
           python-version: "3.12"
       - name: App syllabus data matches syllabus/syllabus-map.json
         run: python3 scripts/build_app_data.py --check
+      - name: Anchor lessons pass their checks
+        run: |
+          python3 scripts/lessons/build_lessons.py --check
+          python3 -m unittest scripts/lessons/test_build_lessons.py
       - uses: actions/setup-node@v4
         with:
           node-version: "22"

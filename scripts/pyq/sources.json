@@ -1,0 +1,986 @@
+{
+ "note": "Official UPSC question papers (upsc.gov.in previous question papers and archive pages), listed 2026-12-09. Prelims 2017 and 2013-2015 are not on the UPSC site any more.",
+ "papers": [
+  {
+   "id": "M2026-ESSAY",
+   "stage": "mains",
+   "year": 2026,
+   "paper": "ESSAY",
+   "exam": "Civil Services (Main) Examination, 2026",
+   "title": "Essay",
+   "url": "https://www.upsc.gov.in/uploads/2026/09/QP-CSM-26-010926-ESSAY-1.pdf"
+  },
+  {
+   "id": "M2026-GS1",
+   "stage": "mains",
+   "year": 2026,
+   "paper": "GS1",
+   "exam": "Civil Services (Main) Examination, 2026",
+   "title": "General Studies Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/09/QP-CSM-26-010926-GENERAL-STUDIES-PAPER-I-2.pdf"
+  },
+  {
+   "id": "M2026-GS2",
+   "stage": "mains",
+   "year": 2026,
+   "paper": "GS2",
+   "exam": "Civil Services (Main) Examination, 2026",
+   "title": "General Studies Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/09/QP-CSM-26-010926-GENERAL-STUDIES-PAPER-II-1.pdf"
+  },
+  {
+   "id": "M2026-GS3",
+   "stage": "mains",
+   "year": 2026,
+   "paper": "GS3",
+   "exam": "Civil Services (Main) Examination, 2026",
+   "title": "General Studies Paper - III",
+   "url": "https://www.upsc.gov.in/uploads/2026/09/QP-CSM-26-010926-GENERAL-STUDIES-PAPER-III-1.pdf"
+  },
+  {
+   "id": "M2026-GS4",
+   "stage": "mains",
+   "year": 2026,
+   "paper": "GS4",
+   "exam": "Civil Services (Main) Examination, 2026",
+   "title": "General Studies Paper - IV",
+   "url": "https://www.upsc.gov.in/uploads/2026/09/QP-CSM-26-010926-GENERAL-STUDIES-PAPER-IV-1.pdf"
+  },
+  {
+   "id": "M2026-PSIR1",
+   "stage": "mains",
+   "year": 2026,
+   "paper": "PSIR1",
+   "exam": "Civil Services (Main) Examination, 2026",
+   "title": "Political Science and International Relations Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/09/QP-CSM-26-010926-Optional-POLITICAL-SCIENCE-INTERNATIONAL-RELATIONS-PAPER_I-1.pdf"
+  },
+  {
+   "id": "M2026-PSIR2",
+   "stage": "mains",
+   "year": 2026,
+   "paper": "PSIR2",
+   "exam": "Civil Services (Main) Examination, 2026",
+   "title": "Political Science and International Relations Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/09/QP-CSM-26-010926-Optional-POLITICAL-SCIENCE-INTERNATIONAL-RELATIONS-PAPER_II-1.pdf"
+  },
+  {
+   "id": "M2026-STAT1",
+   "stage": "mains",
+   "year": 2026,
+   "paper": "STAT1",
+   "exam": "Civil Services (Main) Examination, 2026",
+   "title": "Statistics Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/09/QP-CSM-26-010926-Optional-STATISTICS-PAPER_I-1.pdf"
+  },
+  {
+   "id": "M2026-STAT2",
+   "stage": "mains",
+   "year": 2026,
+   "paper": "STAT2",
+   "exam": "Civil Services (Main) Examination, 2026",
+   "title": "Statistics Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/09/QP-CSM-26-010926-Optional-STATISTICS-PAPER_II-1.pdf"
+  },
+  {
+   "id": "M2025-ESSAY",
+   "stage": "mains",
+   "year": 2025,
+   "paper": "ESSAY",
+   "exam": "Civil Services (Main) Examination, 2025",
+   "title": "Essay",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/essay-9.pdf"
+  },
+  {
+   "id": "M2025-GS1",
+   "stage": "mains",
+   "year": 2025,
+   "paper": "GS1",
+   "exam": "Civil Services (Main) Examination, 2025",
+   "title": "General Studies Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-1-1.pdf"
+  },
+  {
+   "id": "M2025-GS2",
+   "stage": "mains",
+   "year": 2025,
+   "paper": "GS2",
+   "exam": "Civil Services (Main) Examination, 2025",
+   "title": "General Studies Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-1-1.pdf"
+  },
+  {
+   "id": "M2025-GS3",
+   "stage": "mains",
+   "year": 2025,
+   "paper": "GS3",
+   "exam": "Civil Services (Main) Examination, 2025",
+   "title": "General Studies Paper - III",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iii-9.pdf"
+  },
+  {
+   "id": "M2025-GS4",
+   "stage": "mains",
+   "year": 2025,
+   "paper": "GS4",
+   "exam": "Civil Services (Main) Examination, 2025",
+   "title": "General Studies Paper - IV",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iv-9.pdf"
+  },
+  {
+   "id": "M2025-PSIR1",
+   "stage": "mains",
+   "year": 2025,
+   "paper": "PSIR1",
+   "exam": "Civil Services (Main) Examination, 2025",
+   "title": "Political Science and International Relation Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-international-relation-paper-i-1.pdf"
+  },
+  {
+   "id": "M2025-PSIR2",
+   "stage": "mains",
+   "year": 2025,
+   "paper": "PSIR2",
+   "exam": "Civil Services (Main) Examination, 2025",
+   "title": "Political Science and International Relation Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-international-relation-paper-ii-1.pdf"
+  },
+  {
+   "id": "M2025-STAT1",
+   "stage": "mains",
+   "year": 2025,
+   "paper": "STAT1",
+   "exam": "Civil Services (Main) Examination, 2025",
+   "title": "Statistics Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/statistics-paper-i-2-1.pdf"
+  },
+  {
+   "id": "M2025-STAT2",
+   "stage": "mains",
+   "year": 2025,
+   "paper": "STAT2",
+   "exam": "Civil Services (Main) Examination, 2025",
+   "title": "Statistics Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/statistics-paper-ii-2-1.pdf"
+  },
+  {
+   "id": "M2024-ESSAY",
+   "stage": "mains",
+   "year": 2024,
+   "paper": "ESSAY",
+   "exam": "Civil Services(Main) Examination, 2024",
+   "title": "Essay",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/essay-1-1.pdf"
+  },
+  {
+   "id": "M2024-GS1",
+   "stage": "mains",
+   "year": 2024,
+   "paper": "GS1",
+   "exam": "Civil Services(Main) Examination, 2024",
+   "title": "General Studies Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-3-1.pdf"
+  },
+  {
+   "id": "M2024-GS2",
+   "stage": "mains",
+   "year": 2024,
+   "paper": "GS2",
+   "exam": "Civil Services(Main) Examination, 2024",
+   "title": "General Studies Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-3-1.pdf"
+  },
+  {
+   "id": "M2024-GS3",
+   "stage": "mains",
+   "year": 2024,
+   "paper": "GS3",
+   "exam": "Civil Services(Main) Examination, 2024",
+   "title": "General Studies Paper - III",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iii-1-1.pdf"
+  },
+  {
+   "id": "M2024-GS4",
+   "stage": "mains",
+   "year": 2024,
+   "paper": "GS4",
+   "exam": "Civil Services(Main) Examination, 2024",
+   "title": "General Studies Paper - IV",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iv-1-1.pdf"
+  },
+  {
+   "id": "M2024-PSIR1",
+   "stage": "mains",
+   "year": 2024,
+   "paper": "PSIR1",
+   "exam": "Civil Services(Main) Examination, 2024",
+   "title": "Political Science and International Relations Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-international-relations-paper-i-2.pdf"
+  },
+  {
+   "id": "M2024-PSIR2",
+   "stage": "mains",
+   "year": 2024,
+   "paper": "PSIR2",
+   "exam": "Civil Services(Main) Examination, 2024",
+   "title": "Political Science and International Relations Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-international-relations-paper-ii-2.pdf"
+  },
+  {
+   "id": "M2024-STAT1",
+   "stage": "mains",
+   "year": 2024,
+   "paper": "STAT1",
+   "exam": "Civil Services(Main) Examination, 2024",
+   "title": "Statistics Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/statistics-paper-i-4-1.pdf"
+  },
+  {
+   "id": "M2024-STAT2",
+   "stage": "mains",
+   "year": 2024,
+   "paper": "STAT2",
+   "exam": "Civil Services(Main) Examination, 2024",
+   "title": "Statistics Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/statistics-paper-ii-5-1.pdf"
+  },
+  {
+   "id": "M2023-ESSAY",
+   "stage": "mains",
+   "year": 2023,
+   "paper": "ESSAY",
+   "exam": "Civil Services (Main) Examination, 2023",
+   "title": "Essay",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/essay-2-1.pdf"
+  },
+  {
+   "id": "M2023-GS1",
+   "stage": "mains",
+   "year": 2023,
+   "paper": "GS1",
+   "exam": "Civil Services (Main) Examination, 2023",
+   "title": "General Studies Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-5-1.pdf"
+  },
+  {
+   "id": "M2023-GS2",
+   "stage": "mains",
+   "year": 2023,
+   "paper": "GS2",
+   "exam": "Civil Services (Main) Examination, 2023",
+   "title": "General Studies Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-5-1.pdf"
+  },
+  {
+   "id": "M2023-GS3",
+   "stage": "mains",
+   "year": 2023,
+   "paper": "GS3",
+   "exam": "Civil Services (Main) Examination, 2023",
+   "title": "General Studies Paper - III",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iii-2-1.pdf"
+  },
+  {
+   "id": "M2023-GS4",
+   "stage": "mains",
+   "year": 2023,
+   "paper": "GS4",
+   "exam": "Civil Services (Main) Examination, 2023",
+   "title": "General Studies Paper - IV",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iv-2-1.pdf"
+  },
+  {
+   "id": "M2023-PSIR1",
+   "stage": "mains",
+   "year": 2023,
+   "paper": "PSIR1",
+   "exam": "Civil Services (Main) Examination, 2023",
+   "title": "Political Science and IR Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-ir-paper-i-5.pdf"
+  },
+  {
+   "id": "M2023-PSIR2",
+   "stage": "mains",
+   "year": 2023,
+   "paper": "PSIR2",
+   "exam": "Civil Services (Main) Examination, 2023",
+   "title": "Political Science and IR Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-ir-paper-ii-5.pdf"
+  },
+  {
+   "id": "M2023-STAT1",
+   "stage": "mains",
+   "year": 2023,
+   "paper": "STAT1",
+   "exam": "Civil Services (Main) Examination, 2023",
+   "title": "Statistics Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/statistics-paper-i-7-1.pdf"
+  },
+  {
+   "id": "M2023-STAT2",
+   "stage": "mains",
+   "year": 2023,
+   "paper": "STAT2",
+   "exam": "Civil Services (Main) Examination, 2023",
+   "title": "Statistics Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/statistics-paper-ii-8-1.pdf"
+  },
+  {
+   "id": "M2022-ESSAY",
+   "stage": "mains",
+   "year": 2022,
+   "paper": "ESSAY",
+   "exam": "Civil Services (Main) Examination, 2022",
+   "title": "Essay",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/essay-3-1.pdf"
+  },
+  {
+   "id": "M2022-GS1",
+   "stage": "mains",
+   "year": 2022,
+   "paper": "GS1",
+   "exam": "Civil Services (Main) Examination, 2022",
+   "title": "General Studies - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-i-1.pdf"
+  },
+  {
+   "id": "M2022-GS2",
+   "stage": "mains",
+   "year": 2022,
+   "paper": "GS2",
+   "exam": "Civil Services (Main) Examination, 2022",
+   "title": "General Studies  - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-ii-1.pdf"
+  },
+  {
+   "id": "M2022-GS3",
+   "stage": "mains",
+   "year": 2022,
+   "paper": "GS3",
+   "exam": "Civil Services (Main) Examination, 2022",
+   "title": "General Studies - III",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-iii-1.pdf"
+  },
+  {
+   "id": "M2022-GS4",
+   "stage": "mains",
+   "year": 2022,
+   "paper": "GS4",
+   "exam": "Civil Services (Main) Examination, 2022",
+   "title": "General Studies - IV",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-iv-1.pdf"
+  },
+  {
+   "id": "M2022-PSIR1",
+   "stage": "mains",
+   "year": 2022,
+   "paper": "PSIR1",
+   "exam": "Civil Services (Main) Examination, 2022",
+   "title": "Political Science and IR Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-ir-paper-i-1-1.pdf"
+  },
+  {
+   "id": "M2022-PSIR2",
+   "stage": "mains",
+   "year": 2022,
+   "paper": "PSIR2",
+   "exam": "Civil Services (Main) Examination, 2022",
+   "title": "Political Science and IR Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-ir-paper-ii-1-1.pdf"
+  },
+  {
+   "id": "M2022-STAT1",
+   "stage": "mains",
+   "year": 2022,
+   "paper": "STAT1",
+   "exam": "Civil Services (Main) Examination, 2022",
+   "title": "Statistics Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/statistics-paper-i-10-1.pdf"
+  },
+  {
+   "id": "M2022-STAT2",
+   "stage": "mains",
+   "year": 2022,
+   "paper": "STAT2",
+   "exam": "Civil Services (Main) Examination, 2022",
+   "title": "Statistics Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/statistics-paper-ii-11-1.pdf"
+  },
+  {
+   "id": "M2021-ESSAY",
+   "stage": "mains",
+   "year": 2021,
+   "paper": "ESSAY",
+   "exam": "Civil Services (Main) Examination, 2021",
+   "title": "Essay",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/essay-4-1.pdf"
+  },
+  {
+   "id": "M2021-GS1",
+   "stage": "mains",
+   "year": 2021,
+   "paper": "GS1",
+   "exam": "Civil Services (Main) Examination, 2021",
+   "title": "General Studies Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-8-1.pdf"
+  },
+  {
+   "id": "M2021-GS2",
+   "stage": "mains",
+   "year": 2021,
+   "paper": "GS2",
+   "exam": "Civil Services (Main) Examination, 2021",
+   "title": "General Studies Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-8-1.pdf"
+  },
+  {
+   "id": "M2021-GS3",
+   "stage": "mains",
+   "year": 2021,
+   "paper": "GS3",
+   "exam": "Civil Services (Main) Examination, 2021",
+   "title": "General Studies Paper - III",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iii-3-1.pdf"
+  },
+  {
+   "id": "M2021-GS4",
+   "stage": "mains",
+   "year": 2021,
+   "paper": "GS4",
+   "exam": "Civil Services (Main) Examination, 2021",
+   "title": "General Studies Paper - IV",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iv-3-1.pdf"
+  },
+  {
+   "id": "M2021-PSIR1",
+   "stage": "mains",
+   "year": 2021,
+   "paper": "PSIR1",
+   "exam": "Civil Services (Main) Examination, 2021",
+   "title": "Political Science and International Relations Paper-I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-international-relations-paper-i-1-1.pdf"
+  },
+  {
+   "id": "M2021-PSIR2",
+   "stage": "mains",
+   "year": 2021,
+   "paper": "PSIR2",
+   "exam": "Civil Services (Main) Examination, 2021",
+   "title": "Political Science and International Relations Paper-II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-international-relations-paper-ii-1-1.pdf"
+  },
+  {
+   "id": "M2021-STAT1",
+   "stage": "mains",
+   "year": 2021,
+   "paper": "STAT1",
+   "exam": "Civil Services (Main) Examination, 2021",
+   "title": "Statistics Paper-I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/statistics-paper-i-13-1.pdf"
+  },
+  {
+   "id": "M2021-STAT2",
+   "stage": "mains",
+   "year": 2021,
+   "paper": "STAT2",
+   "exam": "Civil Services (Main) Examination, 2021",
+   "title": "Statistics Paper-II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/statistics-paper-ii-14-1.pdf"
+  },
+  {
+   "id": "M2020-ESSAY",
+   "stage": "mains",
+   "year": 2020,
+   "paper": "ESSAY",
+   "exam": "Civil Services (Main) Examination, 2020",
+   "title": "Essay",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/essay-5-1.pdf"
+  },
+  {
+   "id": "M2020-GS1",
+   "stage": "mains",
+   "year": 2020,
+   "paper": "GS1",
+   "exam": "Civil Services (Main) Examination, 2020",
+   "title": "General Studies Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-10-1.pdf"
+  },
+  {
+   "id": "M2020-GS2",
+   "stage": "mains",
+   "year": 2020,
+   "paper": "GS2",
+   "exam": "Civil Services (Main) Examination, 2020",
+   "title": "General Studies Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-10-1.pdf"
+  },
+  {
+   "id": "M2020-GS3",
+   "stage": "mains",
+   "year": 2020,
+   "paper": "GS3",
+   "exam": "Civil Services (Main) Examination, 2020",
+   "title": "General Studies Paper - III",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iii-4-1.pdf"
+  },
+  {
+   "id": "M2020-GS4",
+   "stage": "mains",
+   "year": 2020,
+   "paper": "GS4",
+   "exam": "Civil Services (Main) Examination, 2020",
+   "title": "General Studies Paper - IV",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iv-4-1.pdf"
+  },
+  {
+   "id": "M2020-PSIR1",
+   "stage": "mains",
+   "year": 2020,
+   "paper": "PSIR1",
+   "exam": "Civil Services (Main) Examination, 2020",
+   "title": "Political Science and IR Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-ir-paper-i-2-1.pdf"
+  },
+  {
+   "id": "M2020-PSIR2",
+   "stage": "mains",
+   "year": 2020,
+   "paper": "PSIR2",
+   "exam": "Civil Services (Main) Examination, 2020",
+   "title": "Political Science and IR Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-ir-paper-ii-2-1.pdf"
+  },
+  {
+   "id": "M2020-STAT1",
+   "stage": "mains",
+   "year": 2020,
+   "paper": "STAT1",
+   "exam": "Civil Services (Main) Examination, 2020",
+   "title": "Statistics Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/statistics-paper-i-16-1.pdf"
+  },
+  {
+   "id": "M2020-STAT2",
+   "stage": "mains",
+   "year": 2020,
+   "paper": "STAT2",
+   "exam": "Civil Services (Main) Examination, 2020",
+   "title": "Statistics Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/statistics-paper-ii-17-1.pdf"
+  },
+  {
+   "id": "M2019-ESSAY",
+   "stage": "mains",
+   "year": 2019,
+   "paper": "ESSAY",
+   "exam": "Civil Services (Main) Examination, 2019",
+   "title": "Essay",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/essay-6-1.pdf"
+  },
+  {
+   "id": "M2019-GS1",
+   "stage": "mains",
+   "year": 2019,
+   "paper": "GS1",
+   "exam": "Civil Services (Main) Examination, 2019",
+   "title": "General Studies Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-12-1.pdf"
+  },
+  {
+   "id": "M2019-GS2",
+   "stage": "mains",
+   "year": 2019,
+   "paper": "GS2",
+   "exam": "Civil Services (Main) Examination, 2019",
+   "title": "General Studies Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-12-1.pdf"
+  },
+  {
+   "id": "M2019-GS3",
+   "stage": "mains",
+   "year": 2019,
+   "paper": "GS3",
+   "exam": "Civil Services (Main) Examination, 2019",
+   "title": "General Studies Paper - III",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iii-5-1.pdf"
+  },
+  {
+   "id": "M2019-GS4",
+   "stage": "mains",
+   "year": 2019,
+   "paper": "GS4",
+   "exam": "Civil Services (Main) Examination, 2019",
+   "title": "General Studies Paper - IV",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iv-5-1.pdf"
+  },
+  {
+   "id": "M2019-PSIR1",
+   "stage": "mains",
+   "year": 2019,
+   "paper": "PSIR1",
+   "exam": "Civil Services (Main) Examination, 2019",
+   "title": "Political Science and IR Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-ir-paper-i-3-1.pdf"
+  },
+  {
+   "id": "M2019-PSIR2",
+   "stage": "mains",
+   "year": 2019,
+   "paper": "PSIR2",
+   "exam": "Civil Services (Main) Examination, 2019",
+   "title": "Political Science and IR Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-ir-paper-ii-3-1.pdf"
+  },
+  {
+   "id": "M2019-STAT1",
+   "stage": "mains",
+   "year": 2019,
+   "paper": "STAT1",
+   "exam": "Civil Services (Main) Examination, 2019",
+   "title": "Statistics Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/statistics-paper-i-18-1.pdf"
+  },
+  {
+   "id": "M2019-STAT2",
+   "stage": "mains",
+   "year": 2019,
+   "paper": "STAT2",
+   "exam": "Civil Services (Main) Examination, 2019",
+   "title": "Statistics Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/statistics-paper-ii-19-1.pdf"
+  },
+  {
+   "id": "M2018-ESSAY",
+   "stage": "mains",
+   "year": 2018,
+   "paper": "ESSAY",
+   "exam": "Civil Services (Main) Examination, 2018",
+   "title": "Essay",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/essay-7-1.pdf"
+  },
+  {
+   "id": "M2018-GS1",
+   "stage": "mains",
+   "year": 2018,
+   "paper": "GS1",
+   "exam": "Civil Services (Main) Examination, 2018",
+   "title": "General Studies Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-14-1.pdf"
+  },
+  {
+   "id": "M2018-GS2",
+   "stage": "mains",
+   "year": 2018,
+   "paper": "GS2",
+   "exam": "Civil Services (Main) Examination, 2018",
+   "title": "General Studies Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-14-1.pdf"
+  },
+  {
+   "id": "M2018-GS3",
+   "stage": "mains",
+   "year": 2018,
+   "paper": "GS3",
+   "exam": "Civil Services (Main) Examination, 2018",
+   "title": "General Studies Paper - III",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iii-6-1.pdf"
+  },
+  {
+   "id": "M2018-GS4",
+   "stage": "mains",
+   "year": 2018,
+   "paper": "GS4",
+   "exam": "Civil Services (Main) Examination, 2018",
+   "title": "General Studies Paper - IV",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iv-6-1.pdf"
+  },
+  {
+   "id": "M2018-PSIR1",
+   "stage": "mains",
+   "year": 2018,
+   "paper": "PSIR1",
+   "exam": "Civil Services (Main) Examination, 2018",
+   "title": "Political Science and IR Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-ir-paper-i-4-1.pdf"
+  },
+  {
+   "id": "M2018-PSIR2",
+   "stage": "mains",
+   "year": 2018,
+   "paper": "PSIR2",
+   "exam": "Civil Services (Main) Examination, 2018",
+   "title": "Political Science and IR Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-ir-paper-ii-4-1.pdf"
+  },
+  {
+   "id": "M2018-STAT1",
+   "stage": "mains",
+   "year": 2018,
+   "paper": "STAT1",
+   "exam": "Civil Services (Main) Examination, 2018",
+   "title": "Statistics Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/statistics-paper-i-21-1.pdf"
+  },
+  {
+   "id": "M2018-STAT2",
+   "stage": "mains",
+   "year": 2018,
+   "paper": "STAT2",
+   "exam": "Civil Services (Main) Examination, 2018",
+   "title": "Statistics Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/statistics-paper-ii-22-1.pdf"
+  },
+  {
+   "id": "M2017-ESSAY",
+   "stage": "mains",
+   "year": 2017,
+   "paper": "ESSAY",
+   "exam": "Civil Services (Main) Examination, 2017",
+   "title": "Essay",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/essay-8-1.pdf"
+  },
+  {
+   "id": "M2017-GS1",
+   "stage": "mains",
+   "year": 2017,
+   "paper": "GS1",
+   "exam": "Civil Services (Main) Examination, 2017",
+   "title": "General Studies Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-17-1.pdf"
+  },
+  {
+   "id": "M2017-GS2",
+   "stage": "mains",
+   "year": 2017,
+   "paper": "GS2",
+   "exam": "Civil Services (Main) Examination, 2017",
+   "title": "General Studies Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-17-1.pdf"
+  },
+  {
+   "id": "M2017-GS3",
+   "stage": "mains",
+   "year": 2017,
+   "paper": "GS3",
+   "exam": "Civil Services (Main) Examination, 2017",
+   "title": "General Studies Paper - III",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iii-7-1.pdf"
+  },
+  {
+   "id": "M2017-GS4",
+   "stage": "mains",
+   "year": 2017,
+   "paper": "GS4",
+   "exam": "Civil Services (Main) Examination, 2017",
+   "title": "General Studies Paper - IV",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iv-7-1.pdf"
+  },
+  {
+   "id": "M2017-PSIR1",
+   "stage": "mains",
+   "year": 2017,
+   "paper": "PSIR1",
+   "exam": "Civil Services (Main) Examination, 2017",
+   "title": "Political Science & IR Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-ir-paper-i-2.pdf"
+  },
+  {
+   "id": "M2017-PSIR2",
+   "stage": "mains",
+   "year": 2017,
+   "paper": "PSIR2",
+   "exam": "Civil Services (Main) Examination, 2017",
+   "title": "Political Science & IR Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-ir-paper-ii-2.pdf"
+  },
+  {
+   "id": "M2017-STAT1",
+   "stage": "mains",
+   "year": 2017,
+   "paper": "STAT1",
+   "exam": "Civil Services (Main) Examination, 2017",
+   "title": "Statistics Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/statistics-paper-i-25-1.pdf"
+  },
+  {
+   "id": "M2017-STAT2",
+   "stage": "mains",
+   "year": 2017,
+   "paper": "STAT2",
+   "exam": "Civil Services (Main) Examination, 2017",
+   "title": "Statistics Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/statistics-paper-ii-26-1.pdf"
+  },
+  {
+   "id": "M2016-ESSAY",
+   "stage": "mains",
+   "year": 2016,
+   "paper": "ESSAY",
+   "exam": "Civil Services (Main) Examination, 2016",
+   "title": "Essay (Compulsory)",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/essay-compulsory-1.pdf"
+  },
+  {
+   "id": "M2016-GS1",
+   "stage": "mains",
+   "year": 2016,
+   "paper": "GS1",
+   "exam": "Civil Services (Main) Examination, 2016",
+   "title": "General Studies Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-18-1.pdf"
+  },
+  {
+   "id": "M2016-GS2",
+   "stage": "mains",
+   "year": 2016,
+   "paper": "GS2",
+   "exam": "Civil Services (Main) Examination, 2016",
+   "title": "General Studies Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-18-1.pdf"
+  },
+  {
+   "id": "M2016-GS3",
+   "stage": "mains",
+   "year": 2016,
+   "paper": "GS3",
+   "exam": "Civil Services (Main) Examination, 2016",
+   "title": "General Studies Paper - III",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iii-8-1.pdf"
+  },
+  {
+   "id": "M2016-GS4",
+   "stage": "mains",
+   "year": 2016,
+   "paper": "GS4",
+   "exam": "Civil Services (Main) Examination, 2016",
+   "title": "General Studies Paper - IV",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iv-8-1.pdf"
+  },
+  {
+   "id": "M2016-PSIR1",
+   "stage": "mains",
+   "year": 2016,
+   "paper": "PSIR1",
+   "exam": "Civil Services (Main) Examination, 2016",
+   "title": "Political Science & IR Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-ir-paper-i-1-1.pdf"
+  },
+  {
+   "id": "M2016-PSIR2",
+   "stage": "mains",
+   "year": 2016,
+   "paper": "PSIR2",
+   "exam": "Civil Services (Main) Examination, 2016",
+   "title": "Political Science & IR Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-ir-paper-ii-1-1.pdf"
+  },
+  {
+   "id": "M2016-STAT1",
+   "stage": "mains",
+   "year": 2016,
+   "paper": "STAT1",
+   "exam": "Civil Services (Main) Examination, 2016",
+   "title": "Statistics Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/statistics-paper-i-28-1.pdf"
+  },
+  {
+   "id": "M2016-STAT2",
+   "stage": "mains",
+   "year": 2016,
+   "paper": "STAT2",
+   "exam": "Civil Services (Main) Examination, 2016",
+   "title": "Statistics Paper - II",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/statistics-paper-ii-29-1.pdf"
+  },
+  {
+   "id": "P2026-GS1",
+   "stage": "prelims",
+   "year": 2026,
+   "paper": "GS1",
+   "exam": "Civil Services (Preliminary) Examination, 2026",
+   "title": "General Studies Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/QP_CSP_2026_GENERAL_STUDIES_PAPER-I_25052026.pdf"
+  },
+  {
+   "id": "P2025-GS1",
+   "stage": "prelims",
+   "year": 2025,
+   "paper": "GS1",
+   "exam": "Civil Services (Preliminary) Examination, 2025",
+   "title": "General Studies Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-I-26052025.pdf"
+  },
+  {
+   "id": "P2024-GS1",
+   "stage": "prelims",
+   "year": 2024,
+   "paper": "GS1",
+   "exam": "Civil Services (Preliminary) Examination, 2024",
+   "title": "General Studies Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-4-1.pdf"
+  },
+  {
+   "id": "P2023-GS1",
+   "stage": "prelims",
+   "year": 2023,
+   "paper": "GS1",
+   "exam": "Civil Services (Preliminary) Examination, 2023",
+   "title": "General Studies Paper I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-6-1.pdf"
+  },
+  {
+   "id": "P2022-GS1",
+   "stage": "prelims",
+   "year": 2022,
+   "paper": "GS1",
+   "exam": "Civil Services (Preliminary) Examination, 2022",
+   "title": "General Studies Paper I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-7-1.pdf"
+  },
+  {
+   "id": "P2021-GS1",
+   "stage": "prelims",
+   "year": 2021,
+   "paper": "GS1",
+   "exam": "Civil Services (Preliminary) Examination, 2021",
+   "title": "General Studies Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-9-1.pdf"
+  },
+  {
+   "id": "P2020-GS1",
+   "stage": "prelims",
+   "year": 2020,
+   "paper": "GS1",
+   "exam": "Civil Services (Preliminary) Examination, 2020",
+   "title": "General Studies Paper-I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-11.pdf"
+  },
+  {
+   "id": "P2019-GS1",
+   "stage": "prelims",
+   "year": 2019,
+   "paper": "GS1",
+   "exam": "Civil Services (Preliminary) Examination, 2019",
+   "title": "General Studies Paper-I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-13.pdf"
+  },
+  {
+   "id": "P2018-GS1",
+   "stage": "prelims",
+   "year": 2018,
+   "paper": "GS1",
+   "exam": "Civil Services (Preliminary) Examination, 2018",
+   "title": "General Studies Paper - I",
+   "url": "https://www.upsc.gov.in/uploads/2026/09/QP-CSP-18-GS-I-C.pdf"
+  },
+  {
+   "id": "P2016-GS1",
+   "stage": "prelims",
+   "year": 2016,
+   "paper": "GS1",
+   "exam": "Civil Services (Preliminary) Examination, 2016",
+   "title": "General Studies Paper I",
+   "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-19.pdf"
+  }
+ ]
+}

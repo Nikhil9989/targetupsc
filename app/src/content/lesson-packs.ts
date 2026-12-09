@@ -76,7 +76,7 @@ export function fromLessonPack(base: Lesson, p: LessonPack): Lesson {
   return {
     ...base,
     written: true,
-    studio: { rev: p.rev, sections: p.builtFrom.length, missing: p.missingTopics.length, updatedAt: p.updatedAt },
+    lessonPack: { rev: p.rev, sections: p.builtFrom.length, missing: p.missingTopics.length, updatedAt: p.updatedAt },
     answerQ: p.answerQ || base.answerQ,
     angles: p.angles.length ? p.angles : base.angles,
     facts: p.facts.map((f) => ({ id: f.id, q: f.q, a: f.a })),
