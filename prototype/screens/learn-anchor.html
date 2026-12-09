@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UPSC Learn: The monsoon</title>
-<meta name="claude:search" content="Core learning screen of a UPSC Civil Services study app. One day's theme, the monsoon, is studied in five steps: an opening question to guess, the theme seen from each exam paper as a web, the linked NCERT chapters with fact cards, a 90-minute focus timer for one deep topic, and closing with a mind map, five revision cards and a timed 150-word answer, while a small syllabus map lights up. Similar to a guided lesson or course module player.">
+<meta name="claude:search" content="Core learning screen of a UPSC Civil Services study app. One day's theme, the monsoon, is studied in five steps: an opening question to guess, the theme seen from each exam paper as a web, the linked NCERT chapters with fact cards, a 90-minute focus timer for one deep topic, and closing with a mind map, five revision cards and a timed 150-word answer, while a small syllabus map lights up. You explain each idea in your own words and get it scored and marked up, like a tutor checking a Feynman explanation. Similar to a guided lesson or course module player.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -43,7 +43,7 @@ button:focus-visible,[tabindex]:focus-visible,a:focus-visible,textarea:focus-vis
 .mini b{font:800 18px Archivo,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mini b small{display:block;font:600 11px "Source Sans 3",sans-serif;color:var(--mute);text-align:right}
 /* stepper */
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:14px}
 .steps button{border:0;background:none;padding:4px 0 0;display:grid;justify-items:center;gap:4px;font:700 12px Archivo,sans-serif;color:var(--mute);min-height:58px}
 .steps .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:13px}
 .steps .bar{width:100%;height:4px;border-radius:9px;background:var(--soft);overflow:hidden}
@@ -121,7 +121,7 @@ table.di{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
 .park{display:flex;gap:8px;margin-top:12px}
 .park input{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;padding:0 12px}
 .parked{font-size:14px;color:var(--mute);margin-top:6px}
-.outs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.outs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .outs button{min-height:72px;border-radius:16px;border:1.5px solid var(--line);background:none;font:700 14px Archivo,sans-serif;display:grid;place-items:center;gap:4px;padding:8px 4px}
 .outs svg{width:22px;height:22px}
 .outs button[aria-current=true]{border-color:var(--sun)}
@@ -169,6 +169,39 @@ dialog::backdrop{background:rgba(5,8,30,.55)}
 .win .sq .cell{width:26px;height:26px;border-radius:7px}
 .tmr{border-radius:16px;background:var(--soft);padding:12px 14px;text-align:left;margin-top:12px}
 .tmr .k{font:700 12px Archivo,sans-serif;color:var(--mute)}
+.cpt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cpt button{min-height:60px;border-radius:14px;border:1.5px solid var(--line);background:none;font:700 13px/1.2 Archivo,sans-serif;padding:6px;display:grid;place-items:center;gap:4px;text-align:center}
+.cpt button[aria-current=true]{border-color:var(--sun)}
+.cpt button i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--line))}
+.pr{border-radius:16px;background:var(--bandbg);color:#fff;padding:12px 14px;margin-top:12px}
+.pr .k{font:700 12px Archivo,sans-serif;color:#ffd2a8;letter-spacing:.03em}
+.pr p{margin:2px 0 0;font:700 17px/1.3 Archivo,sans-serif}
+.ev{border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:12px}
+.ev .lv{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ev .lv b{font:800 20px Archivo,sans-serif;color:var(--c)}
+.sc{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.6em;gap:10px;align-items:center;font:700 13px Archivo,sans-serif;margin-top:8px}
+.sc .bar{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.sc .bar i{display:block;height:100%;background:var(--c);transition:width .5s}
+.sc span:last-child{text-align:right;font-variant-numeric:tabular-nums}.sc small{color:var(--done);font-size:11px}
+.gl{list-style:none;padding:0;margin:8px 0 0}.gl li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:4px 0;line-height:1.35}
+.gl li::before{content:"✓";color:var(--done);font-weight:700}.gl li.m::before{content:"○";color:var(--est)}.gl li.f::before{content:"!";color:var(--est)}
+.gl li.f{background:color-mix(in srgb,var(--sun) 10%,transparent);border-radius:8px;padding:6px}
+.gh{font:700 12px Archivo,sans-serif;color:var(--mute);margin-top:10px;letter-spacing:.03em}
+.uring{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;margin-top:4px}
+.uring svg{width:120px;height:120px;display:block}
+.uring svg text{font-family:Archivo,sans-serif}
+.lg{display:grid;gap:4px;font:700 13px Archivo,sans-serif}
+.lg div{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center}
+.lg i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.lg span:last-child{font-variant-numeric:tabular-nums}.lg small{color:var(--done)}
+.mk{border-radius:12px;background:var(--soft);padding:10px 12px;font-size:15px;line-height:1.55;margin-top:6px;white-space:pre-wrap}
+.mk mark{background:color-mix(in srgb,var(--done) 22%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+.mk mark.f{background:color-mix(in srgb,var(--sun) 28%,transparent)}
+.stu{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;margin-top:12px;align-items:start}
+.stu .av{width:40px;height:40px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font:800 15px Archivo,sans-serif;color:#1b1205}
+.stu .bb{background:var(--soft);border-radius:4px 16px 16px 16px;padding:10px 12px;font-weight:600;line-height:1.35}
+.stu .bb small{display:block;font:700 11px Archivo,sans-serif;color:var(--mute);margin-bottom:2px}
+.base{border-radius:16px;border:1.5px dashed var(--band);padding:12px 14px;margin-top:12px}
+.base .k{font:700 12px Archivo,sans-serif;color:var(--band);letter-spacing:.03em}
 .why{margin-top:28px;border-top:1px solid var(--line);padding-top:8px}
 .why summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font:700 16px Archivo,sans-serif}
 .why ul{padding-left:18px;margin:4px 0 0;font-size:15px}.why li{margin-bottom:8px}
@@ -190,6 +223,7 @@ dialog::backdrop{background:rgba(5,8,30,.55)}
 <li><b>Five steps, one on screen.</b> One step at a time keeps working memory free (cognitive load, chunking). Bars under each step fill as you go (goal-gradient).</li>
 <li><b>The theme as a web of papers.</b> The same idea seen from each paper builds one connected picture (elaboration, schema building). Each paper ends in a self-question (retrieval practice).</li>
 <li><b>NCERT, then fact cards.</b> Reread the base first, then test yourself straight away (Foundation ring, testing effect). Cards you miss come back tomorrow.</li>
+<li><b>Explain it in your own words.</b> Teaching an idea to a beginner exposes the gaps that rereading hides (Feynman technique, self-explanation effect, protégé effect). The check scores accuracy, completeness and links to other papers, names what is missing, and asks for a second try (feedback loop, growth framing). Gaps become revision cards. At Close you explain the whole theme just before the timed answer, which stays as it was.</li>
 <li><b>Depth: one topic, one timer.</b> A single topic with no switching avoids attention residue. "Park a thought" moves stray tasks out of your head (Zeigarnik offload).</li>
 <li><b>Close: map, cards, answer.</b> Producing something fixes it far better than finishing the reading (generation effect). Closing ends on a high point: the map lights up and tomorrow's question appears (peak-end rule, Zeigarnik).</li>
 <li><b>The mini map up top.</b> Every topic you touch lights up, so progress is visible at every step (endowed progress). No red anywhere.</li>
@@ -255,9 +289,48 @@ const CARDS=[
 {id:'m6',q:'Four components of a time series?',a:'Trend, seasonal, cyclical, irregular.'},
 {id:'m7',q:'Which Act set up the NDMA?',a:'The Disaster Management Act, 2005. The Prime Minister chairs the NDMA.'},
 {id:'m8',q:'Which coast gets most rain from the retreating monsoon?',a:'The Coromandel (Tamil Nadu) coast, October to December.'}];
+/* EXPLAIN: Feynman-style checks. keys = ideas a good explanation has (regex), mis = common misconceptions, home = the paper the concept belongs to (links elsewhere count). Mock evaluation; in the app Claude reads the explanation against the same rubric. */
+const LINKS=[{p:'GS I',re:/pressure|wind|itcz|jet stream|el ni[nñ]o|heat/},{p:'GS III farms',re:/crop|kharif|farm|agricultur|rainfed|sowing/},{p:'GS III economy',re:/price|inflation|\bcpi\b|\brbi\b|interest|demand/},{p:'GS III disasters',re:/flood|drought|disaster|ndma|relief/},{p:'Statistics',re:/data|average|\blpa\b|forecast|series|trend|seasonal/},{p:'PSIR / GS II',re:/federal|centre and state|state government|ndrf|sdrf|finance commission|politic|vote/},{p:'Essay',re:/budget|gamble|finance minister/}];
+const EXPL=[
+{id:'mech',t:'How it works',home:'GS I',prompt:'How does the monsoon work?',
+keys:[{k:'Land heats faster than the sea',re:/(land|continent|subcontinent).{0,40}(heat|warm|hot)|heats? (up )?faster|differential heating/,card:{q:'Why does the land pull in the monsoon?',a:'Land heats faster than the sea in summer, creating low pressure over north-west India and Tibet.'}},
+{k:'Low pressure over land pulls winds in',re:/low pressure|pressure (gradient|difference)/,card:{q:'What draws the south-west winds towards India?',a:'A low-pressure area over north-west India and the Tibetan plateau.'}},
+{k:'Moist south-west winds from the sea',re:/south[- ]?west|moist|moisture|from the (sea|ocean)|arabian sea|bay of bengal/,card:{q:'Where does monsoon moisture come from?',a:'South-west winds crossing the Indian Ocean, Arabian Sea and Bay of Bengal.'}},
+{k:'The ITCZ shifts north (monsoon trough)',re:/itcz|convergence zone|monsoon trough/,card:{q:'Where is the ITCZ in July?',a:'About 20–25°N over the Ganga plain: the monsoon trough.'}},
+{k:'Jet streams switch',re:/jet/,card:{q:'Which jet streams matter for the monsoon?',a:'The westerly jet shifts north of the Himalaya; a tropical easterly jet sets in over the peninsula.'}},
+{k:'El Niño and IOD change its strength',re:/el ni[nñ]o|\biod\b|indian ocean dipole|la ni[nñ]a/,card:{q:'How do El Niño and the IOD affect the monsoon?',a:'El Niño usually weakens it; a positive IOD can offset that.'}}],
+mis:[{re:/(sea|ocean|water) heats? (up )?faster/,fix:'Land heats faster than the sea, not the other way round.'},{re:/el ni[nñ]o.{0,40}(strengthen|more rain|increase|good monsoon)/,fix:'El Niño usually weakens the Indian monsoon.'},{re:/high pressure over (the )?(land|india)/,fix:'In summer the land has low pressure; high pressure sits over the sea.'}],
+model:'In summer, land heats up much faster than the sea. Hot air over north-west India and Tibet rises, leaving low pressure, so moist south-west winds from the Indian Ocean rush in, like air into a vacuum. The rain belt (ITCZ) moves north to the Ganga plain, and the jet streams shift to make way. In El Niño years the Pacific warms and the monsoon usually weakens; a positive Indian Ocean Dipole can help it.'},
+{id:'price',t:'Rain to prices',home:'GS III economy',prompt:'Why do weak rains raise food prices?',
+keys:[{k:'Half of farmland is rainfed',re:/rainfed|half|depend.{0,20}rain|irrigat/,card:{q:'How much of India’s net sown area is rainfed?',a:'About half.'}},
+{k:'Kharif output falls',re:/kharif|output|harvest|production|yield|crop/,card:{q:'Which harvest depends most on the monsoon?',a:'The kharif crop: rice, pulses, oilseeds, cotton.'}},
+{k:'Less supply, same demand, higher prices',re:/supply|shortage|demand/,card:{q:'Why does a weak harvest raise prices?',a:'Supply falls while demand stays the same, so prices rise.'}},
+{k:'Food is a big part of CPI',re:/\bcpi\b|consumer price|inflation|basket/,card:{q:'Why does food matter so much for inflation?',a:'Food is a large share of the CPI basket, so food prices drive headline inflation.'}},
+{k:'The RBI responds to inflation',re:/\brbi\b|repo|interest rate|monetary/,card:{q:'How can a bad monsoon affect interest rates?',a:'Food inflation can make the RBI hold or raise the repo rate.'}},
+{k:'Cushions: buffer stocks, PDS, imports',re:/buffer|\bpds\b|stock|import|\bmsp\b/,card:{q:'What cushions food prices in a drought year?',a:'Buffer stocks released through the PDS and open-market sales, and imports.'}}],
+mis:[{re:/rbi.{0,40}(cut|lower|reduce).{0,20}(rate|repo)/,fix:'To fight inflation the RBI holds or raises rates; it does not cut them.'},{re:/rabi.{0,30}(monsoon|depend)/,fix:'Rabi crops rely more on irrigation and stored soil moisture; kharif is the monsoon crop.'}],
+model:'About half of India’s farmland has no irrigation, so it waits for rain. When the monsoon is weak, the kharif harvest shrinks: less rice, pulses and oilseeds. People still need the same food, so with less supply, prices rise. Food is a big part of what households buy, so inflation goes up, and the RBI may keep interest rates high. Buffer stocks, the PDS and imports soften the blow.'},
+{id:'data',t:'Rain as data',home:'Statistics',prompt:'How is rainfall studied as a time series?',
+keys:[{k:'Trend: slow change over decades',re:/trend/,card:{q:'What is the trend component?',a:'The long-run movement of a series over many years.'}},
+{k:'Seasonal: repeats every year',re:/season/,card:{q:'What is the seasonal component?',a:'A pattern that repeats within each year, like June–September rain.'}},
+{k:'Cyclical: multi-year swings',re:/cycl|el ni[nñ]o/,card:{q:'What is the cyclical component?',a:'Swings longer than a year, such as El Niño-linked dry spells.'}},
+{k:'Irregular: random shocks',re:/irregular|random|noise|residual/,card:{q:'What is the irregular component?',a:'Unpredictable, random variation left over.'}},
+{k:'Normal = long period average',re:/\blpa\b|long period average|normal|average/,card:{q:'What is a “normal” monsoon?',a:'96% to 104% of the long period average (about 87 cm for 1971–2020).'}},
+{k:'Forecasting: ARIMA, Box-Jenkins',re:/arima|box-jenkins|forecast|predict/,card:{q:'What is the textbook method to forecast a time series?',a:'Box-Jenkins (ARIMA) models.'}}],
+mis:[{re:/season.{0,30}(decade|long[- ]term|over years)/,fix:'Long-term change is the trend; seasonal is the pattern that repeats within a year.'}],
+model:'Rainfall over many years is a time series: one number per period. It has four parts. Trend is the slow drift over decades. Seasonal is the yearly pattern: most rain from June to September. Cyclical is multi-year swings, like El Niño dry years. Irregular is the random rest. IMD compares each season with the long period average; 96–104% is normal. To forecast, statisticians fit models such as ARIMA (Box-Jenkins).'}];
+/* Whole theme, at Close: same points as the answer question's model outline (answer-writing q01) so the explanation becomes the answer's base */
+const TEACH={id:'whole',t:'The whole theme',home:'Essay',prompt:'How far is the budget still “a gamble on the rains”?',
+keys:[{k:'About half of net sown area is still rainfed',re:/rainfed|half|irrigat/,card:{q:'How much of India’s net sown area is rainfed?',a:'About half.'}},
+{k:'Weak rains push up food prices, a big part of CPI inflation',re:/inflation|\bcpi\b|price/,card:{q:'Why does a weak monsoon raise food inflation?',a:'Kharif output falls, and food is a big part of the CPI basket.'}},
+{k:'Rural demand and incomes follow the rains',re:/rural|demand|income/,card:{q:'How does the monsoon affect growth beyond farms?',a:'Rural incomes and demand for goods (tractors, two-wheelers, FMCG) follow the harvest.'}},
+{k:'Buffers: buffer stocks, PDS and MSP soften the shock',re:/buffer|\bpds\b|stock|\bmsp\b/,card:{q:'What softens a monsoon shock?',a:'Buffer stocks, the PDS and MSP procurement.'}},
+{k:'Services are now over half of GDP, so growth is less exposed',re:/services|gdp/,card:{q:'Why is India’s growth less exposed to the monsoon than before?',a:'Services are now over half of GDP; agriculture is a much smaller share.'}}],
+mis:[{re:/(most|majority).{0,20}(gdp|economy).{0,20}agricultur|agricultur.{0,20}(most|majority) of (the )?gdp/,fix:'Agriculture is now well under a fifth of GDP, though it employs far more people.'}],
+model:'Less than before, but still true. About half of farmland is rainfed, so a weak monsoon shrinks the kharif crop and pushes up food prices, a big part of CPI inflation, which the RBI must watch. Rural incomes and demand follow the rains. But buffer stocks, the PDS and MSP soften the shock, irrigation has spread, and services are now over half of GDP, so the budget gambles less on the rains than it did a century ago.'};
 const RUB=['Intro states the link in one line','Angles from two or more papers','One number or example','A way forward to end'];
 const RINGS=[['Foundation','NCERT: what it is, in plain words'],['Core','Standard books: full concept and facts'],['Advanced','PYQs and timed answers'],['Mastery','Link to news and other papers']];
-const STEPS=[{k:'ask',t:'Ask',m:5},{k:'papers',t:'Papers',m:60},{k:'ncert',t:'NCERT',m:75},{k:'depth',t:'Depth',m:90},{k:'close',t:'Close',m:45}];
+const STEPS=[{k:'ask',t:'Ask',m:5},{k:'papers',t:'Papers',m:60},{k:'ncert',t:'NCERT',m:75},{k:'explain',t:'Explain',m:20},{k:'depth',t:'Depth',m:90},{k:'close',t:'Close',m:45}];
 
 const $=id=>document.getElementById(id);
 const IST=330*60000,DAY=86400000;
@@ -268,7 +341,8 @@ const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}c
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='learn-'+ANCHOR.id;
-const S=Object.assign({step:0,guess:null,seen:[],shown:[],di:-1,read:[],facts:{},fi:0,flip:false,cps:[],park:[],tLeft:DEPTH.mins*60,tRun:0,tAt:0,out:'map',mm:[],mmDone:false,cards:[],cardsDone:false,ans:'',aLeft:420,aRun:0,aAt:0,rub:[],ansDone:false,closed:false,sel:0},load(KEY,{}));
+const exDone=id=>!!(S.ex[id]&&S.ex[id].att.length);
+const S=Object.assign({step:0,guess:null,seen:[],shown:[],di:-1,read:[],facts:{},fi:0,flip:false,cps:[],park:[],tLeft:DEPTH.mins*60,tRun:0,tAt:0,out:'map',mm:[],mmDone:false,cards:[],cardsDone:false,ans:'',aLeft:420,aRun:0,aAt:0,rub:[],ansDone:false,closed:false,sel:0,ex:{},exSel:'mech'},load(KEY,{}));
 const put=()=>save(KEY,S);
 
 /* coverage state per topic: 0 none, 1 seen today, 3 closed; depth flag adds a ring marker */
@@ -286,9 +360,10 @@ function prog(i){const k=STEPS[i].k;
 if(k==='ask')return S.guess?1:0;
 if(k==='papers')return S.seen.filter(p=>p!=='PSIR1').length/6;
 if(k==='ncert')return (S.read.length+Object.keys(S.facts).length)/(NCERT.length+FACTS.length);
+if(k==='explain')return EXPL.filter(c=>exDone(c.id)).length/EXPL.length;
 if(k==='depth')return S.cps.length/DEPTH.cps.length;
-return ([S.mmDone,S.cardsDone,S.ansDone].filter(Boolean).length+(S.closed?1:0))/4}
-const icons=['?','◎','📖','⏱','✎'];
+return ([S.mmDone,S.cardsDone,exDone('whole'),S.ansDone].filter(Boolean).length+(S.closed?1:0))/5}
+const icons=['?','◎','📖','💬','⏱','✎'];
 function renderSteps(){$('steps').innerHTML=STEPS.map((s,i)=>{const f=prog(i);return'<button data-s="'+i+'" class="'+(f>=1?'ok':'')+'"'+(i===S.step?' aria-current="step"':'')+'><span class="dot">'+(f>=1?'✓':icons[i])+'</span>'+s.t+'<span class="bar"><i style="--f:'+Math.round(f*100)+'%"></i></span></button>'}).join('')}
 
 /* panels */
@@ -312,6 +387,7 @@ h+='<ul>'+a.pts.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
 const ids=[...a.ids,...(a.str||[])];if(ids.length)h+='<div class="ids">'+ids.map(id=>'<button data-tid="'+id+'">'+id+'</button>').join('')+'</div>';
 if(a.di){h+='<table class="di"><tr><th>Rainfall, mm <span class="tag">sample</span></th><th>Actual</th><th>Normal</th></tr>'+DI.rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</table><div class="self"><div class="q">'+esc(DI.q)+'</div><div class="opts">'+DI.rows.map((r,i)=>'<button data-di="'+i+'" class="'+(S.di<0?'':i===DI.a?'ok':i===S.di?'no':'')+'"'+(S.di<0?'':' disabled')+'>'+r[0].slice(0,3)+'</button>').join('')+'</div>'+(S.di<0?'':'<div class="a">'+(S.di===DI.a?'Right. ':'Not quite. ')+'August: 200 against 255 is about 22% below. June is about 10% below.</div>')+'</div>'}
 else h+='<div class="self"><div class="q">'+esc(a.sq)+'</div>'+(shown?'<div class="a">'+esc(a.sa)+'</div>':'<button class="lnk" data-show="'+a.p+'">Answer in your head, then show</button>')+'</div>';
+const XP={GS1:'mech',GS3:'price',STAT2:'data'}[a.p];if(XP)h+='<button class="lnk" data-exgo="'+XP+'">💬 Explain this in your own words ›</button>';
 h+='<div class="row2"><button class="btn'+(sn?' g':'')+'" data-seen="'+a.p+'" aria-pressed="'+sn+'">'+(sn?'✓ Got it':'Got it')+'</button><button class="btn" data-nextp>Next paper ›</button></div></div>';
 return h}
 function pNcert(){const fr=Object.keys(S.facts).length,f=FACTS[S.fi];
@@ -322,6 +398,42 @@ h+='<h3 style="margin-top:22px">NCERT fact cards <span class="tag">'+fr+'/'+FACT
 if(fr>=FACTS.length&&S.fi>=FACTS.length){const miss=FACTS.filter(x=>S.facts[x.id]==='n').length;h+='<div class="fc"><div class="q">'+(FACTS.length-miss)+' of '+FACTS.length+' known</div><p style="margin:0">'+(miss?miss+' missed: they’re in tomorrow’s revision.':'Clean. On to depth.')+'</p><button class="lnk" data-fagain style="align-self:start">Go through again</button></div>'}
 else h+='<div class="fc"><div class="sj">NCERT · '+(S.fi+1)+'/'+FACTS.length+'</div><div class="q">'+esc(f.q)+'</div>'+(S.flip?'<div class="a">'+esc(f.a)+'</div>':'<p style="color:var(--mute);margin:auto 0 0">Answer in your head first.</p>')+'</div>'+(S.flip?'<div class="row2"><button class="btn" data-fact="n">Not yet<small style="display:block;font:400 12px Source Sans 3,sans-serif;color:var(--mute)">back tomorrow</small></button><button class="btn g" data-fact="k">Knew it</button></div>':'<div class="row2" style="grid-template-columns:1fr"><button class="btn" data-flip>Show answer</button></div>');
 return h}
+const words=t=>(t.trim().match(/\S+/g)||[]).length;
+function evaluate(text,c){const t=text.toLowerCase(),got=[],miss=[],mis=[];
+c.keys.forEach((k,i)=>(k.re.test(t)?got:miss).push(i));c.mis.forEach((m,i)=>{if(m.re.test(t))mis.push(i)});
+const lk=LINKS.filter(l=>l.p!==c.home&&l.re.test(t)).map(l=>l.p);
+return{a:got.length?Math.max(1,5-2*mis.length):mis.length?1:2,c:Math.round(5*got.length/c.keys.length),l:Math.min(5,Math.round(lk.length*5/3)),got,miss,mis,lk,w:words(text)}}
+const LV=e=>{const v=(e.a+e.c+e.l)/3;return v>=4?['Solid','var(--done)']:v>=2.5?['Getting there','var(--band)']:['Shaky: reread, then retry','var(--est)']};
+const UR=[{k:'a',n:'Accuracy',c:'var(--band)'},{k:'c',n:'Completeness',c:'var(--sun)'},{k:'l',n:'Links',c:'var(--psir)'}];
+function uRing(e,pv){const cx=60,cy=60;let g='';UR.forEach((u,i)=>{const r=50-i*14,C=2*Math.PI*r;g+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="var(--soft)" stroke-width="10"/>';
+if(pv)g+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+u.c+'" stroke-opacity=".25" stroke-width="10" stroke-dasharray="'+(C*pv[u.k]/5).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 60 60)"/>';
+g+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+u.c+'" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+(C*e[u.k]/5).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 60 60)"/>'});
+const tot=e.a+e.c+e.l;g+='<text x="60" y="63" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)">'+tot+'</text><text x="60" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="var(--mute)">of 15</text>';
+return'<svg viewBox="0 0 120 120" role="img" aria-label="Understanding: accuracy '+e.a+', completeness '+e.c+', links '+e.l+' out of 5">'+g+'</svg>'}
+function markup(text,c){const R=[];const add=(re,cls)=>{const g=new RegExp(re.source,'gi');let m;while((m=g.exec(text))){if(!m[0]){g.lastIndex++;continue}R.push([m.index,m.index+m[0].length,cls])}};
+c.mis.forEach(m=>add(m.re,'f'));c.keys.forEach(k=>add(k.re,''));LINKS.forEach(l=>add(l.re,''));
+R.sort((a,b)=>a[0]-b[0]||(a[2]==='f'?-1:1));let out='',p=0;R.forEach(([a,b,cls])=>{if(a<p)return;out+=esc(text.slice(p,a))+'<mark'+(cls?' class="f"':'')+'>'+esc(text.slice(a,b))+'</mark>';p=b});return out+esc(text.slice(p))}
+function exPanel(c){const st=S.ex[c.id]||{text:'',att:[]},e=st.att[st.att.length-1],pv=st.att[st.att.length-2],w=words(st.text);
+let h='<div class="pr"><div class="k">EXPLAIN TO A CLASS 10 STUDENT · NO NOTES</div><p>'+esc(c.prompt)+'</p></div>';
+h+='<div class="wc"><b><span id="exn">'+w+'</span><small> words · aim 60–120</small></b><span class="tag">voice in the app</span></div>';
+h+='<textarea id="exb" data-c="'+c.id+'" style="min-height:150px" placeholder="Plain words, as if teaching. Say why, not just what." aria-label="Your explanation">'+esc(st.text)+'</textarea>';
+h+='<button class="btn p" style="width:100%;margin-top:8px" data-excheck="'+c.id+'" id="exgo"'+(w<25?' disabled':'')+'>'+(w<25?'Write 25+ words to check':e?'Check again':'Check my explanation')+'</button>';
+if(e){const[lt,lc]=LV(e),d=k=>pv&&e[k]-pv[k]>0?' <small>+'+(e[k]-pv[k])+'</small>':'';
+h+='<div class="ev" style="--c:'+lc+'"><div class="lv"><b>'+lt+'</b><span class="tag">mock check · try '+st.att.length+'</span></div>';
+h+='<div class="uring">'+uRing(e,pv)+'<div class="lg">'+UR.map(u=>'<div><i style="--c:'+u.c+'"></i><span>'+u.n+d(u.k)+'</span><span>'+e[u.k]+'/5</span></div>').join('')+'</div></div>';
+h+='<div class="gh">YOUR WORDS, MARKED</div><div class="mk">'+markup(e.text||st.text,c)+'</div>';
+if(e.miss.length)h+='<div class="stu"><span class="av">R</span><div class="bb"><small>RAVI, CLASS 10, ASKS</small>'+esc(c.keys[e.miss[0]].card.q)+'</div></div>';
+if(e.mis.length)h+='<div class="gh">FIX THIS</div><ul class="gl">'+e.mis.map(i=>'<li class="f">'+esc(c.mis[i].fix)+'</li>').join('')+'</ul>';
+if(e.got.length)h+='<div class="gh">YOU EXPLAINED</div><ul class="gl">'+e.got.map(i=>'<li>'+esc(c.keys[i].k)+'</li>').join('')+'</ul>';
+if(e.miss.length)h+='<div class="gh">MISSING</div><ul class="gl">'+e.miss.map(i=>'<li class="m">'+esc(c.keys[i].k)+'</li>').join('')+'</ul>';
+h+='<div class="gh">LINKS TO OTHER PAPERS</div><p style="margin:4px 0 0;font-size:15px">'+(e.lk.length?esc(e.lk.join(' · ')):'None yet. Tie it to one more paper.')+'</p>';
+h+='<div class="row2">'+(e.miss.length||e.mis.length?'<button class="btn" data-exagain>Re-explain the gaps</button>':'<button class="btn g" disabled>✓ Nothing missing</button>')+(e.miss.length||st.cards?'<button class="btn'+(st.cards?' g':'')+'" data-exgap="'+c.id+'"'+(st.cards?' disabled':'')+'>'+(st.cards?'✓ Gap cards added':'Make '+e.miss.length+' gap card'+(e.miss.length===1?'':'s'))+'</button>':'<span></span>')+'</div>';
+h+=(st.model?'<div class="self"><div class="q">A model explanation</div><div class="a">'+esc(c.model)+'</div></div>':'<button class="lnk" data-exmodel="'+c.id+'">See a model explanation</button>')+'</div>'}
+return h}
+function pExplain(){const c=EXPL.find(x=>x.id===S.exSel)||EXPL[0];
+let h='<div class="kick">'+EXPL.filter(x=>exDone(x.id)).length+' of '+EXPL.length+' explained</div><h2>Say it in your own words</h2><p class="hint">If you can teach it simply, you know it. Gaps show up here, not in the exam.</p>';
+h+='<div class="cpt">'+EXPL.map(x=>{const a=S.ex[x.id]&&S.ex[x.id].att,e=a&&a[a.length-1];return'<button data-exsel="'+x.id+'" aria-current="'+(x.id===c.id)+'"><i style="--c:'+(e?LV(e)[1]:'var(--line)')+'"></i>'+esc(x.t)+'</button>'}).join('')+'</div>';
+return h+exPanel(c)}
 function tLeft(){return S.tRun?Math.max(0,S.tLeft-Math.floor((Date.now()-S.tAt)/1000)):S.tLeft}
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function pDepth(){const t=ANCHOR.topics[DEPTH.id],L=tLeft(),f=1-L/(DEPTH.mins*60),r=96,C=2*Math.PI*r;
@@ -334,30 +446,32 @@ if(S.park.length)h+='<div class="parked">'+S.park.length+' parked for later: '+S
 h+='<p class="hint" style="margin-top:10px">Source: '+esc(DEPTH.src)+'</p>';
 return h}
 function aLeft(){return S.aRun?Math.max(0,S.aLeft-Math.floor((Date.now()-S.aAt)/1000)):S.aLeft}
-const OUTI={map:'<circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="12" cy="21" r="2"/><path d="M10 10 5.5 6.5M14 10l4.5-3.5M12 15v4"/>',cards:'<rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/>',ans:'<path d="M4 20h4L19 9l-4-4L4 16z"/>'};
+const OUTI={map:'<circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="12" cy="21" r="2"/><path d="M10 10 5.5 6.5M14 10l4.5-3.5M12 15v4"/>',teach:'<path d="M4 5h16v11H9l-5 4z"/>',cards:'<rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/>',ans:'<path d="M4 20h4L19 9l-4-4L4 16z"/>'};
 function mmSVG(){const cx=170,cy=150;let g='';
 const pos=MAP.map((m,i)=>[i%2?272:68,[40,150,260][i>>1]]);
 pos.forEach(p=>{g+='<path d="M'+cx+' '+cy+' Q'+((cx+p[0])/2+8).toFixed(1)+' '+((cy+p[1])/2-8).toFixed(1)+' '+p[0].toFixed(1)+' '+p[1].toFixed(1)+'" fill="none" stroke="var(--line)" stroke-width="3"/>'});
 g+='<circle cx="'+cx+'" cy="'+cy+'" r="40" fill="var(--bandbg)"/><text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Monsoon</text>';
 pos.forEach((p,i)=>{const on=S.mm.includes(i);g+='<g class="br" tabindex="0" role="button" data-mm="'+i+'" aria-label="'+esc(MAP[i].k)+(on?': '+esc(MAP[i].a):', tap to check')+'"><rect x="'+(p[0]-59).toFixed(1)+'" y="'+(p[1]-22).toFixed(1)+'" width="118" height="44" rx="12" fill="'+(on?'color-mix(in srgb,var(--done) 14%,var(--bg))':'var(--soft)')+'" stroke="'+(on?'var(--done)':'var(--line)')+'"/><text x="'+p[0].toFixed(1)+'" y="'+(p[1]-(on?3:-4)).toFixed(1)+'" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">'+esc(MAP[i].k)+'</text>'+(on?'<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+12).toFixed(1)+'" text-anchor="middle" font-size="9" font-weight="500" fill="var(--mute)">'+esc(MAP[i].a)+'</text>':'')+'</g>'});
 return'<svg viewBox="0 0 340 300" role="group" aria-label="Mind map of the monsoon">'+g+'</svg>'}
-function pClose(){const done={map:S.mmDone,cards:S.cardsDone,ans:S.ansDone},n=Object.values(done).filter(Boolean).length;
-let h='<div class="kick">Close the theme · '+n+' of 3</div><h2>Make it yours</h2><p class="hint">Produce three things. That’s what makes it stick.</p>';
-h+='<div class="outs">'+[['map','Mind map'],['cards','5 cards'],['ans','Answer']].map(([k,t])=>'<button data-out="'+k+'" class="'+(done[k]?'ok':'')+'" aria-current="'+(S.out===k)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+(done[k]?'<path d="m5 12 5 5 9-10"/>':OUTI[k])+'</svg>'+t+'</button>').join('')+'</div>';
+function pClose(){const done={map:S.mmDone,cards:S.cardsDone,teach:exDone('whole'),ans:S.ansDone},n=Object.values(done).filter(Boolean).length;
+let h='<div class="kick">Close the theme · '+n+' of 4</div><h2>Make it yours</h2><p class="hint">Produce four things. Explain it before you write it.</p>';
+h+='<div class="outs">'+[['map','Map'],['cards','Cards'],['teach','Explain'],['ans','Answer']].map(([k,t])=>'<button data-out="'+k+'" class="'+(done[k]?'ok':'')+'" aria-current="'+(S.out===k)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+(done[k]?'<path d="m5 12 5 5 9-10"/>':OUTI[k])+'</svg>'+t+'</button>').join('')+'</div>';
 if(S.out==='map'){h+='<p class="hint" style="margin-top:14px">Draw it on paper first. Then tap each branch to check.</p><div class="mm">'+mmSVG()+'</div><button class="btn'+(S.mmDone?' g':'')+'" style="width:100%" data-mmdone aria-pressed="'+S.mmDone+'"'+(S.mm.length<MAP.length&&!S.mmDone?' disabled':'')+'>'+(S.mmDone?'✓ Map drawn':S.mm.length<MAP.length?S.mm.length+' of '+MAP.length+' checked':'My map is drawn')+'</button>'}
 if(S.out==='cards'){h+='<p class="hint" style="margin-top:14px">Pick the five you most want to remember. <b>'+S.cards.length+'/5</b></p><div class="pick">'+CARDS.map(c=>{const on=S.cards.includes(c.id);return'<button data-card="'+c.id+'" aria-pressed="'+on+'"'+(!on&&S.cards.length>=5||S.cardsDone?' disabled':'')+'><i>✓</i><span>'+esc(c.q)+'<small>'+esc(c.a)+'</small></span></button>'}).join('')+'</div><button class="btn'+(S.cardsDone?' g':' p')+'" style="width:100%;margin-top:10px" data-cardsdone'+(S.cards.length<5||S.cardsDone?' disabled':'')+'>'+(S.cardsDone?'✓ Added to revision':'Add 5 to revision')+'</button>'}
+if(S.out==='teach')h+='<p class="hint" style="margin-top:14px">Answer the day’s question aloud or in writing, before you write the real answer.</p>'+exPanel(TEACH)+(exDone('whole')?'<button class="btn p" style="width:100%;margin-top:10px" data-out="ans">Next: write the answer ›</button>':'');
 if(S.out==='ans'){const L=aLeft(),w=(S.ans.trim().match(/\S+/g)||[]).length;
 h+='<div class="tmr"><div class="k">GS III · 150 WORDS · 7 MIN</div><div style="font:700 16px/1.35 Archivo,sans-serif;margin-top:2px">'+esc(ANCHOR.answerQ)+'</div></div>';
+if(exDone('whole'))h+='<button class="lnk" data-out="teach">↺ See your explanation</button>';
 h+='<div class="wc"><b id="wcn">'+w+'<small> / 150 words</small></b><button class="btn sm'+(S.aRun?'':' p')+'" data-arun><span id="anum">'+mmss(L)+'</span> '+(S.aRun?'Pause':L<420?'Resume':'Start')+'</button></div><div class="wbar"><i id="wbar" style="width:'+Math.min(100,w/1.5)+'%"></i></div>';
 h+='<textarea id="ansb" placeholder="Or write on paper and tick below." aria-label="Your answer">'+esc(S.ans)+'</textarea>';
 h+='<h3 style="margin-top:14px">Check it yourself</h3><div class="rub">'+RUB.map((r,i)=>{const d=S.rub.includes(i);return'<div class="ch" style="grid-template-columns:minmax(0,1fr) auto"><span class="w">'+esc(r)+'</span><button class="ck" data-rub="'+i+'" aria-pressed="'+d+'" aria-label="'+esc(r)+'">✓</button></div>'}).join('')+'</div>';
 h+='<button class="btn'+(S.ansDone?' g':'')+'" style="width:100%;margin-top:10px" data-ansdone aria-pressed="'+S.ansDone+'">'+(S.ansDone?'✓ Answer written · '+S.rub.length+'/4':'I’ve written it')+'</button>'}
 return h}
-const PANELS=[pAsk,pPapers,pNcert,pDepth,pClose];
+const PANELS=[pAsk,pPapers,pNcert,pExplain,pDepth,pClose];
 function render(){renderMini();renderSteps();$('pan').innerHTML=PANELS[S.step]();
 $('asub').textContent='Theme '+ANCHOR.n+' of '+ANCHOR.of+' · '+ANCHOR.cluster;
 const last=S.step===STEPS.length-1,nx=$('nx');$('pv').disabled=S.step===0;
-if(last){const ok=S.mmDone&&S.cardsDone&&S.ansDone;nx.className='nx cl';nx.disabled=!ok&&!S.closed;nx.innerHTML=S.closed?'✓ Theme closed':ok?'Close the theme':'Close the theme <small>'+[S.mmDone,S.cardsDone,S.ansDone].filter(Boolean).length+'/3</small>'}
+if(last){const ok=S.mmDone&&S.cardsDone&&exDone('whole')&&S.ansDone;nx.className='nx cl';nx.disabled=!ok&&!S.closed;nx.innerHTML=S.closed?'✓ Theme closed':ok?'Close the theme':'Close the theme <small>'+[S.mmDone,S.cardsDone,exDone('whole'),S.ansDone].filter(Boolean).length+'/4</small>'}
 else{nx.className='nx';nx.disabled=false;nx.innerHTML='Next: '+STEPS[S.step+1].t+' <small>'+STEPS[S.step+1].m+' min</small>'}
 put()}
 const go=i=>{S.step=i;S.flip=false;render();window.scrollTo({top:0,behavior:'smooth'})};
@@ -368,7 +482,13 @@ $('pv').addEventListener('click',()=>S.step>0&&go(S.step-1));
 $('nx').addEventListener('click',()=>{if(S.step<STEPS.length-1)go(S.step+1);else closeTheme()});
 function pickNode(i){S.sel=i;render();const n=$('pan').querySelector('[data-n="'+i+'"]');if(n)n.focus({preventScroll:true})}
 $('pan').addEventListener('keydown',e=>{const g=e.target.closest('.nd,.br');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
-$('pan').addEventListener('click',e=>{const t=e.target.closest('[data-guess],.nd,[data-show],[data-seen],[data-nextp],[data-di],[data-tid],[data-read],[data-flip],[data-fact],[data-fagain],[data-trun],[data-treset],[data-cp],[data-out],.br,[data-mmdone],[data-card],[data-cardsdone],[data-arun],[data-rub],[data-ansdone]');if(!t)return;const d=t.dataset;
+$('pan').addEventListener('click',e=>{const t=e.target.closest('[data-guess],.nd,[data-show],[data-seen],[data-nextp],[data-di],[data-tid],[data-read],[data-flip],[data-fact],[data-fagain],[data-trun],[data-treset],[data-cp],[data-out],.br,[data-mmdone],[data-card],[data-cardsdone],[data-arun],[data-rub],[data-ansdone],[data-exsel],[data-excheck],[data-exagain],[data-exgap],[data-exmodel],[data-exgo]');if(!t)return;const d=t.dataset;
+if(d.exgo){S.exSel=d.exgo;go(STEPS.findIndex(x=>x.k==='explain'));return}
+if(d.exsel){S.exSel=d.exsel;render();return}
+if(d.excheck){const c=d.excheck==='whole'?TEACH:EXPL.find(x=>x.id===d.excheck),st=S.ex[c.id];st.att.push({...evaluate(st.text,c),text:st.text});render();return}
+if('exagain' in d){const b=$('exb');if(b){b.focus();b.setSelectionRange(b.value.length,b.value.length);b.scrollIntoView({behavior:'smooth',block:'center'})}return}
+if(d.exgap){const c=d.exgap==='whole'?TEACH:EXPL.find(x=>x.id===d.exgap),st=S.ex[c.id],e=st.att[st.att.length-1];addDeck(e.miss.map(i=>({id:'ex-'+c.id+'-'+i,sj:'Gap · '+c.t,...c.keys[i].card})),1);st.cards=true;render();return}
+if(d.exmodel){S.ex[d.exmodel].model=true;render();return}
 if(d.guess){S.guess=d.guess;render();return}
 if(t.classList.contains('nd')){pickNode(+d.n);return}
 if(d.show){S.shown.push(d.show);render();return}
@@ -392,14 +512,15 @@ if('arun' in d){if(S.aRun){S.aLeft=aLeft();S.aRun=0}else if(aLeft()>0){S.aRun=1;
 if(d.rub){const i=+d.rub;S.rub=S.rub.includes(i)?S.rub.filter(x=>x!==i):[...S.rub,i];render();return}
 if('ansdone' in d){S.ansDone=!S.ansDone;if(S.ansDone&&S.aRun){S.aLeft=aLeft();S.aRun=0}hubOut('ans',S.ansDone);render();return}
 });
-$('pan').addEventListener('input',e=>{if(e.target.id!=='ansb')return;S.ans=e.target.value;const w=(S.ans.trim().match(/\S+/g)||[]).length;$('wcn').firstChild.textContent=w;$('wbar').style.width=Math.min(100,w/1.5)+'%';put()});
+$('pan').addEventListener('input',e=>{if(e.target.id==='exb'){const id=e.target.dataset.c,st=S.ex[id]=S.ex[id]||{text:'',att:[]};st.text=e.target.value;const w=words(st.text),g=$('exgo');$('exn').textContent=w;g.disabled=w<25;g.textContent=w<25?'Write 25+ words to check':st.att.length?'Check again':'Check my explanation';put();return}
+if(e.target.id!=='ansb')return;S.ans=e.target.value;const w=(S.ans.trim().match(/\S+/g)||[]).length;$('wcn').firstChild.textContent=w;$('wbar').style.width=Math.min(100,w/1.5)+'%';put()});
 $('pan').addEventListener('submit',e=>{if(e.target.id!=='parkf')return;e.preventDefault();const v=$('parki').value.trim();if(v){S.park.push(v);render();$('parki').focus()}});
 /* shared with the Today hub: same deck and same "close the theme" ticks */
 function addDeck(cs,inDays){const deck=load('hub-deck',[]);cs.forEach(c=>{if(!deck.some(d=>d.id===c.id))deck.push({...c,iv:0,due:dayNo()+inDays})});save('hub-deck',deck)}
 function hubOut(k,on){let o=load('hub-anchor-'+dkey(),[]);o=on?[...new Set([...o,k])]:o.filter(x=>x!==k);save('hub-anchor-'+dkey(),o)}
 /* timers tick without re-rendering the panel */
-setInterval(()=>{if(S.step===3&&S.tRun){const L=tLeft(),r=96,C=2*Math.PI*r;if($('tnum'))$('tnum').textContent=mmss(L);if($('tarc'))$('tarc').setAttribute('stroke-dasharray',(C*(1-L/(DEPTH.mins*60))).toFixed(1)+' '+C.toFixed(1));if(L===0){S.tLeft=0;S.tRun=0;render()}}
-if(S.step===4&&S.aRun&&$('anum')){const L=aLeft();$('anum').textContent=mmss(L);if(L===0){S.aLeft=0;S.aRun=0;render()}}},1000);
+setInterval(()=>{if(STEPS[S.step].k==='depth'&&S.tRun){const L=tLeft(),r=96,C=2*Math.PI*r;if($('tnum'))$('tnum').textContent=mmss(L);if($('tarc'))$('tarc').setAttribute('stroke-dasharray',(C*(1-L/(DEPTH.mins*60))).toFixed(1)+' '+C.toFixed(1));if(L===0){S.tLeft=0;S.tRun=0;render()}}
+if(STEPS[S.step].k==='close'&&S.aRun&&$('anum')){const L=aLeft();$('anum').textContent=mmss(L);if(L===0){S.aLeft=0;S.aRun=0;render()}}},1000);
 
 /* sheets */
 const sh=$('sheet'),shc=$('shc');
