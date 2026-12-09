@@ -23,6 +23,7 @@ export interface Card extends FSRS.Sched {
   key?: string; // lecture card key from a content pack
   sus?: boolean; // suspended
   from?: { source: string; at?: number };
+  born?: number; // day number the card joined the deck (cumulative rounds draw by it)
 }
 
 export const DECK_KEY = 'hub-deck';
@@ -72,7 +73,7 @@ export function addCard(card: Omit<Card, 'due'> & { due?: number }, today = dayN
   const deck = getDeck();
   const norm = (s: string) => s.trim().toLowerCase();
   if (deck.some((d) => d.id === card.id || norm(d.q) === norm(card.q))) return false;
-  saveDeck([...deck, { iv: 0, reps: 0, lapses: 0, seen: false, ...card, due: card.due ?? today }]);
+  saveDeck([...deck, { iv: 0, reps: 0, lapses: 0, seen: false, born: today, ...card, due: card.due ?? today }]);
   return true;
 }
 

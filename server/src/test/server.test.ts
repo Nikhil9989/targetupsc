@@ -46,3 +46,13 @@ test('news needs an ISO date', async () => {
     assert.equal(r.status, 400);
   });
 });
+
+test('round questions need at least one topic and sane counts', async () => {
+  await withServer(async (base) => {
+    const h = { 'x-app-key': 'test-key' };
+    const none = await fetch(base + '/v1/round', { method: 'POST', headers: h, body: JSON.stringify({ kind: 'daily', topics: [], mcq: 5, mains: 1 }) });
+    assert.equal(none.status, 400);
+    const many = await fetch(base + '/v1/round', { method: 'POST', headers: h, body: JSON.stringify({ kind: 'daily', topics: [{ id: 'GS1.GEO.07', title: 'Monsoon' }], mcq: 99, mains: 1 }) });
+    assert.equal(many.status, 400);
+  });
+});

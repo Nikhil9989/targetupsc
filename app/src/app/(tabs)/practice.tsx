@@ -4,6 +4,7 @@ import { Pressable, View } from 'react-native';
 import { Box, Row, Screen, T, Why } from '@/components/ui';
 import { getDeck, queue, DECK_KEY } from '@/core/deck';
 import { MOCK_DATES } from '@/core/mocks';
+import { recommended, ROUND_LABEL } from '@/core/rounds';
 import { DAY, fmt, isoDay } from '@/core/time';
 import { useKV } from '@/data/kv';
 import { fonts, radius, space, usePalette } from '@/theme/tokens';
@@ -21,7 +22,11 @@ export default function Practice() {
   let pick: { t: string; s: string; href: Href };
   if (due > 0) pick = { t: `Revise ${due} due card${due === 1 ? '' : 's'}`, s: `About ${Math.max(1, Math.round(due * 0.2))} min · they fade if left`, href: '/revise' };
   else if (nx && dIn(nx[0]) <= 2) pick = { t: nx[1] + (dIn(nx[0]) === 0 ? ' is today' : ` in ${dIn(nx[0])} day${dIn(nx[0]) === 1 ? '' : 's'}`), s: 'Check the hall rules and timings', href: '/mocks' };
-  else pick = { t: 'Today’s quiz set', s: 'On today’s theme · about 10 min', href: '/quiz' };
+  else {
+    // the widest revision round that is due (month end, quarter end…), else tonight's end-of-day quiz
+    const r = recommended();
+    pick = r.w.kind !== 'daily' && r.state === 'due' ? { t: `${ROUND_LABEL[r.w.kind]} round is due`, s: `Everything from ${r.w.label} · misses go back into revision`, href: '/round' } : r.state === 'done' ? { t: 'Today’s quiz set', s: 'On today’s theme · about 10 min', href: '/quiz' } : { t: 'End-of-day quiz', s: 'What you studied today, Prelims and Mains · about 12 min', href: '/round' };
+  }
 
   const doors: { t: string; s: string; n: string; href: Href }[] = [
     { t: 'Revise cards', s: 'Spaced repetition', n: `${due} due`, href: '/revise' },
@@ -69,6 +74,18 @@ export default function Practice() {
           </Pressable>
         ))}
       </View>
+
+      <Pressable onPress={() => router.push('/round')} accessibilityRole="button">
+        <Row style={{ marginTop: space.lg, padding: space.lg, borderRadius: radius.md, backgroundColor: p.soft }}>
+          <View style={{ flex: 1 }}>
+            <T v="h3">Revision rounds</T>
+            <T v="small">Daily to yearly · where marks are lost</T>
+          </View>
+          <T v="h3" color={p.band}>
+            ›
+          </T>
+        </Row>
+      </Pressable>
 
       <Pressable onPress={() => router.push('/interview')} accessibilityRole="button">
         <Row style={{ marginTop: space.lg, padding: space.lg, borderRadius: radius.md, borderWidth: 1, borderStyle: 'dashed', borderColor: p.line }}>

@@ -307,3 +307,53 @@ export function interviewFeedback(input: z.infer<typeof InterviewInput>) {
     user: JSON.stringify(input),
   });
 }
+
+/* ---------- Cumulative revision rounds: fresh questions on what was studied ---------- */
+
+export const RoundInput = z.object({
+  kind: z.enum(['daily', 'monthly', 'quarterly', 'yearly', 'drill']),
+  topics: z.array(z.object({ id: z.string().max(40), title: z.string().max(300) })).min(1).max(40),
+  notes: z.array(z.string().max(600)).max(30).default([]),
+  mcq: z.number().int().min(0).max(15),
+  mains: z.number().int().min(0).max(4),
+  avoid: z.array(z.string().max(300)).max(60).default([]),
+});
+const RoundQuestions = z.object({
+  mcq: z.array(
+    z.object({
+      topicId: z.string().describe('One of the given topic IDs'),
+      type: z.enum(['statements', 'howmany', 'match', 'direct']),
+      question: z.string(),
+      statements: z.array(z.string()).describe('Numbered statements for statement, how-many or match questions; empty for a direct question'),
+      tail: z.string().describe('The closing line, e.g. "Which of the statements given above is/are correct?"; empty for a direct question'),
+      options: z.array(z.string()).describe('Exactly four options'),
+      answer: z.number().int().describe('Index of the correct option, 0 to 3'),
+      explanation: z.string().describe('Two or three sentences: why the answer is right and why the strongest distractor is wrong'),
+    }),
+  ),
+  mains: z.array(
+    z.object({
+      topicId: z.string(),
+      question: z.string().describe('A Mains-style question, 10 or 15 marks'),
+      directive: z.string().describe('The directive word: Discuss, Examine, Critically analyse…'),
+      points: z.array(z.string()).describe('Four to six key points a good outline covers, one short line each'),
+    }),
+  ),
+});
+export type RoundQuestionsResult = z.infer<typeof RoundQuestions>;
+
+export function roundQuestions(input: z.infer<typeof RoundInput>) {
+  return structured({
+    effort: 'medium',
+    schema: RoundQuestions,
+    system: [
+      `Write a ${input.kind} revision round for a UPSC Civil Services aspirant, on the topics they studied in that period (and the notes from their own revision cards).`,
+      `Write ${input.mcq} Prelims MCQs and ${input.mains} Mains questions with outline points.`,
+      'MCQs follow the current UPSC Prelims style: mostly statement-based and "how many of the above" questions, some match-the-pairs, a few direct questions; four options; one correct answer.',
+      'Use only facts that are settled and widely documented (NCERT, the Constitution, standard reference books, official data with a year). Never invent numbers, dates or schemes. If unsure of a fact, do not ask it.',
+      'Spread the questions across the topics. Do not repeat any question in the avoid list.',
+      'Mains questions mirror UPSC directive words and cut across papers where the topic allows. Indian English, plain words.',
+    ].join(' '),
+    user: JSON.stringify(input),
+  });
+}

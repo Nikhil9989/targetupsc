@@ -4,6 +4,7 @@ import { Pressable, View } from 'react-native';
 
 import { QuestionBody } from '@/components/question';
 import { Bar, Box, Button, Chip, Ring, Row, Screen, Section, Sheet, T, Why } from '@/components/ui';
+import { logAttempts, qType } from '@/core/attempts';
 import { addCard, deckPaperOfTopic } from '@/core/deck';
 import {
   analyse,
@@ -282,6 +283,8 @@ function ExamHall({ h, onDone }: { h: Hall; onDone: (R: Analysis, sent: number) 
     let sent = 0;
     for (const r of R.miss) if (addCard({ ...questionCard(r.q, `Mock · ${isPyq(r.q) ? 'PYQ ' + r.q.src : 'Practice'}`), paper: deckPaperOfTopic(r.q.t[0]) })) sent++;
     save('mock-history', [...load<MockRecord[]>('mock-history', []), { d: dayNo(), paper: h.paper, scaled: R.scaled, net: R.net, max: R.max }].slice(-60));
+    // per-question detail for the review: what was shaded on the OMR, with the booklet's confidence and cuts
+    logAttempts(R.rows.map((r) => ({ src: 'mock' as const, qid: r.q.id, p: r.q.p, t: r.q.t, ty: qType(r.q), res: r.res === 'right' ? 'right' : r.res === 'skip' ? 'blank' : 'wrong', cf: r.cf, cut: h.book[r.i].cut.length, secs: Math.round(h.book[r.i].time) })));
     const wk = load<Record<string, { n: number; miss: number }>>('quiz-weak', {});
     for (const r of R.rows) for (const id of r.q.t) {
       const w = wk[id] ?? { n: 0, miss: 0 };

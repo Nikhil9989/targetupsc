@@ -4,6 +4,7 @@
  */
 import { ANCHORS, ROUNDS, type Anchor, type Round, GAP_SWEEP, DEPTH_QUEUE, topic } from '@/content/syllabus';
 
+import { mixBlock, repairTopic } from './mix';
 import { getProfile, type Profile } from './profile';
 import { dayNo, dayNoOfIso, fromMinutes, hm, isoDay, now } from './time';
 
@@ -41,7 +42,8 @@ export function today(ms = now()): Today {
   const round = roundOn(iso);
   const weekday = new Date(dn * 86400000).getUTCDay(); // 0 Sunday
   const planDay = Math.max(1, dn - PLAN_START + 1);
-  const depthTopic = DEPTH_QUEUE[(Math.max(0, dn - PLAN_START) >> 0) % DEPTH_QUEUE.length];
+  // Tue, Thu, Sat: the depth slot repairs the weakest topic from the review (dynamic subject composition)
+  const depthTopic = (round?.kind === 'anchor_round' && repairTopic(dn)) || DEPTH_QUEUE[(Math.max(0, dn - PLAN_START) >> 0) % DEPTH_QUEUE.length];
   const sweep = GAP_SWEEP.slice(0, 6);
   const firstRound = ROUNDS.find((r) => r.kind === 'anchor_round')!;
   if (!round || round.kind !== 'anchor_round') {
@@ -90,5 +92,6 @@ export function dayPlan(t: Today, profile: Profile = getProfile(), iso = isoDay(
   ];
   return rows
     .filter(([, , b]) => !(b.kind === 'psir' && !opts.includes('PSIR')) && !(b.kind === 'stat' && !opts.includes('Statistics')))
-    .map(([s, e, b], i) => ({ id: 'b' + i, start: fromMinutes(hm(s) + shift), end: fromMinutes(hm(e) + shift), ...b }));
+    .map(([s, e, b], i) => ({ id: 'b' + i, start: fromMinutes(hm(s) + shift), end: fromMinutes(hm(e) + shift), ...b }))
+    .map(mixBlock(t, iso, profile));
 }

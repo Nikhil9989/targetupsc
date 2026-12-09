@@ -10,7 +10,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 
 import { z } from 'zod';
 
-import { AnswerInput, CardsInput, Declined, GradeInput, InterviewInput, MODEL, NewsInput, TutorInput, gradeExplanation, interviewFeedback, makeCards, news, reviewAnswer, tutor } from './claude.js';
+import { AnswerInput, CardsInput, Declined, GradeInput, InterviewInput, MODEL, NewsInput, RoundInput, TutorInput, gradeExplanation, interviewFeedback, makeCards, news, reviewAnswer, roundQuestions, tutor } from './claude.js';
 
 const APP_KEY = process.env.APP_KEY || '';
 const PORT = +(process.env.PORT || 8787);
@@ -27,6 +27,7 @@ const routes: Record<string, Handler> = {
   '/v1/answer/review': (b) => reviewAnswer(AnswerInput.parse(b)),
   '/v1/news': (b) => news(NewsInput.parse(b)),
   '/v1/interview/feedback': (b) => interviewFeedback(InterviewInput.parse(b)),
+  '/v1/round': (b) => roundQuestions(RoundInput.parse(b)),
 };
 /** Page photos make answer reviews large; everything else stays small. */
 const MAX_BODY: Record<string, number> = { '/v1/answer/review': 8_000_000 };
