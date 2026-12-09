@@ -1,12 +1,15 @@
 /**
- * What a Learn session teaches for one anchor theme. A01 (the monsoon) carries the hand-written content
- * from the learn-anchor prototype; every other anchor gets a lesson built from the syllabus map
- * (papers, topics, NCERT chapters, the depth topic), with Claude grading explanations against the topic.
- * When the materials pipeline writes more lessons, add them to WRITTEN.
+ * What a Learn session teaches for one anchor theme. Three layers, the most personal on top:
+ *  1. Studio: a TeachMeBetter pack whose sections are tagged with today's topics replaces the flashcards
+ *     and adds "From your lecture" notes (your own teacher's words beat a generic text).
+ *  2. Written lessons in lessons/<id>.json: A01 by hand, the rest from scripts/lessons/build_lessons.py
+ *     (meta.src "claude"), checked against the syllabus map.
+ *  3. A lesson built from the syllabus map alone, for any anchor with no JSON yet.
  */
+import { getPacks, readable, type Pack } from './packs';
 import { anchor as anchorById, ANCHORS, DEPTH_QUEUE, ncertChapter, topic, type Anchor } from './syllabus';
 
-import a01 from './lessons/A01.json';
+import { LESSON_JSON } from './lessons/index';
 
 export interface Rx {
   re: RegExp;
@@ -42,7 +45,7 @@ export interface Lesson {
   guess?: { k: string; t: string; e: string }[];
   chain?: { e: string; t: string; s: string; k?: string }[];
   angles: Angle[];
-  di?: { rows: [string, number, number][]; q: string; a: number };
+  di?: { rows: [string, number, number][]; q: string; a: number; why?: string; title?: string; cols?: [string, string] };
   ncert: { cl: string; b: string; t: string; m: number; d?: boolean }[];
   facts: { id: string; q: string; a: string }[];
   depth: { id: string; mins: number; src: string; cps: string[] };
@@ -53,6 +56,13 @@ export interface Lesson {
   teach: Concept;
   rubric: string[];
   next?: { id: string; title: string; q: string };
+  /** Where the written content came from: 'hand' (A01), 'claude' (generated baseline), or absent when built from the map. */
+  src?: 'hand' | 'claude';
+  studio?: StudioOverlay;
+}
+export interface StudioOverlay {
+  packs: { sourceId: string; title: string }[];
+  notes: { title: string; summary?: string; keyIdeas: string[] }[];
 }
 
 const RUBRIC = ['Intro states the link in one line', 'Angles from two or more papers', 'One number or example', 'A way forward to end'];
@@ -68,13 +78,19 @@ function revive<T>(x: unknown): T {
   return x as T;
 }
 
-function writtenA01(): Lesson {
-  const d = revive<any>(a01); // eslint-disable-line @typescript-eslint/no-explicit-any
-  const PAPER_EXPLAIN: Record<string, string[]> = { mech: ['GS1.GEO.04', 'GS1.GEO.07'], price: ['GS3.ECO.06', 'GS3.AGR.01'], data: ['STAT2.QES.01'], whole: [] };
-  const concept = (c: any): Concept => ({ ...c, topicIds: PAPER_EXPLAIN[c.id] ?? [] }); // eslint-disable-line @typescript-eslint/no-explicit-any
+/** A01 predates topicIds on concepts. */
+const A01_EXPLAIN: Record<string, string[]> = { mech: ['GS1.GEO.04', 'GS1.GEO.07'], price: ['GS3.ECO.06', 'GS3.AGR.01'], data: ['STAT2.QES.01'], whole: [] };
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function writtenLesson(raw: any): Lesson {
+  const d = revive<any>(raw); // eslint-disable-line @typescript-eslint/no-explicit-any
+  const id: string = d.ANCHOR.id;
+  const a = anchorById(id)!;
+  const concept = (c: any): Concept => ({ ...c, topicIds: c.topicIds ?? A01_EXPLAIN[c.id] ?? (c.id === 'whole' ? a.topics : []) }); // eslint-disable-line @typescript-eslint/no-explicit-any
   return {
-    anchor: anchorById('A01')!,
+    anchor: a,
     written: true,
+    src: d.meta?.src === 'claude' ? 'claude' : 'hand',
     answerQ: d.ANCHOR.answerQ,
     guess: d.GUESS,
     chain: d.CHAIN,
@@ -150,13 +166,42 @@ export function builtLesson(a: Anchor): Lesson {
   };
 }
 
-const WRITTEN: Record<string, () => Lesson> = { A01: writtenA01 };
 const cache = new Map<string, Lesson>();
 
-export function lessonFor(anchorId: string): Lesson {
-  if (!cache.has(anchorId)) {
-    const a = anchorById(anchorId) ?? ANCHORS[0];
-    cache.set(anchorId, WRITTEN[a.id] ? WRITTEN[a.id]() : builtLesson(a));
+function baseLesson(anchorId: string): Lesson {
+  const a = anchorById(anchorId) ?? ANCHORS[0];
+  if (!cache.has(a.id)) cache.set(a.id, LESSON_JSON[a.id] ? writtenLesson(LESSON_JSON[a.id]) : builtLesson(a));
+  return cache.get(a.id)!;
+}
+
+const MIN_CONF = 0.5;
+
+/**
+ * Studio packs override the baseline: sections tagged with today's topics become "From your lecture" notes,
+ * and the pack's cards for those topics replace the lesson's flashcards once there are at least three.
+ */
+export function withStudio(base: Lesson, packs: Pack[]): Lesson {
+  const mine = new Set(base.anchor.topics);
+  const hit = (ts: { id: string; conf?: number }[]) => ts.some((t) => mine.has(t.id) && (t.conf ?? 1) >= MIN_CONF);
+  const used: Pack[] = [];
+  const notes: StudioOverlay['notes'] = [];
+  const cards: Lesson['cards'] = [];
+  for (const p of packs.filter(readable)) {
+    const secs = p.sections.filter((s) => hit(s.topics));
+    const cs = p.cards.filter((c) => c.topics.some((t) => mine.has(t)) && !(p.removed ?? []).includes(c.key));
+    if (!secs.length && !cs.length) continue;
+    used.push(p);
+    secs.forEach((s) => notes.push({ title: s.title, summary: s.summary, keyIdeas: s.keyIdeas ?? [] }));
+    cs.forEach((c) => cards.push({ id: 'st-' + p.sourceId + '-' + c.key, q: c.front, a: c.back }));
   }
-  return cache.get(anchorId)!;
+  if (!used.length) return base;
+  return {
+    ...base,
+    cards: cards.length >= 3 ? cards.slice(0, 12) : base.cards,
+    studio: { packs: used.map((p) => ({ sourceId: p.sourceId, title: p.title })), notes: notes.slice(0, 8) },
+  };
+}
+
+export function lessonFor(anchorId: string): Lesson {
+  return withStudio(baseLesson(anchorId), Object.values(getPacks()));
 }
