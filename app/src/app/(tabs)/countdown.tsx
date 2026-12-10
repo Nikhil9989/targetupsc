@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 
@@ -104,6 +105,25 @@ export default function Countdown() {
           </T>
         </View>
       </View>
+
+      <Pressable
+        accessibilityRole="link"
+        accessibilityLabel="Know the exam: 3 stages, 11 papers, 1 rank"
+        onPress={() => router.push('/exam')}
+        style={({ pressed }) => ({ marginTop: space.md, borderRadius: radius.md, borderWidth: 1.5, borderColor: p.sun, padding: space.lg, opacity: pressed ? 0.7 : 1 })}>
+        <T v="label" color={p.sun}>
+          Next: know the exam
+        </T>
+        <Row style={{ marginTop: 4, justifyContent: 'space-between' }}>
+          <T v="h2" style={{ flex: 1 }}>
+            3 stages · 11 papers · 1 rank
+          </T>
+          <T v="h2" color={p.sun}>
+            ›
+          </T>
+        </Row>
+        <T v="small">What each paper is, what it tests, how to prepare, and its topics.</T>
+      </Pressable>
 
       <Section title="Road to the merit list" hint="Every square is one week. Make this one count.">
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4 }} accessibilityLabel={`${weeks} weeks to ${GOALS[goal].title}`}>
@@ -223,6 +243,7 @@ export default function Countdown() {
           ['Weeks, not days', 'Fewer than 80 squares can be taken in at a glance, and each week is a fresh start (fresh-start effect).'],
           ['Two milestones already ticked', 'Locking the target and starting count as progress (endowed progress, goal-gradient).'],
           ['Study hours left', 'Time shown as a resource that runs out (loss aversion).'],
+          ['Know the exam, right after the number', 'The date gives urgency; the next card gives the map of what is being tested, so urgency turns into a plan (advance organiser).'],
           ['Your reason, in your words', 'A written commitment, seen daily, keeps behaviour consistent with it (commitment and consistency).'],
         ]}
       />

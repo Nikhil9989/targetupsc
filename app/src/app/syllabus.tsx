@@ -52,9 +52,11 @@ export default function SyllabusMap() {
       {rows.map((r) => (
         <View key={r.paper.id} style={{ marginTop: space.lg }}>
           <Row style={{ justifyContent: 'space-between' }}>
-            <T v="h3" color={paperColor(p, r.paper.id)}>
-              {paperShort(r.paper.id)}
-            </T>
+            <Pressable accessibilityRole="link" accessibilityLabel={`${paperShort(r.paper.id)}: what the paper is`} onPress={() => router.push({ pathname: '/paper/[id]', params: { id: r.paper.id } })} hitSlop={6}>
+              <T v="h3" color={paperColor(p, r.paper.id)}>
+                {paperShort(r.paper.id)} ›
+              </T>
+            </Pressable>
             <T v="small">
               {r.linked} of {r.total}
             </T>
