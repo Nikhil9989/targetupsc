@@ -1,6 +1,6 @@
 import { markFull, yesterday } from '@/core/days';
 import { COMMIT_KEY, type Commit } from '@/core/progress';
-import { router, type Href } from 'expo-router';
+import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
@@ -12,7 +12,8 @@ import { coverageByPaper, getCov } from '@/core/coverage';
 import { getDeck, queue, DECK_KEY } from '@/core/deck';
 import { PRELIMS } from '@/core/exam';
 import { useProfile } from '@/core/profile';
-import { dayPlan, today as todayInfo, type Block } from '@/core/schedule';
+import { hrefOf } from '@/core/block-nav';
+import { dayPlan, firstRoundStart, today as todayInfo } from '@/core/schedule';
 import { dayReady, readyLine } from '@/core/prepare';
 import { DAY, dkey, fmt, greeting, hm, now, nowMinutes, dayNo, isoDay, plural } from '@/core/time';
 import { paperShort, topic } from '@/content/syllabus';
@@ -20,18 +21,6 @@ import { materialCards, materialOn } from '@/content/reading';
 import { getSync, parseLink, SYNC_KEY } from '@/content/studio';
 import { useKV } from '@/data/kv';
 import { fonts, paperColor, radius, space, usePalette } from '@/theme/tokens';
-
-const ACT: Record<NonNullable<Block['act']>, Href> = {
-  revise: '/revise',
-  ncert: '/learn',
-  learn: '/learn',
-  news: '/news',
-  quiz: '/round', // the end-of-day quiz: today's cumulative round
-  depth: '/learn',
-  sweep: '/syllabus',
-  optional: '/learn',
-  prepare: '/prepare',
-};
 
 /** Screen 2, the Today hub: what do I do right now? */
 export default function Today() {
@@ -63,6 +52,9 @@ export default function Today() {
   const [sel, setSel] = useState(-1);
   const [webPaper, setWebPaper] = useState<string | null>(null);
   const [listOpen, setListOpen] = useState(false);
+  // First week: only the next block and a one-line picture of the day; the rest folds away until asked for.
+  const [fullHub, setFullHub] = useKV<boolean>('hub-full', false);
+  const firstWeek = t.planDay <= 7 && !fullHub;
 
   const m = nowMinutes(tick);
   let ni = plan.findIndex((b, j) => !done.includes(j) && hm(b.end) > m);
@@ -79,6 +71,7 @@ export default function Today() {
     if (!done.includes(j)) markFull();
     setDone(done.includes(j) ? done.filter((x) => x !== j) : [...done, j]);
   };
+  const setupLine = t.kind === 'setup' ? `Setup week: get used to the day on one theme. Round 1 starts ${fmt(Date.parse(firstRoundStart() + 'T00:00:00+05:30'), { weekday: 'short', day: 'numeric', month: 'short' })}.` : null;
   const kindLabel = t.kind === 'setup' ? 'Setup week, first theme' : t.kind === 'sweep' ? 'Sunday gap sweep' : t.kind === 'reread' ? 'NCERT reread week' : t.anchorNo ? `Theme ${t.anchorNo} of 71` : 'Today’s theme';
 
   return (
@@ -134,6 +127,25 @@ export default function Today() {
         </Box>
       ) : null}
 
+      {setupLine ? (
+        <T v="small" style={{ marginTop: space.sm }}>
+          {setupLine}
+        </T>
+      ) : null}
+      {firstWeek && plan.length ? (
+        <Box tone="soft" style={{ marginTop: space.md }}>
+          <T v="label">Start here</T>
+          <T v="body" style={{ marginTop: 2 }}>
+            Your day is {plan.length} blocks, {plan[0].start} to {plan[plan.length - 1].end}. Do the one in the middle of the ring, then tap Done. Start opens the screen for it.
+          </T>
+          <Pressable onPress={() => router.push('/glossary')} accessibilityRole="link" style={{ marginTop: 6 }}>
+            <T v="small" color={p.band} style={{ fontFamily: fonts.bodyBold }}>
+              New words? Words used here
+            </T>
+          </Pressable>
+        </Box>
+      ) : null}
+
       <Section title="Your day" hint="Each arc is a study block. Tap one to see it.">
         <Orbit plan={plan} done={done} nowIdx={ni} sel={sel} minutes={m} dayStart={hm(profile.wake)} onSelect={(k) => setSel(k === sel ? -1 : k)}>
           {b ? (
@@ -148,7 +160,7 @@ export default function Today() {
                 {b.detail}
               </T>
               <Row style={{ marginTop: space.sm }}>
-                <Button small kind="next" label="Start" onPress={() => b.act && router.push(ACT[b.act])} />
+                <Button small kind="next" label="Start" onPress={() => b.act && router.push(hrefOf(b))} />
                 <Button small kind={done.includes(i) ? 'done' : 'quiet'} label="✓" accessibilityLabel={done.includes(i) ? 'Mark not done' : 'Mark done'} onPress={() => toggleDone(i)} />
               </Row>
             </>
@@ -205,11 +217,19 @@ export default function Today() {
         </Row>
       </Section>
 
+      {firstWeek ? (
+        <Pressable onPress={() => setFullHub(true)} accessibilityRole="button" style={{ marginTop: space.xl }}>
+          <T v="small" color={p.band} style={{ fontFamily: fonts.bodyBold }}>
+            Show the whole hub: today’s theme, tomorrow, syllabus covered
+          </T>
+        </Pressable>
+      ) : (
+        <>
       <Section title={t.kind === 'sweep' ? 'Sunday gap sweep' : 'Today’s theme'} hint={t.kind === 'sweep' ? 'Six topics no anchor has reached yet.' : 'One theme, seen from every paper. Tap a circle.'} right={<T v="label">{kindLabel}</T>}>
         {t.kind === 'sweep' ? (
           <Box>
             {t.sweep.map((id) => (
-              <LinkRow key={id} label={topic(id)?.title ?? id} hint={`${paperShort(id.split('.')[0])}, ${id}`} href={{ pathname: '/topic/[id]', params: { id } }} />
+              <LinkRow key={id} label={topic(id)?.title ?? id} hint={paperShort(id.split('.')[0])} href={{ pathname: '/topic/[id]', params: { id } }} />
             ))}
           </Box>
         ) : (
@@ -225,7 +245,7 @@ export default function Today() {
                   {paperShort(webPaper)}
                 </T>
                 {t.anchor.by_paper[webPaper].map((id) => (
-                  <LinkRow key={id} label={topic(id)?.title ?? id} hint={id} href={{ pathname: '/topic/[id]', params: { id } }} />
+                  <LinkRow key={id} label={topic(id)?.title ?? id} href={{ pathname: '/topic/[id]', params: { id } }} />
                 ))}
               </Box>
             ) : null}
@@ -282,6 +302,9 @@ export default function Today() {
         </Section>
       ) : null}
 
+        </>
+      )}
+
       <Why
         items={[
           ['The day as a clock', 'A picture of the day is grasped at a glance. The block you’re in glows saffron and finished blocks turn green (picture superiority, goal-gradient).'],
@@ -289,6 +312,7 @@ export default function Today() {
           ['Three counters that fill', 'Revise, quiz, news: small, finite goals (goal-gradient, Zeigarnik).'],
           ['Today’s theme as a web', 'One idea linked to every paper builds a connected picture (schema building, elaboration).'],
           ['Coverage bars and the Sunday sweep', 'Empty space on a bar is a gap you can see; a fixed weekly slot closes them.'],
+          ['First week folded', 'For the first seven days only the next block shows; the rest is one tap away (cognitive load, Hick’s law).'],
           ['A gentle way out', '“Low on energy?” swaps the day for a 30-minute light day that still counts (what-the-hell effect, self-compassion).'],
         ]}
       />

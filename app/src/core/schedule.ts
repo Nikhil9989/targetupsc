@@ -4,8 +4,10 @@
  */
 import { ANCHORS, ROUNDS, type Anchor, type Round, GAP_SWEEP, DEPTH_QUEUE, topic } from '@/content/syllabus';
 
+import { load } from '@/data/kv';
+
 import { mixBlock, repairTopic } from './mix';
-import { getProfile, type Profile } from './profile';
+import { getProfile, planStartIso, type Profile } from './profile';
 import { dayNo, dayNoOfIso, fromMinutes, hm, isoDay, now } from './time';
 
 export type DayKind = 'anchor' | 'sweep' | 'reread' | 'setup' | 'open';
@@ -17,7 +19,7 @@ export interface Today {
   anchor: Anchor;
   /** Anchor number in the round (1-based), when it's an anchor day. */
   anchorNo: number | null;
-  /** Day number since the plan began (9 Dec 2026 is day 1). */
+  /** Day number since the plan began (the day setup was finished is day 1). */
   planDay: number;
   /** Depth slot topic for today. */
   depthTopic: string;
@@ -25,7 +27,9 @@ export interface Today {
   sweep: string[];
 }
 
-const PLAN_START = dayNoOfIso('2026-12-09');
+
+/** The day anchor round 1 begins (ISO). Before it: the setup week. */
+export const firstRoundStart = () => ROUNDS.find((r) => r.kind === 'anchor_round')!.start;
 
 export function roundOn(iso: string): Round | null {
   return ROUNDS.find((r) => r.start <= iso && iso <= r.end) ?? null;
@@ -41,9 +45,11 @@ export function today(ms = now()): Today {
   const dn = dayNo(ms);
   const round = roundOn(iso);
   const weekday = new Date(dn * 86400000).getUTCDay(); // 0 Sunday
-  const planDay = Math.max(1, dn - PLAN_START + 1);
-  // Tue, Thu, Sat: the depth slot repairs the weakest topic from the review (dynamic subject composition)
-  const depthTopic = (round?.kind === 'anchor_round' && repairTopic(dn)) || DEPTH_QUEUE[(Math.max(0, dn - PLAN_START) >> 0) % DEPTH_QUEUE.length];
+  const start = dayNoOfIso(planStartIso(getProfile(), ms));
+  const planDay = Math.max(1, dn - start + 1);
+  // Tue, Thu, Sat: the depth slot repairs the weakest topic from the review (dynamic subject composition).
+  // Otherwise the next topic of the depth queue: topics the anchors never reach, covered only here.
+  const depthTopic = (round?.kind === 'anchor_round' && repairTopic(dn)) || DEPTH_QUEUE[Math.max(0, dn - start) % DEPTH_QUEUE.length];
   const sweep = GAP_SWEEP.slice(0, 6);
   const firstRound = ROUNDS.find((r) => r.kind === 'anchor_round')!;
   if (!round || round.kind !== 'anchor_round') {
@@ -67,33 +73,82 @@ export interface Block {
   detail: string;
   kind: 'rec' | 'anc' | 'gs' | 'psir' | 'stat';
   /** Where Start goes. */
-  act?: 'revise' | 'ncert' | 'learn' | 'news' | 'quiz' | 'depth' | 'sweep' | 'optional' | 'prepare';
+  act?: 'revise' | 'ncert' | 'learn' | 'news' | 'quiz' | 'depth' | 'sweep' | 'optional' | 'prepare' | 'close';
 }
 
+/** Ring 1 is the first time through the NCERT base: it is read properly, not skimmed. */
+export const firstRead = (t: Today) => t.ring === 1 && t.kind !== 'sweep';
+
+/** Optional minutes a day: 75 each while both run, the whole 150 to the chosen one after the lock-in. */
+const OPT_MIN = 150;
+/** Template GS minutes at 10 hours a day (every block but the Optionals). */
+const GS_TEMPLATE = 455;
+
 /**
- * The day plan. Same shape and lengths as the hub prototype (which started at 06:00), shifted to begin
- * 30 minutes after the wake time. Optionals: both until the lock-in, then only the chosen one.
+ * The day plan, built from one table of block lengths so Today and Learn show the same minutes.
+ * The day starts 30 minutes after waking. The Optionals keep their 150 minutes; every other block is scaled
+ * so the day adds up to the study hours set in Settings (10 hours is the template). Breaks stay as they are.
+ * Ring 1 gives NCERT a real first read (60 minutes) out of the theme block.
  */
 export function dayPlan(t: Today, profile: Profile = getProfile(), iso = isoDay()): Block[] {
-  const shift = hm(profile.wake) + 30 - hm('06:00');
   const opts = iso <= profile.lockIn || !profile.chosenOptional ? profile.optionals : [profile.chosenOptional];
   const depth = topic(t.depthTopic);
-  const theme = t.kind === 'sweep' ? 'Sunday gap sweep' : t.anchor.title;
-  const rows: [string, string, Omit<Block, 'start' | 'end' | 'id'>][] = [
-    ['06:00', '06:45', { what: 'Revision', detail: 'Spaced-repetition cards', kind: 'rec', act: 'revise' }],
-    ['06:50', '07:10', { what: 'NCERT reread', detail: 'Chapters behind today’s theme', kind: 'rec', act: 'ncert' }],
-    ['07:15', '09:30', { what: theme, detail: t.kind === 'sweep' ? 'Six topics no anchor reached' : 'Today’s theme, across every paper', kind: 'anc', act: t.kind === 'sweep' ? 'sweep' : 'learn' }],
-    ['10:00', '11:15', { what: 'PSIR', detail: 'Optional, 75 minutes', kind: 'psir', act: 'optional' }],
-    ['11:30', '12:45', { what: 'Statistics', detail: 'Optional, 75 minutes', kind: 'stat', act: 'optional' }],
-    ['14:00', '15:00', { what: 'News', detail: 'Five stories, linked to the theme', kind: 'gs', act: 'news' }],
-    ['15:30', '17:00', { what: 'Depth: ' + (depth?.title ?? 'one topic'), detail: 'One topic, no switching', kind: 'gs', act: 'depth' }],
-    ['17:15', '18:00', { what: 'Close the theme', detail: 'Mind map, cards, one answer', kind: 'gs', act: 'learn' }],
-    ['20:00', '20:30', { what: 'Quiz', detail: 'Five questions', kind: 'gs', act: 'quiz' }],
+  const sweep = t.kind === 'sweep';
+  const theme = sweep ? 'Sunday gap sweep' : t.anchor.title;
+  const first = firstRead(t);
+  const studio = !!load<{ link?: string }>('tmb-sync', {}).link;
+  const optEach = opts.length ? OPT_MIN / opts.length : 0;
+  const gsBudget = profile.hoursPerDay * 60 - optEach * opts.length;
+  const f = Math.min(1.5, Math.max(0.4, Math.round((gsBudget / GS_TEMPLATE) * 20) / 20));
+  const sc = (m: number) => Math.max(10, Math.round((m * f) / 5) * 5);
+  // [minutes, break after, block]
+  const rows: [number, number, Omit<Block, 'start' | 'end' | 'id'>][] = [
+    [sc(45), 5, { what: 'Revision', detail: 'Spaced-repetition cards', kind: 'rec', act: 'revise' }],
+    first
+      ? [sc(60), 5, { what: 'NCERT first read', detail: 'Read today’s chapters properly, make fact cards', kind: 'rec', act: 'ncert' }]
+      : [sc(20), 5, { what: 'NCERT reread', detail: 'Skim the chapters behind today’s theme', kind: 'rec', act: 'ncert' }],
+    [sc(first ? 95 : 135), 30, { what: theme, detail: sweep ? 'Six topics no anchor reached' : 'Today’s theme, across every paper', kind: 'anc', act: sweep ? 'sweep' : 'learn' }],
+    ...(opts.includes('PSIR') ? [[optEach, 15, { what: 'PSIR', detail: `Optional, ${optEach} minutes`, kind: 'psir', act: 'optional' }] as [number, number, Omit<Block, 'start' | 'end' | 'id'>]] : []),
+    ...(opts.includes('Statistics') ? [[optEach, 75, { what: 'Statistics', detail: `Optional, ${optEach} minutes`, kind: 'stat', act: 'optional' }] as [number, number, Omit<Block, 'start' | 'end' | 'id'>]] : []),
+    [sc(60), 30, { what: 'News', detail: 'Five stories, linked to the theme', kind: 'gs', act: 'news' }],
+    [sc(90), 15, { what: 'Depth: ' + (depth?.title ?? 'one topic'), detail: 'One topic, no switching', kind: 'gs', act: 'depth' }],
+    [sc(45), 120, { what: 'Close the theme', detail: 'Mind map, cards, one answer', kind: 'gs', act: sweep ? 'sweep' : 'close' }],
+    [sc(30), 0, { what: 'Quiz', detail: 'Five questions', kind: 'gs', act: 'quiz' }],
     // The daily material loop: get tomorrow's theme ready in Studio (gaps filled, lesson written), then sync.
-    ['20:30', '21:00', { what: 'Prepare tomorrow', detail: 'Material for tomorrow’s theme, in Studio', kind: 'anc', act: 'prepare' }],
+    // Without Studio paired, the same slot previews tomorrow in the app instead of pointing at a missing desktop app.
+    [sc(30), 0, studio ? { what: 'Prepare tomorrow', detail: 'Material for tomorrow’s theme, in Studio', kind: 'anc', act: 'prepare' } : { what: 'Look at tomorrow', detail: 'Tomorrow’s question and NCERT chapters', kind: 'anc', act: 'prepare' }],
   ];
+  // the Optional pair keeps the template's 15-minute break between them; a lone Optional takes the lunch break after it
+  if (opts.length === 1) {
+    const k = rows.findIndex((r) => r[2].act === 'optional');
+    rows[k] = [rows[k][0], 75, rows[k][2]];
+  }
+  let at = hm(profile.wake) + 30;
   return rows
-    .filter(([, , b]) => !(b.kind === 'psir' && !opts.includes('PSIR')) && !(b.kind === 'stat' && !opts.includes('Statistics')))
-    .map(([s, e, b], i) => ({ id: 'b' + i, start: fromMinutes(hm(s) + shift), end: fromMinutes(hm(e) + shift), ...b }))
+    .map(([mins, gap, b], i) => {
+      const blk = { id: 'b' + i, start: fromMinutes(at), end: fromMinutes(at + mins), ...b };
+      at += mins + gap;
+      return blk;
+    })
     .map(mixBlock(t, iso, profile));
 }
+
+const span = (b?: Block) => (b ? (hm(b.end) - hm(b.start) + 24 * 60) % (24 * 60) : 0);
+
+/** Minutes for each Learn step, taken from the day plan so the two never disagree. */
+export function stepMinutes(plan: Block[]) {
+  const theme = span(plan.find((b) => b.act === 'learn'));
+  const ask = theme ? 5 : 0;
+  const explain = theme ? Math.min(20, Math.round(theme / 6 / 5) * 5) : 0;
+  return {
+    ask,
+    papers: Math.max(10, theme - ask - explain),
+    ncert: span(plan.find((b) => b.act === 'ncert')),
+    explain,
+    depth: span(plan.find((b) => b.act === 'depth')),
+    close: span(plan.find((b) => b.act === 'close')),
+  };
+}
+
+/** Minutes of study in a plan. */
+export const planMinutes = (plan: Block[]) => plan.reduce((n, b) => n + span(b), 0);

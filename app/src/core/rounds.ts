@@ -16,8 +16,9 @@ import { getCov } from './coverage';
 import { addCard, deckPaperOfTopic, getDeck, rate, type Card } from './deck';
 import { OUTLINE_KEY, getOutlines } from './gaps';
 import { weeklyMix } from './mix';
+import { planStartIso } from './profile';
 import { today as todayOf } from './schedule';
-import { DAY, dayNo, dkey, fmt, istDate, now } from './time';
+import { DAY, dayNo, dayNoOfIso, dkey, fmt, istDate, now } from './time';
 
 export type RoundKind = 'daily' | 'monthly' | 'quarterly' | 'yearly';
 export const KINDS: RoundKind[] = ['daily', 'monthly', 'quarterly', 'yearly'];
@@ -86,16 +87,24 @@ export interface RoundSlot {
   dueOn: number;
 }
 
+/**
+ * A quarter or year that was more than half over when the plan began has too little in it for its own round:
+ * the monthly round covers it, so it never falls due (and a year can't fall due before its December round).
+ */
+export function tooShort(w: Pick<Window, 'kind' | 'from' | 'to'>, startDn = dayNoOfIso(planStartIso())) {
+  return (w.kind === 'quarterly' || w.kind === 'yearly') && startDn > w.from + Math.floor((w.to - w.from) / 2);
+}
+
 /** Each kind's round right now: the window just closed (inside its grace days) if not done, else the current one. */
 export function slots(dn = dayNo()): RoundSlot[] {
   return KINDS.map((kind) => {
     const cur = windowOf(kind, dn);
     const prev = windowOf(kind, cur.from - 1);
     // a closed window stays due for a few grace days, but only if something was studied in it
-    if (kind !== 'daily' && dn - prev.to <= GRACE[kind] && !doneRound(prev.key) && !studied(prev, dn).fallback) return { w: prev, state: 'due', dueOn: prev.to };
+    if (kind !== 'daily' && dn - prev.to <= GRACE[kind] && !doneRound(prev.key) && !tooShort(prev) && !studied(prev, dn).fallback) return { w: prev, state: 'due', dueOn: prev.to };
     const rec = doneRound(cur.key);
     const dueOn = cur.to - LEAD[kind];
-    const empty = kind !== 'daily' && studied(cur, dn).fallback;
+    const empty = kind !== 'daily' && (tooShort(cur) || studied(cur, dn).fallback);
     return { w: cur, state: rec ? 'done' : dn >= dueOn && !empty ? 'due' : 'open', rec, dueOn };
   });
 }

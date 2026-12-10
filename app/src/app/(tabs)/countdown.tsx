@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 
 import { Bar, Box, Row, Screen, Section, T, Why } from '@/components/ui';
-import { GOALS, MILESTONES, type Goal } from '@/core/exam';
-import { useProfile } from '@/core/profile';
+import { dateCols, GOALS, milestones, type Goal } from '@/core/exam';
+import { planStartIso, useProfile } from '@/core/profile';
 import { DAY, dayNo, fmt, now, plural } from '@/core/time';
 import { useKV } from '@/data/kv';
 import { fonts, radius, space, usePalette } from '@/theme/tokens';
@@ -23,6 +23,7 @@ export default function Countdown() {
     return () => clearInterval(id);
   }, []);
 
+  const MILESTONES = milestones(planStartIso(profile), profile.lockIn);
   const g = MILESTONES.find((m) => m.id === GOAL_ID[goal])!;
   let ms = Math.max(0, g.t - t);
   const d = Math.floor(ms / DAY);
@@ -189,18 +190,18 @@ export default function Countdown() {
                   }}>
                   <View style={{ width: 70 }}>
                     <T v="h3" style={{ fontSize: 14 }}>
-                      {x.official ? fmt(x.t, { day: 'numeric', month: 'short' }) : (x.date ?? '').replace(/ \d{4}.*$/, '')}
+                      {dateCols(x, fmt)[0]}
                     </T>
                     <T v="small" style={{ fontSize: 12 }}>
-                      {x.official ? fmt(x.t, { year: 'numeric' }) : (x.date ?? '').match(/\d{4}\S*$/)?.[0]}
+                      {dateCols(x, fmt)[1]}
                     </T>
                   </View>
                   <View style={{ flex: 1 }}>
                     <T v="body" style={{ fontFamily: fonts.bodyBold }}>
                       {x.name}{' '}
                       {x.id !== 'start' && x.id !== 'lock' ? (
-                        <T v="small" color={x.official ? p.done : p.est}>
-                          {x.official ? 'Official' : 'Estimate'}
+                        <T v="small" color={x.official ? p.done : x.mine ? p.band : p.est}>
+                          {x.official ? 'Official' : x.mine ? 'Your plan' : 'Estimate'}
                         </T>
                       ) : null}
                     </T>
