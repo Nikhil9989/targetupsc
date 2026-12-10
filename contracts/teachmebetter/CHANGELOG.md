@@ -4,6 +4,18 @@ The pack is what the UPSC app (Nikhil9989/targetupsc) reads from TeachMeBetter. 
 a **minor** version adds optional fields (old apps keep working), a **major** version changes or removes
 something (the app must be updated first). See INTEGRATION.md for the update steps.
 
+## 1.7.0
+2026-12-10. Concept trees (module `concepttree`). A lecture or video news note can carry the new optional `tree`: the
+whole lecture as a concept tree, `{v: 1, root, builtAt, nodes, coverage}`. `nodes` is a flat list in reading order
+(depth first); each node has `id`, `parent` (`""` for a main concept under the root), `label`, `gloss`, `pts` (facts and
+examples taught there; any node can have them), `t` (seconds into the video), `topics` (syllabus topic IDs, set on
+main concepts, inherited below) and, on leaves with an exam-worthy fact, `card` `{key, q, a}` (`key` is a hash of the
+question, stable across rebuilds). `brief: true` marks something the teacher only mentioned in passing (a scheme, case,
+report, place): it still has its own node, and is marked for a deep dive beyond the lecture. `coverage` is the minute-by-minute check against the transcript: `windows` (minutes
+with speech), `covered`, `skipped` ranges with a reason (greeting, logistics, promo, filler, repeat, silence), `gaps`
+still not in the tree after the re-extract `rounds`, and `added` (nodes those rounds added). A rebuilt tree raises the
+note's `rev`. Apps on 1.5.x and 1.6.x ignore `tree`.
+
 ## 1.5.0
 2026-12-10. Lectures in Today's material. Every lecture Studio finishes (lessons captured lesson by lesson from a
 course site's Chrome tab, such as StudyIQ or SarkLabs, live classes, videos) also gives a news note with

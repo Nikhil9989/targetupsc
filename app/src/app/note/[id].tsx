@@ -7,19 +7,25 @@
  * blob), and the full notes sit below, answer-first (drills and Mains angles before their answers).
  * Lectures with a Studio content pack also show its section notes, folded until opened (progressive
  * disclosure keeps the first screen light).
+ *
+ * A lecture or video with a concept tree shows the whole lesson as that tree instead of the short moment list:
+ * the main concepts first, opened one level at a time (whole before parts), or all at once for a revision pass;
+ * every node jumps to its minute in the video. Its coverage line says plainly whether every minute of teaching is
+ * in the tree, and lists the minutes that are not, so nothing taught is left unseen.
  */
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Linking, Pressable, View } from 'react-native';
 
 import { ArticleMapView } from '@/components/article-map';
-import { Bullets, TermTable } from '@/components/lesson-visuals';
+import { Bullets, MindMap, TermTable } from '@/components/lesson-visuals';
 import { Bar, Box, Button, Chip, Row, Screen, Section, Sheet, T } from '@/components/ui';
 import { DECK_KEY, getDeck, rate, type Card } from '@/core/deck';
 import { dayNo, fmt, plural } from '@/core/time';
 import { getPacks, type Pack } from '@/content/packs';
 import { topic } from '@/content/syllabus';
 import { cardsOf, getNotes, watchUrl, type NewsNote } from '@/content/reading';
+import { coverageLine, treeToMap } from '@/content/tree';
 import { useKV } from '@/data/kv';
 import { fonts, radius, space, usePalette } from '@/theme/tokens';
 
@@ -37,6 +43,8 @@ export default function NoteScreen() {
   const n = notes[String(id)];
   const today = dayNo();
   const cards = useMemo(() => (n ? cardsOf([n], deck) : []), [n, deck]);
+  const tree = n?.tree;
+  const treeMap = useMemo(() => (tree ? treeToMap(tree) : []), [tree]);
   if (!n) {
     return (
       <Screen title="Not found" back="Back">
@@ -87,7 +95,28 @@ export default function NoteScreen() {
         </Box>
       ) : null}
 
-      {n.moments?.length ? (
+      {tree && treeMap.length ? (
+        <Section title="Concept tree" hint={`Everything ${kind === 'article' ? 'it covers' : 'taught'}, concept by concept. Recall each branch before you open it; tap a time to watch that part.`}>
+          <Box tone={tree.coverage.gaps.length ? 'amber' : 'done'} style={{ marginBottom: space.md }}>
+            <T v="body">{coverageLine(tree.coverage)}</T>
+            {tree.coverage.gaps.map((g) => (
+              <Pressable key={g.start} onPress={() => open(g.start)} accessibilityRole="link" style={{ paddingVertical: 4 }}>
+                <Row style={{ alignItems: 'baseline' }}>
+                  <T v="label" color={p.band} style={{ width: 92, fontFamily: fonts.bodyBold }}>
+                    {mmss(g.start)}–{mmss(g.end)}
+                  </T>
+                  <T v="note" style={{ flex: 1 }}>
+                    {g.detail}
+                  </T>
+                </Row>
+              </Pressable>
+            ))}
+          </Box>
+          <MindMap center={tree.root || n.title} nodes={treeMap} onTime={n.url ? (t) => open(t) : undefined} levels />
+        </Section>
+      ) : null}
+
+      {n.moments?.length && !(tree && treeMap.length) ? (
         <Section title={kind === 'lecture' ? 'Lecture map' : 'Key moments'} hint={kind === 'video' ? 'Tap a moment to watch from there.' : kind === 'lecture' ? 'The lesson in steps. Say each one out loud before opening the notes.' : undefined}>
           <View style={{ borderLeftWidth: 2, borderLeftColor: p.line, marginLeft: 6, paddingLeft: space.md }}>
             {n.moments.map((m) => (
