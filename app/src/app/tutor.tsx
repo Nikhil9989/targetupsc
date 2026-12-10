@@ -5,7 +5,8 @@ import { ActivityIndicator, Pressable, TextInput, View } from 'react-native';
 import { aiConfigured, noteAiCall, tutor, type TutorReply } from '@/ai/client';
 import { Box, Button, Chip, LinkRow, Row, Screen, Section, T, Why } from '@/components/ui';
 import { addCard, deckPaperOfTopic } from '@/core/deck';
-import { ncertChapter, topic, TOPICS } from '@/content/syllabus';
+import { ncertChapter, paperShort, topic, TOPICS } from '@/content/syllabus';
+import { today as todayInfo } from '@/core/schedule';
 import { useKV } from '@/data/kv';
 import { fonts, radius, space, usePalette } from '@/theme/tokens';
 
@@ -66,10 +67,27 @@ export default function TeachMeBetter() {
         <T v="h2" style={{ marginTop: space.lg }}>
           What should I break down?
         </T>
-        <TextInput value={search} onChangeText={setSearch} placeholder="Search 314 topics: monsoon, federalism, ARIMA…" placeholderTextColor={p.mute} style={{ borderWidth: 1, borderColor: p.line, borderRadius: radius.sm, padding: space.md, fontFamily: fonts.body, fontSize: 16, color: p.ink, marginTop: space.md }} />
+        <T v="body" style={{ marginTop: 4 }}>
+          Pick any syllabus topic. Claude explains it step by step at your level, checks what you understood, and goes deeper where you ask.
+        </T>
+        <TextInput value={search} onChangeText={setSearch} placeholder="Search the syllabus: monsoon, federalism, ARIMA…" placeholderTextColor={p.mute} style={{ borderWidth: 1, borderColor: p.line, borderRadius: radius.sm, padding: space.md, fontFamily: fonts.body, fontSize: 16, color: p.ink, marginTop: space.md }} />
         {hits.map((t) => (
-          <LinkRow key={t.id} label={t.title} hint={t.id} onPress={() => setTopicId(t.id)} />
+          <LinkRow key={t.id} label={t.title} hint={paperShort(t.paper)} onPress={() => setTopicId(t.id)} />
         ))}
+        {!q ? (
+          <>
+            <T v="label" style={{ marginTop: space.lg }}>
+              From today’s theme
+            </T>
+            {todayInfo()
+              .anchor.topics.slice(0, 3)
+              .map((id) => topic(id))
+              .filter((t): t is NonNullable<typeof t> => !!t)
+              .map((t) => (
+                <LinkRow key={t.id} label={t.title} hint={paperShort(t.paper)} onPress={() => setTopicId(t.id)} />
+              ))}
+          </>
+        ) : null}
       </Screen>
     );
   }

@@ -9,7 +9,7 @@ import { PAPERS, paperShort, SECTIONS, TOPICS } from '@/content/syllabus';
 import { useKV } from '@/data/kv';
 import { fonts, paperColor, radius, space, usePalette } from '@/theme/tokens';
 
-/** Library and notes: browse all 314 topics, your notes, and what Studio has sent from your lectures. */
+/** Library and notes: browse every syllabus topic, your notes, and what Studio has sent from your lectures. */
 export default function Library() {
   const p = usePalette();
   const [q, setQ] = useState('');

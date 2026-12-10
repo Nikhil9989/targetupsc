@@ -326,7 +326,7 @@ export default function Progress() {
                         <T v="body" style={{ flex: 1 }}>
                           {topic(id)?.title}
                         </T>
-                        <T v="small">{id}</T>
+                        <T v="small">›</T>
                       </Row>
                     </Pressable>
                   ))}

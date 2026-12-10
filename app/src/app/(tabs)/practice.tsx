@@ -5,8 +5,10 @@ import { LinkRow, Row, Screen, T, Why } from '@/components/ui';
 import { getDeck, queue, DECK_KEY } from '@/core/deck';
 import { MOCK_DATES } from '@/core/mocks';
 import { recommended, ROUND_LABEL } from '@/core/rounds';
-import { DAY, fmt, isoDay } from '@/core/time';
+import { DAY, fmt, isoDay, now } from '@/core/time';
 import { useKV } from '@/data/kv';
+import { allPapers } from '@/content/pyq';
+import { milestone } from '@/core/exam';
 import { radius, space, usePalette } from '@/theme/tokens';
 
 /** Practice: one recommended pick, then four doors (default effect, Hick's law). */
@@ -73,24 +75,26 @@ export default function Practice() {
       </T>
       <View style={{ marginTop: space.xs }}>
         <LinkRow label="Revision rounds" hint="Daily to yearly, and where marks are lost" href="/round" />
-        <LinkRow label="Past papers" hint="Every real Prelims and Mains question, by year, paper and topic" href="/pyq" />
+        {allPapers().length ? <LinkRow label="Past papers" hint="Every real Prelims and Mains question, by year, paper and topic" href="/pyq" /> : null}
         <LinkRow label="Maps" hint="Rivers, passes, parks, ports, straits: tap where it is" href="/maps" />
         <LinkRow label="Ethics case drills" hint="GS IV cases: stakeholders, values, options, your course of action" href="/ethics" />
       </View>
 
-      <Pressable onPress={() => router.push('/interview')} accessibilityRole="link" style={{ marginTop: space.lg }}>
-        <T v="h3" color={p.mute}>
-          Interview prep
-        </T>
-        <T v="small">Opens after the Mains result. You can look ahead now.</T>
-      </Pressable>
+      {now() >= milestone('pres').t ? (
+        <Pressable onPress={() => router.push('/interview')} accessibilityRole="link" style={{ marginTop: space.lg }}>
+          <T v="h3" color={p.ink}>
+            Interview prep
+          </T>
+          <T v="small">DAF, question bank and mock boards, for after Mains.</T>
+        </Pressable>
+      ) : null}
 
       <Why
         items={[
           ['One pick on top', 'The app chooses the practice that matters most right now (due cards first, since they decay), so starting costs no decision (default effect, Hick’s law).'],
           ['Four doors, never more', 'Recall, Prelims, Mains, full mocks: each a different exam skill, one tap away. The drills sit apart below, so the main choice stays at four (chunking).'],
           ['A number on each door', 'Due cards and the next mock date make each choice concrete and finite (goal-gradient).'],
-          ['Interview shown but locked', 'The last stage stays in sight as the goal, without adding a choice today (goal visibility).'],
+          ['Only what is ready', 'Interview prep appears after the Prelims result, and past papers once the bank has them, so nothing on the list is a dead end (cognitive load).'],
         ]}
       />
     </Screen>
