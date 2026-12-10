@@ -29,6 +29,15 @@ with speech), `covered`, `skipped` ranges with a reason (greeting, logistics, pr
 still not in the tree after the re-extract `rounds`, and `added` (nodes those rounds added). A rebuilt tree raises the
 note's `rev`. Apps on 1.5.x and 1.6.x ignore `tree`.
 
+## 1.6.0
+2026-12-10 (shipped in the same release as 1.7.0). The teacher's layer. New `contracts/upsc-enrich-pack.schema.json` (`kind: "enrich"`, one per anchor theme)
+and `contracts/sample-enrich.json`: points a teacher adds on top of the learner's material (`kind` nuance, correction,
+latest, history, link, question), each with `topicIds`, a one-line `head`, `body` lines, the `claim` from the material it
+builds on (with its ref) or null, `asOf`, `timeline`, `links` (other topic IDs), `why`, web `sources` the research really
+returned, `verified` and an optional `card`. `researchedOn` dates the latest data. The manifest gains an optional
+`enrichments` list (`{anchorId, rev, updatedAt, researchedOn}`); `GET upsc/enrich/<anchorId>` returns one. Everything
+else is unchanged apart from the version, so apps on 1.5.x keep working without it.
+
 ## 1.5.0
 2026-12-10. Lectures in Today's material. Every lecture Studio finishes (lessons captured lesson by lesson from a
 course site's Chrome tab, such as StudyIQ or SarkLabs, live classes, videos) also gives a news note with

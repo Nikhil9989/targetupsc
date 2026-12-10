@@ -1,0 +1,172 @@
+{
+  "contract": "1.8.0",
+  "kind": "enrich",
+  "anchorId": "A01",
+  "title": "The monsoon",
+  "syllabusVersion": "1.1.0",
+  "rev": 1,
+  "updatedAt": "2026-12-09T00:00:00.000Z",
+  "researchedOn": "2026-12-09",
+  "builtFrom": [
+    {
+      "sourceId": "sample-monsoon",
+      "section": "000",
+      "title": "The ITCZ shifts north"
+    }
+  ],
+  "searches": 9,
+  "items": [
+    {
+      "id": "t87908730f2",
+      "kind": "nuance",
+      "topicIds": [
+        "GS1.GEO.04"
+      ],
+      "head": "The rain belt does not sit still at 25°N: breaks come when the trough shifts to the Himalayan foothills",
+      "body": [
+        "The monsoon trough moves within the season.",
+        "When it shifts north to the foothills, the plains get a dry spell (a break)."
+      ],
+      "claim": {
+        "text": "The rain belt (ITCZ) follows the zone of maximum heating and sits near 25°N in July.",
+        "ref": "sample-monsoon:000"
+      },
+      "asOf": null,
+      "timeline": [],
+      "links": [],
+      "why": "Mains asks why the monsoon is erratic; breaks are the answer's core.",
+      "sources": [
+        {
+          "title": "IMD: Monsoon",
+          "url": "https://mausam.imd.gov.in/imd_latest/contents/monsoon.php",
+          "publisher": "India Meteorological Department"
+        }
+      ],
+      "verified": true,
+      "card": {
+        "id": "e55d616dc86",
+        "q": "What causes a break in the monsoon?",
+        "a": "The monsoon trough shifts north to the Himalayan foothills."
+      }
+    },
+    {
+      "id": "tac8b757d60",
+      "kind": "latest",
+      "topicIds": [
+        "GS1.GEO.04",
+        "GS3.AGR.01"
+      ],
+      "head": "IMD measures a 'normal' monsoon against an LPA of 87 cm (1971-2020)",
+      "body": [
+        "Normal is 96 to 104 per cent of the LPA."
+      ],
+      "claim": null,
+      "asOf": "1971-2020 base",
+      "timeline": [],
+      "links": [],
+      "why": "Prelims tests the LPA and the bands.",
+      "sources": [
+        {
+          "title": "IMD: History",
+          "url": "https://www.imd.gov.in/pages/about_history.php?utm_source=x",
+          "publisher": "imd.gov.in"
+        }
+      ],
+      "verified": true,
+      "card": {
+        "id": "e8ff4359465",
+        "q": "What is the LPA of India's June-September rainfall?",
+        "a": "87 cm (1971-2020 average)."
+      }
+    },
+    {
+      "id": "tc7c4aee58e",
+      "kind": "history",
+      "topicIds": [
+        "GS1.GEO.04"
+      ],
+      "head": "Monsoon forecasting in India is older than the IMD's modern models",
+      "body": [],
+      "claim": null,
+      "asOf": null,
+      "timeline": [
+        {
+          "when": "1875",
+          "what": "IMD set up"
+        },
+        {
+          "when": "1886",
+          "what": "First long-range monsoon forecast"
+        }
+      ],
+      "links": [],
+      "why": "Shows how forecasting evolved for a GS III disaster question.",
+      "sources": [
+        {
+          "title": "IMD: History",
+          "url": "https://www.imd.gov.in/pages/about_history.php?utm_source=x",
+          "publisher": "IMD"
+        }
+      ],
+      "verified": true,
+      "card": {
+        "id": "ea7225c6701",
+        "q": "When did India issue its first long-range monsoon forecast?",
+        "a": "1886."
+      }
+    },
+    {
+      "id": "tb3693ff0b4",
+      "kind": "correction",
+      "topicIds": [
+        "GS1.GEO.04"
+      ],
+      "head": "An invented source is dropped, so this point is marked unverified",
+      "body": [],
+      "claim": null,
+      "asOf": null,
+      "timeline": [],
+      "links": [],
+      "why": "",
+      "sources": [],
+      "verified": false,
+      "card": null
+    },
+    {
+      "id": "t18e8bb4c98",
+      "kind": "link",
+      "topicIds": [
+        "GS1.GEO.04"
+      ],
+      "head": "The monsoon's withdrawal feeds the north-east monsoon of Tamil Nadu",
+      "body": [],
+      "claim": null,
+      "asOf": null,
+      "timeline": [],
+      "links": [
+        "GS1.GEO.06"
+      ],
+      "why": "A favourite linking question.",
+      "sources": [],
+      "verified": true,
+      "card": null
+    },
+    {
+      "id": "t374ae47b1a",
+      "kind": "question",
+      "topicIds": [
+        "GS3.AGR.01"
+      ],
+      "head": "Why is the Indian monsoon called a 'gamble'? Discuss with recent trends. (150 words)",
+      "body": [],
+      "claim": null,
+      "asOf": null,
+      "timeline": [],
+      "links": [],
+      "why": "Likely Mains GS I or GS III.",
+      "sources": [],
+      "verified": true,
+      "card": null
+    }
+  ]
+}
