@@ -3,7 +3,7 @@
  * The sample is Studio's own contract file (contracts/teachmebetter/sample-news.json).
  */
 import { DECK_KEY, getDeck } from '@/core/deck';
-import { byCourse, canon, getNotes, importStudioNote, materialCards, materialOn, reviewSet, saveArticle, STUDIO_DRILLS, videoIdOf, watchUrl, type StudioNewsNote } from '@/content/reading';
+import { byCourse, canon, getNotes, goodName, importStudioNote, repairLectureNames, materialCards, materialOn, reviewSet, saveArticle, STUDIO_DRILLS, videoIdOf, watchUrl, type StudioNewsNote } from '@/content/reading';
 import { coverageLine, readTree, treeToMap, type ConceptTree } from '@/content/tree';
 import { autoStudio, getSync, parseLink, setLink, syncStudio } from '@/content/studio';
 import { memoryBackend, save, setBackend } from '@/data/kv';
@@ -219,4 +219,19 @@ test('a tree from Studio is read defensively: bad nodes dropped, missing parents
     ['b', '', 0, []],
   ]);
   expect(coverageLine(t.coverage)).toBe('Every minute of teaching is in the tree (2 min checked).');
+});
+
+test('lecture notes named after a player switch ("Autodone", course "Lecture 1") take the name of what they taught', () => {
+  importStudioNote({ ...lecture, id: lecture.id, rev: 100, title: 'Autodone', section: 'Lecture 1' });
+  const before = getNotes()[lecture.id];
+  expect(before.title).toBe('Autodone');
+  expect(repairLectureNames()).toBe(1);
+  const n = getNotes()[lecture.id];
+  expect(n.title).toBe(lecture.map!.staticConcept.title);
+  expect(n.course).toBeUndefined();
+  expect(getDeck().filter((c) => n.cardIds.includes(c.id)).every((c) => c.sj === 'News · ' + n.title)).toBe(true);
+  expect(repairLectureNames()).toBe(0);
+  expect(goodName('Autodone')).toBe(false);
+  expect(goodName('Lecture 2')).toBe(false);
+  expect(goodName('Indian Economy: Inflation')).toBe(true);
 });

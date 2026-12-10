@@ -14,7 +14,7 @@ import { Pressable, View } from 'react-native';
 import { Box, Button, Chip, Row, Screen, Section, Sheet, T } from '@/components/ui';
 import { DECK_KEY, getDeck, rate, type Card } from '@/core/deck';
 import { DAY, dayNo, fmt, isoDay, now, plural } from '@/core/time';
-import { byCourse, cardsOf, materialCards, materialOn, type NewsNote } from '@/content/reading';
+import { byCourse, cardsOf, materialCards, materialOn, repairLectureNames, type NewsNote } from '@/content/reading';
 import { getSync, parseLink, syncStudio, SYNC_KEY } from '@/content/studio';
 import { useKV } from '@/data/kv';
 import { fonts, space, usePalette } from '@/theme/tokens';
@@ -34,6 +34,7 @@ export default function Material() {
 
   const t0 = now();
   const iso = isoDay(t0 - back * DAY);
+  useState(() => repairLectureNames()); // once per visit: old "Autodone" names, even before Studio answers
   const notes = useMemo(() => materialOn(iso), [iso, deck, sync]); // eslint-disable-line react-hooks/exhaustive-deps
   const cards = useMemo(() => materialCards(notes), [notes, deck]); // eslint-disable-line react-hooks/exhaustive-deps
   const due = cards.filter((c) => (c.due ?? 0) <= dayNo(t0)).length;

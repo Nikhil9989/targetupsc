@@ -9,7 +9,7 @@ import { checkPack, getPacks, PACK_MAJOR, type Pack } from '@/content/packs';
 import { load, save } from '@/data/kv';
 import { checkLesson, getLessonPacks, LESSONS_KEY, type LessonPack } from '@/content/lesson-packs';
 import { checkEnrich, ENRICH_KEY, getEnrich, type EnrichPack } from '@/content/enrich';
-import { dropStudioNote, importStudioNote, type StudioNewsNote } from '@/content/reading';
+import { dropStudioNote, importStudioNote, repairLectureNames, type StudioNewsNote } from '@/content/reading';
 import { getTrees, readTopicTree, TREES_KEY, type TopicTree } from '@/content/topic-trees';
 
 export interface SyncState {
@@ -139,6 +139,7 @@ export async function syncStudio(fetchImpl: typeof fetch = fetch): Promise<{ got
       const j = (await nr.json()) as { notes: StudioNewsNote[]; deleted: { id: string }[]; at: string };
       for (const note of j.notes ?? []) if (importStudioNote(note)) news++;
       for (const d of j.deleted ?? []) dropStudioNote(d.id);
+      repairLectureNames();
       newsAt = j.at || newsAt;
       got += news;
     }
