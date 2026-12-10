@@ -32,8 +32,11 @@ export interface NewsNote {
   savedAt: number;
   /** Set when the note came from Studio (captured in Chrome on the PC, or from a followed source): Studio's rev of it. */
   studio?: number;
-  /** From Studio's daily sources (contract 1.4.0): a video or an article, the source, a video's length and key moments. */
-  kind?: 'article' | 'video';
+  /** From Studio's daily sources (contract 1.4.0): a video or an article, the source, a video's length and key moments.
+   *  1.5.0: a lecture (a lesson captured from a course site, or any lecture Studio made), its course and Studio lecture id. */
+  kind?: 'article' | 'video' | 'lecture';
+  course?: string;
+  lectureId?: string;
   sourceId?: string;
   minutes?: number;
   moments?: Moment[];
@@ -45,19 +48,30 @@ export interface Moment {
 
 /** A YouTube video id from a youtu.be or youtube.com link. */
 export const videoIdOf = (url?: string) => url?.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/)([\w-]{6,})/)?.[1];
-/** Opens the video at a moment. */
+/** Opens the video at a moment (YouTube); a lesson on a course site opens its page. */
 export const watchUrl = (url: string, t = 0) => {
   const id = videoIdOf(url);
   return id ? `https://youtu.be/${id}${t > 0 ? `?t=${Math.floor(t)}` : ''}` : url;
 };
 
+/** Lectures of a day grouped by course (site · course), courses with the newest lesson first. */
+export function byCourse(notes: NewsNote[]) {
+  const groups = new Map<string, { site: string; course: string; notes: NewsNote[] }>();
+  for (const n of notes) {
+    const k = `${n.src}|${n.course ?? ''}`;
+    if (!groups.has(k)) groups.set(k, { site: n.src, course: n.course ?? '', notes: [] });
+    groups.get(k)!.notes.push(n);
+  }
+  return [...groups.values()];
+}
+
 export const getNotes = () => load<Record<string, NewsNote>>(NOTES_KEY, {});
 export const noteByUrl = (url: string) => Object.values(getNotes()).find((n) => n.url && canon(n.url) === canon(url));
-/** Drops tracking parameters, but keeps the ones that name the page: PIB's PRID and a pasted Yojana article's issue. */
+/** Drops tracking parameters, but keeps the ones that name the page: PIB's PRID, a pasted Yojana article's issue, Studio's lesson tag tmb. */
 export const canon = (url: string) => {
   const [base, q = ''] = url.split('#')[0].split('?');
   const qs = new URLSearchParams(q);
-  const keep = ['PRID', 'issue'].filter((k) => qs.get(k)).map((k) => `${k}=${encodeURIComponent(qs.get(k)!)}`);
+  const keep = ['PRID', 'issue', 'tmb'].filter((k) => qs.get(k)).map((k) => `${k}=${encodeURIComponent(qs.get(k)!)}`);
   return base.replace(/\/+$/, '') + (keep.length ? '?' + keep.join('&') : '');
 };
 
@@ -142,8 +156,10 @@ export interface StudioNewsNote {
   papers: string[];
   anchors: string[];
   map: ArticleMap | null;
-  /** Since 1.4.0, for notes from followed sources. */
-  kind?: 'article' | 'video';
+  /** Since 1.4.0, for notes from followed sources (1.5.0: lectures, with section = the course). */
+  kind?: 'article' | 'video' | 'lecture';
+  section?: string;
+  lectureId?: string;
   sourceId?: string;
   minutes?: number;
   moments?: Moment[];
@@ -165,12 +181,14 @@ export function importStudioNote(n: StudioNewsNote, today = dayNo()): boolean {
   if (old && (old.studio ?? 0) >= n.rev) return false;
   const map = { ...n.map, partial: false } as ArticleMap;
   const note = saveArticle(
-    { url: n.url, title: n.title, map, keepCards: map.cards.map((_, i) => i), keepDrills: map.prelimsDrills.slice(0, STUDIO_DRILLS).map((_, i) => i), src: n.src || (n.kind === 'video' ? 'YouTube' : 'Indian Express') },
+    { url: n.url, title: n.title, map, keepCards: map.cards.map((_, i) => i), keepDrills: map.prelimsDrills.slice(0, STUDIO_DRILLS).map((_, i) => i), src: n.src || (n.kind === 'video' ? 'YouTube' : n.kind === 'lecture' ? 'Studio' : 'Indian Express') },
     today,
   );
   if (note.id !== n.id) return false; // never: Studio uses the same id as this app
   const extra: Partial<NewsNote> = {};
-  if (n.kind === 'video' || n.kind === 'article') extra.kind = n.kind;
+  if (n.kind === 'video' || n.kind === 'article' || n.kind === 'lecture') extra.kind = n.kind;
+  if (n.kind === 'lecture' && typeof n.section === 'string' && n.section) extra.course = n.section;
+  if (typeof n.lectureId === 'string') extra.lectureId = n.lectureId;
   if (typeof n.sourceId === 'string') extra.sourceId = n.sourceId;
   if (typeof n.minutes === 'number') extra.minutes = n.minutes;
   if (Array.isArray(n.moments)) extra.moments = n.moments.filter((m) => typeof m?.t === 'number' && typeof m.label === 'string').slice(0, 20);

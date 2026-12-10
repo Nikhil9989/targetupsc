@@ -4,6 +4,15 @@ The pack is what the UPSC app (Nikhil9989/targetupsc) reads from TeachMeBetter. 
 a **minor** version adds optional fields (old apps keep working), a **major** version changes or removes
 something (the app must be updated first). See INTEGRATION.md for the update steps.
 
+## 1.5.0
+2026-12-10. Lectures in Today's material. Every lecture Studio finishes (lessons captured lesson by lesson from a
+course site's Chrome tab, such as StudyIQ or SarkLabs, live classes, videos) also gives a news note with
+`kind: "lecture"`, `sourceId: "lectures"`, the new optional `lectureId` (its content pack's `sourceId`), `src` = the site
+and `section` = the course, and `moments` = where its sections start. A lesson whose player had captions gives the same
+note without a recording (no `lectureId`). The note's `url` is the lesson's page with `?tmb=<lecture id>` added, and
+`tmb` is now kept by the canonical link (like `PRID`), so lessons that share one player address stay separate notes.
+Apps on 1.4.x import lecture notes as articles; update the app to show them as lectures.
+
 ## 1.4.0
 2026-12-09. Daily sources (module `sources`). News notes can now also come from websites and YouTube channels the
 learner follows, which Studio checks every few hours. `upsc-news-note` gains optional `kind` (`"article"` or

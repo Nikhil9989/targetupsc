@@ -27,7 +27,7 @@ test('Today hub shows the day, the counters and the theme', async () => {
   await render(<Today />);
   expect(screen.getByText('Your day')).toBeTruthy();
   expect(screen.getByText('Cards to revise')).toBeTruthy();
-  expect(screen.getAllByText('The monsoon').length).toBeGreaterThan(0);
+  expect(screen.getAllByText('The monsoon').length).toBeGreaterThan(0); // today's theme, and tomorrow's too during the setup week
 });
 
 test('Countdown shows days to Prelims and the cycle', async () => {
