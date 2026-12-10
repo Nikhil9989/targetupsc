@@ -7,7 +7,7 @@ import { getCov, markDepth, markLinked } from '@/core/coverage';
 import { sectionsForTopic } from '@/content/packs';
 import { byTopic, paperLabel } from '@/content/pyq';
 import { notesForTopic } from '@/content/reading';
-import { anchor, ncertChapter, paper, paperShort, RINGS, topic } from '@/content/syllabus';
+import { anchor, linkedTopics, ncertChapter, paper, paperShort, RINGS, topic, treePlace } from '@/content/syllabus';
 import { useKV } from '@/data/kv';
 import { fonts, paperColor, radius, space, usePalette } from '@/theme/tokens';
 
@@ -35,8 +35,11 @@ export default function TopicPage() {
   const lectures = sectionsForTopic(t.id);
   const reading = notesForTopic(t.id);
   const pc = paperColor(p, t.paper);
+  const place = treePlace(t.id);
+  const linked = linkedTopics(t.id);
   return (
     <Screen back="Back" title={t.id}>
+      {place ? <Breadcrumb paperId={t.paper} section={t.section} heading={place.section?.heading ?? t.section} n={place.index + 1} of={place.siblings.length} /> : null}
       <Row style={{ marginTop: space.lg, flexWrap: 'wrap' }}>
         <Chip label={paperShort(t.paper)} color={pc} selected />
         <Chip label={`PYQ: ${PYQ[t.pyq]}`} color={t.pyq === 'H' ? p.sun : p.mute} />
@@ -114,6 +117,19 @@ export default function TopicPage() {
         </Section>
       ) : null}
 
+      {linked.length ? (
+        <Section title="Linked topics" hint="Topics that share a theme with this one, in other papers too. Link them in your answers.">
+          {linked.map((l) => (
+            <LinkRow
+              key={l.id}
+              label={topic(l.id)?.title ?? l.id}
+              hint={`${paperShort(l.id.split('.')[0])}, through ${l.via.map((a) => anchor(a)?.title ?? a).join(' and ')}`}
+              href={{ pathname: '/topic/[id]', params: { id: l.id } }}
+            />
+          ))}
+        </Section>
+      ) : null}
+
       <Section title="From your lectures" hint="Sections TeachMeBetter Studio tagged with this topic.">
         {lectures.length ? (
           lectures.map(({ pack, section }) => (
@@ -145,7 +161,49 @@ export default function TopicPage() {
           <T v="small">Nothing yet. Map an Indian Express article in Current affairs and it is linked here.</T>
         )}
       </Section>
+
+      {place && place.siblings.length > 1 ? (
+        <Section title="Same section" hint={`${place.section?.heading ?? t.section}: ${place.siblings.filter((x) => cov[x.id]?.l != null).length} of ${place.siblings.length} reached.`}>
+          {place.siblings.map((x) => (
+            <LinkRow
+              key={x.id}
+              label={(x.id === t.id ? 'You are here: ' : '') + x.title}
+              hint={cov[x.id]?.d != null ? 'Studied in depth' : cov[x.id]?.l != null ? 'Linked by a theme' : 'Not reached yet'}
+              onPress={x.id === t.id ? undefined : () => router.replace({ pathname: '/topic/[id]', params: { id: x.id } })}
+            />
+          ))}
+          <Row style={{ marginTop: space.md, justifyContent: 'space-between' }}>
+            {place.prev ? <Button small kind="ghost" label="Previous topic" onPress={() => router.replace({ pathname: '/topic/[id]', params: { id: place.prev!.id } })} /> : <View />}
+            {place.next ? <Button small kind="next" label="Next topic" onPress={() => router.replace({ pathname: '/topic/[id]', params: { id: place.next!.id } })} /> : null}
+          </Row>
+        </Section>
+      ) : null}
     </Screen>
+  );
+}
+
+/** Where the topic sits: paper, section, place in the section. Orientation first (hierarchy before network). */
+function Breadcrumb({ paperId, section, heading, n, of }: { paperId: string; section: string; heading: string; n: number; of: number }) {
+  const p = usePalette();
+  return (
+    <View style={{ marginTop: space.md }}>
+      <Row gap={6}>
+        <Pressable accessibilityRole="link" hitSlop={6} onPress={() => router.push({ pathname: '/paper/[id]', params: { id: paperId } })}>
+          <T v="small" color={paperColor(p, paperId)}>
+            {paperShort(paperId)}
+          </T>
+        </Pressable>
+        <T v="small">›</T>
+        <Pressable accessibilityRole="link" hitSlop={6} onPress={() => router.push({ pathname: '/syllabus', params: { paper: paperId, section } })} style={{ flexShrink: 1 }}>
+          <T v="small" numberOfLines={1} color={p.ink}>
+            {heading}
+          </T>
+        </Pressable>
+      </Row>
+      <T v="small">
+        Topic {n} of {of} in this section
+      </T>
+    </View>
   );
 }
 

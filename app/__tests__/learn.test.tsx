@@ -116,6 +116,8 @@ test('closing the theme lights its topics on the map', async () => {
 test('Syllabus map and Library render', async () => {
   await render(<SyllabusMap />);
   expect(screen.getByText('Sunday gap sweep')).toBeTruthy();
+  await fireEvent.press(screen.getAllByLabelText(/ reached$/)[0]);
+  expect(screen.getAllByText(/Not reached yet|Linked by a theme|In today's theme|Studied in depth/).length).toBeGreaterThan(0);
   await render(<Library />);
   expect(screen.getByText('From TeachMeBetter Studio')).toBeTruthy();
 });
