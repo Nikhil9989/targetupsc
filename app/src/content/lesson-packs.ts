@@ -8,6 +8,7 @@ import { load } from '@/data/kv';
 
 import { majorOf, PACK_MAJOR } from './packs';
 import type { Concept, Lesson, MapNode } from './lessons';
+import { fromPack, type Diagram } from './diagrams';
 
 export const LESSONS_KEY = 'tmb-lessons';
 
@@ -40,6 +41,8 @@ export interface LessonPack {
   explain: PackConcept[];
   teach: PackConcept;
   rubric: string[];
+  /** Since contract 1.9.0: the board diagrams (content/diagrams.ts). */
+  diagrams?: Diagram[];
 }
 
 export const getLessonPacks = () => load<Record<string, LessonPack>>(LESSONS_KEY, {});
@@ -86,5 +89,14 @@ export function fromLessonPack(base: Lesson, p: LessonPack): Lesson {
     explain: p.explain.length ? p.explain.map(concept) : base.explain,
     teach: concept(p.teach),
     rubric: p.rubric.length ? p.rubric : base.rubric,
+    diagrams: fromPack(p.diagrams, p.builtFrom),
   };
+}
+
+/** Board diagrams from every lesson pack that teach this topic, for its topic page. */
+export function diagramsForTopic(topicId: string): Diagram[] {
+  return Object.values(getLessonPacks())
+    .filter((p) => !checkLesson(p))
+    .flatMap((p) => fromPack(p.diagrams, p.builtFrom))
+    .filter((d) => d.topicIds.includes(topicId));
 }

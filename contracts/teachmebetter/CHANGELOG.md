@@ -4,6 +4,17 @@ The pack is what the UPSC app (Nikhil9989/targetupsc) reads from TeachMeBetter. 
 a **minor** version adds optional fields (old apps keep working), a **major** version changes or removes
 something (the app must be updated first). See INTEGRATION.md for the update steps.
 
+## 1.9.0
+2026-12-10. Board diagrams (`src/modules/upsc/diagrams.ts`). A lesson pack can carry the new optional `diagrams`: the
+pictures a teacher draws on the board while explaining, as structured specs the app draws itself (never images). Each
+has `id`, `type`, `title`, `look` (what to notice), `place` (`"theme"`, `"angle:<paper id>"` or `"concept:<explain id>"`:
+where it sits, next to the text it explains), `topicIds`, `refs`, and the body for its type: `flow` and `cycle`
+(`steps`), `cause` (`causes`, `effect`, `effects`), `timeline` (`events` with `when`), `compare` (`cols`, `rows` of
+`{k, v}`), `structure` (`root`, `parts` with `id` and `parent`, `""` under the root), `bars` (`unit`, `asOf`, `bars`).
+Accuracy: every number in a diagram is checked against the text of the material it cites; elements whose numbers are not
+there are dropped, and `bars` always need material. The lesson redraws the lecture's own board diagrams (pack section
+`visuals`) first. Apps on 1.8.x ignore `diagrams`.
+
 ## 1.8.0
 2026-12-10. Master topic trees (module `mastertree`). New `contracts/upsc-topic-tree.schema.json` and
 `contracts/sample-tree.json`: for one syllabus topic, everything the learner's sources teach on it (lecture and video

@@ -12,6 +12,8 @@ import { notesForTopic } from '@/content/reading';
 import { anchor, linkedTopics, ncertChapter, paper, paperShort, RINGS, topic, treePlace } from '@/content/syllabus';
 import { useKV } from '@/data/kv';
 import { TopicTreeView } from '@/components/topic-tree';
+import { Boards } from '@/components/board';
+import { diagramsForTopic, LESSONS_KEY } from '@/content/lesson-packs';
 import { radarAll } from '@/core/radar';
 import { fonts, paperColor, radius, space, usePalette } from '@/theme/tokens';
 
@@ -27,6 +29,7 @@ export default function TopicPage() {
   useKV('news-notes', {});
   const [enrich] = useKV<Record<string, EnrichPack>>(ENRICH_KEY, {});
   useKV('tmb-trees', {});
+  useKV(LESSONS_KEY, {});
   const [notes, setNotes] = useKV<Record<string, string>>('lib-notes', {});
   if (!t) {
     return (
@@ -39,6 +42,7 @@ export default function TopicPage() {
   }
   const c = cov[t.id];
   const lectures = sectionsForTopic(t.id);
+  const boards = diagramsForTopic(t.id);
   const reading = notesForTopic(t.id);
   const pc = paperColor(p, t.paper);
   const place = treePlace(t.id);
@@ -157,6 +161,12 @@ export default function TopicPage() {
               href={{ pathname: '/topic/[id]', params: { id: l.id } }}
             />
           ))}
+        </Section>
+      ) : null}
+
+      {boards.length ? (
+        <Section title="On the board" hint="Diagrams from your lessons on this topic, drawn a step at a time.">
+          <Boards ds={boards} />
         </Section>
       ) : null}
 
