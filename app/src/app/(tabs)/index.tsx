@@ -189,6 +189,10 @@ export default function Today() {
           <Counter n={Math.max(0, 5 - qDone)} label="Quiz questions" onPress={() => router.push('/round')} doneWhenZero />
           <Counter n={Math.max(0, 5 - caState.read.length)} label="News to read" onPress={() => router.push('/news')} doneWhenZero />
         </Row>
+        <Box style={{ marginTop: space.md, paddingVertical: 0 }}>
+          <LinkRow label="📰 Indian Express" hint="The paper inside the app, signed in. Map any article to your syllabus." href={{ pathname: '/news', params: { view: 'ie' } }} />
+          <LinkRow label="🏛 PIB and govt sources" hint="PIB releases, Economic Survey, Budget, 2nd ARC, Yojana" href={{ pathname: '/news', params: { view: 'govt' } }} />
+        </Box>
         {mat.length || parseLink(studioSync.link) ? (
           <View style={{ marginTop: space.md }}>
             <LinkRow
