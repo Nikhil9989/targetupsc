@@ -52,7 +52,7 @@ test('sync sends card edits first, then stores changed packs and remembers where
   expect(getSync().last).toBe('2026-12-09T10:00:00Z');
   // next sync asks only for changes since then
   await syncStudio(fakeStudio(seen));
-  expect(seen.filter((s) => s.path.startsWith('manifest')).at(-1)!.path).toContain('since=2026-12-09T10%3A00%3A00Z');
+  expect(seen.filter((s) => s.path.startsWith('manifest')).at(-1)!.path).toContain('since=2026-12-09T09%3A50%3A00.000Z') // 10 minutes of overlap;
 });
 
 test('a newer pack format is refused with a clear message', async () => {

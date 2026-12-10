@@ -4,7 +4,7 @@ import { Pressable, ScrollView, TextInput, View } from 'react-native';
 
 import { Box, Chip, Row, Screen, Section, T, Why } from '@/components/ui';
 import { getCov } from '@/core/coverage';
-import { getPacks, readable } from '@/content/packs';
+import { getPacks, packsInOrder, type Pack } from '@/content/packs';
 import { PAPERS, paperShort, SECTIONS, TOPICS } from '@/content/syllabus';
 import { useKV } from '@/data/kv';
 import { fonts, paperColor, radius, space, usePalette } from '@/theme/tokens';
@@ -17,11 +17,11 @@ export default function Library() {
   const [filter, setFilter] = useState<'all' | 'notes' | 'gaps'>('all');
   const [cov] = useKV('syl-cov', getCov());
   const [notes] = useKV<Record<string, string>>('lib-notes', {});
-  const [packs] = useKV('tmb-packs', getPacks());
+  const [packs] = useKV<Record<string, Pack>>('tmb-packs', getPacks());
   const ql = q.trim().toLowerCase();
   const pass = (id: string) => (filter === 'notes' ? !!notes[id]?.trim() : filter === 'gaps' ? cov[id]?.l == null : true);
   const hits = ql ? TOPICS.filter((t) => (t.title.toLowerCase().includes(ql) || t.id.toLowerCase().includes(ql) || (notes[t.id] ?? '').toLowerCase().includes(ql)) && pass(t.id)) : null;
-  const lectures = Object.values(packs).filter(readable);
+  const lectures = packsInOrder(packs).reverse(); // newest lecture first, whatever order they synced in
 
   const Row1 = ({ id, title }: { id: string; title: string }) => {
     const c = cov[id];

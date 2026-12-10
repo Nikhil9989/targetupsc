@@ -81,7 +81,7 @@ test('sync brings news notes over the Funnel address, then only changes since St
   // Review one card; then Studio deletes the article.
   save(DECK_KEY, getDeck().map((c) => (c.id === ids[0] ? { ...c, reps: 1, seen: true } : c)));
   await syncStudio(fakeStudio(seen, { notes: [], deleted: [{ id: note.id }], at: '2026-12-10T00:00:00.000Z' }));
-  expect(seen.at(-1)).toContain('news?since=2026-12-09T00%3A00%3A00.000Z');
+  expect(seen.at(-1)).toContain('news?since=2026-12-08T23%3A50%3A00.000Z') // 10 minutes of overlap;
   expect(getNotes()[note.id]).toBeUndefined();
   expect(getDeck().filter((c) => ids.includes(c.id)).map((c) => c.id)).toEqual([ids[0]]);
 });

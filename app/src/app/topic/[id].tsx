@@ -186,6 +186,7 @@ export default function TopicPage() {
 
       {t ? (
         Object.values(enrich)
+          .sort((a, b) => a.anchorId.localeCompare(b.anchorId)) // theme order, not the order they synced
           .filter((e) => teacherPoints(e, [t.id]).length)
           .map((e) => (
             <TeacherAdds key={e.anchorId} items={teacherPoints(e, [t.id])} anchorId={e.anchorId} themeTitle={e.title} researchedOn={e.researchedOn} title={`Teacher adds, from ${anchor(e.anchorId)?.title ?? e.title}`} />

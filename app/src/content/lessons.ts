@@ -8,7 +8,7 @@
  *     (meta.src "claude"), checked against the syllabus map.
  *  4. A lesson built from the syllabus map alone, for any anchor with no JSON yet.
  */
-import { getPacks, readable, type Pack } from './packs';
+import { packsInOrder, readable, type Pack } from './packs';
 import { anchor as anchorById, ANCHORS, DEPTH_QUEUE, ncertChapter, topic, type Anchor } from './syllabus';
 
 import { LESSON_JSON } from './lessons/index';
@@ -240,7 +240,7 @@ export function withStudio(base: Lesson, packs: Pack[]): Lesson {
 }
 
 export function lessonFor(anchorId: string): Lesson {
-  return withStudio(baseLesson(anchorId), Object.values(getPacks()));
+  return withStudio(baseLesson(anchorId), packsInOrder()); // lectures in the order you studied them
 }
 
 /** Is tomorrow's (or any) theme ready: a Studio lesson, or a written one. */
