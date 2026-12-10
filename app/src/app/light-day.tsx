@@ -10,7 +10,7 @@ import { useProfile } from '@/core/profile';
 import { dayPlan, today as todayOf } from '@/core/schedule';
 import { DAY, dayNo, dkey, fmt, isoDay, now } from '@/core/time';
 import { lessonFor } from '@/content/lessons';
-import { SAMPLE_TODAY, type Story } from '@/content/news';
+import { latestStories, type Story } from '@/content/news';
 import { useKV } from '@/data/kv';
 import { fonts, radius, space, usePalette } from '@/theme/tokens';
 
@@ -61,12 +61,14 @@ export default function LightDay() {
   const revQ = S.q.length ? S.q : queue(getDeck()).slice(0, 10).map((c) => c.id);
   const ncert = L.ncert[0];
   const recall = L.facts[0];
-  const story = (live ?? SAMPLE_TODAY).find((s) => !ca.read.includes(s.id)) ?? (live ?? SAMPLE_TODAY)[0];
+  // Today's five if fetched, else the last day you fetched; no sample story stands in.
+  const pool = live ?? latestStories();
+  const story: Story | undefined = pool.find((s) => !ca.read.includes(s.id)) ?? pool[0];
   const teach = L.teach;
   const TASKS: { id: TaskId; m: number; w: string; d: string }[] = [
     { id: 'rev', m: 12, w: 'Revise due cards', d: revQ.length ? `${revQ.length} cards, the ones due today` : 'No cards due: a quick look at the deck' },
     { id: 'ncert', m: 10, w: 'One NCERT section', d: ncert ? `${ncert.t}, Class ${ncert.cl}` : t.anchor.title },
-    { id: 'news', m: 5, w: 'One news story', d: story.h },
+    { id: 'news', m: 5, w: 'One news story', d: story ? story.h : 'One article from today’s paper' },
     { id: 'words', m: 3, w: 'Say it in your own words', d: 'Three lines, to a friend' },
   ];
   const mins = TASKS.filter((x) => S.done.includes(x.id)).reduce((a, x) => a + x.m, 0);
@@ -202,28 +204,37 @@ export default function LightDay() {
           <NcertTask src={ncert ? `NCERT, ${ncert.b} (${ncert.cl}), ${ncert.t}` : t.anchor.title} focus={L.written && L.map[0] ? `${L.map[0].k}: ${L.map[0].a}` : undefined} q={recall?.q} a={recall?.a} onDone={() => complete('ncert')} />
         </Sheet>
         <Sheet open={open === 'news'} onClose={() => setOpen(null)} title="One news story">
-          <T v="h3">{story.h}</T>
-          {story.facts.slice(0, 3).map((f, k) => (
-            <T key={k} v="body" style={{ marginTop: 6 }}>
-              {k + 1}. {Array.isArray(f) ? `${f[0]}: ${f[1]}` : f}
-            </T>
-          ))}
-          <Button
-            small
-            kind={getDeck().some((c) => c.id === story.id) ? 'done' : 'quiet'}
-            label={getDeck().some((c) => c.id === story.id) ? '✓ Card added for tomorrow' : '+ Make a card'}
-            onPress={() => addCard({ id: story.id, q: story.card.q, a: story.card.a, src: 'news', sj: 'News', topics: story.topics, due: dayNo() + 1 })}
-            style={{ marginTop: space.md }}
-          />
-          <Button
-            kind="next"
-            label="Done"
-            onPress={() => {
-              if (!ca.read.includes(story.id)) setCa({ ...ca, read: [...ca.read, story.id] });
-              complete('news');
-            }}
-            style={{ marginTop: space.md }}
-          />
+          {story ? (
+            <>
+              <T v="h3">{story.h}</T>
+              {story.facts.slice(0, 3).map((f, k) => (
+                <T key={k} v="body" style={{ marginTop: 6 }}>
+                  {k + 1}. {Array.isArray(f) ? `${f[0]}: ${f[1]}` : f}
+                </T>
+              ))}
+              <Button
+                small
+                kind={getDeck().some((c) => c.id === story.id) ? 'done' : 'quiet'}
+                label={getDeck().some((c) => c.id === story.id) ? '✓ Card added for tomorrow' : '+ Make a card'}
+                onPress={() => addCard({ id: story.id, q: story.card.q, a: story.card.a, src: 'news', sj: 'News', topics: story.topics, due: dayNo() + 1 })}
+                style={{ marginTop: space.md }}
+              />
+              <Button
+                kind="next"
+                label="Done"
+                onPress={() => {
+                  if (!ca.read.includes(story.id)) setCa({ ...ca, read: [...ca.read, story.id] });
+                  complete('news');
+                }}
+                style={{ marginTop: space.md }}
+              />
+            </>
+          ) : (
+            <>
+              <T v="body">No stories fetched yet. Read one article from today’s paper and say in one line why it matters for the exam.</T>
+              <Button kind="next" label="Done" onPress={() => complete('news')} style={{ marginTop: space.md }} />
+            </>
+          )}
         </Sheet>
         <Sheet open={open === 'words'} onClose={() => setOpen(null)} title="Say it in your own words">
           <WordsTask prompt={teach.prompt} model={teach.model} words={S.words} chk={S.chk} onChange={(words, chk) => set({ words, chk })} onDone={() => complete('words')} />

@@ -33,6 +33,7 @@ test('turning backup on asks for the code to be written down first, then backs u
   await fireEvent.press(start());
   await waitFor(() => expect(screen.getByText(/Backed up just now/)).toBeTruthy(), { timeout: 15000 });
   expect(cloud).toHaveLength(1);
-  expect(JSON.stringify(cloud[0])).not.toContain('q1');
+  // Plaintext keys hold '-', which base64 never does, so a random ciphertext can't match by chance (a bare 'q1' could).
+  expect(JSON.stringify(cloud[0])).not.toContain('quiz-history');
   expect((load('sync-cfg', null) as any).vault).toMatch(/^[0-9a-f]{64}$/);
 });

@@ -3,7 +3,6 @@
  * makes a card (theme close, NCERT reread, explain gaps, quiz misses, news, lectures) adds it here,
  * and every screen that reviews uses the same FSRS scheduler.
  */
-import { STARTER_CARDS } from '@/content/starter-cards';
 import { load, save } from '@/data/kv';
 
 import * as FSRS from './fsrs';
@@ -85,17 +84,28 @@ export function setDeckMaxGap(days: number, today = dayNo()) {
   saveDeck(capDue(getDeck(), today));
 }
 
-/** First open: the starter cards join as new cards. Old SM-2 cards convert to FSRS. */
+/**
+ * The 41 demo cards earlier builds put in the deck on first open (deck-seeded-v1), as id:hash of the question.
+ * They are taken out on every open (a synced copy from an older phone can bring them back); a card you rewrote
+ * no longer matches its hash and stays.
+ */
+const DEMO_CARDS = new Set('c1:1x99unj c2:1t4v52x c3:2k2d1j c4:1tygcbu c5:1ioa1mp c6:rk11ap c7:s1pnp r01:13fevlh r02:1jvirry r03:kt7kru r04:1nbzmr0 r05:196wxrt r06:13p1f51 r07:1582ox0 r08:b6dkxg r09:1mf0me0 r10:1sjqcif r11:gsvsl5 r12:1st79mq r13:1wtimjf r14:1mgt9an r15:196flvv r16:158948z r17:qrsf4q r18:zrz5yj r19:1lxz2rh r20:1yimjft r21:wsdly0 r22:nxclyt r23:6eqmyw r24:8il0fs r25:6n5zf3 r26:o8mtc2 r27:1id80sc r28:luzd0k r29:muel6e r30:zvsb81 r31:1jqxdk2 r32:17qaus5 r33:fztmne r34:yruvpr'.split(' '));
+const qHash = (s: string) => {
+  let x = 5381;
+  for (const ch of s) x = ((x * 33) ^ ch.codePointAt(0)!) >>> 0;
+  return x.toString(36);
+};
+export const isDemoCard = (c: Pick<Card, 'id' | 'q'>) => DEMO_CARDS.has(c.id + ':' + qHash(c.q));
+
+/** On open: old SM-2 cards convert to FSRS, and demo cards from earlier builds leave. A new deck starts empty. */
 export function ensureDeck(today = dayNo()) {
   FSRS.setMaxGap(load(FSRS.MAX_GAP_KEY, FSRS.MAX_GAP_DEFAULT));
   const deck = capDue(
-    getDeck().map((c) => FSRS.migrate({ ...c })),
+    getDeck()
+      .filter((c) => !isDemoCard(c))
+      .map((c) => FSRS.migrate({ ...c })),
     today,
   );
-  if (!load('deck-seeded-v1', false)) {
-    for (const c of STARTER_CARDS) if (!deck.some((d) => d.id === c.id)) deck.push({ ...c, iv: 0, due: today, seen: false });
-    save('deck-seeded-v1', true);
-  }
   saveDeck(deck);
   return deck;
 }

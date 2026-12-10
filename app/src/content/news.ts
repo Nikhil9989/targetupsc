@@ -1,9 +1,12 @@
 /**
  * Current affairs: today's five stories and the month compilation. Live stories come from the server's
- * /v1/news (a Claude web search, cached per day); offline the app shows the prototype's real stories of
- * 4 to 8 Dec 2026, labelled as a sample.
+ * /v1/news (a Claude web search, cached per day) and are kept under ca-live-<dkey>. There is no sample set:
+ * until the first fetch the screen says how the day's five fill in, and the month compilation is built
+ * only from the days you actually fetched.
  */
 import type { NewsStory } from '@/ai/client';
+import { keys, load } from '@/data/kv';
+
 import data from './practice/news.json';
 
 export interface Story {
@@ -20,8 +23,6 @@ export interface Story {
   card: { q: string; a: string };
   mains?: { q: string; m: string; angles: [string, string][] };
 }
-export const SAMPLE_TODAY = data.TODAY as unknown as Story[];
-export const MONTHS = data.MONTHS as unknown as { k: string; n: string; sofar?: boolean; items: Story[] }[];
 export const DIMS = data.DIMS as string[];
 export const PAPER_NAME: Record<string, string> = { PRE: 'Prelims', GS1: 'GS I', GS2: 'GS II', GS3: 'GS III', GS4: 'GS IV', PSIR: 'PSIR', STAT: 'Statistics' };
 
@@ -50,7 +51,36 @@ export function fromLive(s: NewsStory, i: number, date: string, anchorOf: (topic
   };
 }
 
-export const monthItems = (m: number, today: Story[]) => {
-  const M = MONTHS[m];
-  return [...M.items, ...(M.sofar ? today : [])].sort((a, b) => (a.date < b.date ? -1 : 1));
-};
+export interface NewsMonth {
+  k: string; // YYYY-MM
+  n: string; // "December 2026"
+  sofar: boolean;
+  items: Story[];
+}
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+/** Every day's five you fetched, oldest first, without repeats. */
+export function liveArchive(): Story[] {
+  const seen = new Set<string>();
+  return keys('ca-live-')
+    .flatMap((k) => load<Story[] | null>(k, null) ?? [])
+    .filter((s) => s && !seen.has(s.id) && seen.add(s.id))
+    .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.id < b.id ? -1 : 1));
+}
+
+/** Month compilations from your own fetched days only; the current month is marked "so far". */
+export function newsMonths(archive: Story[], todayIso: string): NewsMonth[] {
+  const by = new Map<string, Story[]>();
+  for (const s of archive) {
+    const k = s.date.slice(0, 7);
+    by.set(k, [...(by.get(k) ?? []), s]);
+  }
+  return [...by.keys()].sort().map((k) => ({ k, n: `${MONTH_NAMES[+k.slice(5, 7) - 1]} ${k.slice(0, 4)}`, sofar: k === todayIso.slice(0, 7), items: by.get(k)! }));
+}
+
+/** The most recent day you fetched, for screens that need one story (light day). */
+export function latestStories(): Story[] {
+  const a = liveArchive();
+  const last = a[a.length - 1]?.date;
+  return last ? a.filter((s) => s.date === last) : [];
+}
