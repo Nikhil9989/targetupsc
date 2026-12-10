@@ -78,7 +78,24 @@ const LessonOut = z.object({
     .describe('A small data-interpretation table tied to the theme'),
   facts: z.array(z.object({ q: z.string(), a: z.string() })).describe('5 NCERT-level recall facts'),
   depthCps: z.array(z.string()).describe('3 checkpoints for the 90-minute deep read of the depth topic'),
-  map: z.array(z.object({ k: z.string().describe('1–2 words'), a: z.string().describe('Under 40 characters') })).describe('5–7 branches of a mind map of the theme'),
+  map: z
+    .array(
+      z.object({
+        k: z.string().describe('1–2 words'),
+        a: z.string().describe('Under 40 characters'),
+        pts: z.array(z.string()).describe('0–2 short points that belong to the branch itself, one plain sentence each'),
+        kids: z
+          .array(
+            z.object({
+              k: z.string().describe('2–4 words'),
+              pts: z.array(z.string()).describe('1–3 short points, one plain sentence each, with a real fact'),
+              kids: z.array(z.object({ k: z.string(), pts: z.array(z.string()) })).describe('Usually empty; sub-nodes only where a sub-idea needs its own points'),
+            }),
+          )
+          .describe('2–4 sub-ideas'),
+      }),
+    )
+    .describe('5–7 branches of a mind map of the theme. Any node can carry points, not only the leaves'),
   cards: z.array(Card).describe('8 flashcards across the papers: short question, precise answer'),
   links: z.array(z.object({ p: z.string().describe('Short label like "GS III farms"'), re: z.string().describe('Lowercase regex source of words that show this paper is being linked') })).describe('One per angle'),
   explain: z.array(Concept).describe('3 concepts, from the theme’s 2–3 main papers'),

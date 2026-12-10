@@ -7,6 +7,7 @@ import { addCard, deckPaperOfTopic } from '@/core/deck';
 import { countWords, evaluate, level, type Evaluation } from '@/core/explain';
 import type { Concept, Lesson } from '@/content/lessons';
 import { Box, Button, Row, T } from '@/components/ui';
+import { Bullets } from '@/components/lesson-visuals';
 import { fonts, radius, space, usePalette } from '@/theme/tokens';
 
 export interface ExplainState {
@@ -27,11 +28,15 @@ export function Explain({ concept, lesson, state, onChange }: { concept: Concept
   const w = countWords(state.text);
   const e = state.att[state.att.length - 1];
   const pv = state.att[state.att.length - 2];
+  // Read these outside the handlers: the React Compiler memoises a handler on the values it touches and
+  // read e.text / e.gapCards without the ?. when there was no attempt yet, which crashed Close on open.
+  const prevText = pv?.text ?? e?.text;
+  const gapCards = e?.gapCards ?? [];
 
   const check = async () => {
     setBusy(true);
     setErr(null);
-    const r = await evaluate(state.text, concept, lesson, pv?.text ?? e?.text);
+    const r = await evaluate(state.text, concept, lesson, prevText);
     if ('aiError' in r && r.aiError) setErr(`Claude couldn’t check this (${r.aiError}). Showing the offline check.`);
     onChange({ ...state, att: [...state.att, r] });
     setBusy(false);
@@ -39,7 +44,7 @@ export function Explain({ concept, lesson, state, onChange }: { concept: Concept
 
   const makeCards = () => {
     const paper = deckPaperOfTopic(concept.topicIds[0] ?? lesson.anchor.topics[0]);
-    e.gapCards.forEach((c, i) =>
+    gapCards.forEach((c, i) =>
       addCard({ id: `gap-${lesson.anchor.id}-${concept.id}-${state.att.length}-${i}`, q: c.q, a: c.a, src: 'explain', paper, sj: `Explain, ${lesson.anchor.title}`, topics: concept.topicIds }),
     );
     onChange({ ...state, cardsMade: true });
@@ -67,7 +72,7 @@ export function Explain({ concept, lesson, state, onChange }: { concept: Concept
         placeholder="Plain words, as if teaching. Say why, not just what."
         placeholderTextColor={p.mute}
         accessibilityLabel="Your explanation"
-        style={{ minHeight: 150, borderWidth: 1, borderColor: p.line, borderRadius: radius.sm, padding: space.md, fontFamily: fonts.body, fontSize: 16, lineHeight: 23, color: p.ink, textAlignVertical: 'top', marginTop: 6 }}
+        style={{ minHeight: 150, borderWidth: 1, borderColor: p.line, borderRadius: radius.sm, padding: space.md, fontFamily: fonts.body, fontSize: 17, lineHeight: 27, color: p.ink, textAlignVertical: 'top', marginTop: 6 }}
       />
       <Button style={{ marginTop: space.sm }} kind="primary" disabled={w < 25 || busy} label={w < 25 ? 'Write 25+ words to check' : e ? 'Check again' : 'Check my explanation'} onPress={check} />
       {busy ? <ActivityIndicator style={{ marginTop: space.md }} color={p.band} /> : null}
@@ -136,11 +141,9 @@ export function Explain({ concept, lesson, state, onChange }: { concept: Concept
           {e.miss.length ? (
             <View style={{ marginTop: space.md }}>
               <T v="label">Missing ideas</T>
-              {e.miss.map((m) => (
-                <T key={m} v="body">
-                  • {m}
-                </T>
-              ))}
+              <View style={{ marginTop: 4 }}>
+                <Bullets v="body" items={e.miss} color={p.amber} />
+              </View>
             </View>
           ) : null}
 
@@ -149,7 +152,7 @@ export function Explain({ concept, lesson, state, onChange }: { concept: Concept
             <T v="h3" style={{ marginTop: 4 }}>
               “{e.question}”
             </T>
-            <T v="small">Answer him by adding to your explanation, then check again.</T>
+            <T v="note">Answer him by adding to your explanation, then check again.</T>
           </Box>
 
           <Row style={{ marginTop: space.md, flexWrap: 'wrap' }}>
@@ -166,7 +169,7 @@ export function Explain({ concept, lesson, state, onChange }: { concept: Concept
             {e.model ? <Button small kind="ghost" label={state.showModel ? 'Hide model explanation' : 'Show a model explanation'} onPress={() => onChange({ ...state, showModel: !state.showModel })} /> : null}
           </Row>
           {state.showModel && e.model ? (
-            <T v="body" style={{ marginTop: space.sm, fontStyle: 'italic' }}>
+            <T v="read" style={{ marginTop: space.sm }}>
               {e.model}
             </T>
           ) : null}

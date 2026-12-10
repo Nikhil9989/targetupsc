@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 
 import { Explain, type ExplainState } from '@/components/explain';
+import { Bullets, DataBars, FlowChain, MindMap, PaperWeb } from '@/components/lesson-visuals';
 import { Bar, Box, Button, Chip, LinkRow, Row, Screen, Section, Sheet, T, Why } from '@/components/ui';
 import { markDepth, markLinked } from '@/core/coverage';
 import { addCard, deckPaperOfTopic } from '@/core/deck';
@@ -217,7 +218,7 @@ function Ask({ L, S, put }: P) {
       </T>
       {L.guess ? (
         <>
-          <T v="small" style={{ marginTop: space.md }}>
+          <T v="note" style={{ marginTop: space.md }}>
             Guess first. Which link is strongest?
           </T>
           <Row style={{ marginTop: space.sm }}>
@@ -228,7 +229,7 @@ function Ask({ L, S, put }: P) {
         </>
       ) : (
         <>
-          <T v="small" style={{ marginTop: space.md }}>
+          <T v="note" style={{ marginTop: space.md }}>
             Guess first, in one line. Being wrong still helps you remember.
           </T>
           <TextInput value={S.guessText} onChangeText={(guessText) => put({ guessText })} placeholder="My guess…" placeholderTextColor={p.mute} style={{ borderBottomWidth: 1.5, borderColor: p.band, paddingVertical: 8, fontFamily: fonts.body, fontSize: 16, color: p.ink }} />
@@ -236,16 +237,10 @@ function Ask({ L, S, put }: P) {
       )}
       {(S.guess || S.guessText.trim()) && L.chain ? (
         <View style={{ marginTop: space.lg }}>
-          <T v="small">{L.guess && L.guess.length === 3 ? 'All three' : 'All of them'}. It’s one chain:</T>
-          {L.chain.map((c, i) => (
-            <Row key={i} style={{ marginTop: 8, padding: 10, borderRadius: radius.sm, backgroundColor: c.k && c.k === S.guess ? p.amberSoft : p.soft }}>
-              <T v="h2">{c.e}</T>
-              <View style={{ flex: 1 }}>
-                <T v="h3">{c.t}</T>
-                <T v="small">{c.s}</T>
-              </View>
-            </Row>
-          ))}
+          <T v="h3" style={{ marginBottom: space.md }}>
+            {L.guess && L.guess.length === 3 ? 'All three' : 'All of them'}. It’s one chain:
+          </T>
+          <FlowChain steps={L.chain} highlight={S.guess} />
         </View>
       ) : null}
       {S.guess || S.guessText.trim() ? (
@@ -260,14 +255,10 @@ function Ask({ L, S, put }: P) {
         <Box tone="soft" style={{ marginTop: space.lg }}>
           <T v="label">From your lecture, {L.studio.packs[0].title}</T>
           {L.studio.notes.slice(0, 4).map((n, i) => (
-            <View key={i} style={{ marginTop: space.sm }}>
+            <View key={i} style={{ marginTop: space.md }}>
               <T v="h3">{n.title}</T>
-              {n.summary ? <T v="small">{n.summary}</T> : null}
-              {n.keyIdeas.slice(0, 3).map((k, j) => (
-                <T key={j} v="small">
-                 • {k}
-                </T>
-              ))}
+              {n.summary ? <T v="body" style={{ marginTop: 2 }}>{n.summary}</T> : null}
+              {n.keyIdeas.length ? <View style={{ marginTop: 6 }}><Bullets v="body" items={n.keyIdeas.slice(0, 3)} /></View> : null}
             </View>
           ))}
         </Box>
@@ -287,71 +278,77 @@ function Papers({ L, S, put }: P) {
   const exFor = L.explain.find((x) => x.topicIds.some((id) => a.ids.includes(id)) || x.id === a.p);
   return (
     <View>
-      <T v="label">
-        {S.seen.filter((x) => L.angles.some((y) => y.p === x && !y.str)).length} of {counted} papers
-      </T>
       <T v="h2">One idea, every paper</T>
-      <T v="small">Tap a paper. Answer its question, then tick it.</T>
-      <Row style={{ flexWrap: 'wrap', marginTop: space.md }}>
-        {L.angles.map((x, i) => (
-          <Chip key={x.p} label={(S.seen.includes(x.p) ? '✓ ' : '') + paperShort(x.p) + (x.str ? ', stretch' : '')} color={S.seen.includes(x.p) ? p.done : paperColor(p, x.p)} selected={i === sel} onPress={() => setSel(i)} />
-        ))}
-      </Row>
-      <Box style={{ marginTop: space.md, borderLeftWidth: 4, borderLeftColor: c }}>
-        <Row style={{ justifyContent: 'space-between' }}>
-          <T v="h2" color={c}>
+      <T v="note" style={{ marginTop: 2 }}>
+        {S.seen.filter((x) => L.angles.some((y) => y.p === x && !y.str)).length} of {counted} papers done. Tap a circle to open that paper.
+      </T>
+      <View style={{ marginTop: space.sm }}>
+        <PaperWeb center={L.anchor.title} angles={L.angles} selected={sel} done={S.seen} onSelect={setSel} />
+      </View>
+
+      {/* The open paper reads like a page of notes: a coloured rail ties it to its circle above, points have hanging indents. */}
+      <View style={{ marginTop: space.md, borderLeftWidth: 4, borderLeftColor: c, paddingLeft: space.md }}>
+        <Row style={{ justifyContent: 'space-between', alignItems: 'baseline' }}>
+          <T v="h1" style={{ fontSize: 24, lineHeight: 30 }} color={c}>
             {paperShort(a.p)}
           </T>
-          <T v="small">{a.ids.length ? `${a.ids.length} topic${a.ids.length > 1 ? 's' : ''}` : a.str ? 'not counted' : 'facts'}</T>
+          <T v="note">{a.ids.length ? `${a.ids.length} topic${a.ids.length > 1 ? 's' : ''}` : a.str ? 'stretch, not counted' : 'facts'}</T>
         </Row>
-        {a.pts.map((x, i) => (
-          <T key={i} v="body" style={{ marginTop: 6 }}>
-            • {x}
-          </T>
-        ))}
-        <Row style={{ flexWrap: 'wrap', marginTop: space.sm }}>
+        <View style={{ marginTop: space.sm }}>
+          <Bullets items={a.pts} color={c} gap={10} />
+        </View>
+        <Row style={{ flexWrap: 'wrap', marginTop: space.md }}>
           {[...a.ids, ...(a.str ?? [])].map((id) => (
             <Chip key={id} label={shortTitle(id)} color={p.mute} onPress={() => router.push({ pathname: '/topic/[id]', params: { id } })} />
           ))}
         </Row>
-        {a.di && L.di ? (
-          <View style={{ marginTop: space.md }}>
-            <T v="label">{L.di.title ?? 'Sample data'}</T>
-            {L.di.rows.map((r) => (
-              <Row key={r[0]} style={{ justifyContent: 'space-between' }}>
-                <T v="body">{r[0]}</T>
-                <T v="body">
-                  {r[1]} / {(L.di!.cols?.[1] ?? 'normal').toLowerCase()} {r[2]}
-                </T>
-              </Row>
-            ))}
-            <T v="h3" style={{ marginTop: space.sm }}>
-              {L.di.q}
-            </T>
-            <Row style={{ marginTop: 6 }}>
-              {L.di.rows.map((r, i) => (
-                <Button key={r[0]} small kind={S.di < 0 ? 'quiet' : i === L.di!.a ? 'done' : i === S.di ? 'ghost' : 'quiet'} disabled={S.di >= 0} label={r[0].length <= 9 ? r[0] : r[0].slice(0, 8) + '…'} onPress={() => put({ di: i })} />
-              ))}
-            </Row>
-            {S.di >= 0 ? <T v="small">{S.di === L.di.a ? 'Right. ' : 'Not quite. '}
-                {L.di.why ?? ''}</T> : null}
+      </View>
+
+      {a.di && L.di ? (
+        <Box style={{ marginTop: space.lg }}>
+          <T v="label">Try it, CSAT data</T>
+          <View style={{ marginTop: 6 }}>
+            <DataBars title={L.di.title ?? 'Sample data'} cols={L.di.cols} rows={L.di.rows} picked={S.di} answer={L.di.a} />
           </View>
-        ) : a.sq ? (
-          <Box tone="soft" style={{ marginTop: space.md }}>
-            <T v="h3">{a.sq}</T>
-            {shown ? <T v="body" style={{ marginTop: 4 }}>{a.sa}</T> : <Button small kind="ghost" style={{ marginTop: 6, alignSelf: 'flex-start' }} label="Answer in your head, then show" onPress={() => put({ shown: [...S.shown, a.p] })} />}
-          </Box>
-        ) : (
-          <T v="small" style={{ marginTop: space.md }}>
-            {L.written ? 'Recall one fact for each topic before you open it.' : 'No lesson for this theme yet. Tap a topic: its page has what to read, in order, from NCERT up.'}
+          <T v="h3" style={{ marginTop: space.md }}>
+            {L.di.q}
           </T>
-        )}
-        {exFor ? <Button small kind="ghost" style={{ marginTop: space.sm, alignSelf: 'flex-start' }} label="Explain this in your own words ›" onPress={() => put({ step: 3, exSel: exFor.id })} /> : null}
-        <Row style={{ marginTop: space.md }}>
-          <Button small kind={seen ? 'done' : 'primary'} label={seen ? '✓ Got it' : 'Got it'} onPress={() => put({ seen: seen ? S.seen.filter((x) => x !== a.p) : [...S.seen, a.p] })} />
-          <Button small kind="quiet" label="Next paper" onPress={() => setSel((sel + 1) % L.angles.length)} />
-        </Row>
-      </Box>
+          <Row style={{ marginTop: space.sm, flexWrap: 'wrap' }}>
+            {L.di.rows.map((r, i) => (
+              <Button key={r[0]} small kind={S.di < 0 ? 'ghost' : i === L.di!.a ? 'done' : i === S.di ? 'ghost' : 'quiet'} disabled={S.di >= 0} label={r[0]} onPress={() => put({ di: i })} />
+            ))}
+          </Row>
+          {S.di >= 0 ? (
+            <T v="read" style={{ marginTop: space.sm }}>
+              {S.di === L.di.a ? 'Right. ' : 'Not quite. '}
+              {L.di.why ?? ''}
+            </T>
+          ) : null}
+        </Box>
+      ) : a.sq ? (
+        <Box style={{ marginTop: space.lg }}>
+          <T v="label">Check yourself</T>
+          <T v="h3" style={{ marginTop: 4 }}>
+            {a.sq}
+          </T>
+          {shown ? (
+            <T v="read" style={{ marginTop: space.sm }}>
+              {a.sa}
+            </T>
+          ) : (
+            <Button small kind="ghost" style={{ marginTop: space.sm, alignSelf: 'flex-start' }} label="Answer in your head, then show" onPress={() => put({ shown: [...S.shown, a.p] })} />
+          )}
+        </Box>
+      ) : (
+        <T v="note" style={{ marginTop: space.lg }}>
+          {L.written ? 'Recall one fact for each topic before you open it.' : 'No lesson for this theme yet. Tap a topic: its page has what to read, in order, from NCERT up.'}
+        </T>
+      )}
+      {exFor ? <Button small kind="ghost" style={{ marginTop: space.md, alignSelf: 'flex-start' }} label="Explain this in your own words" onPress={() => put({ step: 3, exSel: exFor.id })} /> : null}
+      <Row style={{ marginTop: space.md }}>
+        <Button small kind={seen ? 'done' : 'primary'} label={seen ? '✓ Got it' : 'Got it'} onPress={() => put({ seen: seen ? S.seen.filter((x) => x !== a.p) : [...S.seen, a.p] })} />
+        <Button small kind="quiet" label="Next paper" onPress={() => setSel((sel + 1) % L.angles.length)} />
+      </Row>
     </View>
   );
 }
@@ -411,7 +408,7 @@ function Ncert({ L, S, put, first, mins }: P & { first: boolean; mins: number })
     <View>
       <T v="label">Foundation ring</T>
       <T v="h2">{first ? 'First read of the NCERT base' : 'Reread the NCERT base'}</T>
-      <T v="small">
+      <T v="note" style={{ marginTop: 2, marginBottom: space.sm }}>
         {first
           ? `Read, don’t skim: this is the first time through. ${rows.length} chapter${rows.length === 1 ? '' : 's'} today, ${mins} minutes. Note 5 to 10 facts a chapter, then test yourself below.`
           : `Skim, don’t study: you read these in round 1. ${mins} minutes, then test yourself on the facts.`}
@@ -435,12 +432,12 @@ function Ncert({ L, S, put, first, mins }: P & { first: boolean; mins: number })
               <T v="label">
                 NCERT, {S.fi + 1}/{L.facts.length}
               </T>
-              <T v="h3" style={{ marginTop: 4 }}>
+              <T v="h2" style={{ marginTop: 6 }}>
                 {f.q}
               </T>
               {S.flip ? (
                 <>
-                  <T v="body" style={{ marginTop: space.sm }}>
+                  <T v="read" style={{ marginTop: space.sm }}>
                     {f.a}
                   </T>
                   <Row style={{ marginTop: space.md }}>
@@ -546,7 +543,7 @@ function Depth({ L, S, put }: P) {
     <View>
       <T v="label">Depth slot, one topic, no switching</T>
       <T v="h2">{tp?.title ?? L.depth.id}</T>
-      <T v="small">{L.depth.src}</T>
+      <T v="note" style={{ marginTop: 2 }}>{L.depth.src}</T>
       <View style={{ alignItems: 'center', marginTop: space.lg }}>
         <T v="hero" style={{ fontSize: 52 }}>
           {fmtSecs(left)}
@@ -568,7 +565,7 @@ function Depth({ L, S, put }: P) {
         return (
           <Row key={i} style={{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: p.line }}>
             <View style={{ flex: 1 }}>
-              <T v="body">{c}</T>
+              <T v="read">{c}</T>
             </View>
             <Button small kind={on ? 'done' : 'quiet'} label="✓" accessibilityLabel={`Checkpoint: ${c}`} onPress={() => put({ cps: on ? S.cps.filter((x) => x !== i) : [...S.cps, i] })} />
           </Row>
@@ -642,19 +639,8 @@ function Close({ L, S, put }: P) {
 
   return (
     <View>
-      <Section title="1. Mind map" hint="Draw it on paper first. Then tick each branch you got." style={{ marginTop: 0 }}>
-        {L.map.map((m, i) => {
-          const on = S.mm.includes(i);
-          return (
-            <Row key={i} style={{ paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: p.line }}>
-              <View style={{ flex: 1 }}>
-                <T v="h3">{m.k}</T>
-                <T v="small">{m.a}</T>
-              </View>
-              <Button small kind={on ? 'done' : 'quiet'} label="✓" accessibilityLabel={`Branch: ${m.k}`} onPress={() => put({ mm: on ? S.mm.filter((x) => x !== i) : [...S.mm, i] })} />
-            </Row>
-          );
-        })}
+      <Section title="1. Mind map" hint="Draw it on paper first, from memory. Then open each branch, check it against yours and tick the ones you got." style={{ marginTop: 0 }}>
+        <MindMap center={L.anchor.title} nodes={L.map} checked={S.mm} onCheck={(i) => put({ mm: S.mm.includes(i) ? S.mm.filter((x) => x !== i) : [...S.mm, i] })} />
       </Section>
 
       <Section title="2. Pick five cards" hint={pool.length ? 'Choose the ones worth remembering.' : 'Explain a concept first; its gap cards appear here.'}>
@@ -667,7 +653,7 @@ function Close({ L, S, put }: P) {
                   {on ? '✓ ' : ''}
                   {c.q}
                 </T>
-                <T v="small">{c.a}</T>
+                <T v="note" style={{ marginTop: 2 }}>{c.a}</T>
               </Box>
             </Pressable>
           );
@@ -701,7 +687,7 @@ function Close({ L, S, put }: P) {
           <T v="small">{w} / 150 words</T>
           {S.ansAt == null ? <Button small kind="next" label={used ? 'Resume' : 'Start 7 min'} onPress={() => put({ ansAt: now() })} /> : <Button small kind="quiet" label="Pause" onPress={() => put({ ansAt: null, ansUsed: used })} />}
         </Row>
-        <TextInput multiline value={S.ans} onChangeText={(ans) => put({ ans })} placeholder="Intro, two or more papers, one number, a way forward." placeholderTextColor={p.mute} style={{ minHeight: 180, borderWidth: 1, borderColor: p.line, borderRadius: radius.sm, padding: space.md, fontFamily: fonts.body, fontSize: 16, lineHeight: 23, color: p.ink, textAlignVertical: 'top', marginTop: 6 }} />
+        <TextInput multiline value={S.ans} onChangeText={(ans) => put({ ans })} placeholder="Intro, two or more papers, one number, a way forward." placeholderTextColor={p.mute} style={{ minHeight: 180, borderWidth: 1, borderColor: p.line, borderRadius: radius.sm, padding: space.md, fontFamily: fonts.body, fontSize: 17, lineHeight: 27, color: p.ink, textAlignVertical: 'top', marginTop: 6 }} />
         <T v="label" style={{ marginTop: space.md }}>
           Check your own answer
         </T>
