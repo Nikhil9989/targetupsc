@@ -4,6 +4,7 @@
  */
 import { DECK_KEY, getDeck } from '@/core/deck';
 import { byCourse, canon, getNotes, importStudioNote, materialCards, materialOn, reviewSet, saveArticle, STUDIO_DRILLS, videoIdOf, watchUrl, type StudioNewsNote } from '@/content/reading';
+import { coverageLine, readTree, treeToMap, type ConceptTree } from '@/content/tree';
 import { autoStudio, getSync, parseLink, setLink, syncStudio } from '@/content/studio';
 import { memoryBackend, save, setBackend } from '@/data/kv';
 import { dayNo } from '@/core/time';
@@ -156,7 +157,8 @@ test('a lecture note keeps its course, lecture id and lesson tag, and groups by 
   expect(n.lectureId).toBe(lecture.lectureId);
   expect(n.src).toBe('SarkLabs');
   expect(n.moments).toEqual(lecture.moments);
-  expect(n.cardIds.length).toBe(lecture.map!.cards.length);
+  // With a concept tree (1.7.0) the lecture's cards come from the tree's leaves.
+  expect(n.cardIds.length).toBe((lecture.tree as ConceptTree).nodes.filter((x) => x.card).length);
   const other = { ...lecture, id: 'x', title: 'Another lesson', section: 'Polity for Prelims and Mains' } as never;
   const groups = byCourse([n, { ...n, id: 'ie-other', title: 'Second lesson' }, { ...n, id: 'ie-yt', src: 'StudyIQ', course: 'History' }]);
   expect(groups.map((g) => [g.site, g.course, g.notes.length])).toEqual([
@@ -164,4 +166,57 @@ test('a lecture note keeps its course, lecture id and lesson tag, and groups by 
     ['StudyIQ', 'History', 1],
   ]);
   void other;
+});
+
+test('a lecture renamed or moved to another course in Studio takes its new name and course at the next sync, cards too', () => {
+  importStudioNote(lecture);
+  const before = getNotes()[lecture.id];
+  // Same rev: nothing new.
+  expect(importStudioNote({ ...lecture, title: 'Autodone' })).toBe(false);
+  expect(importStudioNote({ ...lecture, rev: before.studio! + 1, title: 'Harappan town planning', section: 'Ancient History' })).toBe(true);
+  const n = getNotes()[lecture.id];
+  expect(n.title).toBe('Harappan town planning');
+  expect(n.course).toBe('Ancient History');
+  expect(n.cardIds).toEqual(before.cardIds); // no doubles
+  const cards = getDeck().filter((c) => n.cardIds.includes(c.id));
+  expect(cards.length).toBe(n.cardIds.length);
+  expect(cards.every((c) => c.sj === 'News · Harappan town planning')).toBe(true);
+});
+
+/* ---------- Concept trees (contract 1.7.0) ---------- */
+
+test('a lecture with a concept tree: the tree is kept, nested for the mind map, and its leaves become the cards', () => {
+  const tree = lecture.tree as ConceptTree;
+  expect(importStudioNote(lecture)).toBe(true);
+  const n = getNotes()[lecture.id];
+  expect(n.tree!.nodes.length).toBe(tree.nodes.length);
+  // Leaves' cards in the deck, stable ids, the topic inherited from the main concept, linked to their minute.
+  const leafCards = tree.nodes.filter((x) => x.card);
+  const deck = getDeck().filter((c) => n.cardIds.includes(c.id));
+  expect(deck.map((c) => c.id).sort()).toEqual(leafCards.map((x) => `${lecture.id}-k${x.card!.key}`).sort());
+  expect(deck.map((c) => c.q).sort()).toEqual(leafCards.map((x) => x.card!.q).sort());
+  const nabam = deck.find((c) => c.q.includes('2016'))!;
+  expect(nabam.topics).toEqual(['GS2.STR.03']);
+  expect(nabam.from).toEqual({ source: lecture.id, at: 1150 });
+  expect(nabam.due).toBe(dayNo());
+  // The map cards are left out (the leaves cover the lecture); a rebuilt tree adds no doubles.
+  expect(deck.some((c) => c.q.startsWith('Lecture: '))).toBe(false);
+  expect(importStudioNote({ ...lecture, rev: n.studio! + 1 })).toBe(true);
+  expect(getNotes()[lecture.id].cardIds.length).toBe(leafCards.length);
+
+  const map = treeToMap(n.tree!);
+  expect(map.map((m) => m.k)).toEqual(['Office of the Governor', 'Discretionary powers', 'Assent to state bills']);
+  expect(map[1].kids![0].k).toBe('Article 163');
+  expect(map[1].kids![0].kids![0]).toMatchObject({ k: 'Nabam Rebia case (2016)', t: 1150, brief: true });
+  expect(coverageLine(n.tree!.coverage)).toBe('48 of 49 minutes of teaching are in the tree; 1 min of greetings, ads or filler left out. Watch the minutes below: they are not in it yet.');
+});
+
+test('a tree from Studio is read defensively: bad nodes dropped, missing parents become main concepts', () => {
+  expect(readTree({ v: 2, nodes: [] })).toBeNull();
+  const t = readTree({ v: 1, root: 'R', builtAt: '', nodes: [{ id: 'a', parent: '', label: 'A', pts: ['x', 3], t: 5, topics: [] }, { id: 'a', label: 'dup' }, { id: 'b', parent: 'zz', label: 'B', t: -1 }, { id: 'c', label: '' }], coverage: { windows: 2, covered: 2 } })!;
+  expect(t.nodes.map((n) => [n.id, n.parent, n.t, n.pts])).toEqual([
+    ['a', '', 5, ['x']],
+    ['b', '', 0, []],
+  ]);
+  expect(coverageLine(t.coverage)).toBe('Every minute of teaching is in the tree (2 min checked).');
 });

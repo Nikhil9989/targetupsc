@@ -446,7 +446,148 @@
           "t": 1900,
           "label": "Article 200: assent to bills"
         }
-      ]
+      ],
+      "tree": {
+        "v": 1,
+        "root": "The Governor",
+        "builtAt": "2026-12-10T00:00:00.000Z",
+        "nodes": [
+          {
+            "id": "n1",
+            "parent": "",
+            "label": "Office of the Governor",
+            "gloss": "Constitutional head of a state, the Union's link",
+            "pts": [],
+            "t": 0,
+            "topics": [
+              "GS2.STR.03"
+            ]
+          },
+          {
+            "id": "n2",
+            "parent": "n1",
+            "label": "Appointment",
+            "gloss": "",
+            "pts": [
+              "Appointed by the President by warrant under hand and seal (Article 155)",
+              "Holds office during the pleasure of the President (Article 156)"
+            ],
+            "t": 60,
+            "topics": [],
+            "card": {
+              "key": "1kdq8rq",
+              "q": "Which Article provides for the appointment of the Governor?",
+              "a": "Article 155: by the President, by warrant under hand and seal"
+            }
+          },
+          {
+            "id": "n3",
+            "parent": "n1",
+            "label": "Qualifications",
+            "gloss": "",
+            "pts": [
+              "Citizen of India",
+              "At least 35 years of age"
+            ],
+            "t": 300,
+            "topics": [],
+            "card": {
+              "key": "0xkzq3a",
+              "q": "Minimum age to be appointed Governor?",
+              "a": "35 years"
+            }
+          },
+          {
+            "id": "n4",
+            "parent": "",
+            "label": "Discretionary powers",
+            "gloss": "Where the Governor need not follow the council of ministers",
+            "pts": [],
+            "t": 840,
+            "topics": [
+              "GS2.STR.03"
+            ]
+          },
+          {
+            "id": "n5",
+            "parent": "n4",
+            "label": "Article 163",
+            "gloss": "Council of ministers to aid and advise",
+            "pts": [
+              "The Governor's own judgement on whether a matter is discretionary is final"
+            ],
+            "t": 840,
+            "topics": []
+          },
+          {
+            "id": "n6",
+            "parent": "n5",
+            "label": "Nabam Rebia case (2016)",
+            "gloss": "",
+            "pts": [
+              "Discretion is limited; it cannot be used to call or advance an Assembly session at will"
+            ],
+            "t": 1150,
+            "topics": [],
+            "brief": true,
+            "card": {
+              "key": "1ap0w8m",
+              "q": "Which 2016 case limited the Governor's discretion to summon the Assembly?",
+              "a": "Nabam Rebia v. Deputy Speaker (2016)"
+            }
+          },
+          {
+            "id": "n7",
+            "parent": "",
+            "label": "Assent to state bills",
+            "gloss": "Article 200 options",
+            "pts": [
+              "Assent, withhold, return (not money bills) or reserve for the President"
+            ],
+            "t": 1900,
+            "topics": [
+              "GS2.STR.03"
+            ]
+          },
+          {
+            "id": "n8",
+            "parent": "n7",
+            "label": "State of Punjab case (2023)",
+            "gloss": "",
+            "pts": [
+              "A Governor cannot sit on a bill indefinitely; withholding means returning it to the House"
+            ],
+            "t": 2300,
+            "topics": [],
+            "card": {
+              "key": "0v5k9hc",
+              "q": "What did the Supreme Court hold in State of Punjab v. Governor (2023) on withholding assent?",
+              "a": "The Governor must return the bill to the House; cannot sit on it indefinitely"
+            }
+          }
+        ],
+        "coverage": {
+          "windowSec": 60,
+          "windows": 50,
+          "covered": 48,
+          "skipped": [
+            {
+              "start": 0,
+              "end": 60,
+              "reason": "greeting"
+            }
+          ],
+          "gaps": [
+            {
+              "start": 2820,
+              "end": 2880,
+              "detail": "No node holds what is taught in this minute"
+            }
+          ],
+          "rounds": 2,
+          "added": 3
+        }
+      }
     }
   ],
   "deleted": [],

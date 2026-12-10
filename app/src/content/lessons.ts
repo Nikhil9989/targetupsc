@@ -43,6 +43,9 @@ export interface MapNode {
   a?: string;
   pts?: string[];
   kids?: MapNode[];
+  /** Concept trees of lectures: seconds into the video where it is taught, and whether it was only mentioned in passing. */
+  t?: number;
+  brief?: boolean;
 }
 export interface Angle {
   p: string;

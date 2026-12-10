@@ -7,11 +7,12 @@
  * call and drops it.
  */
 import type { ArticleMap, FeedItem } from '@/ai/client';
-import { addCard, deckPaperOfTopic, getDeck, removeCard, type Card } from '@/core/deck';
+import { addCard, deckPaperOfTopic, getDeck, removeCard, updateCard, type Card } from '@/core/deck';
 import { getProfile } from '@/core/profile';
 import { dayNo, isoDay } from '@/core/time';
 import { ANCHORS, topic, TOPICS } from '@/content/syllabus';
 import { load, save } from '@/data/kv';
+import { leafCards, readTree, topicsOf, treeCardId, type ConceptTree } from '@/content/tree';
 
 export const NOTES_KEY = 'news-notes';
 export const FEED_KEY = 'ie-feed';
@@ -40,6 +41,8 @@ export interface NewsNote {
   sourceId?: string;
   minutes?: number;
   moments?: Moment[];
+  /** Since 1.7.0: the full concept tree Studio built from the lecture or video, checked against its transcript. */
+  tree?: ConceptTree;
 }
 export interface Moment {
   t: number;
@@ -163,6 +166,7 @@ export interface StudioNewsNote {
   sourceId?: string;
   minutes?: number;
   moments?: Moment[];
+  tree?: unknown;
 }
 
 /** How many Prelims drills from a Studio note join the deck (all its cards do); the rest stay on the note. */
@@ -180,8 +184,18 @@ export function importStudioNote(n: StudioNewsNote, today = dayNo()): boolean {
   if (old?.map && old.studio === undefined) return false; // mapped here first: yours wins
   if (old && (old.studio ?? 0) >= n.rev) return false;
   const map = { ...n.map, partial: false } as ArticleMap;
+  const tree = n.tree === undefined ? null : readTree(n.tree);
+  // With a concept tree, the lecture's cards come from its leaves (they cover the whole lecture); the drills stay.
+  const leaves = tree ? leafCards(tree) : [];
   const note = saveArticle(
-    { url: n.url, title: n.title, map, keepCards: map.cards.map((_, i) => i), keepDrills: map.prelimsDrills.slice(0, STUDIO_DRILLS).map((_, i) => i), src: n.src || (n.kind === 'video' ? 'YouTube' : n.kind === 'lecture' ? 'Studio' : 'Indian Express') },
+    {
+      url: n.url,
+      title: n.title,
+      map,
+      keepCards: leaves.length >= 3 ? [] : map.cards.map((_, i) => i),
+      keepDrills: map.prelimsDrills.slice(0, STUDIO_DRILLS).map((_, i) => i),
+      src: n.src || (n.kind === 'video' ? 'YouTube' : n.kind === 'lecture' ? 'Studio' : 'Indian Express'),
+    },
     today,
   );
   if (note.id !== n.id) return false; // never: Studio uses the same id as this app
@@ -192,7 +206,24 @@ export function importStudioNote(n: StudioNewsNote, today = dayNo()): boolean {
   if (typeof n.sourceId === 'string') extra.sourceId = n.sourceId;
   if (typeof n.minutes === 'number') extra.minutes = n.minutes;
   if (Array.isArray(n.moments)) extra.moments = n.moments.filter((m) => typeof m?.t === 'number' && typeof m.label === 'string').slice(0, 20);
+  if (tree) {
+    extra.tree = tree;
+    // Leaf cards into the deck, due today, like the note's other cards; their ids survive a rebuilt tree.
+    const sj = 'News · ' + note.title.slice(0, 60);
+    const added: string[] = [];
+    for (const c of leaves) {
+      const id = treeCardId(n.id, c.key);
+      const topics = topicsOf(tree, c.node.id, note.topics).slice(0, 3);
+      if (addCard({ id, q: c.q, a: c.a, src: 'news', sj, topics, paper: deckPaperOfTopic(topics[0]), from: { source: n.id, at: c.node.t } }, today)) added.push(id);
+    }
+    extra.cardIds = [...new Set([...note.cardIds, ...added])];
+  }
   save(NOTES_KEY, { ...getNotes(), [n.id]: { ...note, ...extra, date: old?.date ?? (/^\d{4}-\d{2}-\d{2}$/.test(n.date) ? n.date : note.date), studio: n.rev } });
+  // Renamed in Studio (a lecture given its real name): the cards already in the deck carry the new name too.
+  if (old && old.title !== note.title) {
+    const sj = 'News · ' + note.title.slice(0, 60);
+    for (const id of extra.cardIds ?? note.cardIds) updateCard(id, { sj });
+  }
   return true;
 }
 

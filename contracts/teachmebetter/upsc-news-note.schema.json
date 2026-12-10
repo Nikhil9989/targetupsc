@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Nikhil9989/teachmebetter/contracts/upsc-news-note.schema.json#1.6.0",
-  "title": "UPSC news note 1.6.0",
+  "$id": "https://github.com/Nikhil9989/teachmebetter/contracts/upsc-news-note.schema.json#1.7.0",
+  "title": "UPSC news note 1.7.0",
   "type": "object",
   "properties": {
     "id": {
@@ -412,6 +412,220 @@
         ],
         "additionalProperties": false
       }
+    },
+    "tree": {
+      "description": "Since 1.7.0: the lecture's or video's full concept tree (module concepttree), every concept a node, facts at the leaves, with a minute-by-minute coverage check",
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "root": {
+          "type": "string",
+          "description": "The lecture's subject"
+        },
+        "builtAt": {
+          "type": "string"
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "n1, n2… in reading order (depth first)"
+              },
+              "parent": {
+                "type": "string",
+                "description": "The parent node's id, or \"\" for a main concept under the root"
+              },
+              "label": {
+                "type": "string",
+                "description": "The concept, a few words"
+              },
+              "gloss": {
+                "type": "string",
+                "description": "One line under the label (what it is, why it matters), or empty"
+              },
+              "pts": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Facts, numbers, examples and points taught at this node, one each"
+              },
+              "t": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991,
+                "description": "Seconds into the video where it is first taught"
+              },
+              "topics": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Syllabus topic IDs; set on main concepts, deeper nodes inherit them"
+              },
+              "brief": {
+                "description": "true: the teacher only mentioned it in passing (a scheme, case, report, place, person, article). It still has its own node, and is marked for a deep dive beyond the lecture",
+                "type": "boolean"
+              },
+              "card": {
+                "description": "A recall card on the leaf's key fact (leaves only)",
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "description": "Stable across rebuilds: a hash of the question"
+                  },
+                  "q": {
+                    "type": "string"
+                  },
+                  "a": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "q",
+                  "a"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "parent",
+              "label",
+              "gloss",
+              "pts",
+              "t",
+              "topics"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "coverage": {
+          "type": "object",
+          "properties": {
+            "windowSec": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991,
+              "description": "Length of one checked stretch of speech, in seconds"
+            },
+            "windows": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Stretches with speech"
+            },
+            "covered": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Stretches that map to at least one node"
+            },
+            "skipped": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "start": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "greeting",
+                      "logistics",
+                      "promo",
+                      "filler",
+                      "repeat",
+                      "silence"
+                    ]
+                  }
+                },
+                "required": [
+                  "start",
+                  "end",
+                  "reason"
+                ],
+                "additionalProperties": false
+              },
+              "description": "Stretches with nothing to learn (greeting, logistics, promo, filler, repeat), merged into ranges"
+            },
+            "gaps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "start": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "detail": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "start",
+                  "end",
+                  "detail"
+                ],
+                "additionalProperties": false
+              },
+              "description": "Stretches still not in the tree after the re-extract rounds: watch these"
+            },
+            "rounds": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Re-extract rounds run on gaps"
+            },
+            "added": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Nodes added by those rounds"
+            }
+          },
+          "required": [
+            "windowSec",
+            "windows",
+            "covered",
+            "skipped",
+            "gaps",
+            "rounds",
+            "added"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "v",
+        "root",
+        "builtAt",
+        "nodes",
+        "coverage"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [
