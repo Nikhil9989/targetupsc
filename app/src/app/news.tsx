@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ActivityIndicator, Linking, Pressable, TextInput, View } from 'react-native';
 
 import { aiConfigured, fetchNews, noteAiCall } from '@/ai/client';
@@ -12,7 +12,7 @@ import { GovtSources } from '@/components/govt-sources';
 import { IeFeed } from '@/components/ie-feed';
 import { NewsRevise } from '@/components/news-revise';
 import { logStory } from '@/content/reading';
-import { DIMS, fromLive, MONTHS, monthItems, PAPER_NAME, SAMPLE_TODAY, type Story } from '@/content/news';
+import { DIMS, fromLive, liveArchive, newsMonths, PAPER_NAME, type NewsMonth, type Story } from '@/content/news';
 import { anchor, topic, TOPICS } from '@/content/syllabus';
 import { load, save, useKV } from '@/data/kv';
 import { fonts, radius, space, usePalette } from '@/theme/tokens';
@@ -29,13 +29,16 @@ export default function News() {
   const [mainsQ, setMainsQ] = useKV<string[]>('ca-mains', []);
   const [view, setView] = useState<'day' | 'ie' | 'govt' | 'revise' | 'month'>('day');
   const [cur, setCur] = useState<number | null>(null);
-  const [mi, setMi] = useState(MONTHS.length - 1);
+  const [mi, setMi] = useState<number | null>(null);
   const [fil, setFil] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [quiz, setQuiz] = useState<{ it: Story[]; i: number; show: boolean; ok: number } | null>(null);
 
-  const stories = live ?? SAMPLE_TODAY;
+  const stories = live ?? [];
+  // Month compilations come only from days you fetched (live is listed so today's fetch shows at once).
+  const months = useMemo(() => newsMonths(liveArchive(), isoDay()), [live]); // eslint-disable-line react-hooks/exhaustive-deps
+  const mIdx = mi ?? months.length - 1;
   const read = (id: string) => ca.read.includes(id);
   const done = stories.filter((s) => read(s.id)).length;
   const nextIdx = stories.findIndex((s) => !read(s.id));
@@ -70,7 +73,37 @@ export default function News() {
         <Chip label="Month" selected={view === 'month'} onPress={() => setView('month')} />
       </Row>
 
-      {view === 'day' ? (
+      {view === 'day' && !live ? (
+        <>
+          <T v="h1" style={{ marginTop: space.lg }}>
+            Today’s five are not in yet
+          </T>
+          <T v="body" style={{ marginTop: space.sm }}>
+            {aiConfigured()
+              ? 'Claude searches today’s news and ties five stories to your syllabus. Every day you fetch is kept and builds your month compilation.'
+              : 'Set up the Claude server in Settings and the app fetches five real stories a day, each tied to your syllabus. Until then, map the articles you read in the Indian Express tab.'}
+          </T>
+          {aiConfigured() ? (
+            busy ? (
+              <ActivityIndicator color={p.band} style={{ marginTop: space.md }} />
+            ) : (
+              <Button kind="next" label="Fetch today’s five" onPress={getLive} style={{ marginTop: space.md }} />
+            )
+          ) : (
+            <Button kind="quiet" label="Open Settings" onPress={() => router.push('/settings')} style={{ marginTop: space.md }} />
+          )}
+          {err ? (
+            <T v="small" color={p.amber} style={{ marginTop: 6 }}>
+              {err}
+            </T>
+          ) : null}
+          {months.length ? (
+            <T v="small" style={{ marginTop: space.md }}>
+              {months.reduce((n, m) => n + m.items.length, 0)} stories kept from earlier days, in Month and Revise.
+            </T>
+          ) : null}
+        </>
+      ) : view === 'day' ? (
         <>
           <Row style={{ marginTop: space.lg, justifyContent: 'space-between', alignItems: 'flex-end' }}>
             <View style={{ flex: 1 }}>
@@ -82,22 +115,8 @@ export default function News() {
             </T>
           </Row>
           <View style={{ marginTop: space.sm }}>
-            <Bar value={done / stories.length} color={done === stories.length ? p.done : p.band} />
+            <Bar value={stories.length ? done / stories.length : 0} color={done === stories.length ? p.done : p.band} />
           </View>
-
-          {!live ? (
-            <Box tone="amber" style={{ marginTop: space.md }}>
-              <T v="small">
-                {aiConfigured() ? 'These are sample stories from 4 to 8 Dec 2026. Fetch today’s five: Claude searches the news and ties each story to your syllabus.' : 'These are sample stories from 4 to 8 Dec 2026. Set up the Claude server in Settings to get today’s real five.'}
-              </T>
-              {aiConfigured() ? busy ? <ActivityIndicator color={p.band} style={{ marginTop: space.sm }} /> : <Button small label="Fetch today’s five" onPress={getLive} style={{ marginTop: space.sm }} /> : null}
-              {err ? (
-                <T v="small" color={p.amber} style={{ marginTop: 6 }}>
-                  {err}
-                </T>
-              ) : null}
-            </Box>
-          ) : null}
 
           <Section title="Where today’s news lands" hint="Tap a paper to filter">
             <Row style={{ flexWrap: 'wrap' }}>
@@ -132,7 +151,7 @@ export default function News() {
       ) : view === 'revise' ? (
         <NewsRevise todayAnchor={plan.anchor.id} />
       ) : (
-        <MonthView mi={mi} setMi={setMi} today={stories} onTest={(it) => setQuiz({ it, i: 0, show: false, ok: 0 })} />
+        <MonthView months={months} mi={mIdx} setMi={setMi} onTest={(it) => setQuiz({ it, i: 0, show: false, ok: 0 })} />
       )}
 
       <Why
@@ -172,7 +191,7 @@ export default function News() {
         ) : null}
       </Sheet>
 
-      <Sheet open={!!quiz} onClose={() => setQuiz(null)} title={`${MONTHS[mi].n}, test`}>
+      <Sheet open={!!quiz} onClose={() => setQuiz(null)} title={`${months[mIdx]?.n ?? 'Month'}, test`}>
         {quiz && quiz.i < quiz.it.length ? (
           <>
             <T v="label">
@@ -369,10 +388,21 @@ function StoryView({ s, i, n, todayAnchor, inMains, toggleMains, onCard, onDone 
   );
 }
 
-function MonthView({ mi, setMi, today, onTest }: { mi: number; setMi: (n: number) => void; today: Story[]; onTest: (it: Story[]) => void }) {
+function MonthView({ months, mi, setMi, onTest }: { months: NewsMonth[]; mi: number; setMi: (n: number) => void; onTest: (it: Story[]) => void }) {
   const p = usePalette();
-  const M = MONTHS[mi];
-  const it = monthItems(mi, today);
+  const M = months[mi];
+  if (!M)
+    return (
+      <>
+        <T v="h2" style={{ marginTop: space.lg }}>
+          Your first month starts with your first fetch
+        </T>
+        <T v="body" style={{ marginTop: space.sm }}>
+          Each day’s five you fetch lands here, grouped by paper, with a test for the month. Nothing is pre-filled: every story here is one you read.
+        </T>
+      </>
+    );
+  const it = M.items;
   const deck = new Set(getDeck().map((c) => c.id));
   const groups: [string, string][] = [
     ['GS2', 'Polity, governance and IR'],
@@ -388,7 +418,7 @@ function MonthView({ mi, setMi, today, onTest }: { mi: number; setMi: (n: number
           <T v="h2">{M.n}</T>
           <T v="small">{M.sofar ? 'So far, grows as you read' : 'Compilation'}</T>
         </View>
-        <Button small kind="quiet" label="›" disabled={mi === MONTHS.length - 1} onPress={() => setMi(mi + 1)} />
+        <Button small kind="quiet" label="›" disabled={mi === months.length - 1} onPress={() => setMi(mi + 1)} />
       </Row>
       <T v="small" style={{ marginTop: space.sm }}>
         {it.length} stories, {it.filter((s) => deck.has(s.id)).length} in your deck

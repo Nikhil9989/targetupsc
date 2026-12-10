@@ -92,6 +92,7 @@ export interface AwRecord {
   s10: number; // rubric marks scaled to 10
   g?: number; // own guess, scaled to 10
   ai?: boolean;
+  self?: boolean; // marked by you on the six rows (no reviewer ran)
 }
 export const AW_KEY = 'aw-hist';
 /** Older entries (the Learn screen's closing answer) have no rubric; keep only reviewed ones. */

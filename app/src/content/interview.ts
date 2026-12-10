@@ -1,7 +1,8 @@
 /**
  * Personality Test (interview) prep: DAF lines, a question bank built from them, an opinion journal and a
  * mock board scored on UPSC's seven qualities. From prototype/screens/interview-prep.html.
- * Opens after the Mains result (estimated 5 Nov 2028); a preview with sample data is always available.
+ * Opens after the Mains result (estimated 5 Nov 2028); a preview of the same screens, with your own entries
+ * only, is always available. The form starts blank except Paper A (Telugu, your choice).
  */
 import data from './practice/interview.json';
 

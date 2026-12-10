@@ -2,8 +2,8 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import News from '@/app/news';
 import { getDeck } from '@/core/deck';
-import { dkey } from '@/core/time';
-import { fromLive, monthItems, MONTHS, paperKey, SAMPLE_TODAY } from '@/content/news';
+import { dkey, isoDay } from '@/core/time';
+import { fromLive, liveArchive, newsMonths, paperKey, type Story } from '@/content/news';
 import { load, memoryBackend, setBackend } from '@/data/kv';
 
 jest.mock('expo-router', () => ({
@@ -18,12 +18,27 @@ jest.mock('react-native-safe-area-context', () => {
 
 beforeEach(() => setBackend(memoryBackend()));
 
-test('sample stories are tied to real topic IDs; the month includes today', () => {
-  expect(SAMPLE_TODAY).toHaveLength(5);
+const live = (date: string, n: number): Story[] =>
+  Array.from({ length: n }, (_, i) =>
+    fromLive({ title: `Story ${date} ${i}`, source: 'PIB', url: 'https://pib.gov.in/x', paper: 'GS3', topicIds: ['GS3.ECO.06'], what: 'W', why: 'Y', prelimsFact: 'F', mainsQuestion: 'Q', card: { q: `cq ${i}`, a: 'ca' } }, i, date, () => []),
+  );
+
+test('no sample stories: the day starts empty and says how it fills in', async () => {
+  await render(<News />);
+  expect(screen.getByText('Today’s five are not in yet')).toBeTruthy();
+  expect(screen.queryByText(/sample/i)).toBeNull();
+});
+
+test('months are built only from the days you fetched', () => {
   expect(paperKey('PSIR2.A.13')).toBe('PSIR');
   expect(paperKey('GS3.ECO.06')).toBe('GS3');
-  const dec = MONTHS.findIndex((m) => m.sofar);
-  expect(monthItems(dec, SAMPLE_TODAY).length).toBe(MONTHS[dec].items.length + 5);
+  setBackend(memoryBackend({ 'ca-live-2026-11-30': live('2026-11-30', 2), 'ca-live-2026-12-9': live('2026-12-09', 5) }));
+  const m = newsMonths(liveArchive(), '2026-12-10');
+  expect(m.map((x) => [x.n, x.items.length, x.sofar])).toEqual([
+    ['November 2026', 2, false],
+    ['December 2026', 5, true],
+  ]);
+  expect(newsMonths([], '2026-12-10')).toEqual([]);
 });
 
 test('a live story maps to the screen shape', () => {
@@ -39,12 +54,14 @@ test('a live story maps to the screen shape', () => {
 });
 
 test('read a story, make a card in your own words', async () => {
+  const today = live(isoDay(), 5);
+  setBackend(memoryBackend({ ['ca-live-' + dkey()]: today }));
   await render(<News />);
   expect(screen.getByText('5 to read')).toBeTruthy();
   await fireEvent.press(screen.getByText('Start reading'));
-  await fireEvent.changeText(screen.getByLabelText('Card back'), 'Four per cent, two to six band.');
+  await fireEvent.changeText(screen.getByLabelText('Card back'), 'Inflation target band.');
   await fireEvent.press(screen.getByText('Add to deck'));
-  expect(getDeck().find((c) => c.id === SAMPLE_TODAY[0].id)?.a).toBe('Four per cent, two to six band.');
+  expect(getDeck().find((c) => c.id === today[0].id)?.a).toBe('Inflation target band.');
   await fireEvent.press(screen.getByText(/^Done,/));
-  expect(load<{ read: string[] }>('hub-ca-' + dkey(), { read: [] }).read).toEqual([SAMPLE_TODAY[0].id]);
+  expect(load<{ read: string[] }>('hub-ca-' + dkey(), { read: [] }).read).toEqual([today[0].id]);
 });

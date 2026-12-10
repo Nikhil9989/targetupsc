@@ -1,4 +1,5 @@
 import { queueEdit } from '@/content/studio';
+import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { ScrollView, TextInput, View } from 'react-native';
 
@@ -85,7 +86,7 @@ export default function Revise() {
         </View>
         <View style={{ flex: 1 }}>
           <T v="label">{tally.n ? `${tally.n} done today` : 'Fresh for today'}</T>
-          <T v="h2">{q.length ? `About ${Math.max(1, Math.round((q.length * SECS_PER_CARD) / 60))} minutes` : 'All caught up'}</T>
+          <T v="h2">{!deck.length ? 'No cards yet' : q.length ? `About ${Math.max(1, Math.round((q.length * SECS_PER_CARD) / 60))} minutes` : 'All caught up'}</T>
           <T v="small">{deck.length} cards in deck</T>
           {q.length > 10 && cap == null ? <Button small kind="ghost" style={{ marginTop: 8, alignSelf: 'flex-start' }} label="Just 10 today" onPress={() => setCap(tally.n + 10)} /> : null}
         </View>
@@ -131,6 +132,14 @@ export default function Revise() {
           ) : (
             <Button style={{ marginTop: space.xl }} kind="next" label="Show answer" onPress={() => setShown(true)} />
           )}
+        </Box>
+      ) : !deck.length ? (
+        <Box tone="soft" style={{ marginTop: space.lg }}>
+          <T v="h2">Your deck starts empty</T>
+          <T v="body" style={{ marginTop: space.sm }}>
+            Every card here will be one you made from your own study: closing a theme in Learn, a quiz question you missed, a news story, a gap in your explanation, or a lecture Studio processed.
+          </T>
+          <Button kind="next" label="Start today’s theme" onPress={() => router.push('/learn')} style={{ marginTop: space.md }} />
         </Box>
       ) : (
         <Box tone="done" style={{ marginTop: space.lg, alignItems: 'center' }}>

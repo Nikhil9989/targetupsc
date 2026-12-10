@@ -26,12 +26,14 @@ describe('offline store', () => {
 });
 
 describe('deck', () => {
-  test('starter cards seed once; new cards are capped per day', () => {
+  test('the deck starts empty, demo cards from older builds leave, new cards are capped per day', () => {
     const T = 20000;
-    ensureDeck(T);
-    const n = getDeck().length;
-    ensureDeck(T);
-    expect(getDeck().length).toBe(n);
+    const demo = { id: 'c1', q: 'Which Article lets the President promulgate ordinances when Parliament is not in session?', a: 'Article 123.', iv: 0, due: T, seen: false };
+    setBackend(memoryBackend({ 'hub-deck': [demo, { ...demo, id: 'c2', q: 'My own rewrite of an old card' }] }));
+    expect(ensureDeck(T).map((c) => c.id)).toEqual(['c2']);
+    setBackend(memoryBackend());
+    expect(ensureDeck(T)).toEqual([]);
+    for (let i = 0; i < 15; i++) addCard({ id: 'n' + i, q: 'q' + i, a: 'a' }, T);
     expect(queue(getDeck(), T).length).toBe(NEW_CAP);
     rate(queue(getDeck(), T)[0].id, 1, T);
     expect(queue(getDeck(), T).length).toBe(NEW_CAP - 1);

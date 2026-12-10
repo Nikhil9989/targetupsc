@@ -18,7 +18,7 @@ interface Review {
   covered: boolean[] | null; // null: points not checked (offline, photographed)
   ai: AnswerReview | null;
   words: number | null;
-  sample: boolean;
+  self: boolean; // no reviewer ran (no Claude, and photographed or too short to check): you mark the six rows
   aiError?: string;
 }
 
@@ -231,7 +231,7 @@ function WriteView({ q, onBack, onReviewed }: { q: AwQuestion; onBack: () => voi
           minutesAllowed: q.min,
         });
         noteAiCall('answer');
-        rv = { r: ai.rows.slice(0, 6).map((x) => Math.max(0, Math.min(2, Math.round(x.score)))), covered: ai.covered, ai, words: ai.wordCount, sample: false };
+        rv = { r: ai.rows.slice(0, 6).map((x) => Math.max(0, Math.min(2, Math.round(x.score)))), covered: ai.covered, ai, words: ai.wordCount, self: false };
       } catch (e) {
         rv = offline(q, mode, text, over);
         rv.aiError = e instanceof Error ? e.message : 'The AI review failed.';
@@ -278,7 +278,7 @@ function WriteView({ q, onBack, onReviewed }: { q: AwQuestion; onBack: () => voi
       )}
 
       {mode === 'paper' ? (
-        <Section title="Your pages" hint={aiConfigured() ? 'Write on paper, then photograph each page in order.' : 'Write on paper. With the Claude server set up in Settings, page photos get a real review; without it you see a sample.'}>
+        <Section title="Your pages" hint={aiConfigured() ? 'Write on paper, then photograph each page in order.' : 'Write on paper. With the Claude server set up in Settings, page photos get a real review; without it you mark your pages yourself against the six rows.'}>
           <Row style={{ flexWrap: 'wrap' }}>
             {pages.map((pg, k) => (
               <Pressable key={pg.uri} onLongPress={() => setPages(pages.filter((_, j) => j !== k))} accessibilityLabel={`Page ${k + 1}. Long-press to remove.`}>
@@ -335,11 +335,9 @@ function WriteView({ q, onBack, onReviewed }: { q: AwQuestion; onBack: () => voi
 function offline(q: AwQuestion, mode: Mode, text: string, over: number): Review {
   if (mode === 'type' && countWords(text) >= 20) {
     const o = offlineReview(q, text, over);
-    return { r: o.r, covered: o.covered, ai: null, words: o.words, sample: false };
+    return { r: o.r, covered: o.covered, ai: null, words: o.words, self: false };
   }
-  const r = q.mock.slice();
-  if (over > 60) r[5] = Math.min(r[5], 1);
-  return { r, covered: null, ai: null, words: null, sample: true };
+  return { r: [0, 0, 0, 0, 0, 0], covered: null, ai: null, words: null, self: true };
 }
 
 /* ---------------- review ---------------- */
@@ -349,17 +347,57 @@ function ReviewView({ q, rv, onDone }: { q: AwQuestion; rv: Review; onDone: () =
   const [open, setOpen] = useState<number | null>(null);
   const [outline, setOutline] = useState(false);
   const [, bump] = useState(0);
+  const [mine, setMine] = useState<(number | null)[]>(() => rv.r.map(() => null));
+  const [marked, setMarked] = useState(!rv.self);
   const R = RUBRIC[q.t];
-  const m = marks(rv.r, q.m);
+  const r = rv.self ? mine.map((v) => v ?? 0) : rv.r;
+  const m = marks(r, q.m);
   const s10 = (m / q.m) * 10;
   const past = reviewed(load<unknown[]>(AW_KEY, [])).filter((h) => h.t === q.t).slice(-5);
   const pa = past.length ? past.reduce((s, h) => s + h.s10, 0) / past.length : 0;
-  const lo = Math.min(...rv.r);
-  const fixI = [4, 3, 2, 1, 0, 5].find((i) => rv.r[i] === lo) ?? 4;
-  const wins = rv.r.map((v, i) => [v, i]).filter(([v]) => v === 2).slice(0, 2);
+  const lo = Math.min(...r);
+  const fixI = [4, 3, 2, 1, 0, 5].find((i) => r[i] === lo) ?? 4;
+  const wins = r.map((v, i) => [v, i]).filter(([v]) => v === 2).slice(0, 2);
   const deckIds = new Set(getDeck().map((c) => c.id));
   const missed = q.pts.map((x, i) => [x[0], i] as const).filter(([, i]) => (rv.covered ? !rv.covered[i] : true));
   const steps = [2, 3, 4, 5, 6, 7, 8].map((x) => (q.m === 10 ? x : Math.round((x / 10) * q.m * 2) / 2));
+
+  if (!marked) {
+    return (
+      <Screen title="Mark it yourself" onBack={onDone}>
+        <T v="h1" style={{ marginTop: space.xl }}>
+          Be the examiner
+        </T>
+        <T v="body">
+          {rv.aiError ? `The Claude review did not run (${rv.aiError}). ` : ''}No reviewer read this answer, so no marks are made up. Hold your page against each row and mark it honestly.
+        </T>
+        {R.map(([name, what], i) => (
+          <View key={name} style={{ marginTop: space.md, paddingBottom: space.sm, borderBottomWidth: 1, borderBottomColor: p.line }}>
+            <T v="h3">{name}</T>
+            <T v="small">{i === 0 ? (DIRECTIVES[q.d] ?? what) : what}</T>
+            <Row style={{ marginTop: 6 }}>
+              {['Missing', 'Partly', 'Done well'].map((l, k) => (
+                <Chip key={l} label={l} selected={mine[i] === k} onPress={() => setMine(mine.map((v, j) => (j === i ? k : v)))} />
+              ))}
+            </Row>
+          </View>
+        ))}
+        <Button
+          kind="next"
+          label="See my marks"
+          disabled={mine.some((v) => v == null)}
+          onPress={() => {
+            setGuess(null);
+            setMarked(true);
+          }}
+          style={{ marginTop: space.lg }}
+        />
+        <T v="small" style={{ marginTop: space.md }}>
+          With the Claude server set up in Settings, page photos are read and marked for you.
+        </T>
+      </Screen>
+    );
+  }
 
   if (guess === undefined) {
     return (
@@ -382,7 +420,7 @@ function ReviewView({ q, rv, onDone }: { q: AwQuestion; rv: Review; onDone: () =
   }
 
   const saveIt = () => {
-    const rec: AwRecord = { day: dayNo(), id: q.id, t: q.t, r: rv.r, s10, g: guess != null ? (guess / q.m) * 10 : undefined, ai: !!rv.ai };
+    const rec: AwRecord = { day: dayNo(), id: q.id, t: q.t, r, s10, self: rv.self || undefined, g: guess != null ? (guess / q.m) * 10 : undefined, ai: !!rv.ai };
     save(AW_KEY, [...load<unknown[]>(AW_KEY, []), rec]);
     save('aw-focus', { t: q.t, i: lo < 2 ? fixI : load('aw-focus', { t: 'gs', i: 4 }).i });
     onDone();
@@ -395,7 +433,7 @@ function ReviewView({ q, rv, onDone }: { q: AwQuestion; rv: Review; onDone: () =
   return (
     <Screen title="Review" onBack={onDone}>
       <T v="label" style={{ marginTop: space.lg }}>
-        {KINDS[q.t].n}, {rv.ai ? 'reviewed by Claude' : rv.sample ? 'sample review' : 'offline check'}
+        {KINDS[q.t].n}, {rv.ai ? 'reviewed by Claude' : rv.self ? 'marked by you' : 'offline check'}
         {rv.words != null ? `, ${rv.words} words` : ''}
       </T>
       <Row style={{ alignItems: 'flex-end', gap: 6 }}>
@@ -410,11 +448,7 @@ function ReviewView({ q, rv, onDone }: { q: AwQuestion; rv: Review; onDone: () =
         </T>
         {past.length ? `${s10 - pa >= 0 ? 'Up' : 'Down'} ${Math.abs(((s10 - pa) * q.m) / 10).toFixed(1)} on your last ${KINDS[q.t].n} answers.` : `Your first ${KINDS[q.t].n} answer.`}
       </T>
-      {rv.sample ? (
-        <Box tone="amber" style={{ marginTop: space.md }}>
-          <T v="small">{rv.aiError ? `The AI review did not run (${rv.aiError}). ` : ''}This is a sample review. Set up the Claude server in Settings to have your page photos read and marked.</T>
-        </Box>
-      ) : rv.aiError ? (
+      {rv.self ? null : rv.aiError ? (
         <Box tone="amber" style={{ marginTop: space.md }}>
           <T v="small">The AI review did not run ({rv.aiError}). This is the offline check, a rough guide.</T>
         </Box>
@@ -439,22 +473,22 @@ function ReviewView({ q, rv, onDone }: { q: AwQuestion; rv: Review; onDone: () =
 
       <Section title="The six rows">
         {R.map(([name, what], i) => (
-          <Pressable key={name} onPress={() => setOpen(open === i ? null : i)} accessibilityRole="button" accessibilityState={{ expanded: open === i }} accessibilityLabel={`${name}, ${rv.r[i]} of 2`}>
+          <Pressable key={name} onPress={() => setOpen(open === i ? null : i)} accessibilityRole="button" accessibilityState={{ expanded: open === i }} accessibilityLabel={`${name}, ${r[i]} of 2`}>
             <View style={{ paddingVertical: space.sm, borderBottomWidth: 1, borderBottomColor: p.line }}>
               <Row style={{ justifyContent: 'space-between', alignItems: 'center' }}>
                 <View style={{ flex: 1 }}>
                   <T v="h3">{name}</T>
-                  <T v="small">{rv.ai?.rows[i]?.why ?? (rv.r[i] === 2 ? 'Done well.' : (rv.r[i] === 0 ? 'Missing. ' : 'Partly there. ') + (i === 0 ? (DIRECTIVES[q.d] ?? what) : what))}</T>
+                  <T v="small">{rv.ai?.rows[i]?.why ?? (r[i] === 2 ? 'Done well.' : (r[i] === 0 ? 'Missing. ' : 'Partly there. ') + (i === 0 ? (DIRECTIVES[q.d] ?? what) : what))}</T>
                 </View>
                 <Row gap={4}>
                   {[0, 1].map((k) => (
-                    <View key={k} style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: rv.r[i] > k ? (rv.r[i] === 2 ? p.done : p.amber) : p.line }} />
+                    <View key={k} style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: r[i] > k ? (r[i] === 2 ? p.done : p.amber) : p.line }} />
                   ))}
                 </Row>
               </Row>
               {open === i ? (
                 <T v="body" style={{ marginTop: 6 }}>
-                  {rv.r[i] === 2 ? 'Keep doing this.' : `Try this: ${rv.ai?.rows[i]?.tryThis || TRY[q.t][i]}`}
+                  {r[i] === 2 ? 'Keep doing this.' : `Try this: ${rv.ai?.rows[i]?.tryThis || TRY[q.t][i]}`}
                 </T>
               ) : null}
             </View>

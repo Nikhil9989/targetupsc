@@ -57,3 +57,19 @@ test('type an answer, guess, review, save', async () => {
   expect(h[0].g).toBe(5);
   expect(screen.getByText('Mains answers')).toBeTruthy();
 });
+
+test('no reviewer ran: you mark the six rows yourself, no sample marks', async () => {
+  await render(<Answer />);
+  await fireEvent.press(screen.getByText(/^Start,/));
+  await fireEvent.press(screen.getByText('Done: review it'));
+  expect(await screen.findByText('Be the examiner')).toBeTruthy();
+  expect(screen.queryByText(/sample/i)).toBeNull();
+  for (const chip of screen.getAllByText('Done well')) await fireEvent.press(chip);
+  await fireEvent.press(screen.getByText('See my marks'));
+  expect(screen.getByText(/marked by you/)).toBeTruthy();
+  await fireEvent.press(screen.getByText('Save and see your trend'));
+  const h = reviewed(load('aw-hist', []));
+  expect(h).toHaveLength(1);
+  expect(h[0].self).toBe(true);
+  expect(h[0].r).toEqual([2, 2, 2, 2, 2, 2]);
+});
