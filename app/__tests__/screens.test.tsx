@@ -33,6 +33,9 @@ test('Today hub shows the day, the counters and the theme', async () => {
   await render(<Today />);
   expect(screen.getByText('Your day')).toBeTruthy();
   expect(screen.getByText('Cards to revise')).toBeTruthy();
+  // The paper and PIB are one tap from Today, not hidden behind the news counter.
+  expect(screen.getByText('📰 Indian Express')).toBeTruthy();
+  expect(screen.getByText('🏛 PIB and govt sources')).toBeTruthy();
   expect(screen.getAllByText('The monsoon').length).toBeGreaterThan(0); // today's theme, and tomorrow's too during the setup week
 });
 

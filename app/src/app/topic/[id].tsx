@@ -158,7 +158,7 @@ export default function TopicPage() {
             );
           })
         ) : (
-          <T v="small">Nothing yet. Map an Indian Express article in Current affairs and it is linked here.</T>
+          <T v="small">Nothing yet. Map an Indian Express article in News and it is linked here.</T>
         )}
       </Section>
 

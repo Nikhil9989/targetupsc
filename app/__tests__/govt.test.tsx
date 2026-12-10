@@ -68,7 +68,7 @@ test('map an Economic Survey chapter from its official PDF, save it, and the cou
   const fetchMock = jest.fn(async () => ({ ok: true, status: 200, json: async () => ({ ...MAP, source: 'pdf' }) }));
   global.fetch = fetchMock as unknown as typeof fetch;
   await render(<News />);
-  await fireEvent.press(screen.getByText('Govt'));
+  await fireEvent.press(screen.getByText('PIB & govt'));
   await fireEvent.press(screen.getByText('Economic Survey'));
   expect(screen.getByText('0 of 17 chapters mapped')).toBeTruthy();
   await fireEvent.press(screen.getAllByText('Map to syllabus')[4]); // chapter 5, inflation
@@ -87,7 +87,7 @@ test('map an Economic Survey chapter from its official PDF, save it, and the cou
 test('a 2nd ARC report maps from Claude’s knowledge and says so', async () => {
   global.fetch = jest.fn(async () => ({ ok: true, status: 200, json: async () => ({ ...MAP, source: 'knowledge' }) })) as unknown as typeof fetch;
   await render(<News />);
-  await fireEvent.press(screen.getByText('Govt'));
+  await fireEvent.press(screen.getByText('PIB & govt'));
   await fireEvent.press(screen.getByText('2nd ARC'));
   await fireEvent.press(screen.getAllByText('Map to syllabus')[3]); // 4. Ethics in governance
   await waitFor(() => expect(screen.getByText(/not its full text/)).toBeTruthy());
@@ -98,7 +98,7 @@ test('a 2nd ARC report maps from Claude’s knowledge and says so', async () => 
 test('PIB releases show with their syllabus tags', async () => {
   save('pib-feed', { day: isoDay(), tagger: 'claude', items: [{ id: 'pib-1', title: 'Cabinet approves a new fisheries scheme', link: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=1', published: '', summary: '', feed: 'pib', feedName: 'PIB', papers: ['GS3'], topicIds: ['GS3.AGR.07'], relevance: 5, why: 'Allied sectors: fisheries' }] });
   await render(<News />);
-  await fireEvent.press(screen.getByText('Govt'));
+  await fireEvent.press(screen.getByText('PIB & govt'));
   expect(screen.getByText('Cabinet approves a new fisheries scheme')).toBeTruthy();
   expect(screen.getByText('Allied sectors: fisheries')).toBeTruthy();
   expect(screen.getByText(/1 release worth your time, 0 mapped/)).toBeTruthy();

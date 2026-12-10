@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { ActivityIndicator, Linking, Pressable, TextInput, View } from 'react-native';
 
@@ -17,6 +17,9 @@ import { anchor, topic, TOPICS } from '@/content/syllabus';
 import { load, save, useKV } from '@/data/kv';
 import { fonts, radius, space, usePalette } from '@/theme/tokens';
 
+type NewsView = 'day' | 'ie' | 'govt' | 'revise' | 'month';
+const VIEWS: NewsView[] = ['day', 'ie', 'govt', 'revise', 'month'];
+
 const fd = (iso: string) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
 /** Current affairs: five stories a day, each tied to the syllabus, a card in your words and a Mains angle. */
@@ -27,7 +30,9 @@ export default function News() {
   const [live, setLive] = useKV<Story[] | null>('ca-live-' + dkey(), null);
   const [ca, setCa] = useKV<{ read: string[]; card: string[] }>('hub-ca-' + dkey(), { read: [], card: [] });
   const [mainsQ, setMainsQ] = useKV<string[]>('ca-mains', []);
-  const [view, setView] = useState<'day' | 'ie' | 'govt' | 'revise' | 'month'>('day');
+  const params = useLocalSearchParams<{ view?: string }>();
+  // Open on the view that has something to show: Indian Express works without any setup, today's five need a fetch.
+  const [view, setView] = useState<NewsView>(VIEWS.includes(params.view as NewsView) ? (params.view as NewsView) : live ? 'day' : 'ie');
   const [cur, setCur] = useState<number | null>(null);
   const [mi, setMi] = useState<number | null>(null);
   const [fil, setFil] = useState<string | null>(null);
@@ -64,11 +69,11 @@ export default function News() {
   };
 
   return (
-    <Screen back="Today" title="Current affairs">
+    <Screen back="Today" title="News">
       <Row style={{ marginTop: space.lg, flexWrap: 'wrap' }}>
-        <Chip label="Today’s five" selected={view === 'day'} onPress={() => setView('day')} />
         <Chip label="Indian Express" selected={view === 'ie'} onPress={() => setView('ie')} />
-        <Chip label="Govt" selected={view === 'govt'} onPress={() => setView('govt')} />
+        <Chip label="PIB & govt" selected={view === 'govt'} onPress={() => setView('govt')} />
+        <Chip label="Today’s five" selected={view === 'day'} onPress={() => setView('day')} />
         <Chip label="Revise" selected={view === 'revise'} onPress={() => setView('revise')} />
         <Chip label="Month" selected={view === 'month'} onPress={() => setView('month')} />
       </Row>

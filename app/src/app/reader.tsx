@@ -8,7 +8,7 @@ import { ArticleMapView } from '@/components/article-map';
 import { Box, Button, Row, Sheet, T } from '@/components/ui';
 import { WebReader, type Nav, type ReaderHandle } from '@/components/web-reader';
 import { today as todayPlan } from '@/core/schedule';
-import { isPib } from '@/content/govt';
+import { isPib, PIB_HOME } from '@/content/govt';
 import { anchorsForAi, canon, IE_HOME, isArticle, noteByUrl, optionalsNow, saveArticle, syllabusForAi } from '@/content/reading';
 import { useKV } from '@/data/kv';
 import { space, usePalette } from '@/theme/tokens';
@@ -30,6 +30,7 @@ export default function Reader() {
   void notes; // re-render when a note is saved
   const existing = noteByUrl(nav.url);
   const plan = todayPlan();
+  const onPib = isPib(nav.url);
 
   const doMap = async () => {
     setErr('');
@@ -68,9 +69,9 @@ export default function Reader() {
           </T>
         </Pressable>
         <T v="small" numberOfLines={1} style={{ flex: 1, textAlign: 'center' }}>
-          {nav.title || 'Indian Express'}
+          {nav.title || (onPib ? 'PIB' : 'Indian Express')}
         </T>
-        <Pressable accessibilityRole="button" accessibilityLabel="Indian Express home" hitSlop={12} onPress={() => web.current?.go(IE_HOME)}>
+        <Pressable accessibilityRole="button" accessibilityLabel={onPib ? 'PIB home' : 'Indian Express home'} hitSlop={12} onPress={() => web.current?.go(onPib ? PIB_HOME : IE_HOME)}>
           <T v="h3" color={p.band}>
             Home
           </T>

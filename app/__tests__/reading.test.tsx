@@ -131,7 +131,8 @@ test('current affairs has the Indian Express feed and the revise views', async (
   saveArticle({ url: 'https://indianexpress.com/article/a/', title: 'Saved story', map: MAP, keepCards: [0], keepDrills: [] });
   save('ie-feed', { day: isoDay(), tagger: 'claude', fetchedAt: '', items: [{ id: 'ie-1', title: 'Supreme Court on Governor assent', link: 'https://indianexpress.com/article/india/sc/', published: '', summary: '', feed: 'india', feedName: 'India', papers: ['GS2'], topicIds: [POL], relevance: 5, why: 'Federalism: Article 200' }] });
   await render(<News />);
-  await fireEvent.press(screen.getByText('Indian Express'));
+  // Opens on Indian Express when today's five are not fetched: the view that works without setup.
+  expect(screen.getAllByText('Indian Express').length).toBe(2);
   expect(screen.getByText('Supreme Court on Governor assent')).toBeTruthy();
   expect(screen.getByText('Federalism: Article 200')).toBeTruthy();
   await fireEvent.press(screen.getByText('Revise'));

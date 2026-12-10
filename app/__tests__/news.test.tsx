@@ -25,6 +25,7 @@ const live = (date: string, n: number): Story[] =>
 
 test('no sample stories: the day starts empty and says how it fills in', async () => {
   await render(<News />);
+  await fireEvent.press(screen.getByText('Today’s five'));
   expect(screen.getByText('Today’s five are not in yet')).toBeTruthy();
   expect(screen.queryByText(/sample/i)).toBeNull();
 });
