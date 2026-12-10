@@ -2,10 +2,13 @@ import { router } from 'expo-router';
 import { useRef, useState } from 'react';
 import { Animated, Pressable, TextInput, View } from 'react-native';
 
+import { Tag } from '@/components/paper-role';
 import { Box, Button, Chip, Row, Screen, T } from '@/components/ui';
+import { GUIDES, TOTALS } from '@/content/exam-structure';
 import { PRELIMS } from '@/core/exam';
 import { useProfile, type Profile } from '@/core/profile';
-import { DAY, fromMinutes, hm, now } from '@/core/time';
+import { firstRoundStart, today } from '@/core/schedule';
+import { DAY, fmt, fromMinutes, hm, isoDay, now } from '@/core/time';
 import { save } from '@/data/kv';
 import { fonts, radius, space, usePalette } from '@/theme/tokens';
 
@@ -20,7 +23,9 @@ const AREAS: [string, string, string][] = [
 ];
 const LEVELS = ['New', 'Some', 'Strong'] as const;
 const LANGS = ['Telugu', 'Hindi', 'Tamil', 'Kannada', 'Marathi', 'Bengali', 'Exempt'];
-const STEPS = ['Welcome', 'Commitment', 'Optional', 'Paper A', 'Your day', 'Starting level', 'Done'] as const;
+const STEPS = ['Welcome', 'The exam', 'Commitment', 'Optional', 'Paper A', 'Your day', 'Starting level', 'Done'] as const;
+const PAPER_OF_AREA: Record<string, string> = { his: 'GS1', geo: 'GS1', pol: 'GS2', eco: 'GS3', env: 'GS3', eth: 'GS4', csat: 'CSAT' };
+const openPaper = (id: string) => router.push({ pathname: '/paper/[id]', params: { id } });
 
 /** First-run setup: a short guided path that fills the profile. Most answers are already decided, so one tap each. */
 export default function Onboarding() {
@@ -35,7 +40,7 @@ export default function Onboarding() {
 
   const next = () => {
     if (step === 'Done') {
-      setProfile({ ...d, onboarded: d.onboarded ?? now() });
+      setProfile({ ...d, onboarded: d.onboarded ?? now(), startedOn: d.startedOn ?? isoDay() });
       if (d.why) save('upsc-why', d.why);
       router.replace('/');
       return;
@@ -44,6 +49,7 @@ export default function Onboarding() {
   };
   const cta: Record<(typeof STEPS)[number], string> = {
     Welcome: 'Start',
+    'The exam': 'Got it',
     Commitment: d.pledge ? 'Continue' : 'Hold the button above to sign',
     Optional: `Continue with ${d.optionals.join(' + ')}`,
     'Paper A': d.paperA === 'Exempt' ? 'Continue' : `Keep ${d.paperA}`,
@@ -68,7 +74,7 @@ export default function Onboarding() {
           </T>
           <T v="h1">One attempt. Let’s set it up right.</T>
           <T v="body" style={{ marginTop: space.sm }}>
-            Five short questions build your daily plan. Your answers are already filled in from what you’ve decided, so most are one tap.
+            First a one-minute picture of the exam, then five short questions build your daily plan. Your answers are already filled in from what you’ve decided, so most are one tap.
           </T>
           <Summary
             rows={[
@@ -79,7 +85,35 @@ export default function Onboarding() {
             ]}
           />
           <T v="small" style={{ marginTop: space.sm }}>
-            About 2 minutes.
+            About 3 minutes.
+          </T>
+        </>
+      ) : step === 'The exam' ? (
+        <>
+          <Head k="The exam" q="3 stages, 11 papers, 1 rank" h={`Only the papers marked “Counts for rank” make your score, out of ${TOTALS.final.toLocaleString('en-IN')}. Tap any paper for what it is and how to prepare.`} />
+          {(['Prelims', 'Mains', 'Interview'] as const).map((st, i) => (
+            <View key={st} style={{ marginTop: space.md }}>
+              <T v="h3">
+                {i + 1}. {st}
+                <T v="small">{st === 'Prelims' ? ', about May 2028: gets you into Mains' : st === 'Mains' ? ', about Aug 2028: written, decides most of the rank' : ', Dec 2028 to Feb 2029'}</T>
+              </T>
+              {GUIDES.filter((g) => g.stage === st).map((g) => (
+                <Pressable key={g.id} accessibilityRole="link" accessibilityLabel={`${g.short}, ${g.marks} marks`} onPress={() => openPaper(g.id)} style={({ pressed }) => ({ paddingVertical: 6, borderBottomWidth: 1, borderBottomColor: p.line, opacity: pressed ? 0.7 : 1 })}>
+                  <Row style={{ justifyContent: 'space-between' }}>
+                    <T v="body" style={{ flex: 1 }}>
+                      {g.id === 'LANG' ? `Paper A: ${d.paperA === 'Exempt' ? 'Indian language' : d.paperA}` : g.short}
+                    </T>
+                    <Tag role={g.role} />
+                    <T v="small" style={{ width: 40, textAlign: 'right' }}>
+                      {g.marks}
+                    </T>
+                  </Row>
+                </Pressable>
+              ))}
+            </View>
+          ))}
+          <T v="small" style={{ marginTop: space.md }}>
+            The next questions use these names: GS I to IV are the four General Studies papers, CSAT is Prelims Paper II.
           </T>
         </>
       ) : step === 'Commitment' ? (
@@ -115,7 +149,8 @@ export default function Onboarding() {
         </>
       ) : step === 'Optional' ? (
         <>
-          <Head k="Optional" q="Your Optional subject" h="Prepare two side by side, then keep the stronger one by 25 Jan 2028, before the application." />
+          <Head k="Optional" q="Your Optional subject" h="Two Mains papers, 500 marks of the rank. Prepare two side by side, then keep the stronger one by 25 Jan 2028, before the application." />
+          <LinkText label="What the Optional papers are" onPress={() => openPaper('OPT')} />
           {(['PSIR', 'Statistics'] as const).map((o) => {
             const on = d.optionals.includes(o);
             return (
@@ -134,15 +169,19 @@ export default function Onboarding() {
       ) : step === 'Paper A' ? (
         <>
           <Head k="Paper A" q="Your Paper A language" h="The qualifying Indian-language paper in Mains. 25% is enough, but it can end an attempt." />
+          <LinkText label="What Paper A is" onPress={() => openPaper('LANG')} />
           <Row style={{ flexWrap: 'wrap', marginTop: space.md }}>
             {LANGS.map((l) => (
               <Chip key={l} label={l} selected={d.paperA === l} onPress={() => set({ paperA: l })} />
             ))}
           </Row>
+          <T v="small" style={{ marginTop: space.sm }}>
+            Exempt: only for candidates from Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland or Sikkim, and some candidates with a hearing disability.
+          </T>
         </>
       ) : step === 'Your day' ? (
         <>
-          <Head k="Your day" q="How does your day run?" h="Hours of real study, not hours at the desk. The plan starts 30 minutes after you wake." />
+          <Head k="Your day" q="How does your day run?" h="Hours of real study, not hours at the desk. The plan starts 30 minutes after you wake and fits these hours: the Optionals keep 2½ hours, the rest scales." />
           <Stepper label="Study hours a day" value={`${d.hoursPerDay} h`} onMinus={() => set({ hoursPerDay: Math.max(4, d.hoursPerDay - 1) })} onPlus={() => set({ hoursPerDay: Math.min(12, d.hoursPerDay + 1) })} />
           <Stepper label="Wake up" value={d.wake} onMinus={() => set({ wake: fromMinutes(Math.max(hm('04:00'), hm(d.wake) - 15)) })} onPlus={() => set({ wake: fromMinutes(Math.min(hm('09:00'), hm(d.wake) + 15)) })} />
           <T v="small" style={{ marginTop: space.md }}>
@@ -155,7 +194,15 @@ export default function Onboarding() {
           {areas.map(([k, n, s]) => (
             <View key={k} style={{ marginTop: space.md }}>
               <T v="h3">{n}</T>
-              <T v="small">{s}</T>
+              {PAPER_OF_AREA[k] ? (
+                <Pressable accessibilityRole="link" onPress={() => openPaper(PAPER_OF_AREA[k])} hitSlop={4}>
+                  <T v="small" color={p.band}>
+                    {s}
+                  </T>
+                </Pressable>
+              ) : (
+                <T v="small">{s}</T>
+              )}
               <Row style={{ marginTop: 4 }}>
                 {LEVELS.map((l, v) => (
                   <Chip key={l} label={l} selected={(d.level?.[k] ?? 0) === v} onPress={() => set({ level: { ...d.level, [k]: v as 0 | 1 | 2 } })} />
@@ -170,7 +217,7 @@ export default function Onboarding() {
             ✓
           </T>
           <T v="h1">Your plan is set.</T>
-          <T v="body">{daysToPre.toLocaleString('en-IN')} days to Prelims. Day 1 starts with the first anchor theme.</T>
+          <T v="body">{daysToPre.toLocaleString('en-IN')} days to Prelims. {today().kind === 'setup' ? `Today is day 1. Until round 1 starts on ${fmt(Date.parse(firstRoundStart() + 'T00:00:00+05:30'), { weekday: 'short', day: 'numeric', month: 'short' })}, the setup days get you used to the day on one theme.` : 'Today is day 1 and starts with today’s theme.'}</T>
           <Summary
             rows={[
               ['Target', `${d.target}, one attempt`],
@@ -190,7 +237,7 @@ export default function Onboarding() {
 
       <View style={{ marginTop: space.xl, gap: space.sm }}>
         <Button kind="next" label={cta[step]} disabled={!ok} onPress={next} />
-        {step !== 'Done' && step !== 'Welcome' ? <Button kind="quiet" label="Finish later" onPress={() => (setProfile({ ...d, onboarded: now() }), router.replace('/'))} /> : null}
+        {step !== 'Done' && step !== 'Welcome' ? <Button kind="quiet" label="Finish later" onPress={() => (setProfile({ ...d, onboarded: d.onboarded ?? now(), startedOn: d.startedOn ?? isoDay() }), router.replace('/'))} /> : null}
       </View>
     </Screen>
   );
@@ -207,6 +254,17 @@ function Head({ k, q, h }: { k: string; q: string; h: string }) {
         {h}
       </T>
     </>
+  );
+}
+
+function LinkText({ label, onPress }: { label: string; onPress: () => void }) {
+  const p = usePalette();
+  return (
+    <Pressable accessibilityRole="link" onPress={onPress} hitSlop={6} style={{ marginTop: space.sm }}>
+      <T v="small" color={p.band} style={{ fontFamily: fonts.bodyBold }}>
+        {label}
+      </T>
+    </Pressable>
   );
 }
 

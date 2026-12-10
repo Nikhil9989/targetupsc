@@ -258,3 +258,7 @@ export const mapGovtDoc = (input: {
   todayAnchor?: string;
   optionals: string[];
 }) => call<ArticleMap & { source: 'pdf' | 'text' | 'knowledge' }>('/v1/govt/map', input, 240_000);
+
+/** The lesson writer: one Learn lesson for an anchor theme, written by Claude on the PC (server/src/lesson.ts). */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const writeLessonAi = (input: unknown) => call<any>('/v1/lesson/write', input, 600_000);

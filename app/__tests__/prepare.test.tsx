@@ -118,7 +118,9 @@ test('Prepare tomorrow screen: topics, next step, pairing', async () => {
   setClock(() => at(2026, 12, 14, 20)); // tomorrow is A02
   await render(<Prepare />);
   expect(screen.getByText(anchor('A02')!.title)).toBeTruthy();
-  expect(screen.getByText(/Next: Pair Studio in Settings/)).toBeTruthy();
+  // without Studio the evening is a look at tomorrow in the app, not a pointer to a missing desktop app
+  expect(screen.getByText(/Next: Look over tomorrow’s question and NCERT chapters/)).toBeTruthy();
+  expect(screen.getByText('Look at tomorrow')).toBeTruthy();
   expect(screen.getByText('The week ahead')).toBeTruthy();
   await fireEvent.press(screen.getByText('Pair Studio in Settings'));
   expect(require('expo-router').router.push).toHaveBeenCalledWith('/settings');

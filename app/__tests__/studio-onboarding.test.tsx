@@ -64,18 +64,23 @@ test('a newer pack format is refused with a clear message', async () => {
 test('first-run setup: sign the pledge, pick defaults, finish', async () => {
   await render(<Onboarding />);
   await fireEvent.press(screen.getByText('Start'));
+  // the exam comes first, before any question that names a paper
+  expect(screen.getByText('3 stages, 11 papers, 1 rank')).toBeTruthy();
+  expect(screen.getByLabelText(/CSAT.*200 marks/)).toBeTruthy();
+  await fireEvent.press(screen.getByText('Got it'));
   expect(screen.getByText('Hold the button above to sign')).toBeTruthy();
   await fireEvent(screen.getByLabelText('Hold to sign the pledge'), 'longPress');
   await fireEvent.press(screen.getByText('Continue'));
   await fireEvent.press(screen.getByText('Continue with PSIR + Statistics'));
   await fireEvent.press(screen.getByText('Keep Telugu'));
   await fireEvent.press(screen.getByLabelText('Less: Wake up'));
-  await fireEvent.press(screen.getByText('8 hours from 05:15'));
+  await fireEvent.press(screen.getByText('10 hours from 05:15'));
   await fireEvent.press(screen.getByText('Continue'));
   expect(screen.getByText('Your plan is set.')).toBeTruthy();
   await fireEvent.press(screen.getByText('Open today’s plan'));
   const p = getProfile();
   expect(p.onboarded).toBeTruthy();
+  expect(p.startedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   expect(p.pledge).toBeTruthy();
   expect(p.wake).toBe('05:15');
 });

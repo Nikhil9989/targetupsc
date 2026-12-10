@@ -23,6 +23,8 @@ Before anything is written, the script checks the result:
 
 A lesson that fails is retried once with the problems listed, then reported. Files are marked `meta.src: "claude"` and `reviewed: false`. A01 is `src: "hand"` and is never touched.
 
+The app can also ask for a lesson itself: on a theme with no lesson, Learn shows "Write this lesson" and Prepare shows "Write tomorrow's lesson" and "Write the week's" once the PC is paired. `app/src/content/lesson-writer.ts` sends the same request, runs the same checks, and keeps the result on the phone (kv `lesson-written`), where it ranks with `lessons/<id>.json`.
+
 In the app, layers stack most-personal first:
 1. A TeachMeBetter Studio pack whose sections are tagged with the day's topics adds "From your lecture" notes. Once it has three or more cards for those topics, its cards replace the lesson's.
 2. `lessons/<id>.json`.

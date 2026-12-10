@@ -1,4 +1,5 @@
 /** Who the app is for. Defaults are Nikhil's choices; Settings edits them (stored under upsc-profile). */
+import { isoDay, now } from '@/core/time';
 import { load, save, useKV } from '@/data/kv';
 
 export interface Profile {
@@ -18,6 +19,8 @@ export interface Profile {
   level?: Record<string, 0 | 1 | 2>;
   /** First-run setup finished (ms). */
   onboarded?: number | null;
+  /** ISO date the plan began: day 1. Set when setup finishes. */
+  startedOn?: string | null;
 }
 
 export const DEFAULT_PROFILE: Profile = {
@@ -28,7 +31,7 @@ export const DEFAULT_PROFILE: Profile = {
   chosenOptional: null,
   paperA: 'Telugu',
   wake: '05:30',
-  hoursPerDay: 8,
+  hoursPerDay: 10,
   studyDays: 6,
   why: '',
 };
@@ -47,4 +50,9 @@ export function useProfile(): [Profile, (p: Partial<Profile>) => void] {
 
 export function updateProfile(p: Partial<Profile>) {
   save(PROFILE_KEY, { ...load<Partial<Profile>>(PROFILE_KEY, {}), ...p });
+}
+
+/** Day 1 of the plan: the day setup was finished, or today before setup. */
+export function planStartIso(p: Profile = getProfile(), ms = now()): string {
+  return p.startedOn || (p.onboarded ? isoDay(p.onboarded) : isoDay(ms));
 }

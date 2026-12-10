@@ -5,10 +5,11 @@ import { Pressable, Share, TextInput, View } from 'react-native';
 import { aiConfigured, getAiServer, parsePairLink, ping, pingError, pingMessage, setAiServer } from '@/ai/client';
 import { CloudBackupSection } from '@/components/cloud-backup';
 import { RemindersSection } from '@/components/reminders';
-import { Box, Button, Chip, Row, Screen, Section, T } from '@/components/ui';
+import { Box, Button, Chip, LinkRow, Row, Screen, Section, T } from '@/components/ui';
 import { getDeck, reviewLoad, setDeckMaxGap } from '@/core/deck';
 import { getMaxGap, MAX_GAP_CHOICES } from '@/core/fsrs';
 import { useProfile } from '@/core/profile';
+import { fmt } from '@/core/time';
 import { getSync, OUTBOX_KEY, parseLink, setLink, syncStudio, type SyncState } from '@/content/studio';
 import { exportAll, useKV } from '@/data/kv';
 import { fonts, radius, space, usePalette } from '@/theme/tokens';
@@ -35,7 +36,7 @@ export default function Settings() {
           </Row>
           <Row style={{ justifyContent: 'space-between', marginTop: 8 }}>
             <T v="body">Optional lock-in</T>
-            <T v="h3">{profile.lockIn}</T>
+            <T v="h3">{fmt(Date.parse(profile.lockIn + 'T00:00:00+05:30'), { day: 'numeric', month: 'short', year: 'numeric' })}</T>
           </Row>
         </Box>
         <T v="label" style={{ marginTop: space.lg }}>
@@ -48,6 +49,15 @@ export default function Settings() {
         </Row>
         <T v="small">The day plan starts 30 minutes after you wake.</T>
         <T v="label" style={{ marginTop: space.lg }}>
+          Study hours a day
+        </T>
+        <Row style={{ flexWrap: 'wrap', marginTop: 6 }}>
+          {[6, 7, 8, 9, 10, 11, 12].map((h) => (
+            <Chip key={h} label={`${h} h`} selected={profile.hoursPerDay === h} onPress={() => setProfile({ hoursPerDay: h })} />
+          ))}
+        </Row>
+        <T v="small">The Optionals keep their 2½ hours; every other block grows or shrinks to fit.</T>
+        <T v="label" style={{ marginTop: space.lg }}>
           Optional
         </T>
         <Row style={{ flexWrap: 'wrap', marginTop: 6 }}>
@@ -57,7 +67,8 @@ export default function Settings() {
         </Row>
       </Section>
 
-      <Section title="Claude (AI)" hint="Runs on your PC with your own Claude sign-in. Set it up by running server\pc\setup.ps1 on the PC and scanning the QR code it shows; or type the address and key here.">
+      <Section title="Claude (AI)" hint="Runs on your PC with your own Claude sign-in. Scan the QR code the PC shows, or paste its pairing link here.">
+        <LinkRow label="How to connect your PC" hint="What it does, what works without it, the steps" href="/connect" />
         <T v="label">Server address</T>
         <TextInput
           value={ai.url}
@@ -108,6 +119,11 @@ export default function Settings() {
             Open the paper and sign in
           </T>
         </Pressable>
+      </Section>
+
+      <Section title="Help">
+        <LinkRow label="Words used here" hint="Exam and app terms in plain words" href="/glossary" />
+        <LinkRow label="The exam, paper by paper" href="/exam" />
       </Section>
 
       <Section title="Setup">

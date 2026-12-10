@@ -88,7 +88,7 @@ export default function SyllabusMap() {
         {DEPTH_QUEUE.filter((id) => cov[id]?.d == null)
           .slice(0, 8)
           .map((id) => (
-            <LinkRow key={id} label={topic(id)?.title ?? id} hint={id} href={{ pathname: '/topic/[id]', params: { id } }} />
+            <LinkRow key={id} label={topic(id)?.title ?? id} hint={paperShort(id.split('.')[0])} href={{ pathname: '/topic/[id]', params: { id } }} />
           ))}
       </Section>
 

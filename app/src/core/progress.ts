@@ -4,6 +4,7 @@
  */
 import { getDeck, isLeech } from '@/core/deck';
 import { getDays } from '@/core/days';
+import { planStartIso } from '@/core/profile';
 import { DAY, dayNo, istDate, now } from '@/core/time';
 import { reviewed } from '@/content/answers';
 import { load } from '@/data/kv';
@@ -33,8 +34,11 @@ export function weekStats(weeks = 8, ms = now()): WeekStats[] {
   const aw = reviewed(load<unknown[]>('aw-hist', []));
   const rev = load<[number, 0 | 1][]>('rev-log', []);
   const m0 = mondayOf(ms);
-  return Array.from({ length: weeks }, (_, i) => {
-    const mon = m0 - (weeks - 1 - i) * 7;
+  // no empty weeks from before the plan began: the chart starts at the setup week
+  const first = mondayOf(Date.parse(planStartIso() + 'T00:00:00+05:30'));
+  const n = Math.max(1, Math.min(weeks, Math.floor((m0 - first) / 7) + 1));
+  return Array.from({ length: n }, (_, i) => {
+    const mon = m0 - (n - 1 - i) * 7;
     const inW = (d: number) => d >= mon && d < mon + 7;
     const counted = Object.entries(days).filter(([k, v]) => (v === 'full' || v === 'light') && inW(dayNoOfKey(k))).length;
     const q = [...quiz.filter((x) => inW(dayNo(x.at))).map((x) => (x.max ? Math.max(0, x.marks) / x.max : 0)), ...mocks.filter((x) => inW(x.d)).map((x) => (x.max ? Math.max(0, x.net) / x.max : 0))];

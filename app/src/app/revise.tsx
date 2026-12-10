@@ -183,8 +183,8 @@ export default function Revise() {
           <View style={{ flex: 2 }}>
             {(['new', 'learn', 'young', 'mature'] as const).map((s) => (
               <Row key={s} style={{ marginBottom: 3 }}>
-                <T v="small" style={{ width: 54, fontSize: 12.5 }}>
-                  {s}
+                <T v="small" style={{ width: 74, fontSize: 12.5 }}>
+                  {{ new: 'Not seen', learn: 'Learning', young: 'Under 3 wk', mature: '3 wk +' }[s]}
                 </T>
                 <View style={{ flex: 1 }}>
                   <Bar value={deck.length ? stages[s] / deck.length : 0} color={s === 'mature' ? p.done : s === 'young' ? p.gs : p.rec} height={6} />
