@@ -227,6 +227,40 @@ export function importStudioNote(n: StudioNewsNote, today = dayNo()): boolean {
   return true;
 }
 
+/*
+ * Lesson names. Early captures (extension 0.4.0) named StudyIQ lessons after a switch next to the player
+ * ("Autodone") and courses after the lesson number ("Lecture 1"). Same test as Studio (sources/names.ts).
+ */
+const PLAYER_LABEL = /^(auto\s*-?\s*(play|done|next|complete)?|done|mark(ed)? (as )?(done|complete)|completed?|play(ing)?|pause|next|prev(ious)?|notes?|pdfs?|resources?|overview|description|about|home|dashboard|my courses?|courses?|lectures?|lessons?|videos?|chapters?|class(es)?|parts?|topics?|units?|modules?|sessions?|episodes?|untitled|loading|recorded lecture|study ?iq|sark ?labs)(\s*[-:#.]?\s*\d+)?$/i;
+export function goodName(t: unknown): t is string {
+  if (typeof t !== 'string') return false;
+  const s = t.replace(/\s+/g, ' ').trim();
+  return s.length >= 4 && s.length <= 400 && /[a-z\u0900-\u0c7f]{3}/i.test(s) && !PLAYER_LABEL.test(s) && (/\s/.test(s) || s.length >= 12);
+}
+
+/**
+ * Lecture notes still named "Autodone" (or under a course "Lecture 1") take the name of what they taught,
+ * from their own notes, and their cards follow. Studio sends the lecture's real name too; this makes the
+ * app right even before that arrives. Returns how many notes changed.
+ */
+export function repairLectureNames(): number {
+  const notes = getNotes();
+  let changed = 0;
+  const next = { ...notes };
+  for (const n of Object.values(notes)) {
+    if (n.kind !== 'lecture') continue;
+    const title = goodName(n.title) ? n.title : [n.map?.staticConcept?.title, n.map?.keyTerms?.[0]?.term].find(goodName);
+    const badCourse = n.course !== undefined && !goodName(n.course);
+    if ((!title || title === n.title) && !badCourse) continue;
+    const { course: _c, ...rest } = n;
+    next[n.id] = { ...(badCourse ? rest : n), title: title ?? n.title };
+    if (title && title !== n.title) for (const id of n.cardIds) updateCard(id, { sj: 'News · ' + title.slice(0, 60) });
+    changed++;
+  }
+  if (changed) save(NOTES_KEY, next);
+  return changed;
+}
+
 /** Studio deleted an article: drop its note and the cards you never reviewed; reviewed ones keep their history. */
 export function dropStudioNote(id: string) {
   const notes = getNotes();
