@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Nikhil9989/teachmebetter/contracts/upsc-news-note.schema.json#1.4.0",
-  "title": "UPSC news note 1.4.0",
+  "$id": "https://github.com/Nikhil9989/teachmebetter/contracts/upsc-news-note.schema.json#1.5.0",
+  "title": "UPSC news note 1.5.0",
   "type": "object",
   "properties": {
     "id": {
@@ -368,12 +368,17 @@
       "description": "The study notes (the app's ArticleMap); null until mapped"
     },
     "kind": {
-      "description": "What the note was made from; missing means an article",
+      "description": "What the note was made from; missing means an article. lecture (1.5.0): a lesson captured from a browser tab or a lecture made in Studio",
       "type": "string",
       "enum": [
         "article",
-        "video"
+        "video",
+        "lecture"
       ]
+    },
+    "lectureId": {
+      "description": "Since 1.5.0: the Studio lecture it was made from (its content pack has the same sourceId)",
+      "type": "string"
     },
     "sourceId": {
       "description": "The followed source it came from (Studio's 📡 Daily sources); missing for articles captured in Chrome",

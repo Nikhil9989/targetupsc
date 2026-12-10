@@ -151,7 +151,7 @@ export function NewsRevise({ todayAnchor }: { todayAnchor?: string }) {
                 style={{ alignSelf: 'flex-start', marginBottom: space.sm }}
               />
             ) : null}
-            <ArticleMapView map={open.map} todayAnchor={todayAnchor} />
+            <ArticleMapView map={open.map} todayAnchor={todayAnchor} kind={open.kind} />
           </>
         ) : null}
       </Sheet>

@@ -21,8 +21,11 @@ export function ArticleMapView({
   todayAnchor,
   saved,
   onSave,
+  kind = 'article',
 }: {
   map: ArticleMap;
+  /** What the notes were made from: the headings say lecture or video instead of article. */
+  kind?: 'article' | 'video' | 'lecture';
   todayAnchor?: string;
   /** Card and drill ids already in the deck, when this article was saved before. */
   saved?: { cards: number[]; drills: number[] };
@@ -48,11 +51,11 @@ export function ArticleMapView({
         {map.gist}
       </T>
 
-      <Section title="News to question" hint="The mapping habit: every story walks these four steps.">
+      <Section title={kind === 'article' ? 'News to question' : 'Lesson to question'} hint={kind === 'article' ? 'The mapping habit: every story walks these four steps.' : 'What it covers, the idea behind it, the syllabus line, how it is asked.'}>
         {map.chain.map((c, i) => (
           <Row key={i} style={{ alignItems: 'flex-start', marginBottom: 6 }}>
             <T v="label" style={{ width: 74, marginTop: 3 }} color={p.band}>
-              {c.step}
+              {kind !== 'article' && c.step === 'News' ? 'Covers' : c.step}
             </T>
             <T v="body" style={{ flex: 1 }}>
               {c.text}
@@ -61,7 +64,7 @@ export function ArticleMapView({
         ))}
       </Section>
 
-      <Section title="Article against the syllabus" hint="Tap a topic to open its page; this article is listed there.">
+      <Section title={kind === 'article' ? 'Article against the syllabus' : kind === 'lecture' ? 'Lecture against the syllabus' : 'Video against the syllabus'} hint="Tap a topic to open its page.">
         {map.mapping.map((m, i) => (
           <Box key={i} tone={i === 0 ? 'band' : undefined} style={{ marginBottom: space.sm, padding: space.md }}>
             <T v="label" color={i === 0 ? p.onBand : p.mute}>
