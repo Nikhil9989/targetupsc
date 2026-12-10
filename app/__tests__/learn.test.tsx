@@ -119,3 +119,33 @@ test('Syllabus map and Library render', async () => {
   await render(<Library />);
   expect(screen.getByText('From TeachMeBetter Studio')).toBeTruthy();
 });
+
+describe('readable Learn: mind map and the Close step', () => {
+  test('A01 mind map carries points on branches and on sub-nodes, not only leaves', () => {
+    const L = lessonFor('A01');
+    expect(L.map.length).toBeGreaterThanOrEqual(5);
+    expect(L.map.some((b) => b.pts?.length && b.kids?.length)).toBe(true);
+    expect(L.map.every((b) => (b.kids ?? []).every((k) => k.pts?.length))).toBe(true);
+  });
+  test('a lesson built from the syllabus map has a paper, then topic tree', () => {
+    const L = builtLesson(ANCHORS[5]);
+    expect(L.map.every((b) => (b.kids ?? []).length > 0)).toBe(true);
+  });
+  test('the mind map opens to show every level’s points, and ticks a branch', async () => {
+    const { MindMap } = require('@/components/lesson-visuals');
+    const onCheck = jest.fn();
+    const nodes = [{ k: 'Root branch', pts: ['Branch point'], kids: [{ k: 'Child', pts: ['Child point'], kids: [{ k: 'Grandchild', pts: ['Deep point'] }] }] }];
+    await render(<MindMap center="Theme" nodes={nodes} checked={[]} onCheck={onCheck} />);
+    expect(screen.queryByText('Deep point')).toBeNull();
+    await fireEvent.press(screen.getByText('Open all'));
+    for (const t of ['Branch point', 'Child point', 'Deep point']) expect(screen.getByText(t)).toBeTruthy();
+    await fireEvent.press(screen.getByLabelText('I recalled the branch Root branch'));
+    expect(onCheck).toHaveBeenCalledWith(0);
+  });
+  test('Explain renders with no attempt yet (Close used to crash on open)', async () => {
+    const { Explain } = require('@/components/explain');
+    const L = lessonFor('A01');
+    await render(<Explain concept={L.teach} lesson={L} state={{ text: '', att: [] }} onChange={() => {}} />);
+    expect(screen.getByText('Write 25+ words to check')).toBeTruthy();
+  });
+});

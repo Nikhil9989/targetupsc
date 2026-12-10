@@ -326,27 +326,129 @@
   "MAP": [
     {
       "k": "Mechanism",
-      "a": "Land–sea heating, ITCZ, jets"
+      "a": "Land–sea heating, ITCZ, jets",
+      "pts": [
+        "Land heats faster than sea; a low forms over north-west India and Tibet."
+      ],
+      "kids": [
+        {
+          "k": "ITCZ shift",
+          "pts": [
+            "The convergence zone moves north over the Ganga plain in summer."
+          ]
+        },
+        {
+          "k": "Jet streams",
+          "pts": [
+            "Westerly jet moves north of the Himalaya.",
+            "Tropical easterly jet sets in over the peninsula."
+          ]
+        }
+      ]
     },
     {
       "k": "Variability",
-      "a": "El Niño, IOD, breaks"
+      "a": "El Niño, IOD, breaks",
+      "kids": [
+        {
+          "k": "El Niño",
+          "pts": [
+            "Warm central Pacific, usually a weak monsoon."
+          ]
+        },
+        {
+          "k": "Indian Ocean Dipole",
+          "pts": [
+            "A positive IOD can offset El Niño."
+          ]
+        },
+        {
+          "k": "Break spells",
+          "pts": [
+            "Trough moves to the Himalayan foothills; plains go dry.",
+            "MJO drives active and break phases."
+          ]
+        }
+      ]
     },
     {
       "k": "Farms",
-      "a": "Rainfed half, kharif"
+      "a": "Rainfed half, kharif",
+      "pts": [
+        "About half of net sown area is rainfed."
+      ],
+      "kids": [
+        {
+          "k": "Kharif crops",
+          "pts": [
+            "Rice, pulses, oilseeds, cotton depend on June–September rain."
+          ]
+        },
+        {
+          "k": "Reservoirs",
+          "pts": [
+            "Monsoon inflows decide rabi irrigation too."
+          ]
+        }
+      ]
     },
     {
       "k": "Prices",
-      "a": "Food inflation, RBI"
+      "a": "Food inflation, RBI",
+      "kids": [
+        {
+          "k": "Food inflation",
+          "pts": [
+            "Food has a large weight in CPI; weak rain pushes it up."
+          ]
+        },
+        {
+          "k": "RBI",
+          "pts": [
+            "Inflation-targeting at 4% (±2%) means rain shocks feed into rate decisions."
+          ]
+        },
+        {
+          "k": "Budget",
+          "pts": [
+            "Relief, MSP and fertiliser subsidy costs rise in a bad year."
+          ]
+        }
+      ]
     },
     {
       "k": "Disasters",
-      "a": "DM Act 2005, NDRF/SDRF"
+      "a": "DM Act 2005, NDRF/SDRF",
+      "pts": [
+        "Floods and droughts in the same season, in different regions."
+      ],
+      "kids": [
+        {
+          "k": "Institutions",
+          "pts": [
+            "NDMA under the Disaster Management Act 2005.",
+            "NDRF and SDRF fund relief."
+          ]
+        }
+      ]
     },
     {
       "k": "Data",
-      "a": "LPA, 96–104% normal"
+      "a": "LPA, 96–104% normal",
+      "kids": [
+        {
+          "k": "Long Period Average",
+          "pts": [
+            "About 87 cm for June to September, the base for 'normal'."
+          ]
+        },
+        {
+          "k": "IMD categories",
+          "pts": [
+            "96–104% of LPA is normal; below 90% is deficient."
+          ]
+        }
+      ]
     }
   ],
   "CARDS": [

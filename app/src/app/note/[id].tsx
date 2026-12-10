@@ -13,10 +13,12 @@ import { useMemo, useState } from 'react';
 import { Linking, Pressable, View } from 'react-native';
 
 import { ArticleMapView } from '@/components/article-map';
+import { Bullets, TermTable } from '@/components/lesson-visuals';
 import { Bar, Box, Button, Chip, Row, Screen, Section, Sheet, T } from '@/components/ui';
 import { DECK_KEY, getDeck, rate, type Card } from '@/core/deck';
 import { dayNo, fmt, plural } from '@/core/time';
 import { getPacks, type Pack } from '@/content/packs';
+import { topic } from '@/content/syllabus';
 import { cardsOf, getNotes, watchUrl, type NewsNote } from '@/content/reading';
 import { useKV } from '@/data/kv';
 import { fonts, radius, space, usePalette } from '@/theme/tokens';
@@ -90,12 +92,12 @@ export default function NoteScreen() {
           <View style={{ borderLeftWidth: 2, borderLeftColor: p.line, marginLeft: 6, paddingLeft: space.md }}>
             {n.moments.map((m) => (
               <Pressable key={m.t} onPress={() => open(m.t)} accessibilityRole="link" style={{ paddingVertical: 6 }}>
-                <View style={{ position: 'absolute', left: -space.md - 6, top: 12, width: 10, height: 10, borderRadius: 5, backgroundColor: p.band }} />
+                <View style={{ position: 'absolute', left: -space.md - 6, top: 15, width: 10, height: 10, borderRadius: 5, backgroundColor: p.band }} />
                 <Row style={{ alignItems: 'baseline' }}>
                   <T v="label" color={p.band} style={{ width: 56, fontFamily: fonts.bodyBold }}>
                     {mmss(m.t)}
                   </T>
-                  <T v="body" style={{ flex: 1 }}>
+                  <T v="read" style={{ flex: 1 }}>
                     {m.label}
                   </T>
                 </Row>
@@ -124,31 +126,33 @@ export default function NoteScreen() {
                     <T v="h3" style={{ flex: 1 }}>
                       {s.title}
                     </T>
-                    <T v="small">{on ? '▾' : '▸'}</T>
+                    <T v="h3" color={p.mute} style={{ marginLeft: space.sm }}>
+                      {on ? '−' : '+'}
+                    </T>
                   </Row>
                   {on ? (
                     <View style={{ marginTop: space.sm }}>
-                      {s.summary ? <T v="body">{s.summary}</T> : null}
-                      {(s.keyIdeas ?? []).map((k, i) => (
-                        <T key={i} v="body" style={{ marginTop: 4 }}>
-                          • {k}
-                        </T>
-                      ))}
-                      {(s.terms ?? []).length ? (
-                        <View style={{ marginTop: space.sm }}>
-                          {(s.terms ?? []).map((t, i) => (
-                            <T key={i} v="small" style={{ marginTop: 2 }}>
-                              <T v="small" style={{ fontFamily: fonts.bodyBold }}>
-                                {t.term}:
-                              </T>{' '}
-                              {t.meaning}
-                            </T>
-                          ))}
+                      {/* Summary first in reading size, then key ideas as separate chunks, then terms as a glossary table. */}
+                      {s.summary ? <T v="read">{s.summary}</T> : null}
+                      {(s.keyIdeas ?? []).length ? (
+                        <View style={{ marginTop: space.md }}>
+                          <T v="label" style={{ marginBottom: 4 }}>
+                            Key ideas
+                          </T>
+                          <Bullets items={s.keyIdeas ?? []} gap={8} />
                         </View>
                       ) : null}
-                      <Row style={{ flexWrap: 'wrap', marginTop: space.sm }}>
+                      {(s.terms ?? []).length ? (
+                        <View style={{ marginTop: space.md, padding: space.md, borderRadius: radius.sm, backgroundColor: p.bg }}>
+                          <T v="label" style={{ marginBottom: 2 }}>
+                            Terms
+                          </T>
+                          <TermTable terms={s.terms ?? []} />
+                        </View>
+                      ) : null}
+                      <Row style={{ flexWrap: 'wrap', marginTop: space.md }}>
                         {s.topics.map((t) => (
-                          <Chip key={t.id} label={t.id} onPress={() => router.push({ pathname: '/topic/[id]', params: { id: t.id } })} />
+                          <Chip key={t.id} label={(topic(t.id)?.title ?? t.id).split(':')[0]} color={p.mute} onPress={() => router.push({ pathname: '/topic/[id]', params: { id: t.id } })} />
                         ))}
                       </Row>
                     </View>

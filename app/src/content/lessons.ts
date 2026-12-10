@@ -33,6 +33,17 @@ export interface Concept {
   mis: { re?: RegExp; text?: string; fix: string }[];
   model?: string;
 }
+/**
+ * A mind map node. Any node, at any depth, can carry its own points, not only the leaves
+ * (Nikhil, 2026-12-10). Old lessons with flat { k, a } branches still read as a one-level map.
+ */
+export interface MapNode {
+  k: string;
+  /** A one-line gloss shown under the node's name. */
+  a?: string;
+  pts?: string[];
+  kids?: MapNode[];
+}
 export interface Angle {
   p: string;
   ids: string[];
@@ -55,7 +66,7 @@ export interface Lesson {
   ncert: { cl: string; b: string; t: string; m: number; d?: boolean }[];
   facts: { id: string; q: string; a: string }[];
   depth: { id: string; mins: number; src: string; cps: string[] };
-  map: { k: string; a: string }[];
+  map: MapNode[];
   cards: { id: string; q: string; a: string }[];
   links: { p: string; re: RegExp }[];
   explain: Concept[];
@@ -162,7 +173,15 @@ export function builtLesson(a: Anchor): Lesson {
     }),
     facts: [],
     depth: { id: depthId, mins: 90, src: (topic(depthId)?.rings['2'] ?? topic(depthId)?.rings['1'] ?? []).join('; '), cps: ['Read the core text once, end to end', 'Make notes in your own words', 'Recall without notes, then check the gaps'] },
-    map: papers.map((p) => ({ k: PAPER_HOME[p] ?? p, a: a.by_paper[p].map((id) => topic(id)?.title.split(':')[0]).join(', ') })),
+    // Paper, then its topics; a topic's own sub-parts (after the colon) become that node's points.
+    map: papers.map((p) => ({
+      k: PAPER_HOME[p] ?? p,
+      kids: a.by_paper[p].map((id) => {
+        const [head, rest] = (topic(id)?.title ?? id).split(/:(.*)/s);
+        const pts = (rest ?? '').split(/[;,]/).map((x) => x.trim()).filter((x) => x.length > 2);
+        return { k: head.trim(), ...(pts.length > 1 ? { pts } : {}) };
+      }),
+    })),
     cards: [],
     links: papers.map((p) => ({ p: PAPER_HOME[p] ?? p, re: new RegExp(a.by_paper[p].flatMap((id) => words(topic(id)?.title ?? '').slice(0, 3)).join('|') || p, 'i') })),
     explain: concepts,
