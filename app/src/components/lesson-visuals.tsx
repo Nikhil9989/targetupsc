@@ -269,6 +269,8 @@ export function PaperWeb({
 
 /* ---------- Mind map ---------- */
 
+const clock = (t: number) => (t >= 3600 ? `${Math.floor(t / 3600)}:${String(Math.floor((t % 3600) / 60)).padStart(2, '0')}:${String(Math.floor(t % 60)).padStart(2, '0')}` : `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`);
+
 const BRANCH = (p: Palette) => [p.band, p.stat, p.psir, p.amber, p.done, p.gs, p.essay];
 
 const hasMore = (n: MapNode) => !!(n.pts?.length || n.kids?.length);
@@ -283,12 +285,18 @@ export function MindMap({
   nodes,
   checked,
   onCheck,
+  onTime,
+  levels,
 }: {
   center: string;
   nodes: MapNode[];
   /** Top-level branches ticked as recalled. */
   checked?: number[];
   onCheck?: (i: number) => void;
+  /** Nodes with a time (lecture concept trees) show it; tapping it opens the video there. */
+  onTime?: (t: number) => void;
+  /** Deep trees: open one level at a time, besides Open all (progressive disclosure, then a full pass for revision). */
+  levels?: boolean;
 }) {
   const p = usePalette();
   const cols = BRANCH(p);
@@ -299,6 +307,12 @@ export function MindMap({
   const walk = (ns: MapNode[], pre: string) => ns.forEach((n, i) => hasMore(n) && (allPaths.push(pre + i), walk(n.kids ?? [], pre + i + '.')));
   walk(nodes, '');
   const allOpen = allPaths.length > 0 && allPaths.every((x) => open[x]);
+  // Levels: a path's depth is its number of dots. Shown levels = 1 + the deepest depth whose nodes are all open.
+  const depthOf = (path: string) => path.split('.').length - 1;
+  const maxDepth = allPaths.reduce((m, x) => Math.max(m, depthOf(x)), -1);
+  let shown = 0;
+  while (shown <= maxDepth && allPaths.filter((x) => depthOf(x) === shown).every((x) => open[x])) shown++;
+  const openTo = (d: number) => setOpen(Object.fromEntries(allPaths.filter((x) => depthOf(x) < d).map((x) => [x, true])));
 
   // Radial overview.
   const W = 340,
@@ -321,10 +335,22 @@ export function MindMap({
           accessibilityRole={more ? 'button' : undefined}
           accessibilityState={more ? { expanded: isOpen } : undefined}
           style={{ flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 4 }}>
+          {onTime && node.t !== undefined ? (
+            <Pressable onPress={() => onTime(node.t!)} accessibilityRole="link" accessibilityLabel={`Watch from ${clock(node.t)}`} hitSlop={6} style={{ marginRight: space.sm, paddingTop: depth ? 2 : 4 }}>
+              <T v="label" color={p.band} style={{ fontFamily: fonts.bodyBold }}>
+                {clock(node.t)}
+              </T>
+            </Pressable>
+          ) : null}
           <View style={{ flex: 1 }}>
             <T v={depth ? 'body' : 'h3'} style={depth ? { fontFamily: fonts.bodyBold } : undefined}>
               {node.k}
             </T>
+            {node.brief ? (
+              <T v="small" color={p.amber} style={{ marginTop: 1 }}>
+                Mentioned in passing
+              </T>
+            ) : null}
             {node.a ? (
               <T v="note" style={{ marginTop: 1 }}>
                 {node.a}
@@ -401,15 +427,27 @@ export function MindMap({
       </View>
 
       {anyMore ? (
-        <Pressable
-          onPress={() => setOpen(allOpen ? {} : Object.fromEntries(allPaths.map((x) => [x, true])))}
-          accessibilityRole="button"
-          hitSlop={8}
-          style={{ alignSelf: 'flex-end', marginTop: space.sm }}>
-          <T v="note" color={p.band} style={{ fontFamily: fonts.bodyBold }}>
-            {allOpen ? 'Close all' : 'Open all'}
-          </T>
-        </Pressable>
+        <Row gap={space.lg} style={{ justifyContent: 'flex-end', alignItems: 'baseline', marginTop: space.sm }}>
+          {levels && maxDepth > 0 ? (
+            <>
+              <T v="small" color={p.mute}>
+                Level {Math.min(shown + 1, maxDepth + 2)} of {maxDepth + 2}
+              </T>
+              {!allOpen ? (
+                <Pressable onPress={() => openTo(shown + 1)} accessibilityRole="button" hitSlop={8}>
+                  <T v="note" color={p.band} style={{ fontFamily: fonts.bodyBold }}>
+                    One level deeper
+                  </T>
+                </Pressable>
+              ) : null}
+            </>
+          ) : null}
+          <Pressable onPress={() => setOpen(allOpen ? {} : Object.fromEntries(allPaths.map((x) => [x, true])))} accessibilityRole="button" hitSlop={8}>
+            <T v="note" color={p.band} style={{ fontFamily: fonts.bodyBold }}>
+              {allOpen ? 'Close all' : 'Open all'}
+            </T>
+          </Pressable>
+        </Row>
       ) : null}
 
       {nodes.map((b, i) => {
