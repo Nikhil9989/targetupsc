@@ -7,6 +7,7 @@ import Revise from '@/app/revise';
 import TopicPage from '@/app/topic/[id]';
 import { linkedTopics, topic, treePlace } from '@/content/syllabus';
 import { addCard, ensureDeck, getDeck } from '@/core/deck';
+import { at, setClock } from '@/core/time';
 import { memoryBackend, setBackend } from '@/data/kv';
 
 jest.mock('expo-router', () => ({
@@ -19,12 +20,16 @@ jest.mock('react-native-safe-area-context', () => {
   return { SafeAreaView: View, SafeAreaProvider: View, useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) };
 });
 
+afterEach(() => setClock(() => Date.now()));
+
 beforeEach(() => {
   setBackend(memoryBackend());
   ensureDeck();
 });
 
 test('Today hub shows the day, the counters and the theme', async () => {
+  // The hub shows the block that is on now, so pin the clock: 10 Dec 2026, 08:30 IST, setup week, during the theme's block.
+  setClock(() => at(2026, 12, 10, 8, 30));
   await render(<Today />);
   expect(screen.getByText('Your day')).toBeTruthy();
   expect(screen.getByText('Cards to revise')).toBeTruthy();
