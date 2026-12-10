@@ -7,7 +7,7 @@
 import { load } from '@/data/kv';
 
 import { majorOf, PACK_MAJOR } from './packs';
-import type { Concept, Lesson } from './lessons';
+import type { Concept, Lesson, MapNode } from './lessons';
 
 export const LESSONS_KEY = 'tmb-lessons';
 
@@ -35,7 +35,7 @@ export interface LessonPack {
   angles: { p: string; ids: string[]; pts: string[] }[];
   facts: { id: string; q: string; a: string; refs: string[] }[];
   depth: { id: string; mins: number; src: string; cps: string[] };
-  map: { k: string; a: string }[];
+  map: MapNode[];
   cards: { id: string; q: string; a: string; topics: string[]; refs: string[] }[];
   explain: PackConcept[];
   teach: PackConcept;

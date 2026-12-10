@@ -107,6 +107,24 @@ The check in the prototype is a mock: keyword and misconception patterns per con
 
 Still no red: missed answers are amber with an explanation. The NCERT list follows the NCERT track (anchors[].ncert_all, with the ncert_daily chapters marked "reread this morning" so the hub and this screen agree).
 
+## Reading screens: Learn, lectures, the Optional (2026-12-10)
+
+Study screens are read for hours on a phone, so they get their own rules on top of the visual system. Components in `app/src/components/lesson-visuals.tsx`. Before and after at 390 px: `docs/screenshots/learn-readable/`.
+
+| Rule | Principle | Reasoning |
+| --- | --- | --- |
+| Lesson text one step up: `read` 17 px on a 28 px line (1.65); hints `note` 15 on 22 in the muted ink (6:1 contrast on white) | Legibility, cognitive load | 14 px grey hints and 16 px body tire the eye over a 4 to 5 hour block. A taller line stops paragraphs reading as walls. |
+| Points as hanging-indent bullets with a coloured dot, gaps between points; no run-on paragraphs | Chunking, Gestalt proximity | Wrapped lines sit under the text, not the dot, so each point reads as one unit. |
+| The opening chain drawn as a flow: icon nodes joined by arrows, your guess ringed in amber | Dual coding, schema building | Each link cues the next; five separate boxes did not show cause and effect. |
+| Papers as a web: the theme in the centre, one circle per paper, spoke thickness = topics, done papers green, stretch dashed | Advance organiser, picture superiority | The whole shape first, then one paper's notes, joined to its circle by the same colour rail. |
+| Data as paired bars (actual filled, normal outlined); the % gap shows only after you pick | Graphical perception, retrieval first | Lengths are compared faster than digits; printing the gap first would give away the CSAT answer. |
+| Mind map as a radial picture plus an outline tree. Any node at any depth can hold points (Nikhil, 2026-12-10), opened with + / −, "Open all" for revision; dots on the picture show how much sits under a branch | Dual coding, progressive disclosure | The picture gives the shape at a glance; the tree holds the detail without crowding the first screen. |
+| Lecture notes: summary at reading size, key ideas as bullets, terms as a two-column glossary | Chunking, scanning | You scan for the term on the left and read the meaning on the right. |
+| Optional reading as a numbered ladder (basics, standard book, recall) | Goal-gradient, implementation intentions | A real sequence, so it is numbered, and the next rung is always obvious. |
+| No italics for long text; text inputs at 17 px | Legibility | Italic slows reading; what you type should be as easy to reread as what you read. |
+
+Mind map data (`MapNode` in `app/src/content/lessons.ts`): `{ k, a?, pts?, kids? }`, nested. Old flat `{ k, a }` maps still work. The server's lesson writer asks for branch points and 2 to 4 sub-ideas with their own points; maps built from the syllabus go paper, then topic, with a topic's sub-parts as that node's points.
+
 ## Screen: Revision deck
 
 Prototype: `prototype/screens/revision-deck.html`, with a 34-card sample deck and 30 days of sample history. Opened from the hub's Revise counter or the Practice tab. It reads and writes the same `hub-deck` store as the hub and the Learn screen, so a card made anywhere shows up here.

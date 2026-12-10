@@ -18,7 +18,7 @@ import Svg, { Circle } from 'react-native-svg';
 
 import { fonts, radius, space, type as ts, usePalette, type Palette } from '@/theme/tokens';
 
-type Variant = 'hero' | 'h1' | 'h2' | 'h3' | 'body' | 'small' | 'label' | 'num';
+type Variant = 'hero' | 'h1' | 'h2' | 'h3' | 'body' | 'read' | 'small' | 'note' | 'label' | 'num';
 
 const variantStyle = (p: Palette, v: Variant): TextStyle =>
   (({
@@ -28,7 +28,10 @@ const variantStyle = (p: Palette, v: Variant): TextStyle =>
     h2: { fontFamily: fonts.head, fontSize: ts.h2, lineHeight: 26, color: p.ink, letterSpacing: -0.2 },
     h3: { fontFamily: fonts.head, fontSize: ts.h3, lineHeight: 22, color: p.ink },
     body: { fontFamily: fonts.body, fontSize: ts.body, lineHeight: 24, color: p.ink },
+    // Study reading: one step up and a 1.65 line, so a paragraph of lesson text never feels like a wall.
+    read: { fontFamily: fonts.body, fontSize: ts.read, lineHeight: 28, color: p.ink },
     small: { fontFamily: fonts.body, fontSize: ts.small, lineHeight: 20, color: p.mute },
+    note: { fontFamily: fonts.body, fontSize: ts.note, lineHeight: 22, color: p.mute },
     // Labels stay in sentence case: quieter than the heading they sit near, never shouting.
     label: { fontFamily: fonts.bodyBold, fontSize: ts.label, lineHeight: 18, color: p.mute },
     num: { fontFamily: fonts.headHeavy, fontSize: ts.num, lineHeight: 28, color: p.ink, letterSpacing: -0.4, fontVariant: ['tabular-nums'] },
