@@ -3,7 +3,7 @@
  * The sample is Studio's own contract file (contracts/teachmebetter/sample-news.json).
  */
 import { DECK_KEY, getDeck } from '@/core/deck';
-import { canon, getNotes, importStudioNote, materialCards, materialOn, reviewSet, saveArticle, STUDIO_DRILLS, videoIdOf, watchUrl, type StudioNewsNote } from '@/content/reading';
+import { byCourse, canon, getNotes, importStudioNote, materialCards, materialOn, reviewSet, saveArticle, STUDIO_DRILLS, videoIdOf, watchUrl, type StudioNewsNote } from '@/content/reading';
 import { autoStudio, getSync, parseLink, setLink, syncStudio } from '@/content/studio';
 import { memoryBackend, save, setBackend } from '@/data/kv';
 import { dayNo } from '@/core/time';
@@ -139,4 +139,29 @@ test("the day's material lists Studio notes of that day, and its cards due first
   const cs = materialCards(day, today);
   expect(cs.at(-1)!.id).toBe(ids[0]);
   expect(cs.length).toBe(getNotes()[note.id].cardIds.length + ids.length);
+});
+
+/* ---------- Lectures (contract 1.5.0): lessons captured from course sites ---------- */
+
+const sampleLecture = sampleNews.notes.find((n) => n.kind === 'lecture')!;
+const lecture = { ...sampleLecture, map: sampleLecture.map && { ...sampleLecture.map, cards: sampleLecture.map.cards.map((c) => ({ q: 'Lecture: ' + c.q, a: c.a })), prelimsDrills: [] } };
+
+test('a lecture note keeps its course, lecture id and lesson tag, and groups by course', () => {
+  expect(sampleLecture).toBeDefined();
+  expect(canon(lecture.url)).toBe(lecture.url); // the ?tmb= lesson tag is kept, so lessons of one player page stay apart
+  expect(importStudioNote(lecture)).toBe(true);
+  const n = getNotes()[lecture.id];
+  expect(n.kind).toBe('lecture');
+  expect(n.course).toBe(lecture.section);
+  expect(n.lectureId).toBe(lecture.lectureId);
+  expect(n.src).toBe('SarkLabs');
+  expect(n.moments).toEqual(lecture.moments);
+  expect(n.cardIds.length).toBe(lecture.map!.cards.length);
+  const other = { ...lecture, id: 'x', title: 'Another lesson', section: 'Polity for Prelims and Mains' } as never;
+  const groups = byCourse([n, { ...n, id: 'ie-other', title: 'Second lesson' }, { ...n, id: 'ie-yt', src: 'StudyIQ', course: 'History' }]);
+  expect(groups.map((g) => [g.site, g.course, g.notes.length])).toEqual([
+    ['SarkLabs', lecture.section, 2],
+    ['StudyIQ', 'History', 1],
+  ]);
+  void other;
 });

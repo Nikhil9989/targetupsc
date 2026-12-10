@@ -183,8 +183,8 @@ export default function Today() {
               label="📡 Today’s material"
               hint={
                 mat.length
-                  ? `${plural(mat.filter((n) => n.kind === 'video').length, 'video')} · ${plural(mat.filter((n) => n.kind !== 'video').length, 'article')} · ${plural(matCards.length, 'card')}, made on your PC`
-                  : 'Nothing in yet. Studio makes it from your YouTube channels and websites.'
+                  ? [['lecture', 'lecture'], ['video', 'video'], ['article', 'article']].map(([k, w]) => mat.filter((n) => (n.kind ?? 'article') === k).length && plural(mat.filter((n) => (n.kind ?? 'article') === k).length, w)).filter(Boolean).concat(plural(matCards.length, 'card')).join(' · ')
+                  : 'Nothing in yet. Studio makes it from your lessons, channels and websites.'
               }
               right={mat.length ? String(mat.length) : undefined}
               href="/material"
