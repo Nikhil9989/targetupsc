@@ -1,5 +1,5 @@
 {
-  "contract": "1.8.0",
+  "contract": "1.9.0",
   "kind": "lesson",
   "anchorId": "A01",
   "title": "The monsoon",
@@ -175,5 +175,148 @@
     "Angles from two or more papers",
     "One number or example",
     "A way forward to end"
+  ],
+  "diagrams": [
+    {
+      "id": "d3b6c86d260",
+      "title": "Why the winds turn",
+      "look": "Each step causes the next: heat, then pressure, then wind",
+      "place": "angle:GS1",
+      "topicIds": [
+        "GS1.GEO.04"
+      ],
+      "refs": [
+        "sample-monsoon:000"
+      ],
+      "type": "flow",
+      "steps": [
+        {
+          "label": "Land heats",
+          "note": "Faster than the sea in summer"
+        },
+        {
+          "label": "Low pressure",
+          "note": "Over north-west India"
+        },
+        {
+          "label": "Moist winds drawn in",
+          "note": "South-west, from the sea"
+        }
+      ]
+    },
+    {
+      "id": "d0ffb1f814e",
+      "title": "A weak monsoon",
+      "look": "One shortfall reaches farms, prices and the budget",
+      "place": "theme",
+      "topicIds": [
+        "GS3.AGR.01",
+        "GS3.ECO.06"
+      ],
+      "refs": [],
+      "type": "cause",
+      "causes": [
+        {
+          "label": "Rains fail",
+          "note": ""
+        }
+      ],
+      "effect": {
+        "label": "Kharif output falls",
+        "note": "Rainfed farms hit first"
+      },
+      "effects": [
+        {
+          "label": "Food prices rise",
+          "note": ""
+        },
+        {
+          "label": "Rural demand weakens",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "dbb7be4a485",
+      "title": "What drives the monsoon",
+      "look": "Two drivers near the ground, two jets above",
+      "place": "concept:x1",
+      "topicIds": [
+        "GS1.GEO.04"
+      ],
+      "refs": [],
+      "type": "structure",
+      "root": "Monsoon drivers",
+      "parts": [
+        {
+          "label": "Land-sea contrast",
+          "note": "",
+          "id": "p1",
+          "parent": ""
+        },
+        {
+          "label": "ITCZ shift",
+          "note": "Moves north in summer",
+          "id": "p2",
+          "parent": ""
+        },
+        {
+          "label": "Jet streams",
+          "note": "",
+          "id": "p3",
+          "parent": ""
+        },
+        {
+          "label": "Tropical easterly jet",
+          "note": "Sets in at the burst",
+          "id": "p4",
+          "parent": "p3"
+        },
+        {
+          "label": "Subtropical westerly jet",
+          "note": "Moves north of the Himalaya",
+          "id": "p5",
+          "parent": "p3"
+        }
+      ]
+    },
+    {
+      "id": "d5901275e12",
+      "title": "Kharif and rabi",
+      "look": "The monsoon sets the kharif calendar",
+      "place": "angle:GS3",
+      "topicIds": [
+        "GS3.AGR.01"
+      ],
+      "refs": [],
+      "type": "compare",
+      "cols": [
+        "Kharif",
+        "Rabi"
+      ],
+      "rows": [
+        {
+          "k": "Sown",
+          "v": [
+            "With the monsoon",
+            "After the monsoon"
+          ]
+        },
+        {
+          "k": "Water",
+          "v": [
+            "Rain",
+            "Irrigation and soil moisture"
+          ]
+        },
+        {
+          "k": "Crops",
+          "v": [
+            "Rice, cotton",
+            "Wheat, mustard"
+          ]
+        }
+      ]
+    }
   ]
 }

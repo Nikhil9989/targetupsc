@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 
+import { Boards } from '@/components/board';
 import { Explain, type ExplainState } from '@/components/explain';
 import { Bullets, DataBars, FlowChain, MindMap, PaperWeb } from '@/components/lesson-visuals';
 import { Bar, Box, Button, Chip, LinkRow, Row, Screen, Section, Sheet, T, Why } from '@/components/ui';
@@ -12,6 +13,7 @@ import { dayPlan, firstRead, stepMinutes, today } from '@/core/schedule';
 import { aiConfigured } from '@/ai/client';
 import { writeLesson } from '@/content/lesson-writer';
 import { dayNo, dkey, now } from '@/core/time';
+import { diagramsAt } from '@/content/diagrams';
 import { lessonFor, type Lesson } from '@/content/lessons';
 import { ncertRow, paperShort, RINGS, topic } from '@/content/syllabus';
 import { Linking } from 'react-native';
@@ -243,6 +245,15 @@ function Ask({ L, S, put }: P) {
           <FlowChain steps={L.chain} highlight={S.guess} />
         </View>
       ) : null}
+      {/* The big picture goes on the board once you have guessed (prediction first, then the answer drawn). */}
+      {(S.guess || S.guessText.trim()) && diagramsAt(L.diagrams, 'theme').length ? (
+        <View style={{ marginTop: space.lg }}>
+          <T v="h3" style={{ marginBottom: space.sm }}>
+            The big picture
+          </T>
+          <Boards ds={diagramsAt(L.diagrams, 'theme')} />
+        </View>
+      ) : null}
       {S.guess || S.guessText.trim() ? (
         <Box tone="soft" style={{ marginTop: space.lg }}>
           <T v="label">Where today ends, 150 words</T>
@@ -297,6 +308,8 @@ function Papers({ L, S, put }: P) {
         <View style={{ marginTop: space.sm }}>
           <Bullets items={a.pts} color={c} gap={10} />
         </View>
+        {/* The board sits right under the points it explains, in the paper's colour (spatial contiguity). */}
+        <Boards key={a.p} ds={diagramsAt(L.diagrams, `angle:${a.p}`)} color={c} style={{ marginTop: space.md }} />
         <Row style={{ flexWrap: 'wrap', marginTop: space.md }}>
           {[...a.ids, ...(a.str ?? [])].map((id) => (
             <Chip key={id} label={shortTitle(id)} color={p.mute} onPress={() => router.push({ pathname: '/topic/[id]', params: { id } })} />
@@ -524,8 +537,27 @@ function ExplainStep({ L, S, put }: P) {
       <View style={{ marginTop: space.md }}>
         <Explain key={sel.id} concept={sel} lesson={L} state={S.ex[sel.id] ?? { text: '', att: [] }} onChange={(st) => put({ ex: { ...S.ex, [sel.id]: st } })} />
       </View>
+      <ConceptBoard key={'b' + sel.id} L={L} id={sel.id} tried={(S.ex[sel.id]?.att.length ?? 0) > 0} />
     </View>
   );
+}
+
+/**
+ * A concept's board. It opens by itself after your first try, so you explain from memory before you see it
+ * (retrieval first, then the picture to check against); you can still open it earlier.
+ */
+function ConceptBoard({ L, id, tried }: { L: Lesson; id: string; tried: boolean }) {
+  const ds = diagramsAt(L.diagrams, `concept:${id}`);
+  const [open, setOpen] = useState(false);
+  if (!ds.length) return null;
+  if (!tried && !open)
+    return (
+      <View style={{ marginTop: space.md }}>
+        <T v="note">There is a board for this. Explain first, then check yourself against it.</T>
+        <Button small kind="ghost" style={{ marginTop: space.sm, alignSelf: 'flex-start' }} label={ds.length > 1 ? `See the ${ds.length} boards now` : 'See the board now'} onPress={() => setOpen(true)} />
+      </View>
+    );
+  return <Boards ds={ds} style={{ marginTop: space.md }} />;
 }
 
 function fmtSecs(s: number) {

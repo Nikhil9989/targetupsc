@@ -41,7 +41,7 @@ export function Bullets({ items, color, v = 'read', gap = 6 }: { items: ReactNod
  * A causal chain drawn as a flow: one node per link, joined by arrows. A chain is easier to hold than five
  * separate boxes because each step cues the next (chunking, schema building).
  */
-export function FlowChain({ steps, highlight }: { steps: { e: string; t: string; s: string; k?: string }[]; highlight?: string | null }) {
+export function FlowChain({ steps, highlight, onSoft }: { steps: { e: string; t: string; s: string; k?: string }[]; highlight?: string | null; /** Drawn on a soft tile (the board): white circles so they still stand out. */ onSoft?: boolean }) {
   const p = usePalette();
   return (
     <View accessibilityRole="list">
@@ -56,7 +56,7 @@ export function FlowChain({ steps, highlight }: { steps: { e: string; t: string;
                   width: 44,
                   height: 44,
                   borderRadius: 22,
-                  backgroundColor: on ? p.amberSoft : p.soft,
+                  backgroundColor: on ? p.amberSoft : onSoft ? p.bg : p.soft,
                   borderWidth: on ? 2 : 0,
                   borderColor: p.amber,
                   alignItems: 'center',

@@ -4,6 +4,17 @@ The pack is what the UPSC app (Nikhil9989/targetupsc) reads from TeachMeBetter. 
 a **minor** version adds optional fields (old apps keep working), a **major** version changes or removes
 something (the app must be updated first). See INTEGRATION.md for the update steps.
 
+## 1.9.0
+2026-12-10. Board diagrams (`src/modules/upsc/diagrams.ts`). A lesson pack can carry the new optional `diagrams`: the
+pictures a teacher draws on the board while explaining, as structured specs the app draws itself (never images). Each
+has `id`, `type`, `title`, `look` (what to notice), `place` (`"theme"`, `"angle:<paper id>"` or `"concept:<explain id>"`:
+where it sits, next to the text it explains), `topicIds`, `refs`, and the body for its type: `flow` and `cycle`
+(`steps`), `cause` (`causes`, `effect`, `effects`), `timeline` (`events` with `when`), `compare` (`cols`, `rows` of
+`{k, v}`), `structure` (`root`, `parts` with `id` and `parent`, `""` under the root), `bars` (`unit`, `asOf`, `bars`).
+Accuracy: every number in a diagram is checked against the text of the material it cites; elements whose numbers are not
+there are dropped, and `bars` always need material. The lesson redraws the lecture's own board diagrams (pack section
+`visuals`) first. Apps on 1.8.x ignore `diagrams`.
+
 ## 1.8.0
 2026-12-10. Master topic trees (module `mastertree`). New `contracts/upsc-topic-tree.schema.json` and
 `contracts/sample-tree.json`: for one syllabus topic, everything the learner's sources teach on it (lecture and video
@@ -28,6 +39,15 @@ report, place): it still has its own node, and is marked for a deep dive beyond 
 with speech), `covered`, `skipped` ranges with a reason (greeting, logistics, promo, filler, repeat, silence), `gaps`
 still not in the tree after the re-extract `rounds`, and `added` (nodes those rounds added). A rebuilt tree raises the
 note's `rev`. Apps on 1.5.x and 1.6.x ignore `tree`.
+
+## 1.6.0
+2026-12-10 (shipped in the same release as 1.7.0). The teacher's layer. New `contracts/upsc-enrich-pack.schema.json` (`kind: "enrich"`, one per anchor theme)
+and `contracts/sample-enrich.json`: points a teacher adds on top of the learner's material (`kind` nuance, correction,
+latest, history, link, question), each with `topicIds`, a one-line `head`, `body` lines, the `claim` from the material it
+builds on (with its ref) or null, `asOf`, `timeline`, `links` (other topic IDs), `why`, web `sources` the research really
+returned, `verified` and an optional `card`. `researchedOn` dates the latest data. The manifest gains an optional
+`enrichments` list (`{anchorId, rev, updatedAt, researchedOn}`); `GET upsc/enrich/<anchorId>` returns one. Everything
+else is unchanged apart from the version, so apps on 1.5.x keep working without it.
 
 ## 1.5.0
 2026-12-10. Lectures in Today's material. Every lecture Studio finishes (lessons captured lesson by lesson from a

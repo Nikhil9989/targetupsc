@@ -14,6 +14,7 @@ import { anchor as anchorById, ANCHORS, DEPTH_QUEUE, ncertChapter, topic, type A
 import { LESSON_JSON } from './lessons/index';
 import { fromLessonPack, getLessonPacks } from './lesson-packs';
 import { getWritten } from './lesson-writer';
+import type { Diagram } from './diagrams';
 
 export interface Rx {
   re: RegExp;
@@ -79,6 +80,8 @@ export interface Lesson {
   /** Where the written content came from: 'hand' (A01), 'claude' (generated baseline), or absent when built from the map. */
   src?: 'hand' | 'claude';
   studio?: StudioOverlay;
+  /** Board diagrams from a Studio lesson pack (contract 1.9.0), each placed beside the text it explains. */
+  diagrams?: Diagram[];
 }
 export interface StudioOverlay {
   packs: { sourceId: string; title: string }[];
