@@ -87,7 +87,7 @@ export default function Interview() {
   return (
     <Screen back="Practice" title="Interview">
       <T v="label" style={{ marginTop: space.lg }}>
-        Personality Test · 275 marks{!open ? ' · preview' : ''}
+        Personality Test, 275 marks{!open ? ', preview' : ''}
       </T>
       <Row style={{ marginTop: space.md, justifyContent: 'space-between' }}>
         {SEATS.map((s) => (
@@ -106,7 +106,7 @@ export default function Interview() {
       </T>
       <Row style={{ marginTop: space.md, flexWrap: 'wrap' }}>
         {(Object.keys(prog) as Step[]).map((k) => (
-          <Chip key={k} label={`${k} · ${Math.round(prog[k] * 100)}%`} selected={step === k} onPress={() => setStep(k)} />
+          <Chip key={k} label={`${k} ${Math.round(prog[k] * 100)}%`} selected={step === k} onPress={() => setStep(k)} />
         ))}
       </Row>
 
@@ -126,7 +126,7 @@ export default function Interview() {
                 <View key={f.id} style={{ marginTop: 6 }}>
                   <T v="label">
                     {f.l}
-                    {QUESTIONS.filter((q) => q.n === f.id || q.t.includes(`{${f.id}}`)).length ? ` · ${QUESTIONS.filter((q) => q.n === f.id || q.t.includes(`{${f.id}}`)).length} Q` : ''}
+                    {QUESTIONS.filter((q) => q.n === f.id || q.t.includes(`{${f.id}}`)).length ? `, ${QUESTIONS.filter((q) => q.n === f.id || q.t.includes(`{${f.id}}`)).length} Q` : ''}
                   </T>
                   <TextInput value={dafValue(daf, f.id)} onChangeText={(v) => setDaf({ ...daf, [f.id]: v })} placeholder={f.ph} placeholderTextColor={p.mute} accessibilityLabel={f.l} style={input(p)} />
                 </View>
@@ -184,7 +184,7 @@ function QuestionBank({ opt, daf, bank, setBank }: { opt: 'PSIR' | 'STAT'; daf: 
                   <T v="h3">{fill(q.t, daf)}</T>
                   <T v="small">
                     {SEATS.find((s) => s.id === q.s)?.who}
-                    {q.j ? ' · in your journal' : ''}
+                    {q.j ? ', in your journal' : ''}
                   </T>
                 </View>
                 <T v="label" color={b.r === 2 ? p.done : b.r === 1 ? p.amber : p.mute}>
@@ -211,7 +211,7 @@ function QuestionBank({ opt, daf, bank, setBank }: { opt: 'PSIR' | 'STAT'; daf: 
                         label={lbl}
                         onPress={() => {
                           setBank({ ...bank, [q.id]: { ...b, r: v as 0 | 1 | 2 } });
-                          if (v === 1) addCard({ id: `pt-${q.id}`, q: fill(q.t, daf), a: b.p.filter(Boolean).join(' · ') || 'Write three points in the interview question bank.', src: 'theme', sj: 'Interview' });
+                          if (v === 1) addCard({ id: `pt-${q.id}`, q: fill(q.t, daf), a: b.p.filter(Boolean).join(', ') || 'Write three points in the interview question bank.', src: 'theme', sj: 'Interview' });
                         }}
                       />
                     </View>
@@ -326,14 +326,14 @@ function MockBoard({ opt, daf, bank, mocks, setMocks }: { opt: 'PSIR' | 'STAT'; 
         <T v="small">Five members, about 25 minutes, follow-ups included. Weak seats ask first. Type what you would say; aim for 30 to 90 seconds spoken.</T>
         <Button kind="next" label="Enter the room" onPress={() => setM({ ids: pickMock(bank, daf, opt), i: 0, fu: false, log: [], draft: '' })} style={{ marginTop: space.lg }} />
         {mocks.length ? (
-          <Section title={`Past mocks · ${mocks.length}`}>
+          <Section title={`Past mocks, ${mocks.length}`}>
             {mocks
               .slice()
               .reverse()
               .map((x) => (
                 <Row key={x.at} style={{ marginTop: 6, alignItems: 'center' }}>
                   <T v="small" style={{ width: 120 }}>
-                    {new Date(x.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })} · {x.n} answers
+                    {new Date(x.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}, {x.n} answers
                   </T>
                   <View style={{ flex: 1 }}>
                     <Bar value={x.avg / 5} />
@@ -388,7 +388,7 @@ function MockBoard({ opt, daf, bank, mocks, setMocks }: { opt: 'PSIR' | 'STAT'; 
               <T v="h3">{x.q}</T>
               {x.n.map((n) => (
                 <T key={n} v="small">
-                  · {n}
+                 • {n}
                 </T>
               ))}
             </View>
@@ -419,8 +419,8 @@ function MockBoard({ opt, daf, bank, mocks, setMocks }: { opt: 'PSIR' | 'STAT'; 
       </Row>
       <Box tone="soft" style={{ marginTop: space.sm }}>
         <T v="label">
-          {seat.who} · {seat.area}
-          {m.fu ? ' · follow-up' : ''}
+          {seat.who}, {seat.area}
+          {m.fu ? ', follow-up' : ''}
         </T>
         <T v="h3">{say}</T>
       </Box>

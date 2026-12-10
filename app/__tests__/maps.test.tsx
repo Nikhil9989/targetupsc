@@ -66,7 +66,7 @@ describe('map data', () => {
 test('Maps screen: tap to zoom, tap to pin; a wrong name goes to the deck; order by tapping chips', async () => {
   jest.spyOn(Math, 'random').mockReturnValue(0.4);
   await render(<Maps />);
-  expect(screen.getByText('0 of 34 known · India map')).toBeTruthy();
+  expect(screen.getByText('0 of 34 known, India map')).toBeTruthy();
   await fireEvent.press(screen.getByText('Peaks and hills'));
   const W = 360;
   const P = INDIA.proj;

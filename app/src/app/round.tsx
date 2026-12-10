@@ -66,7 +66,7 @@ function Home({ onStart, busy }: { onStart: (s: RoundSlot) => void; busy: boolea
   const rec = useMemo(() => recommended(dn), [dn, hist]); // eslint-disable-line react-hooks/exhaustive-deps
   const preview = useMemo(() => buildRound(rec.w, dn), [rec, dn]);
   const n = (k: Item['k']) => preview.items.filter((i) => i.k === k).length;
-  const heroTitle = rec.w.kind === 'daily' ? 'End-of-day quiz' : `${ROUND_LABEL[rec.w.kind]} round · ${rec.w.label}`;
+  const heroTitle = rec.w.kind === 'daily' ? 'End-of-day quiz' : `${ROUND_LABEL[rec.w.kind]} round, ${rec.w.label}`;
 
   return (
     <Screen back="Practice" title="Revision rounds">
@@ -85,15 +85,15 @@ function Home({ onStart, busy }: { onStart: (s: RoundSlot) => void; busy: boolea
           </T>
           <T v="small" color="#c9d0ff">
             {rec.state === 'done' && rec.rec
-              ? `${rec.rec.mcq.right} of ${rec.rec.mcq.n} right · ${rec.rec.cards.ok} of ${rec.rec.cards.n} recalled`
+              ? `${rec.rec.mcq.right} of ${rec.rec.mcq.n} right, ${rec.rec.cards.ok} of ${rec.rec.cards.n} recalled`
               : busy
                 ? 'Getting questions ready…'
-                : `${n('mcq')} questions · ${n('card')} cards · ${n('mains')} outline${n('mains') === 1 ? '' : 's'} · about ${roundMinutes(preview)} min ›`}
+                : `${n('mcq')} questions, ${n('card')} cards, ${n('mains')} outline${n('mains') === 1 ? '' : 's'}, about ${roundMinutes(preview)} min`}
           </T>
           {preview.topics.length ? (
             <T v="small" color="#c9d0ff" numberOfLines={2} style={{ marginTop: 6 }}>
               {preview.fallback ? 'From today’s theme: ' : `${preview.topics.length} topics: `}
-              {preview.topics.slice(0, 4).map(topicTitle).join(' · ')}
+              {preview.topics.slice(0, 4).map(topicTitle).join(', ')}
             </T>
           ) : null}
         </View>
@@ -109,10 +109,10 @@ function Home({ onStart, busy }: { onStart: (s: RoundSlot) => void; busy: boolea
                 <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: tone }} />
                 <View style={{ flex: 1 }}>
                   <T v="h3">
-                    {ROUND_LABEL[s.w.kind]} · {s.w.label}
+                    {ROUND_LABEL[s.w.kind]}, {s.w.label}
                   </T>
                   <T v="small">
-                    {S.fallback ? 'Nothing logged yet' : `${S.topics.length} topics · ${S.cards.length} cards`}
+                    {S.fallback ? 'Nothing logged yet' : `${S.topics.length} topics, ${S.cards.length} cards`}
                   </T>
                 </View>
                 <T v="label" color={tone}>
@@ -201,7 +201,7 @@ function Runner({ round, onExit }: { round: Round; onExit: () => void }) {
   const nav = (canNext: boolean) => (
     <Row style={{ marginTop: space.xl }}>
       {i > 0 ? <Button kind="quiet" label="‹ Back" onPress={() => go(i - 1)} /> : null}
-      <View style={{ flex: 1 }}>{last ? <Button kind="next" label="Finish the round" onPress={finish} /> : <Button kind="primary" label={canNext ? 'Next ›' : 'Skip ›'} onPress={() => go(i + 1)} />}</View>
+      <View style={{ flex: 1 }}>{last ? <Button kind="next" label="Finish the round" onPress={finish} /> : <Button kind="primary" label={canNext ? 'Next' : 'Skip'} onPress={() => go(i + 1)} />}</View>
     </Row>
   );
 
@@ -214,7 +214,7 @@ function Runner({ round, onExit }: { round: Round; onExit: () => void }) {
         <T v="label" color={p.band}>
           {part}
         </T>
-        {it.k === 'mcq' ? <T v="label">{it.why === 'missed' ? 'Missed before' : it.why === 'repair' ? 'Repair · weak topic' : it.why === 'again' ? 'Seen before' : it.q.src === 'AI' ? 'New · Claude' : /^\d{4}$/.test(it.q.src) ? `PYQ ${it.q.src}` : 'New'}</T> : null}
+        {it.k === 'mcq' ? <T v="label">{it.why === 'missed' ? 'Missed before' : it.why === 'repair' ? 'Repair, weak topic' : it.why === 'again' ? 'Seen before' : it.q.src === 'AI' ? 'New, Claude' : /^\d{4}$/.test(it.q.src) ? `PYQ ${it.q.src}` : 'New'}</T> : null}
       </Row>
 
       {it.k === 'mcq'
@@ -331,7 +331,7 @@ function Runner({ round, onExit }: { round: Round; onExit: () => void }) {
                   <Button label={it.points.length ? 'Check against key points' : 'Check my outline'} disabled={!o.text.trim()} onPress={() => set({ checked: true, got: it.points.length ? autoTick(o.text, it.points) : GENERIC_CHECKS.map(() => false) })} style={{ marginTop: space.md }} />
                 ) : (
                   <Box tone="soft" style={{ marginTop: space.md }}>
-                    <T v="label">{it.points.length ? 'Key points · tap to correct' : 'Did your outline have…'}</T>
+                    <T v="label">{it.points.length ? 'Key points, tap to correct' : 'Did your outline have…'}</T>
                     {pts.map((pt, k) => (
                       <Pressable key={k} onPress={() => set({ got: pts.map((_, j) => (j === k ? !o.got[j] : !!o.got[j])) })} accessibilityRole="checkbox" accessibilityState={{ checked: !!o.got[k] }}>
                         <Row style={{ paddingVertical: 6, alignItems: 'flex-start' }}>
@@ -369,7 +369,7 @@ function Results({ round, rec, ans, onExit }: { round: Round; rec: RoundRecord; 
           {rec.mcq.marks}
         </T>
         <T v="small" color="#c9d0ff">
-          of {rec.mcq.max} Prelims marks · negatives included
+          of {rec.mcq.max} Prelims marks, negatives included
         </T>
       </Box>
       <Row style={{ marginTop: space.lg }}>

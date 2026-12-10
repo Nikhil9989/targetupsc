@@ -92,7 +92,7 @@ describe('on the phone', () => {
   test('Settings shows the times and switches one off', async () => {
     await render(<RemindersSection />);
     await waitFor(() => expect(screen.getAllByText('On')).toHaveLength(3));
-    expect(screen.getByText('21:30 · Lights out')).toBeTruthy();
+    expect(screen.getByText('21:30, Lights out')).toBeTruthy();
     await fireEvent.press(screen.getAllByText('On')[2]);
     expect(load<{ on: { lights: boolean } }>('reminders', {} as never).on.lights).toBe(false);
   });

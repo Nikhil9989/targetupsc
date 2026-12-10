@@ -40,7 +40,7 @@ export function Explain({ concept, lesson, state, onChange }: { concept: Concept
   const makeCards = () => {
     const paper = deckPaperOfTopic(concept.topicIds[0] ?? lesson.anchor.topics[0]);
     e.gapCards.forEach((c, i) =>
-      addCard({ id: `gap-${lesson.anchor.id}-${concept.id}-${state.att.length}-${i}`, q: c.q, a: c.a, src: 'explain', paper, sj: `Explain · ${lesson.anchor.title}`, topics: concept.topicIds }),
+      addCard({ id: `gap-${lesson.anchor.id}-${concept.id}-${state.att.length}-${i}`, q: c.q, a: c.a, src: 'explain', paper, sj: `Explain, ${lesson.anchor.title}`, topics: concept.topicIds }),
     );
     onChange({ ...state, cardsMade: true });
   };
@@ -49,7 +49,7 @@ export function Explain({ concept, lesson, state, onChange }: { concept: Concept
     <View>
       <Box tone="band">
         <T v="label" color="#ffd2a8">
-          Explain to a Class 10 student · no notes
+          Explain to a Class 10 student, no notes
         </T>
         <T v="h3" color="#fff" style={{ marginTop: 4 }}>
           {concept.prompt}
@@ -57,7 +57,7 @@ export function Explain({ concept, lesson, state, onChange }: { concept: Concept
       </Box>
       <Row style={{ justifyContent: 'space-between', marginTop: space.md }}>
         <T v="small">
-          <T v="h3">{w}</T> words · aim 60–120
+          <T v="h3">{w}</T> words, aim 60–120
         </T>
       </Row>
       <TextInput
@@ -82,7 +82,7 @@ export function Explain({ concept, lesson, state, onChange }: { concept: Concept
           <Row style={{ justifyContent: 'space-between' }}>
             <T v="h2">{level(e)}</T>
             <T v="label">
-              {e.source === 'claude' ? 'Claude' : 'Offline check'} · try {state.att.length}
+              {e.source === 'claude' ? 'Claude' : 'Offline check'}, try {state.att.length}
             </T>
           </Row>
           <Row style={{ marginTop: space.md }} gap={space.lg}>
@@ -159,7 +159,7 @@ export function Explain({ concept, lesson, state, onChange }: { concept: Concept
               <Button
                 small
                 kind="ghost"
-                label={`✦ Teach me better · ${e.miss.length} gap${e.miss.length === 1 ? '' : 's'}`}
+                label={`Teach me better, ${e.miss.length} gap${e.miss.length === 1 ? '' : 's'}`}
                 onPress={() => router.push({ pathname: '/tutor', params: { topic: concept.topicIds[0] ?? lesson.anchor.topics[0], from: 'explain', ask: `I explained "${concept.prompt}" and missed: ${e.miss.join('; ')}. Teach me these gaps.` } })}
               />
             ) : null}

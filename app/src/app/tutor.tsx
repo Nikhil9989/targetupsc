@@ -88,7 +88,7 @@ export default function TeachMeBetter() {
         </T>
         <Pressable onPress={() => setTopicId('')} accessibilityRole="button">
           <T v="small" color={p.band}>
-            Change ›
+            Change
           </T>
         </Pressable>
       </Row>
@@ -181,7 +181,7 @@ export default function TeachMeBetter() {
                   label="Make cards from this"
                   onPress={() =>
                     last.steps.forEach((s, i) =>
-                      addCard({ id: `tmb-tutor-${tp.id}-${turns.length}-${i}`, q: `${tp.title}: ${s.title}?`, a: s.body, src: 'theme', paper: deckPaperOfTopic(tp.id), sj: 'Tutor · ' + tp.title, topics: [tp.id] }),
+                      addCard({ id: `tmb-tutor-${tp.id}-${turns.length}-${i}`, q: `${tp.title}: ${s.title}?`, a: s.body, src: 'theme', paper: deckPaperOfTopic(tp.id), sj: 'Tutor, ' + tp.title, topics: [tp.id] }),
                     )
                   }
                 />

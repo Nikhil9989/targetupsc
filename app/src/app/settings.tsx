@@ -175,7 +175,7 @@ function StudioSection() {
     setMsg('Syncing…');
     try {
       const r = await syncStudio();
-      setMsg(r.got ? `Got ${r.got} new or changed${r.news ? ` (${r.news} Indian Express article${r.news === 1 ? '' : 's'})` : ''} · ${r.n} lectures and books${r.sent ? ` · sent ${r.sent} card edits` : ''}` : `Up to date · ${r.n} lectures and books`);
+      setMsg(r.got ? `Got ${r.got} new or changed${r.news ? ` (${r.news} Indian Express article${r.news === 1 ? '' : 's'})` : ''}, ${r.n} lectures and books${r.sent ? `, sent ${r.sent} card edits` : ''}` : `Up to date, ${r.n} lectures and books`);
     } catch (e) {
       setMsg(e instanceof Error ? e.message : 'Sync failed');
     } finally {
@@ -197,7 +197,7 @@ function StudioSection() {
       <Row style={{ marginTop: space.sm, alignItems: 'center' }}>
         <Button small label={busy ? 'Syncing…' : 'Sync now'} disabled={busy || !link.trim()} onPress={sync} />
         <T v="small" style={{ flex: 1 }}>
-          {msg || (st.err ? st.err : st.at ? `Last sync ${ago(st.at)} · ${st.packs} lectures and books` : 'Not linked yet')}
+          {msg || (st.err ? st.err : st.at ? `Last sync ${ago(st.at)}, ${st.packs} lectures and books` : 'Not linked yet')}
         </T>
       </Row>
       {outbox.length ? (

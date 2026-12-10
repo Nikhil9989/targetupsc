@@ -57,7 +57,7 @@ export default function Maps() {
                 <View style={{ flex: 1 }}>
                   <T v="h3">{SETS[s].t}</T>
                   <T v="small">
-                    {m.known} of {m.total} known · {SETS[s].map === 'india' ? 'India' : 'World'} map
+                    {m.known} of {m.total} known, {SETS[s].map === 'india' ? 'India' : 'World'} map
                   </T>
                 </View>
                 <T v="h3" color={p.band}>
@@ -90,7 +90,7 @@ export default function Maps() {
         const pl = place(id);
         const rv = river(id);
         const name = pl?.name ?? rv?.name ?? id;
-        addCard({ id: 'map-' + id, q: `Map: where is ${name}?`, a: pl ? `${pl.state ? pl.state + '. ' : ''}${pl.f}` : `River ${name}. ${RIVER_FACTS[name] ?? 'Trace it on the India map.'}`, src: 'map', sj: 'Maps · ' + SETS[set].t, topics: SETS[set].topics, paper: SETS[set].topics[0].startsWith('PRE') ? 'PRE' : SETS[set].topics[0].split('.')[0] });
+        addCard({ id: 'map-' + id, q: `Map: where is ${name}?`, a: pl ? `${pl.state ? pl.state + '. ' : ''}${pl.f}` : `River ${name}. ${RIVER_FACTS[name] ?? 'Trace it on the India map.'}`, src: 'map', sj: 'Maps, ' + SETS[set].t, topics: SETS[set].topics, paper: SETS[set].topics[0].startsWith('PRE') ? 'PRE' : SETS[set].topics[0].split('.')[0] });
       });
   };
 
@@ -137,7 +137,7 @@ export default function Maps() {
     <Screen back="Practice" title={SETS[set].t}>
       <Row style={{ marginTop: space.md, justifyContent: 'space-between' }}>
         <T v="label">
-          {SETS[set].t} · {i + 1} of {qs.length}
+          {SETS[set].t}, {i + 1} of {qs.length}
         </T>
         <Chip label="End round" onPress={() => setSet(null)} />
       </Row>

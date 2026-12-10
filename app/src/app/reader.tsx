@@ -97,7 +97,7 @@ export default function Reader() {
         ) : (
           <Button
             kind={isArticle(nav.url) || /PRID=/i.test(nav.url) || existing ? 'next' : 'quiet'}
-            label={existing ? '✓ Mapped · open notes' : isPib(nav.url) ? 'Map this release' : 'Map this article'}
+            label={existing ? '✓ Mapped, open notes' : isPib(nav.url) ? 'Map this release' : 'Map this article'}
             disabled={!existing && !isArticle(nav.url) && nav.url === IE_HOME}
             onPress={doMap}
           />

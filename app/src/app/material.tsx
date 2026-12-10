@@ -70,7 +70,7 @@ export default function Material() {
         {back === 0 ? 'Today' : fmt(t0 - back * DAY, { weekday: 'long', day: 'numeric', month: 'long' })}
       </T>
       <T v="small">
-        {notes.length ? [lectures.length ? plural(lectures.length, 'lecture') : '', videos.length ? plural(videos.length, 'video') : '', reads.length ? plural(reads.length, 'article') : '', plural(cards.length, 'card')].filter(Boolean).join(' · ') : 'Nothing for this day yet'}
+        {notes.length ? [lectures.length ? plural(lectures.length, 'lecture') : '', videos.length ? plural(videos.length, 'video') : '', reads.length ? plural(reads.length, 'article') : '', plural(cards.length, 'card')].filter(Boolean).join(', ') : 'Nothing for this day yet'}
       </T>
 
       {cards.length ? (
@@ -111,7 +111,7 @@ export default function Material() {
             <View key={g.site + g.course} style={{ marginTop: space.sm }}>
               <T v="label" color={p.band}>
                 🎓 {g.site}
-                {g.course ? ` · ${g.course}` : ''}
+                {g.course ? `, ${g.course}` : ''}
               </T>
               {g.notes.map((n) => (
                 <Row3 key={n.id} n={n} />
@@ -139,11 +139,11 @@ export default function Material() {
 
       <View style={{ height: space.xl }} />
 
-      <Sheet open={!!run} onClose={() => setRun(null)} title={run ? `${back === 0 ? 'Today' : dayLabel(back)} · revision` : undefined}>
+      <Sheet open={!!run} onClose={() => setRun(null)} title={run ? `${back === 0 ? 'Today' : dayLabel(back)}, revision` : undefined}>
         {run && run.i < run.cards.length ? (
           <>
             <T v="label">
-              {run.i + 1} of {run.cards.length} · {run.cards[run.i].sj}
+              {run.i + 1} of {run.cards.length}, {run.cards[run.i].sj}
             </T>
             <T v="h3" style={{ marginTop: 4 }}>
               {run.cards[run.i].q}
@@ -210,13 +210,13 @@ function Row3({ n }: { n: NewsNote }) {
             {kind !== 'lecture' ? (
               <T v="label">
                 {KIND_ICON[kind]} {n.src.replace(/^YouTube · /, '')}
-                {n.minutes ? ` · ${n.minutes} min` : ''}
+                {n.minutes ? `, ${n.minutes} min` : ''}
               </T>
             ) : null}
             <T v="h3">{n.title}</T>
             <T v="small" numberOfLines={2}>
               {kind === 'lecture'
-                ? [n.minutes ? `${n.minutes} min` : '', n.moments?.length ? plural(n.moments.length, 'step') : '', n.map?.mapping[0] ? `${n.map.mapping[0].paper} · ${n.map.mapping[0].subject}` : ''].filter(Boolean).join(' · ')
+                ? [n.minutes ? `${n.minutes} min` : '', n.moments?.length ? plural(n.moments.length, 'step') : '', n.map?.mapping[0] ? `${n.map.mapping[0].paper}, ${n.map.mapping[0].subject}` : ''].filter(Boolean).join(', ')
                 : n.map?.gist ?? ''}
             </T>
           </View>

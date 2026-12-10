@@ -10,11 +10,11 @@ import { save } from '@/data/kv';
 import { fonts, radius, space, usePalette } from '@/theme/tokens';
 
 const AREAS: [string, string, string][] = [
-  ['his', 'History & culture', 'GS I · Prelims'],
-  ['geo', 'Geography', 'GS I · Prelims'],
-  ['pol', 'Polity & governance', 'GS II · Prelims'],
-  ['eco', 'Economy', 'GS III · Prelims'],
-  ['env', 'Environment, science & tech', 'GS III · Prelims'],
+  ['his', 'History & culture', 'GS I, Prelims'],
+  ['geo', 'Geography', 'GS I, Prelims'],
+  ['pol', 'Polity & governance', 'GS II, Prelims'],
+  ['eco', 'Economy', 'GS III, Prelims'],
+  ['env', 'Environment, science & tech', 'GS III, Prelims'],
   ['eth', 'Ethics', 'GS IV'],
   ['csat', 'CSAT maths & reasoning', 'Prelims Paper II'],
 ];
@@ -72,7 +72,7 @@ export default function Onboarding() {
           </T>
           <Summary
             rows={[
-              ['Target', `${d.target} · one attempt`],
+              ['Target', `${d.target}, one attempt`],
               ['Optionals', d.optionals.join(' + ')],
               ['Paper A', d.paperA],
               ['Day', `${d.hoursPerDay} h from ${d.wake}`],
@@ -173,11 +173,11 @@ export default function Onboarding() {
           <T v="body">{daysToPre.toLocaleString('en-IN')} days to Prelims. Day 1 starts with the first anchor theme.</T>
           <Summary
             rows={[
-              ['Target', `${d.target} · one attempt`],
-              ['Optionals', d.optionals.join(' + ') + (d.optionals.length === 2 ? ' · lock by 25 Jan 2028' : '')],
+              ['Target', `${d.target}, one attempt`],
+              ['Optionals', d.optionals.join(' + ') + (d.optionals.length === 2 ? ', lock by 25 Jan 2028' : '')],
               ['Paper A', d.paperA],
               ['Each day', `${d.hoursPerDay} h from ${d.wake}`],
-              ['Start', `${areas.filter(([k]) => (d.level?.[k] ?? 0) === 0).length} new · ${areas.filter(([k]) => d.level?.[k] === 1).length} some · ${areas.filter(([k]) => d.level?.[k] === 2).length} strong`],
+              ['Start', `${areas.filter(([k]) => (d.level?.[k] ?? 0) === 0).length} new, ${areas.filter(([k]) => d.level?.[k] === 1).length} some, ${areas.filter(([k]) => d.level?.[k] === 2).length} strong`],
             ]}
           />
           {d.why ? (

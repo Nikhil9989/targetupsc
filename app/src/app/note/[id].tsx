@@ -53,13 +53,13 @@ export default function NoteScreen() {
     if (kind === 'article') router.push({ pathname: '/reader', params: { url: n.url, title: n.title } });
     else Linking.openURL(watchUrl(n.url, t));
   };
-  const where = [n.src.replace(/^YouTube · /, ''), n.course].filter(Boolean).join(' · ');
+  const where = [n.src.replace(/^YouTube · /, ''), n.course].filter(Boolean).join(', ');
 
   return (
     <Screen title={KIND[kind]} back="Back">
       <T v="label" style={{ marginTop: space.lg }}>
         {where}
-        {n.minutes ? ` · ${n.minutes} min` : ''} · {fmt(Date.parse(n.date + 'T12:00:00Z'), { weekday: 'short', day: 'numeric', month: 'short' })}
+        {n.minutes ? `, ${n.minutes} min` : ''}, {fmt(Date.parse(n.date + 'T12:00:00Z'), { weekday: 'short', day: 'numeric', month: 'short' })}
       </T>
       <T v="h1" style={{ marginTop: 2 }}>
         {n.title}

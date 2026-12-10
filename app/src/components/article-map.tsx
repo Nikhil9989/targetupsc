@@ -68,12 +68,12 @@ export function ArticleMapView({
         {map.mapping.map((m, i) => (
           <Box key={i} tone={i === 0 ? 'band' : undefined} style={{ marginBottom: space.sm, padding: space.md }}>
             <T v="label" color={i === 0 ? p.onBand : p.mute}>
-              {PAPER[m.paper.toUpperCase()] ?? m.paper} · {m.subject}
+              {PAPER[m.paper.toUpperCase()] ?? m.paper}, {m.subject}
             </T>
             {m.topicId ? (
               <Pressable onPress={() => router.push({ pathname: '/topic/[id]', params: { id: m.topicId } })} accessibilityRole="link">
                 <T v="h3" color={i === 0 ? p.onBand : p.band}>
-                  {m.topicId} · {topic(m.topicId)?.title ?? ''} ›
+                  {m.topicId}, {topic(m.topicId)?.title ?? ''}
                 </T>
               </Pressable>
             ) : null}
@@ -84,7 +84,7 @@ export function ArticleMapView({
         ))}
         {map.anchorIds.map((a) => (
           <T key={a} v="small" style={{ marginTop: 2 }}>
-            {a} {anchor(a)?.title ?? ''} · {a === todayAnchor ? 'Today’s theme: use it in today’s answer' : 'A current example for this theme'}
+            {a} {anchor(a)?.title ?? ''}, {a === todayAnchor ? 'Today’s theme: use it in today’s answer' : 'A current example for this theme'}
           </T>
         ))}
       </Section>
@@ -172,7 +172,7 @@ export function ArticleMapView({
           return (
             <Box key={i} tone="soft" style={{ marginBottom: space.sm }}>
               <T v="label">
-                {PAPER[m.paper.toUpperCase()] ?? m.paper} · {m.marks} marks · {m.marks >= 15 ? 250 : 150} words · {m.directive}
+                {PAPER[m.paper.toUpperCase()] ?? m.paper}, {m.marks} marks, {m.marks >= 15 ? 250 : 150} words, {m.directive}
               </T>
               <T v="h3" style={{ marginTop: 4 }}>
                 {m.q}
@@ -233,7 +233,7 @@ export function ArticleMapView({
         ))}
       </Section>
 
-      {onSave ? <Button kind="next" label={`Save notes · ${keepC.length + keepD.length} card${keepC.length + keepD.length === 1 ? '' : 's'}`} onPress={() => onSave(keepC, keepD)} style={{ marginTop: space.lg }} /> : null}
+      {onSave ? <Button kind="next" label={`Save notes, ${keepC.length + keepD.length} card${keepC.length + keepD.length === 1 ? '' : 's'}`} onPress={() => onSave(keepC, keepD)} style={{ marginTop: space.lg }} /> : null}
     </View>
   );
 }

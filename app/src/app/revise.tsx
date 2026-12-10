@@ -152,8 +152,8 @@ export default function Revise() {
               </T>
               <T v="small" style={{ fontSize: 12, marginTop: 4 }}>
                 {c.pack.title}
-                {c.at != null ? ` · ${c.pack.kind === 'document' ? 'p.' + c.at : `${Math.floor(c.at / 60)}:${String(Math.floor(c.at % 60)).padStart(2, '0')}`}` : ''}
-                {c.topics.length ? ' · ' + c.topics.join(', ') : ' · not tagged yet'}
+                {c.at != null ? `, ${c.pack.kind === 'document' ? 'p.' + c.at : `${Math.floor(c.at / 60)}:${String(Math.floor(c.at % 60)).padStart(2, '0')}`}` : ''}
+                {c.topics.length ? ', ' + c.topics.join(', ') : ', not tagged yet'}
               </T>
               <Row style={{ marginTop: space.sm }}>
                 <Button small label="Keep" onPress={() => keepCard(c)} />

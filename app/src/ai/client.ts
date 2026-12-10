@@ -80,7 +80,7 @@ export async function health(): Promise<{ ok: boolean; model: string; ai: boolea
 
 /** Checks the address and the app key together, without spending an AI call. */
 export const ping = () => call<{ ok: boolean; model: string; ai: boolean }>('/v1/ping', {}, 20_000);
-export const pingMessage = (h: { ai: boolean; model: string }) => (h.ai ? `Connected to your PC · ${h.model}` : 'Your PC answered, but Claude is not signed in there. On the PC run: ant auth login');
+export const pingMessage = (h: { ai: boolean; model: string }) => (h.ai ? `Connected to your PC, ${h.model}` : 'Your PC answered, but Claude is not signed in there. On the PC run: ant auth login');
 export const pingError = (e: unknown) => (e instanceof AiError && e.status === 401 ? 'Wrong app key' : e instanceof Error ? e.message : 'Could not reach the PC');
 
 

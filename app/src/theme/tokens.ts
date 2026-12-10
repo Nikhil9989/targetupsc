@@ -1,16 +1,17 @@
 /**
- * Design system, from docs/design-principles.md and the prototypes' CSS variables.
- * White ground, chakra blue for calm focus, saffron only for the next action and exam days,
+ * Design system, from docs/design-principles.md ("Visual system").
+ * The answer script: white paper, blue-black ink, hairline rules carry the structure.
+ * Chakra blue for calm focus (one cover per screen), saffron only for the next action and exam days,
  * green for done, amber for mistakes. No red anywhere (Yerkes–Dodson).
  */
 import { useColorScheme } from 'react-native';
 
 const light = {
   bg: '#ffffff',
-  ink: '#121629',
-  mute: '#585e78',
+  ink: '#171b3d',
+  mute: '#5a6080',
   line: '#e3e5ef',
-  soft: '#f2f3fa',
+  soft: '#f4f5fa',
   band: '#1b2a8c',
   bandBg: '#1b2a8c',
   onBand: '#ffffff',
@@ -67,8 +68,12 @@ export const fonts = {
   bodyBold: 'SourceSans3_600SemiBold',
 };
 
-export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 };
-export const radius = { sm: 8, md: 14, lg: 20, pill: 999 };
+export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 36 };
+/** Radius follows hierarchy: lg for the one cover per screen, md for tiles, sm for inputs, pill only for actions and chips. */
+export const radius = { sm: 6, md: 12, lg: 18, pill: 999 };
+
+/** Type scale on a 16 px base, about a minor third apart: 13 · 14 · 16 · 17 · 20 · 28 · 64. */
+export const type = { label: 13, small: 14, body: 16, h3: 17, h2: 20, h1: 28, num: 24, hero: 64 };
 
 /** Colour for a paper id (GS1, PSIR2, STAT1, ESSAY…). Optionals keep their own colours everywhere. */
 export function paperColor(p: Palette, paper: string): string {

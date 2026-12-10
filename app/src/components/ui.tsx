@@ -16,20 +16,22 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Circle } from 'react-native-svg';
 
-import { fonts, radius, space, usePalette, type Palette } from '@/theme/tokens';
+import { fonts, radius, space, type as ts, usePalette, type Palette } from '@/theme/tokens';
 
 type Variant = 'hero' | 'h1' | 'h2' | 'h3' | 'body' | 'small' | 'label' | 'num';
 
 const variantStyle = (p: Palette, v: Variant): TextStyle =>
   (({
-    hero: { fontFamily: fonts.headHeavy, fontSize: 64, lineHeight: 68, color: p.ink, letterSpacing: -1.5 },
-    h1: { fontFamily: fonts.headHeavy, fontSize: 26, lineHeight: 31, color: p.ink, letterSpacing: -0.4 },
-    h2: { fontFamily: fonts.head, fontSize: 19, lineHeight: 24, color: p.ink },
-    h3: { fontFamily: fonts.head, fontSize: 16, lineHeight: 21, color: p.ink },
-    body: { fontFamily: fonts.body, fontSize: 16, lineHeight: 23, color: p.ink },
-    small: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: p.mute },
-    label: { fontFamily: fonts.head, fontSize: 11.5, letterSpacing: 1, textTransform: 'uppercase' as const, color: p.mute },
-    num: { fontFamily: fonts.headHeavy, fontSize: 22, color: p.ink },
+    // Numerals are the one loud thing: heavy, tight, tabular so counts don't jitter as they change.
+    hero: { fontFamily: fonts.headHeavy, fontSize: ts.hero, lineHeight: ts.hero + 2, color: p.ink, letterSpacing: -2, fontVariant: ['tabular-nums'] },
+    h1: { fontFamily: fonts.headHeavy, fontSize: ts.h1, lineHeight: 33, color: p.ink, letterSpacing: -0.5 },
+    h2: { fontFamily: fonts.head, fontSize: ts.h2, lineHeight: 26, color: p.ink, letterSpacing: -0.2 },
+    h3: { fontFamily: fonts.head, fontSize: ts.h3, lineHeight: 22, color: p.ink },
+    body: { fontFamily: fonts.body, fontSize: ts.body, lineHeight: 24, color: p.ink },
+    small: { fontFamily: fonts.body, fontSize: ts.small, lineHeight: 20, color: p.mute },
+    // Labels stay in sentence case: quieter than the heading they sit near, never shouting.
+    label: { fontFamily: fonts.bodyBold, fontSize: ts.label, lineHeight: 18, color: p.mute },
+    num: { fontFamily: fonts.headHeavy, fontSize: ts.num, lineHeight: 28, color: p.ink, letterSpacing: -0.4, fontVariant: ['tabular-nums'] },
   }) as Record<Variant, TextStyle>)[v];
 
 export function T({ v = 'body', style, color, ...rest }: TextProps & { v?: Variant; color?: string }) {
@@ -99,13 +101,13 @@ export function Screen({
 
 export function Section({ title, hint, right, children, style }: { title: string; hint?: string; right?: ReactNode; children?: ReactNode; style?: StyleProp<ViewStyle> }) {
   return (
-    <View style={[{ marginTop: space.xl }, style]}>
+    <View style={[{ marginTop: space.xxl }, style]}>
       <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' }}>
         <T v="h2">{title}</T>
         {right}
       </View>
       {hint ? (
-        <T v="small" style={{ marginTop: 2, marginBottom: space.md }}>
+        <T v="small" style={{ marginTop: 4, marginBottom: space.md }}>
           {hint}
         </T>
       ) : (
@@ -118,9 +120,10 @@ export function Section({ title, hint, right, children, style }: { title: string
 
 export function Box({ children, style, tone }: { children: ReactNode; style?: StyleProp<ViewStyle>; tone?: 'soft' | 'band' | 'amber' | 'done' }) {
   const p = usePalette();
-  const bg = tone === 'soft' ? p.soft : tone === 'band' ? p.bandBg : tone === 'amber' ? p.amberSoft : tone === 'done' ? p.doneSoft : p.bg;
+  // A box is a soft tile, never an outlined card: fewer lines on screen, and the tone alone says what it holds.
+  const bg = tone === 'band' ? p.bandBg : tone === 'amber' ? p.amberSoft : tone === 'done' ? p.doneSoft : p.soft;
   return (
-    <View style={[{ backgroundColor: bg, borderRadius: radius.md, borderWidth: tone ? 0 : 1, borderColor: p.line, padding: space.lg }, style]}>
+    <View style={[{ backgroundColor: bg, borderRadius: radius.md, padding: space.lg }, style]}>
       {children}
     </View>
   );
@@ -157,8 +160,10 @@ export function Button({
         {
           backgroundColor: bg,
           borderRadius: radius.pill,
-          paddingVertical: small ? 8 : 13,
+          paddingVertical: small ? 8 : 14,
           paddingHorizontal: small ? 14 : 22,
+          minHeight: small ? 36 : 48,
+          justifyContent: 'center',
           alignItems: 'center',
           borderWidth: kind === 'ghost' ? 1.5 : 0,
           borderColor: p.band,
@@ -166,7 +171,7 @@ export function Button({
         },
         style,
       ]}>
-      <Text style={{ fontFamily: fonts.head, fontSize: small ? 14 : 16, color: fg }}>{label}</Text>
+      <Text style={{ fontFamily: fonts.head, fontSize: small ? 14 : 16, color: fg, textAlign: 'center' }}>{label}</Text>
     </Pressable>
   );
 }
@@ -182,15 +187,15 @@ export function Chip({ label, color, onPress, selected }: { label: string; color
       accessibilityState={onPress ? { selected } : undefined}
       style={{
         borderRadius: radius.pill,
-        paddingVertical: 5,
-        paddingHorizontal: 11,
+        paddingVertical: 6,
+        paddingHorizontal: 12,
         backgroundColor: selected ? c : 'transparent',
-        borderWidth: 1.5,
+        borderWidth: 1,
         borderColor: c,
         marginRight: 6,
         marginBottom: 6,
       }}>
-      <Text style={{ fontFamily: fonts.head, fontSize: 12.5, color: selected ? '#fff' : c }}>{label}</Text>
+      <Text style={{ fontFamily: fonts.bodyBold, fontSize: ts.label, color: selected ? '#fff' : c }}>{label}</Text>
     </Pressable>
   );
 }
@@ -235,7 +240,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
   const p = usePalette();
   return (
     <Modal visible={open} transparent animationType="slide" onRequestClose={onClose}>
-      <Pressable style={{ flex: 1, backgroundColor: 'rgba(8,12,30,0.45)' }} onPress={onClose} accessibilityLabel="Close" />
+      <Pressable style={{ flex: 1, backgroundColor: 'rgba(23,27,61,0.45)' }} onPress={onClose} accessibilityLabel="Close" />
       <View style={{ backgroundColor: p.bg, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, maxHeight: '85%', paddingBottom: 24 }}>
         <View style={{ alignItems: 'center', paddingTop: 10 }}>
           <View style={{ width: 40, height: 4, borderRadius: 4, backgroundColor: p.line }} />
@@ -292,7 +297,8 @@ export function LinkRow({ label, hint, href, right, onPress }: { label: string; 
         flexDirection: 'row',
         alignItems: 'center',
         paddingVertical: 14,
-        borderBottomWidth: 1,
+        minHeight: 52,
+        borderBottomWidth: StyleSheet.hairlineWidth * 2,
         borderBottomColor: p.line,
         opacity: pressed ? 0.7 : 1,
       })}>

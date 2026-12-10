@@ -33,7 +33,7 @@ export default function Library() {
             <T v="body">{title}</T>
             <T v="small" style={{ fontSize: 12.5 }}>
               {id}
-              {notes[id]?.trim() ? ' · ✎ note' : ''}
+              {notes[id]?.trim() ? ', ✎ note' : ''}
             </T>
           </View>
         </Row>
@@ -91,10 +91,10 @@ export default function Library() {
         {lectures.length ? (
           lectures.map((pk) => (
             <Box key={pk.sourceId} style={{ marginBottom: space.sm }}>
-              <T v="label">{pk.kind === 'document' ? `PDF · ${pk.pages ?? '?'} pages` : 'Lecture'}</T>
+              <T v="label">{pk.kind === 'document' ? `PDF, ${pk.pages ?? '?'} pages` : 'Lecture'}</T>
               <T v="h3">{pk.title}</T>
               <T v="small">
-                {pk.sections.length} sections · {pk.cards.length} cards · {[...new Set(pk.sections.flatMap((s) => s.topics.map((t) => t.id)))].slice(0, 4).join(', ')}
+                {pk.sections.length} sections, {pk.cards.length} cards, {[...new Set(pk.sections.flatMap((s) => s.topics.map((t) => t.id)))].slice(0, 4).join(', ')}
               </T>
             </Box>
           ))

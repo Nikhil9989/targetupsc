@@ -78,7 +78,7 @@ export default function SyllabusMap() {
 
       <Section title="Sunday gap sweep" hint="Six topics from the papers with the least coverage.">
         {sweepPicks(cov).map((id) => (
-          <LinkRow key={id} label={topic(id)?.title ?? id} hint={`${paperShort(id.split('.')[0])} · ${id}`} href={{ pathname: '/topic/[id]', params: { id } }} />
+          <LinkRow key={id} label={topic(id)?.title ?? id} hint={`${paperShort(id.split('.')[0])}, ${id}`} href={{ pathname: '/topic/[id]', params: { id } }} />
         ))}
       </Section>
 

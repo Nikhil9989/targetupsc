@@ -42,7 +42,7 @@ export default function Pyq() {
   return (
     <Screen back="Practice" title="Past papers">
       <T v="small" style={{ marginTop: space.md }}>
-        {st.prelimsQuestions} Prelims questions ({st.official} with UPSC’s key) · {st.mainsQuestions} Mains questions · from UPSC’s own papers
+        {st.prelimsQuestions} Prelims questions ({st.official} with UPSC’s key), {st.mainsQuestions} Mains questions, from UPSC’s own papers
       </T>
       <Row style={{ marginTop: space.md }}>
         <Chip label="Prelims" selected={stage === 'prelims'} onPress={() => (setStage('prelims'), setPaperId(null))} />
@@ -71,7 +71,7 @@ export default function Pyq() {
 function PaperView({ paper }: { paper: PyqPaper }) {
   const [open, setOpen] = useState<string | null>(null);
   return (
-    <Section title={paperLabel(paper)} hint={`${paper.questions.length} questions · ${paper.stage === 'prelims' ? (paper.answers === 'official' ? 'answers from UPSC’s key' : 'answers worked out by Claude, not yet checked against UPSC’s key') : 'tap one to write it'}`}>
+    <Section title={paperLabel(paper)} hint={`${paper.questions.length} questions, ${paper.stage === 'prelims' ? (paper.answers === 'official' ? 'answers from UPSC’s key' : 'answers worked out by Claude, not yet checked against UPSC’s key') : 'tap one to write it'}`}>
       {paper.questions.map((q) => (
         <QRow key={q.id} paper={paper} q={q} open={open === q.id} onToggle={() => setOpen(open === q.id ? null : q.id)} />
       ))}
@@ -88,8 +88,8 @@ function QRow({ paper, q, open, onToggle }: { paper: PyqPaper; q: PyqQ; open: bo
       <Pressable accessibilityRole="button" accessibilityLabel={`${num}: ${q.q.slice(0, 80)}`} onPress={onToggle}>
         <T v="label">
           {num}
-          {q.marks ? ` · ${q.marks} marks` : ''}
-          {q.check ? ' · ⚑' : ''}
+          {q.marks ? `, ${q.marks} marks` : ''}
+          {q.check ? ', ⚑' : ''}
         </T>
         <T v="body" numberOfLines={open ? undefined : 2}>
           {q.q}

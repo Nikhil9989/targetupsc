@@ -63,14 +63,14 @@ function Home({ onStart }: { onStart: (q: AwQuestion) => void }) {
 
       <View style={{ backgroundColor: p.bandBg, borderRadius: radius.lg, padding: space.xl, marginTop: space.md }}>
         <T v="label" color={p.sun}>
-          Today’s answer{q.from ? ` · from ${q.from}` : ''}
+          Today’s answer{q.from ? `, from ${q.from}` : ''}
         </T>
         <T v="h2" color="#fff" style={{ marginTop: 4 }}>
           {q.q}
         </T>
         <Row style={{ marginTop: space.sm, flexWrap: 'wrap' }}>
           <T v="small" color="#c9d0ff">
-            {q.p} · {q.w} words · {q.m} marks ·
+            {q.p}, {q.w} words, {q.m} marks.
           </T>
           <Pressable onPress={() => setDir(q.d)} accessibilityRole="button" accessibilityLabel={`What does ${q.d} ask?`}>
             <T v="small" color={p.sun}>
@@ -87,7 +87,7 @@ function Home({ onStart }: { onStart: (q: AwQuestion) => void }) {
           </T>
         </Box>
         <View style={{ marginTop: space.md }}>
-          <Button kind="next" label={`▶ Start · ${q.min} min`} onPress={() => onStart(q)} />
+          <Button kind="next" label={`Start, ${q.min} min`} onPress={() => onStart(q)} />
         </View>
       </View>
 
@@ -102,7 +102,7 @@ function Home({ onStart }: { onStart: (q: AwQuestion) => void }) {
                 <Bar value={avg(h.slice(-5).map((x) => x.s10)) / 7} color={avg(h.slice(-5).map((x) => x.s10)) >= 4.5 ? p.done : p.band} />
               </View>
               <T v="h3" style={{ width: 70, textAlign: 'right' }}>
-                {avg(h.slice(-5).map((x) => x.s10)).toFixed(1)} · {h.length}
+                {avg(h.slice(-5).map((x) => x.s10)).toFixed(1)}, {h.length}
               </T>
             </Row>
           ))
@@ -154,8 +154,8 @@ function Home({ onStart }: { onStart: (q: AwQuestion) => void }) {
               <Pressable key={x.id} onPress={() => (setGroup(null), onStart(x))} accessibilityRole="button">
                 <Box style={{ marginTop: space.sm }}>
                   <T v="label">
-                    {x.p} · {x.w ? `${x.w} words · ` : ''}
-                    {x.m} marks · {x.min} min
+                    {x.p}, {x.w ? `${x.w} words, ` : ''}
+                    {x.m} marks, {x.min} min
                   </T>
                   <T v="body">{x.q}</T>
                 </Box>
@@ -249,8 +249,8 @@ function WriteView({ q, onBack, onReviewed }: { q: AwQuestion; onBack: () => voi
       <Row style={{ marginTop: space.sm, flexWrap: 'wrap' }}>
         <Chip label={q.d} onPress={() => setDir(true)} />
         <T v="small">
-          {q.w ? `${q.w} words · ` : ''}
-          {q.m} marks · {q.min} min
+          {q.w ? `${q.w} words, ` : ''}
+          {q.m} marks, {q.min} min
         </T>
       </Row>
 
@@ -388,15 +388,15 @@ function ReviewView({ q, rv, onDone }: { q: AwQuestion; rv: Review; onDone: () =
     onDone();
   };
   const card = (text: string, i: number) => {
-    addCard({ id: `aw-${q.id}-${i}`, q: `${q.p}: “${q.q.slice(0, 90)}${q.q.length > 90 ? '…' : ''}” What point should a strong answer make?`, a: text, src: 'theme', sj: `Answer · ${q.p}`, paper: q.topics?.[0] ? deckPaperOfTopic(q.topics[0]) : undefined, topics: q.topics });
+    addCard({ id: `aw-${q.id}-${i}`, q: `${q.p}: “${q.q.slice(0, 90)}${q.q.length > 90 ? '…' : ''}” What point should a strong answer make?`, a: text, src: 'theme', sj: `Answer, ${q.p}`, paper: q.topics?.[0] ? deckPaperOfTopic(q.topics[0]) : undefined, topics: q.topics });
     bump((x) => x + 1);
   };
 
   return (
     <Screen title="Review" onBack={onDone}>
       <T v="label" style={{ marginTop: space.lg }}>
-        {KINDS[q.t].n} · {rv.ai ? 'reviewed by Claude' : rv.sample ? 'sample review' : 'offline check'}
-        {rv.words != null ? ` · ${rv.words} words` : ''}
+        {KINDS[q.t].n}, {rv.ai ? 'reviewed by Claude' : rv.sample ? 'sample review' : 'offline check'}
+        {rv.words != null ? `, ${rv.words} words` : ''}
       </T>
       <Row style={{ alignItems: 'flex-end', gap: 6 }}>
         <T v="hero">{m}</T>
@@ -482,7 +482,7 @@ function ReviewView({ q, rv, onDone }: { q: AwQuestion; rv: Review; onDone: () =
         <Section title="Good points beyond the outline">
           {rv.ai.extraPoints.map((x) => (
             <T key={x} v="body">
-              · {x}
+             • {x}
             </T>
           ))}
         </Section>

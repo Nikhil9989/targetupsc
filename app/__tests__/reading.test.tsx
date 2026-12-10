@@ -121,10 +121,10 @@ test('reader: map the article on screen, pick cards, save', async () => {
   // answer the drill wrong: it is kept as a card automatically
   await fireEvent.press(screen.getByLabelText('Drill 1 option a'));
   expect(screen.getByText(/Answer \(b\)/)).toBeTruthy();
-  await fireEvent.press(screen.getByText('Save notes · 3 cards'));
+  await fireEvent.press(screen.getByText('Save notes, 3 cards'));
   const note = Object.values(getNotes())[0];
   expect(note.cardIds).toHaveLength(3);
-  expect(screen.getByText('✓ Mapped · open notes')).toBeTruthy();
+  expect(screen.getByText('✓ Mapped, open notes')).toBeTruthy();
 });
 
 test('current affairs has the Indian Express feed and the revise views', async () => {
@@ -138,6 +138,6 @@ test('current affairs has the Indian Express feed and the revise views', async (
   expect(screen.getByText('Saved story')).toBeTruthy();
   expect(screen.getByText('Revise 1 due card')).toBeTruthy();
   await fireEvent.press(screen.getByText('This month'));
-  expect(screen.getByText('Test this month · 1 card')).toBeTruthy();
+  expect(screen.getByText('Test this month, 1 card')).toBeTruthy();
   expect(screen.getByText(/Examine inflation targeting in India/)).toBeTruthy();
 });

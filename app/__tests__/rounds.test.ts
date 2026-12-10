@@ -117,7 +117,7 @@ describe('finishing a round feeds the deck and the logs', () => {
     const r = {
       key: 'D-test',
       kind: 'daily' as const,
-      label: 'Daily round · Today',
+      label: 'Daily round, Today',
       topics: ['GS1.GEO.07'],
       fallback: false,
       items: [

@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Pressable, ScrollView, TextInput, View } from 'react-native';
+import { Pressable, TextInput, View } from 'react-native';
 
 import { Explain, type ExplainState } from '@/components/explain';
 import { Bar, Box, Button, Chip, LinkRow, Row, Screen, Section, Sheet, T, Why } from '@/components/ui';
@@ -48,12 +48,12 @@ const EMPTY: LearnState = {
 };
 
 const STEPS = [
-  { k: 'ask', t: 'Ask', m: 5, i: '?' },
-  { k: 'papers', t: 'Papers', m: 60, i: '◎' },
-  { k: 'ncert', t: 'NCERT', m: 75, i: '📖' },
-  { k: 'explain', t: 'Explain', m: 20, i: '💬' },
-  { k: 'depth', t: 'Depth', m: 90, i: '⏱' },
-  { k: 'close', t: 'Close', m: 45, i: '✎' },
+  { k: 'ask', t: 'Ask', m: 5 },
+  { k: 'papers', t: 'Papers', m: 60 },
+  { k: 'ncert', t: 'NCERT', m: 75 },
+  { k: 'explain', t: 'Explain', m: 20 },
+  { k: 'depth', t: 'Depth', m: 90 },
+  { k: 'close', t: 'Close', m: 45 },
 ] as const;
 const ANSWER_SECS = 420;
 
@@ -83,10 +83,10 @@ export default function Learn() {
     <Screen>
       <Row style={{ marginTop: space.lg, justifyContent: 'space-between' }}>
         <T v="label">
-          {L.anchor.cluster} · {L.anchor.id}
+          {L.anchor.cluster}, theme {Number(L.anchor.id.replace(/\D/g, '')) || L.anchor.id} of 71
         </T>
         <Pressable onPress={() => setRingsOpen(true)} accessibilityRole="button">
-          <Chip label={`Ring ${t.ring} · ${RINGS[t.ring - 1].name}`} />
+          <Chip label={`Ring ${t.ring}: ${RINGS[t.ring - 1].name}`} />
         </Pressable>
       </Row>
       <T v="h1">{L.anchor.title}</T>
@@ -99,21 +99,28 @@ export default function Learn() {
       ) : null}
       {L.studio ? <T v="small">With notes and cards from your lecture: {L.studio.packs.map((x) => x.title).join(', ')}</T> : null}
 
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: space.md }}>
+      {/* The six steps really are a sequence, so they are numbered; a tick replaces the number once a step is done. */}
+      <Row style={{ marginTop: space.lg, alignItems: 'stretch' }} gap={4}>
         {STEPS.map((s, i) => (
-          <Pressable key={s.k} onPress={() => put({ step: i })} accessibilityRole="tab" accessibilityState={{ selected: i === S.step }} style={{ width: 74, marginRight: 6, alignItems: 'center', paddingVertical: 6, borderRadius: radius.sm, backgroundColor: i === S.step ? p.soft : 'transparent' }}>
-            <T v="h3" color={prog[i] >= 1 ? p.done : i === S.step ? p.band : p.mute}>
-              {prog[i] >= 1 ? '✓' : s.i}
+          <Pressable
+            key={s.k}
+            onPress={() => put({ step: i })}
+            accessibilityRole="tab"
+            accessibilityLabel={`Step ${i + 1}, ${s.t}, ${s.m} min`}
+            accessibilityState={{ selected: i === S.step }}
+            style={{ flex: 1, alignItems: 'center', paddingTop: 6, paddingBottom: 8, borderRadius: radius.sm, backgroundColor: i === S.step ? p.soft : 'transparent' }}>
+            <T v="h3" color={prog[i] >= 1 ? p.done : i === S.step ? p.band : p.mute} style={{ fontVariant: ['tabular-nums'] }}>
+              {prog[i] >= 1 ? '✓' : i + 1}
             </T>
-            <T v="small" style={{ fontSize: 12.5, fontFamily: fonts.head, color: i === S.step ? p.ink : p.mute }}>
+            <T v="label" numberOfLines={1} color={i === S.step ? p.ink : p.mute}>
               {s.t}
             </T>
-            <View style={{ width: '80%', marginTop: 4 }}>
-              <Bar value={prog[i]} height={4} />
+            <View style={{ width: '70%', marginTop: 4 }}>
+              <Bar value={prog[i]} height={3} />
             </View>
           </Pressable>
         ))}
-      </ScrollView>
+      </Row>
 
       <View style={{ marginTop: space.lg }}>
         {step.k === 'ask' && <Ask L={L} S={S} put={put} />}
@@ -125,7 +132,7 @@ export default function Learn() {
       </View>
 
       {S.step < STEPS.length - 1 ? (
-        <Button style={{ marginTop: space.xl }} kind="next" label={`Next: ${STEPS[S.step + 1].t} · ${STEPS[S.step + 1].m} min`} onPress={() => put({ step: S.step + 1 })} />
+        <Button style={{ marginTop: space.xl }} kind="next" label={`Next: ${STEPS[S.step + 1].t}, ${STEPS[S.step + 1].m} min`} onPress={() => put({ step: S.step + 1 })} />
       ) : null}
       {params.anchor && params.anchor !== t.anchor.id ? <Button kind="ghost" style={{ marginTop: space.md }} label="Back to today’s theme" onPress={() => router.setParams({ anchor: undefined })} /> : null}
 
@@ -219,7 +226,7 @@ function Ask({ L, S, put }: P) {
       ) : null}
       {S.guess || S.guessText.trim() ? (
         <Box tone="soft" style={{ marginTop: space.lg }}>
-          <T v="label">Where today ends · 150 words</T>
+          <T v="label">Where today ends, 150 words</T>
           <T v="h3" style={{ marginTop: 4 }}>
             {L.answerQ}
           </T>
@@ -227,14 +234,14 @@ function Ask({ L, S, put }: P) {
       ) : null}
       {L.studio && L.studio.notes.length ? (
         <Box tone="soft" style={{ marginTop: space.lg }}>
-          <T v="label">From your lecture · {L.studio.packs[0].title}</T>
+          <T v="label">From your lecture, {L.studio.packs[0].title}</T>
           {L.studio.notes.slice(0, 4).map((n, i) => (
             <View key={i} style={{ marginTop: space.sm }}>
               <T v="h3">{n.title}</T>
               {n.summary ? <T v="small">{n.summary}</T> : null}
               {n.keyIdeas.slice(0, 3).map((k, j) => (
                 <T key={j} v="small">
-                  · {k}
+                 • {k}
                 </T>
               ))}
             </View>
@@ -263,7 +270,7 @@ function Papers({ L, S, put }: P) {
       <T v="small">Tap a paper. Answer its question, then tick it.</T>
       <Row style={{ flexWrap: 'wrap', marginTop: space.md }}>
         {L.angles.map((x, i) => (
-          <Chip key={x.p} label={(S.seen.includes(x.p) ? '✓ ' : '') + paperShort(x.p) + (x.str ? ' · stretch' : '')} color={S.seen.includes(x.p) ? p.done : paperColor(p, x.p)} selected={i === sel} onPress={() => setSel(i)} />
+          <Chip key={x.p} label={(S.seen.includes(x.p) ? '✓ ' : '') + paperShort(x.p) + (x.str ? ', stretch' : '')} color={S.seen.includes(x.p) ? p.done : paperColor(p, x.p)} selected={i === sel} onPress={() => setSel(i)} />
         ))}
       </Row>
       <Box style={{ marginTop: space.md, borderLeftWidth: 4, borderLeftColor: c }}>
@@ -315,10 +322,10 @@ function Papers({ L, S, put }: P) {
             Recall one fact for each topic before you open it.
           </T>
         )}
-        {exFor ? <Button small kind="ghost" style={{ marginTop: space.sm, alignSelf: 'flex-start' }} label="💬 Explain this in your own words ›" onPress={() => put({ step: 3, exSel: exFor.id })} /> : null}
+        {exFor ? <Button small kind="ghost" style={{ marginTop: space.sm, alignSelf: 'flex-start' }} label="Explain this in your own words ›" onPress={() => put({ step: 3, exSel: exFor.id })} /> : null}
         <Row style={{ marginTop: space.md }}>
           <Button small kind={seen ? 'done' : 'primary'} label={seen ? '✓ Got it' : 'Got it'} onPress={() => put({ seen: seen ? S.seen.filter((x) => x !== a.p) : [...S.seen, a.p] })} />
-          <Button small kind="quiet" label="Next paper ›" onPress={() => setSel((sel + 1) % L.angles.length)} />
+          <Button small kind="quiet" label="Next paper" onPress={() => setSel((sel + 1) % L.angles.length)} />
         </Row>
       </Box>
     </View>
@@ -330,7 +337,7 @@ function Ncert({ L, S, put }: P) {
   const f = L.facts[S.fi];
   const known = Object.values(S.facts).filter((x) => x === 'k').length;
   const answerFact = (v: 'k' | 'n') => {
-    if (v === 'n') addCard({ id: 'nc-' + L.anchor.id + '-' + f.id, q: f.q, a: f.a, src: 'ncert', paper: deckPaperOfTopic(L.anchor.topics[0]), sj: 'NCERT · ' + L.anchor.title, topics: L.anchor.topics.slice(0, 3) });
+    if (v === 'n') addCard({ id: 'nc-' + L.anchor.id + '-' + f.id, q: f.q, a: f.a, src: 'ncert', paper: deckPaperOfTopic(L.anchor.topics[0]), sj: 'NCERT, ' + L.anchor.title, topics: L.anchor.topics.slice(0, 3) });
     put({ facts: { ...S.facts, [f.id]: v }, fi: S.fi + 1, flip: false });
   };
   return (
@@ -350,7 +357,7 @@ function Ncert({ L, S, put }: P) {
                 {c.t}
               </T>
               <T v="small">
-                {c.b} · {c.m} min{c.d ? ' · reread this morning' : ''}
+                {c.b}, {c.m} min{c.d ? ', reread this morning' : ''}
               </T>
             </View>
             <Button small kind={r ? 'done' : 'quiet'} label="✓" accessibilityLabel={`Reread: ${c.t}`} onPress={() => put({ read: r ? S.read.filter((x) => x !== i) : [...S.read, i] })} />
@@ -360,12 +367,12 @@ function Ncert({ L, S, put }: P) {
       {L.facts.length ? (
         <View style={{ marginTop: space.xl }}>
           <T v="h3">
-            NCERT fact cards · {Object.keys(S.facts).length}/{L.facts.length}
+            NCERT fact cards, {Object.keys(S.facts).length}/{L.facts.length}
           </T>
           {f ? (
             <Box style={{ marginTop: space.sm, minHeight: 140 }}>
               <T v="label">
-                NCERT · {S.fi + 1}/{L.facts.length}
+                NCERT, {S.fi + 1}/{L.facts.length}
               </T>
               <T v="h3" style={{ marginTop: 4 }}>
                 {f.q}
@@ -376,7 +383,7 @@ function Ncert({ L, S, put }: P) {
                     {f.a}
                   </T>
                   <Row style={{ marginTop: space.md }}>
-                    <Button small kind="quiet" label="Not yet · back tomorrow" onPress={() => answerFact('n')} />
+                    <Button small kind="quiet" label="Not yet, back tomorrow" onPress={() => answerFact('n')} />
                     <Button small kind="done" label="Knew it" onPress={() => answerFact('k')} />
                   </Row>
                 </>
@@ -436,7 +443,7 @@ function Depth({ L, S, put }: P) {
   const tp = topic(L.depth.id);
   return (
     <View>
-      <T v="label">Depth slot · one topic, no switching</T>
+      <T v="label">Depth slot, one topic, no switching</T>
       <T v="h2">{tp?.title ?? L.depth.id}</T>
       <T v="small">{L.depth.src}</T>
       <View style={{ alignItems: 'center', marginTop: space.lg }}>
@@ -522,7 +529,7 @@ function Close({ L, S, put }: P) {
         <T v="small">Cards are in revision. Your answer is saved for review.</T>
         {L.next ? (
           <Box tone="soft" style={{ marginTop: space.lg }}>
-            <T v="label">Tomorrow · {L.next.title}</T>
+            <T v="label">Tomorrow, {L.next.title}</T>
             <T v="h3" style={{ marginTop: 4 }}>
               {L.next.q}
             </T>
@@ -571,7 +578,7 @@ function Close({ L, S, put }: P) {
             disabled={S.cardsDone || !S.picked.length}
             label={S.cardsDone ? '✓ Added to revision' : `Add ${S.picked.length} to revision`}
             onPress={() => {
-              pool.filter((c) => S.picked.includes(c.id)).forEach((c) => addCard({ id: `th-${L.anchor.id}-${c.id}`, q: c.q, a: c.a, src: 'theme', paper: deckPaperOfTopic(L.anchor.topics[0]), sj: 'Theme · ' + L.anchor.title, topics: L.anchor.topics }));
+              pool.filter((c) => S.picked.includes(c.id)).forEach((c) => addCard({ id: `th-${L.anchor.id}-${c.id}`, q: c.q, a: c.a, src: 'theme', paper: deckPaperOfTopic(L.anchor.topics[0]), sj: 'Theme, ' + L.anchor.title, topics: L.anchor.topics }));
               put({ cardsDone: true });
             }}
           />
