@@ -125,6 +125,24 @@ Study screens are read for hours on a phone, so they get their own rules on top 
 
 Mind map data (`MapNode` in `app/src/content/lessons.ts`): `{ k, a?, pts?, kids? }`, nested. Old flat `{ k, a }` maps still work. The server's lesson writer asks for branch points and 2 to 4 sub-ideas with their own points; maps built from the syllabus go paper, then topic, with a topic's sub-parts as that node's points.
 
+## Teacher adds: the teacher's layer in Learn (2026-12-10)
+
+Nikhil (2026-12-10): content from notes, lectures and other sources should be refined and extended with recent, accurate
+and historical data, like a teacher guiding the student further. His example: carrots give vitamin A, and beta-carotene
+is absorbed better when the carrot is cooked and eaten with fat. Studio researches each theme on the web and syncs a
+teacher's layer (`contracts/teachmebetter/upsc-enrich-pack.schema.json`, kv `tmb-enrich`, reader `app/src/content/enrich.ts`,
+component `app/src/components/teacher-adds.tsx`). It shows under each paper in Learn → Papers, on every topic page,
+and its cards join Close → Pick five cards. Screens: `docs/screenshots/teacher-adds/`.
+
+| Rule | Principle | Reasoning |
+| --- | --- | --- |
+| Your notes are never changed; a point that builds on them quotes the claim first ("Your notes say"), then "And actually" | Prediction error, hypercorrection effect | Seeing the gap between what you had and what is true makes the correction stick, most of all for things you were sure of. |
+| One line per point on the page, the detail in a sheet | Progressive disclosure, chunking | The paper's notes stay the main read; the teacher's points sit beneath without crowding them. |
+| Kind as a label: Correction, And actually, Latest data, How it evolved, Connects to, Could be asked; corrections first and in amber | Signalling, the design system's amber for mistakes | You see at a glance what kind of help a point is, and what to fix first. |
+| Every point names its source and how long ago it was researched; figures carry "as of" | Source credibility, exam safety | A number without a source or a year is not safe to write in Mains. |
+| Points Studio could not back are only counted ("could not be checked"), opened apart with a warning, and never become cards | Trust calibration | An unchecked claim should never enter long-term memory as a fact. |
+| "Add to revision" on each point, and teacher cards marked in Close | Retrieval practice, autonomy | You choose what is worth remembering; the source label stays on the card. |
+
 ## Screen: Revision deck
 
 Prototype: `prototype/screens/revision-deck.html`, with a 34-card sample deck and 30 days of sample history. Opened from the hub's Revise counter or the Practice tab. It reads and writes the same `hub-deck` store as the hub and the Learn screen, so a card made anywhere shows up here.

@@ -13,6 +13,8 @@ packs; it never records or processes. The engine owns content, the app owns prog
 | `sample-pack.json` | A real pack made by the engine from a sample lecture |
 | `upsc-lesson-pack.schema.json` | JSON Schema of a lesson pack (since 1.2.0): one Learn lesson per anchor theme, written by Studio from your material |
 | `sample-lesson.json` | A lesson pack for A01 made by the engine from a fixed draft |
+| `upsc-enrich-pack.schema.json` | JSON Schema of the teacher's layer (since 1.6.0): web-checked nuances, corrections, latest data, history, links and likely questions for one theme, on top of your material; read by `app/src/content/enrich.ts` |
+| `sample-enrich.json` | A teacher's layer for A01 made by the engine from a fixed draft |
 | `upsc-news-note.schema.json` | JSON Schema of an Indian Express note (since 1.3.0): an article read in Chrome, mapped by Studio with this app's ArticleMap; read by `importStudioNote` in `app/src/content/reading.ts` |
 | `sample-news.json` | What `GET upsc/news` returns for one sample article |
 | `CHANGELOG.md` | Contract versions. Minor = optional fields added; major = anything else |

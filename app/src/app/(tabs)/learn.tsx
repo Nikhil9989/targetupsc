@@ -4,6 +4,7 @@ import { Pressable, TextInput, View } from 'react-native';
 
 import { Boards } from '@/components/board';
 import { Explain, type ExplainState } from '@/components/explain';
+import { TeacherAdds, teacherCardId } from '@/components/teacher-adds';
 import { Bullets, DataBars, FlowChain, MindMap, PaperWeb } from '@/components/lesson-visuals';
 import { Bar, Box, Button, Chip, LinkRow, Row, Screen, Section, Sheet, T, Why } from '@/components/ui';
 import { markDepth, markLinked } from '@/core/coverage';
@@ -15,6 +16,7 @@ import { writeLesson } from '@/content/lesson-writer';
 import { dayNo, dkey, now } from '@/core/time';
 import { diagramsAt } from '@/content/diagrams';
 import { lessonFor, type Lesson } from '@/content/lessons';
+import { ENRICH_KEY, teacherCards, teacherPoints, unverified, type EnrichPack } from '@/content/enrich';
 import { ncertRow, paperShort, RINGS, topic } from '@/content/syllabus';
 import { Linking } from 'react-native';
 import { load, save, useKV } from '@/data/kv';
@@ -287,6 +289,12 @@ function Papers({ L, S, put }: P) {
   const shown = S.shown.includes(a.p);
   const counted = L.angles.filter((x) => !x.str).length;
   const exFor = L.explain.find((x) => x.topicIds.some((id) => a.ids.includes(id)) || x.id === a.p);
+  const [enrich] = useKV<Record<string, EnrichPack>>(ENRICH_KEY, {});
+  const E = enrich[L.anchor.id];
+  // The open paper's points first; points on no listed paper (a theme topic outside every angle) go with the first.
+  const angleIds = new Set(L.angles.flatMap((x) => x.ids));
+  const teach = teacherPoints(E, a.ids).concat(sel === 0 ? teacherPoints(E).filter((i) => !i.topicIds.some((t) => angleIds.has(t))) : []);
+  const unchecked = unverified(E).filter((i) => i.topicIds.some((t) => a.ids.includes(t)) || (sel === 0 && !i.topicIds.some((t) => angleIds.has(t))));
   return (
     <View>
       <T v="h2">One idea, every paper</T>
@@ -315,6 +323,7 @@ function Papers({ L, S, put }: P) {
             <Chip key={id} label={shortTitle(id)} color={p.mute} onPress={() => router.push({ pathname: '/topic/[id]', params: { id } })} />
           ))}
         </Row>
+        {E ? <TeacherAdds items={teach} unchecked={unchecked} anchorId={L.anchor.id} themeTitle={L.anchor.title} researchedOn={E.researchedOn} title={`Teacher adds to ${paperShort(a.p)}`} color={c} /> : null}
       </View>
 
       {a.di && L.di ? (
@@ -634,7 +643,10 @@ function Close({ L, S, put }: P) {
   const used = S.ansUsed + (S.ansAt != null ? (now() - S.ansAt) / 1000 : 0);
   const left = Math.max(0, ANSWER_SECS - used);
   const gapCards = Object.values(S.ex).flatMap((x) => x.att[x.att.length - 1]?.gapCards ?? []);
-  const pool = L.cards.length ? L.cards : gapCards.map((c, i) => ({ id: 'g' + i, ...c }));
+  const [enrich] = useKV<Record<string, EnrichPack>>(ENRICH_KEY, {});
+  // Cards from the teacher's layer join the lesson's own, marked, so the best five can come from either.
+  const teacher = teacherCards(enrich[L.anchor.id]).map((c) => ({ id: 'te:' + c.id, q: c.q, a: c.a, teacher: true }));
+  const pool: { id: string; q: string; a: string; teacher?: boolean }[] = [...(L.cards.length ? L.cards : gapCards.map((c, i) => ({ id: 'g' + i, ...c }))), ...teacher];
   const w = countWords(S.ans);
 
   const closeTheme = () => {
@@ -681,6 +693,7 @@ function Close({ L, S, put }: P) {
           return (
             <Pressable key={c.id} disabled={S.cardsDone} onPress={() => put({ picked: on ? S.picked.filter((x) => x !== c.id) : S.picked.length < 5 ? [...S.picked, c.id] : S.picked })} accessibilityRole="checkbox" accessibilityState={{ checked: on }}>
               <Box tone={on ? 'soft' : undefined} style={{ marginBottom: 6, borderColor: on ? p.band : p.line, padding: space.md }}>
+                {c.teacher ? <T v="label" color={p.band}>Teacher adds</T> : null}
                 <T v="body" style={{ fontFamily: fonts.bodyBold }}>
                   {on ? '✓ ' : ''}
                   {c.q}
@@ -697,7 +710,7 @@ function Close({ L, S, put }: P) {
             disabled={S.cardsDone || !S.picked.length}
             label={S.cardsDone ? '✓ Added to revision' : `Add ${S.picked.length} to revision`}
             onPress={() => {
-              pool.filter((c) => S.picked.includes(c.id)).forEach((c) => addCard({ id: `th-${L.anchor.id}-${c.id}`, q: c.q, a: c.a, src: 'theme', paper: deckPaperOfTopic(L.anchor.topics[0]), sj: 'Theme, ' + L.anchor.title, topics: L.anchor.topics }));
+              pool.filter((c) => S.picked.includes(c.id)).forEach((c) => addCard({ id: c.teacher ? teacherCardId(L.anchor.id, c.id.slice(3)) : `th-${L.anchor.id}-${c.id}`, q: c.q, a: c.a, src: 'theme', paper: deckPaperOfTopic(L.anchor.topics[0]), sj: (c.teacher ? 'Teacher adds, ' : 'Theme, ') + L.anchor.title, topics: L.anchor.topics }));
               put({ cardsDone: true });
             }}
           />
