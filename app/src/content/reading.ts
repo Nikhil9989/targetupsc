@@ -31,6 +31,8 @@ export interface NewsNote {
   map?: ArticleMap;
   cardIds: string[];
   savedAt: number;
+  /** When it happened (ms): a lecture's recording start, else when Studio first made the note. Orders the day's material. */
+  at?: number;
   /** Set when the note came from Studio (captured in Chrome on the PC, or from a followed source): Studio's rev of it. */
   studio?: number;
   /** From Studio's daily sources (contract 1.4.0): a video or an article, the source, a video's length and key moments.
@@ -58,9 +60,22 @@ export const watchUrl = (url: string, t = 0) => {
 };
 
 /** Lectures of a day grouped by course (site · course), courses with the newest lesson first. */
+/**
+ * When a Studio note's lesson happened. A Studio lecture id starts with its recording start in UTC
+ * (YYYYMMDDHHmm-…), which also keeps lessons watched in a row in their order; else the note's capturedAt.
+ */
+export function happenedAt(n: { lectureId?: string; capturedAt?: string }): number | undefined {
+  const m = typeof n.lectureId === 'string' ? n.lectureId.match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})-/) : null;
+  if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
+  const t = n.capturedAt ? Date.parse(n.capturedAt) : NaN;
+  return Number.isFinite(t) ? t : undefined;
+}
+const whenOf = (n: NewsNote) => n.at ?? happenedAt(n) ?? n.savedAt;
+
+/** Lectures by course, each course's lessons in the order you watched them, courses by their first lesson. */
 export function byCourse(notes: NewsNote[]) {
   const groups = new Map<string, { site: string; course: string; notes: NewsNote[] }>();
-  for (const n of notes) {
+  for (const n of [...notes].sort((a, b) => whenOf(a) - whenOf(b) || a.id.localeCompare(b.id))) {
     const k = `${n.src}|${n.course ?? ''}`;
     if (!groups.has(k)) groups.set(k, { site: n.src, course: n.course ?? '', notes: [] });
     groups.get(k)!.notes.push(n);
@@ -140,7 +155,7 @@ export function saveArticle(a: { url: string; title: string; map: ArticleMap; ke
     anchors,
     map: a.map,
     cardIds: [...new Set([...(old?.cardIds ?? []), ...cardIds])],
-    savedAt: Date.now(),
+    savedAt: old?.savedAt ?? Date.now(), // a re-import (renamed in Studio) keeps its place
   };
   save(NOTES_KEY, { ...getNotes(), [id]: note });
   return note;
@@ -164,6 +179,8 @@ export interface StudioNewsNote {
   section?: string;
   lectureId?: string;
   sourceId?: string;
+  /** When Studio first made the note (ISO). */
+  capturedAt?: string;
   minutes?: number;
   moments?: Moment[];
   tree?: unknown;
@@ -203,6 +220,8 @@ export function importStudioNote(n: StudioNewsNote, today = dayNo()): boolean {
   if (n.kind === 'video' || n.kind === 'article' || n.kind === 'lecture') extra.kind = n.kind;
   if (n.kind === 'lecture' && typeof n.section === 'string' && n.section) extra.course = n.section;
   if (typeof n.lectureId === 'string') extra.lectureId = n.lectureId;
+  const at = happenedAt(n);
+  if (at) extra.at = at;
   if (typeof n.sourceId === 'string') extra.sourceId = n.sourceId;
   if (typeof n.minutes === 'number') extra.minutes = n.minutes;
   if (Array.isArray(n.moments)) extra.moments = n.moments.filter((m) => typeof m?.t === 'number' && typeof m.label === 'string').slice(0, 20);
@@ -302,11 +321,11 @@ export const notesForTopic = (topicId: string) =>
 
 /* ---------- The day's material (Studio's sources and captures, by the day they came in) ---------- */
 
-/** Notes Studio made for a day (India time), videos and articles, newest first. */
+/** Notes Studio made for a day (India time), newest first (lectures are put in watching order by byCourse). */
 export const materialOn = (iso = isoDay()) =>
   Object.values(getNotes())
     .filter((n) => n.studio !== undefined && n.date === iso && n.map)
-    .sort((a, b) => b.savedAt - a.savedAt);
+    .sort((a, b) => whenOf(b) - whenOf(a) || b.id.localeCompare(a.id));
 
 /** The day's cards to revise: due ones first, then the rest of that day's cards (a second look the same evening). */
 export function materialCards(notes: NewsNote[], today = dayNo(), deck: Card[] = getDeck()) {

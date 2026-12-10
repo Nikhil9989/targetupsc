@@ -3,7 +3,7 @@
  * The sample is Studio's own contract file (contracts/teachmebetter/sample-news.json).
  */
 import { DECK_KEY, getDeck } from '@/core/deck';
-import { byCourse, canon, getNotes, goodName, importStudioNote, repairLectureNames, materialCards, materialOn, reviewSet, saveArticle, STUDIO_DRILLS, videoIdOf, watchUrl, type StudioNewsNote } from '@/content/reading';
+import { byCourse, canon, getNotes, goodName, happenedAt, importStudioNote, repairLectureNames, materialCards, materialOn, reviewSet, saveArticle, STUDIO_DRILLS, videoIdOf, watchUrl, type StudioNewsNote } from '@/content/reading';
 import { coverageLine, readTree, treeToMap, type ConceptTree } from '@/content/tree';
 import { autoStudio, getSync, parseLink, setLink, syncStudio } from '@/content/studio';
 import { memoryBackend, save, setBackend } from '@/data/kv';
@@ -234,4 +234,26 @@ test('lecture notes named after a player switch ("Autodone", course "Lecture 1")
   expect(goodName('Autodone')).toBe(false);
   expect(goodName('Lecture 2')).toBe(false);
   expect(goodName('Indian Economy: Inflation')).toBe(true);
+});
+
+test('lectures are listed in the order they were watched, courses by their first lesson, even after a rename re-import', () => {
+  const idOf = (url: string) => { let h = 2166136261; const c = canon(url); for (let i = 0; i < c.length; i++) h = Math.imul(h ^ c.charCodeAt(i), 16777619); return 'ie-' + (h >>> 0).toString(36); };
+  const mk = (_id: string, lectureId: string, course: string, title: string) =>
+    ({ ...lecture, id: idOf(`https://www.studyiq.com/p?tmb=${lectureId}`), url: `https://www.studyiq.com/p?tmb=${lectureId}`, lectureId, section: course, title, rev: 1, map: lecture.map && { ...lecture.map, cards: lecture.map.cards.map((c) => ({ q: `${lectureId} ${c.q}`, a: c.a })) } }) as StudioNewsNote;
+  // Synced in a jumbled order.
+  const third = mk('ie-ord3', '202612101030-c', 'Polity Foundation Batch', 'Third');
+  const first = mk('ie-ord1', '202612100900-a', 'NCERT Courses by StudyIQ', 'First');
+  const second = mk('ie-ord2', '202612100945-b', 'NCERT Courses by StudyIQ', 'Second');
+  for (const n of [third, first, second]) expect(importStudioNote(n)).toBe(true);
+  // The first one is renamed in Studio later: re-imported, it keeps its place.
+  expect(importStudioNote({ ...first, rev: 2, title: 'First, renamed' })).toBe(true);
+  const ids = [first.id, second.id, third.id];
+  const notes = Object.values(getNotes()).filter((n) => ids.includes(n.id));
+  const groups = byCourse(notes);
+  expect(groups.map((g) => [g.course, g.notes.map((n) => n.title)])).toEqual([
+    ['NCERT Courses by StudyIQ', ['First, renamed', 'Second']],
+    ['Polity Foundation Batch', ['Third']],
+  ]);
+  expect(getNotes()[first.id].at).toBe(Date.UTC(2026, 11, 10, 9, 0));
+  expect(happenedAt({ capturedAt: '2026-12-10T05:00:00.000Z' })).toBe(Date.UTC(2026, 11, 10, 5, 0));
 });
