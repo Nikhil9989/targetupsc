@@ -13,6 +13,7 @@ import { anchor as anchorById, ANCHORS, DEPTH_QUEUE, ncertChapter, topic, type A
 
 import { LESSON_JSON } from './lessons/index';
 import { fromLessonPack, getLessonPacks } from './lesson-packs';
+import { getWritten } from './lesson-writer';
 
 export interface Rx {
   re: RegExp;
@@ -176,9 +177,10 @@ const cache = new Map<string, Lesson>();
 function baseLesson(anchorId: string): Lesson {
   const a = anchorById(anchorId) ?? ANCHORS[0];
   const pack = getLessonPacks()[a.id];
-  const key = pack ? `${a.id}@${pack.rev}` : a.id;
+  const json = LESSON_JSON[a.id] ?? getWritten()[a.id];
+  const key = (pack ? `${a.id}@${pack.rev}` : a.id) + (json ? `#${json.meta?.built ?? 'w'}` : '');
   if (!cache.has(key)) {
-    const base = LESSON_JSON[a.id] ? writtenLesson(LESSON_JSON[a.id]) : builtLesson(a);
+    const base = json ? writtenLesson(json) : builtLesson(a);
     cache.set(key, pack ? fromLessonPack(base, pack) : base);
   }
   return cache.get(key)!;
@@ -217,4 +219,4 @@ export function lessonFor(anchorId: string): Lesson {
 }
 
 /** Is tomorrow's (or any) theme ready: a Studio lesson, or a written one. */
-export const lessonSource = (anchorId: string): 'studio' | 'written' | 'outline' => (getLessonPacks()[anchorId] ? 'studio' : LESSON_JSON[anchorId] ? 'written' : 'outline');
+export const lessonSource = (anchorId: string): 'studio' | 'written' | 'outline' => (getLessonPacks()[anchorId] ? 'studio' : LESSON_JSON[anchorId] || getWritten()[anchorId] ? 'written' : 'outline');

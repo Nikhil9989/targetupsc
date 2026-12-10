@@ -1,7 +1,8 @@
 /**
- * Build-time helper for the anchor lessons (scripts/lessons/build_lessons.py). Writes one Learn lesson for an
- * anchor theme in the same shape as the hand-written A01 (monsoon) lesson, from the syllabus map's own data.
- * The app never calls this; the script runs it once per anchor and commits the JSON. Studio packs override it.
+ * The lesson writer. Writes one Learn lesson for an anchor theme in the same shape as the hand-written A01
+ * (monsoon) lesson, from the syllabus map's own data. Called by scripts/lessons/build_lessons.py (which commits
+ * the JSON) and by the app itself (app/src/content/lesson-writer.ts, "Write this lesson" in Learn and Prepare),
+ * which keeps the lesson on the phone. Studio packs override it.
  */
 import { z } from 'zod';
 

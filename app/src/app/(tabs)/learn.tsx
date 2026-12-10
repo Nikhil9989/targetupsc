@@ -7,10 +7,13 @@ import { Bar, Box, Button, Chip, LinkRow, Row, Screen, Section, Sheet, T, Why } 
 import { markDepth, markLinked } from '@/core/coverage';
 import { addCard, deckPaperOfTopic } from '@/core/deck';
 import { countWords } from '@/core/explain';
-import { today } from '@/core/schedule';
+import { dayPlan, firstRead, stepMinutes, today } from '@/core/schedule';
+import { aiConfigured } from '@/ai/client';
+import { writeLesson } from '@/content/lesson-writer';
 import { dayNo, dkey, now } from '@/core/time';
 import { lessonFor, type Lesson } from '@/content/lessons';
-import { paperShort, RINGS, topic } from '@/content/syllabus';
+import { ncertRow, paperShort, RINGS, topic } from '@/content/syllabus';
+import { Linking } from 'react-native';
 import { load, save, useKV } from '@/data/kv';
 import { fonts, paperColor, radius, space, usePalette } from '@/theme/tokens';
 
@@ -47,23 +50,38 @@ const EMPTY: LearnState = {
   mm: [], picked: [], cardsDone: false, ans: '', ansUsed: 0, ansAt: null, rub: [], ansDone: false, closed: false, ex: {}, exSel: '', guessText: '',
 };
 
-const STEPS = [
-  { k: 'ask', t: 'Ask', m: 5 },
-  { k: 'papers', t: 'Papers', m: 60 },
-  { k: 'ncert', t: 'NCERT', m: 75 },
-  { k: 'explain', t: 'Explain', m: 20 },
-  { k: 'depth', t: 'Depth', m: 90 },
-  { k: 'close', t: 'Close', m: 45 },
+/** Step minutes come from today's day plan (stepMinutes), so Learn and Today always agree. */
+const STEP_KEYS = [
+  { k: 'ask', t: 'Ask' },
+  { k: 'papers', t: 'Papers' },
+  { k: 'ncert', t: 'NCERT' },
+  { k: 'explain', t: 'Explain' },
+  { k: 'depth', t: 'Depth' },
+  { k: 'close', t: 'Close' },
 ] as const;
+type StepKey = (typeof STEP_KEYS)[number]['k'];
+const GENERIC_CPS = ['Read the core text once, end to end', 'Make notes in your own words', 'Recall without notes, then check the gaps'];
 const ANSWER_SECS = 420;
 
 /** Screen 3, Learn a theme: one anchor walked through six steps, one on screen at a time (chunking). */
 export default function Learn() {
   const p = usePalette();
-  const params = useLocalSearchParams<{ anchor?: string }>();
+  const params = useLocalSearchParams<{ anchor?: string; step?: string }>();
   const t = today();
   useKV('tmb-packs', {}); // re-read the lesson when a Studio pack arrives
-  const L = lessonFor(params.anchor || t.anchor.id);
+  const [written] = useKV('lesson-written', {}); // and when the PC writes one
+  const base = lessonFor(params.anchor || t.anchor.id);
+  // One depth topic a day: the day plan's (depth queue or the week's repair topic) when this is today's theme.
+  const isToday = base.anchor.id === t.anchor.id;
+  const mins = stepMinutes(dayPlan(t));
+  const L: Lesson = !isToday
+    ? base
+    : t.depthTopic !== base.depth.id
+      ? { ...base, depth: { id: t.depthTopic, mins: mins.depth || 90, src: (topic(t.depthTopic)?.rings['2'] ?? topic(t.depthTopic)?.rings['1'] ?? []).join('; '), cps: GENERIC_CPS } }
+      : { ...base, depth: { ...base.depth, mins: mins.depth || base.depth.mins } };
+  void written;
+  const STEPS = STEP_KEYS.map((s) => ({ ...s, m: mins[s.k] }));
+  const first = firstRead(t);
   const key = 'learn-' + L.anchor.id;
   const [stored, setStored] = useKV<Partial<LearnState>>(key, {});
   const S: LearnState = { ...EMPTY, exSel: L.explain[0]?.id ?? '', ...stored };
@@ -75,6 +93,11 @@ export default function Learn() {
     return () => clearInterval(id);
   }, [S.depthAt, S.ansAt]);
   const [ringsOpen, setRingsOpen] = useState(false);
+  // Today's blocks open Learn on their own step (NCERT, Depth, Close)
+  useEffect(() => {
+    const k = STEP_KEYS.findIndex((x) => x.k === (params.step as StepKey));
+    if (k >= 0 && k !== S.step) put({ step: k });
+  }, [params.step]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const prog = useMemo(() => progress(L, S), [L, S]);
   const step = STEPS[S.step];
@@ -95,7 +118,7 @@ export default function Learn() {
           Written from your material: {L.lessonPack.sections} section{L.lessonPack.sections === 1 ? '' : 's'} from Studio{L.lessonPack.missing ? `, ${L.lessonPack.missing} topic${L.lessonPack.missing === 1 ? '' : 's'} from textbook knowledge` : ''}.
         </T>
       ) : !L.written ? (
-        <T v="small">Built from the syllabus map. Claude grades your explanations when a server is set up in Settings. Prepare it in Studio the evening before for a full lesson.</T>
+        <OutlineNote anchorId={L.anchor.id} />
       ) : null}
       {L.studio ? <T v="small">With notes and cards from your lecture: {L.studio.packs.map((x) => x.title).join(', ')}</T> : null}
 
@@ -125,7 +148,7 @@ export default function Learn() {
       <View style={{ marginTop: space.lg }}>
         {step.k === 'ask' && <Ask L={L} S={S} put={put} />}
         {step.k === 'papers' && <Papers L={L} S={S} put={put} />}
-        {step.k === 'ncert' && <Ncert L={L} S={S} put={put} />}
+        {step.k === 'ncert' && <Ncert L={L} S={S} put={put} first={first} mins={mins.ncert} />}
         {step.k === 'explain' && <ExplainStep L={L} S={S} put={put} />}
         {step.k === 'depth' && <Depth L={L} S={S} put={put} />}
         {step.k === 'close' && <Close L={L} S={S} put={put} />}
@@ -163,6 +186,7 @@ export default function Learn() {
           </View>
         ))}
         <T v="small">Each theme comes round four times, deeper each time (spiral curriculum).</T>
+        <LinkRow label="Words used here" hint="Anchor, ring, depth slot, gap sweep and more" onPress={() => (setRingsOpen(false), router.push('/glossary'))} />
       </Sheet>
     </Screen>
   );
@@ -287,7 +311,7 @@ function Papers({ L, S, put }: P) {
         ))}
         <Row style={{ flexWrap: 'wrap', marginTop: space.sm }}>
           {[...a.ids, ...(a.str ?? [])].map((id) => (
-            <Chip key={id} label={id} color={p.mute} onPress={() => router.push({ pathname: '/topic/[id]', params: { id } })} />
+            <Chip key={id} label={shortTitle(id)} color={p.mute} onPress={() => router.push({ pathname: '/topic/[id]', params: { id } })} />
           ))}
         </Row>
         {a.di && L.di ? (
@@ -319,7 +343,7 @@ function Papers({ L, S, put }: P) {
           </Box>
         ) : (
           <T v="small" style={{ marginTop: space.md }}>
-            Recall one fact for each topic before you open it.
+            {L.written ? 'Recall one fact for each topic before you open it.' : 'No lesson for this theme yet. Tap a topic: its page has what to read, in order, from NCERT up.'}
           </T>
         )}
         {exFor ? <Button small kind="ghost" style={{ marginTop: space.sm, alignSelf: 'flex-start' }} label="Explain this in your own words ›" onPress={() => put({ step: 3, exSel: exFor.id })} /> : null}
@@ -332,7 +356,7 @@ function Papers({ L, S, put }: P) {
   );
 }
 
-function Ncert({ L, S, put }: P) {
+function Ncert({ L, S, put, first, mins }: P & { first: boolean; mins: number }) {
   const p = usePalette();
   const f = L.facts[S.fi];
   const known = Object.values(S.facts).filter((x) => x === 'k').length;
@@ -340,30 +364,67 @@ function Ncert({ L, S, put }: P) {
     if (v === 'n') addCard({ id: 'nc-' + L.anchor.id + '-' + f.id, q: f.q, a: f.a, src: 'ncert', paper: deckPaperOfTopic(L.anchor.topics[0]), sj: 'NCERT, ' + L.anchor.title, topics: L.anchor.topics.slice(0, 3) });
     put({ facts: { ...S.facts, [f.id]: v }, fi: S.fi + 1, flip: false });
   };
+  // Today's chapters are the ones marked for the day; the rest stay listed for later in the week.
+  const todays = L.ncert.map((c, i) => ({ c, i })).filter(({ c }) => c.d);
+  const rows = todays.length ? todays : L.ncert.map((c, i) => ({ c, i })).slice(0, 3);
+  const seen = new Set(rows.map(({ c }) => c.b + '|' + c.t));
+  const later = L.ncert
+    .map((c, i) => ({ c, i }))
+    .filter(({ c }) => {
+      const k = c.b + '|' + c.t;
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    });
+  const per = rows.length ? Math.max(10, Math.round(mins / rows.length / 5) * 5) : 0;
+  const row = ({ c, i }: { c: Lesson['ncert'][number]; i: number }, today: boolean) => {
+    const r = S.read.includes(i);
+    const link = ncertRow(c.b, c.t);
+    return (
+      <Row key={i} style={{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: p.line }}>
+        <T v="label" style={{ width: 34 }}>
+          {c.cl}
+        </T>
+        <View style={{ flex: 1 }}>
+          <T v="body" style={{ fontFamily: fonts.bodyBold }}>
+            {c.t}
+          </T>
+          <T v="small">
+            {c.b}
+            {today ? `, about ${per} min` : ''}
+          </T>
+          {link.url ? (
+            <Pressable accessibilityRole="link" onPress={() => Linking.openURL(link.url!)} hitSlop={6}>
+              <T v="small" color={p.band} style={{ fontFamily: fonts.bodyBold }}>
+                Open the book on ncert.nic.in
+              </T>
+            </Pressable>
+          ) : (
+            <T v="small">Old NCERT, out of print: use your copy.</T>
+          )}
+        </View>
+        <Button small kind={r ? 'done' : 'quiet'} label="✓" accessibilityLabel={`${first ? 'Read' : 'Reread'}: ${c.t}`} onPress={() => put({ read: r ? S.read.filter((x) => x !== i) : [...S.read, i] })} />
+      </Row>
+    );
+  };
   return (
     <View>
       <T v="label">Foundation ring</T>
-      <T v="h2">Reread the NCERT base</T>
-      <T v="small">Skim, don’t study. Then test yourself on the facts.</T>
-      {L.ncert.map((c, i) => {
-        const r = S.read.includes(i);
-        return (
-          <Row key={i} style={{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: p.line }}>
-            <T v="label" style={{ width: 34 }}>
-              {c.cl}
-            </T>
-            <View style={{ flex: 1 }}>
-              <T v="body" style={{ fontFamily: fonts.bodyBold }}>
-                {c.t}
-              </T>
-              <T v="small">
-                {c.b}, {c.m} min{c.d ? ', reread this morning' : ''}
-              </T>
-            </View>
-            <Button small kind={r ? 'done' : 'quiet'} label="✓" accessibilityLabel={`Reread: ${c.t}`} onPress={() => put({ read: r ? S.read.filter((x) => x !== i) : [...S.read, i] })} />
-          </Row>
-        );
-      })}
+      <T v="h2">{first ? 'First read of the NCERT base' : 'Reread the NCERT base'}</T>
+      <T v="small">
+        {first
+          ? `Read, don’t skim: this is the first time through. ${rows.length} chapter${rows.length === 1 ? '' : 's'} today, ${mins} minutes. Note 5 to 10 facts a chapter, then test yourself below.`
+          : `Skim, don’t study: you read these in round 1. ${mins} minutes, then test yourself on the facts.`}
+      </T>
+      {rows.map((x) => row(x, true))}
+      {later.length ? (
+        <>
+          <T v="label" style={{ marginTop: space.lg }}>
+            Also behind this theme, for later in the week
+          </T>
+          {later.map((x) => row(x, false))}
+        </>
+      ) : null}
       {L.facts.length ? (
         <View style={{ marginTop: space.xl }}>
           <T v="h3">
@@ -403,12 +464,52 @@ function Ncert({ L, S, put }: P) {
         </View>
       ) : (
         <T v="small" style={{ marginTop: space.lg }}>
-          Make 5 to 10 fact cards per chapter on the first read, in the revision deck.
+          Make 5 to 10 fact cards per chapter as you read, in the revision deck.
         </T>
       )}
     </View>
   );
 }
+
+/** A theme with no written lesson yet: say so plainly, and offer the one real way to get one now. */
+function OutlineNote({ anchorId }: { anchorId: string }) {
+  const p = usePalette();
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState('');
+  const ai = aiConfigured();
+  const go = async () => {
+    setBusy(true);
+    setMsg('Claude is writing the lesson on your PC. This takes a few minutes; you can keep studying.');
+    const r = await writeLesson(anchorId);
+    setMsg(r.ok ? 'Lesson written. It is open now.' : `Not written: ${r.problems.slice(0, 2).join('; ')}`);
+    setBusy(false);
+  };
+  return (
+    <Box tone="soft" style={{ marginTop: space.sm }}>
+      <T v="h3">Outline only: no lesson for this theme yet</T>
+      <T v="small" style={{ marginTop: 2 }}>
+        {ai
+          ? 'The steps below list the syllabus topics, not lessons. Have Claude write the lesson on your PC from the syllabus map, or tap a topic to read from its reading list.'
+          : 'The steps below list the syllabus topics, not lessons. Tap a topic to read from its reading list. Connect your PC in Settings and Claude can write the full lesson.'}
+      </T>
+      <Row style={{ marginTop: space.sm }}>
+        {ai ? <Button small kind="next" label={busy ? 'Writing…' : 'Write this lesson'} disabled={busy} onPress={go} /> : <Button small kind="quiet" label="How to connect your PC" onPress={() => router.push('/connect')} />}
+      </Row>
+      {msg ? (
+        <T v="small" style={{ marginTop: space.sm }} color={p.ink}>
+          {msg}
+        </T>
+      ) : null}
+    </Box>
+  );
+}
+
+/** Topic title for a chip, short: the part before the colon. */
+const shortTitle = (id: string) => {
+  const t = topic(id)?.title ?? id;
+  const s = t.split(':')[0];
+  return s.length > 34 ? s.slice(0, 32) + '…' : s;
+};
 
 function ExplainStep({ L, S, put }: P) {
   const sel = L.explain.find((c) => c.id === S.exSel) ?? L.explain[0];
@@ -453,14 +554,14 @@ function Depth({ L, S, put }: P) {
         <Bar value={used / (L.depth.mins * 60)} color={p.sun} />
         <Row style={{ marginTop: space.md }}>
           {S.depthAt == null ? (
-            <Button kind="next" label={used > 0 ? 'Resume' : 'Start 90 minutes'} onPress={() => put({ depthAt: now() })} />
+            <Button kind="next" label={used > 0 ? 'Resume' : `Start ${L.depth.mins} minutes`} onPress={() => put({ depthAt: now() })} />
           ) : (
             <Button kind="quiet" label="Pause" onPress={() => put({ depthAt: null, depthUsed: used })} />
           )}
         </Row>
       </View>
       <T v="label" style={{ marginTop: space.xl }}>
-        Checkpoints, every 30 minutes
+        Checkpoints, every {Math.round(L.depth.mins / 3)} minutes
       </T>
       {L.depth.cps.map((c, i) => {
         const on = S.cps.includes(i);
@@ -494,7 +595,7 @@ function Depth({ L, S, put }: P) {
           • {x}
         </T>
       ))}
-      <LinkRow label="Open the topic page" hint={L.depth.id} href={{ pathname: '/topic/[id]', params: { id: L.depth.id } }} />
+      <LinkRow label="Open the topic page" hint="What to read, in order" href={{ pathname: '/topic/[id]', params: { id: L.depth.id } }} />
     </View>
   );
 }
