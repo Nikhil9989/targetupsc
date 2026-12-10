@@ -188,9 +188,26 @@ def main() -> int:
                 fail(f"sample-news.json: anchors not in the syllabus map: {', '.join(sorted(set(note['anchors']) - anchors))}")
         packs_note += " + sample news"
 
+    # Master topic trees (since 1.8.0): GET upsc/trees/<topicId>, read by app/src/content/topic-trees.ts readTopicTree.
+    tschema_file = CONTRACT / "upsc-topic-tree.schema.json"
+    if tschema_file.exists():
+        tschema = json.loads(tschema_file.read_text())
+        tree = json.loads((CONTRACT / "sample-tree.json").read_text())
+        out = []
+        validate(tree, tschema, tschema, "tree", out)
+        for e in out[:10]:
+            fail(f"contracts/teachmebetter/sample-tree.json: {e}")
+        if tree.get("topicId") not in known:
+            fail(f"sample-tree.json: topic {tree.get('topicId')} not in the syllabus map")
+        srcs = {x["s"] for x in tree.get("sources", [])}
+        used = {f for n in tree.get("nodes", []) for f in [x["s"] for x in n["from"]] + [s for pt in n["pts"] for s in pt["from"]]}
+        if used - srcs:
+            fail(f"sample-tree.json: points name sources the tree does not list: {', '.join(sorted(used - srcs))}")
+        packs_note += " + sample tree"
+
     if args.engine:
         eng = pathlib.Path(args.engine)
-        for f in ("upsc-content-pack.schema.json", "sample-pack.json", "upsc-lesson-pack.schema.json", "sample-lesson.json", "upsc-news-note.schema.json", "sample-news.json", "CHANGELOG.md"):
+        for f in ("upsc-content-pack.schema.json", "sample-pack.json", "upsc-lesson-pack.schema.json", "sample-lesson.json", "upsc-news-note.schema.json", "sample-news.json", "upsc-topic-tree.schema.json", "sample-tree.json", "CHANGELOG.md"):
             theirs = eng / "contracts" / f
             if not theirs.exists() or theirs.read_bytes() != (CONTRACT / f).read_bytes():
                 fail(f"contracts/teachmebetter/{f} differs from {theirs}: run scripts/sync-teachmebetter.sh {eng}")

@@ -1,0 +1,274 @@
+{
+  "contract": "1.8.0",
+  "kind": "topic-tree",
+  "topicId": "GS2.STR.03",
+  "title": "President and Governor: powers and controversies",
+  "syllabusVersion": "1.1.0",
+  "rev": 2,
+  "updatedAt": "2026-12-10T00:00:00.000Z",
+  "sources": [
+    {
+      "s": "s1",
+      "kind": "lecture",
+      "title": "Governor: constitutional position and discretion",
+      "noteId": "ie-1bbf1tq",
+      "url": "https://learn.sarklabs.com/s/courses/638f5cf3e4b0e21b7d60c340/take?tmb=sample-lesson",
+      "date": "2026-12-09"
+    },
+    {
+      "s": "s2",
+      "kind": "article",
+      "title": "Explained: Why the Supreme Court set a time limit for Governors on bills",
+      "noteId": "ie-1sus9b8",
+      "url": "https://indianexpress.com/article/explained/governor-bills-time-limit-supreme-court-9999999",
+      "date": "2026-12-09"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "m1",
+      "parent": "",
+      "label": "Office of the Governor",
+      "gloss": "Constitutional head of a state, the Union's link",
+      "pts": [],
+      "from": [
+        {
+          "s": "s1",
+          "t": 0
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "parent": "m1",
+      "label": "Appointment",
+      "gloss": "",
+      "pts": [
+        {
+          "text": "Appointed by the President by warrant under hand and seal (Article 155)",
+          "from": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Holds office during the pleasure of the President (Article 156)",
+          "from": [
+            "s1"
+          ]
+        }
+      ],
+      "from": [
+        {
+          "s": "s1",
+          "t": 60
+        }
+      ],
+      "cards": [
+        "ie-1bbf1tq-k1kdq8rq"
+      ]
+    },
+    {
+      "id": "m3",
+      "parent": "m1",
+      "label": "Qualifications",
+      "gloss": "",
+      "pts": [
+        {
+          "text": "Citizen of India",
+          "from": [
+            "s1"
+          ]
+        },
+        {
+          "text": "At least 35 years of age",
+          "from": [
+            "s1"
+          ]
+        }
+      ],
+      "from": [
+        {
+          "s": "s1",
+          "t": 300
+        }
+      ],
+      "cards": [
+        "ie-1bbf1tq-k0xkzq3a"
+      ]
+    },
+    {
+      "id": "m4",
+      "parent": "",
+      "label": "Discretionary powers",
+      "gloss": "Where the Governor need not follow the council of ministers",
+      "pts": [],
+      "from": [
+        {
+          "s": "s1",
+          "t": 840
+        }
+      ]
+    },
+    {
+      "id": "m5",
+      "parent": "m4",
+      "label": "Article 163",
+      "gloss": "Council of ministers to aid and advise",
+      "pts": [
+        {
+          "text": "The Governor's own judgement on whether a matter is discretionary is final",
+          "from": [
+            "s1"
+          ]
+        }
+      ],
+      "from": [
+        {
+          "s": "s1",
+          "t": 840
+        }
+      ]
+    },
+    {
+      "id": "m6",
+      "parent": "m5",
+      "label": "Nabam Rebia case (2016)",
+      "gloss": "",
+      "pts": [
+        {
+          "text": "Discretion is limited; it cannot be used to call or advance an Assembly session at will",
+          "from": [
+            "s1"
+          ]
+        }
+      ],
+      "from": [
+        {
+          "s": "s1",
+          "t": 1150
+        }
+      ],
+      "brief": true,
+      "cards": [
+        "ie-1bbf1tq-k1ap0w8m"
+      ]
+    },
+    {
+      "id": "m7",
+      "parent": "",
+      "label": "Assent to state bills",
+      "gloss": "Article 200 options",
+      "pts": [
+        {
+          "text": "Assent, withhold, return (not money bills) or reserve for the President",
+          "from": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "text": "The Constitution sets no time limit; courts read it as action within a reasonable time",
+          "from": [
+            "s2"
+          ]
+        }
+      ],
+      "from": [
+        {
+          "s": "s1",
+          "t": 1900
+        },
+        {
+          "s": "s2"
+        }
+      ]
+    },
+    {
+      "id": "m8",
+      "parent": "m7",
+      "label": "State of Punjab case (2023)",
+      "gloss": "",
+      "pts": [
+        {
+          "text": "A Governor cannot sit on a bill indefinitely; withholding means returning it to the House",
+          "from": [
+            "s1"
+          ]
+        }
+      ],
+      "from": [
+        {
+          "s": "s1",
+          "t": 2300
+        }
+      ],
+      "cards": [
+        "ie-1bbf1tq-k0v5k9hc"
+      ]
+    },
+    {
+      "id": "m9",
+      "parent": "m7",
+      "label": "Time limit for assent",
+      "gloss": "In the news",
+      "pts": [
+        {
+          "text": "Article 201: bills reserved for the President",
+          "from": [
+            "s2"
+          ]
+        },
+        {
+          "text": "Article 163: Council of Ministers to aid and advise the Governor",
+          "from": [
+            "s2"
+          ]
+        },
+        {
+          "text": "Sarkaria Commission reviewed Centre-state relations, 1983-88",
+          "from": [
+            "s2"
+          ]
+        },
+        {
+          "text": "Pocket veto: keeping a bill pending without a decision",
+          "from": [
+            "s2"
+          ]
+        },
+        {
+          "text": "Article 200: Governor's options on a state bill",
+          "from": [
+            "s2"
+          ]
+        }
+      ],
+      "from": [
+        {
+          "s": "s2"
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "node": "m4",
+      "about": "Whether the Governor's own call on discretion is final",
+      "claims": [
+        {
+          "text": "The Governor's own judgement on whether a matter is discretionary is final",
+          "from": [
+            "s1"
+          ]
+        },
+        {
+          "text": "Courts read the provision to require action within a reasonable time",
+          "from": [
+            "s2"
+          ]
+        }
+      ]
+    }
+  ],
+  "unplaced": 0
+}
