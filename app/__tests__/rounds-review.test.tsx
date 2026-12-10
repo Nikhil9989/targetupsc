@@ -65,7 +65,7 @@ test('end-of-day round: questions, a card and an outline, then results that feed
       await fireEvent.press(screen.getByText('Finish the round'));
       break;
     }
-    await fireEvent.press(screen.getByText(/^(Next|Skip) ›$/));
+    await fireEvent.press(screen.getByText(/^(Next|Skip)$/));
   }
   expect(await screen.findByText('Round done')).toBeTruthy();
   expect(screen.getByText('questions right')).toBeTruthy();

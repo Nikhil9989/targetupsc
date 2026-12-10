@@ -45,10 +45,10 @@ test('a year set: answer wrong, finish, the miss becomes a card and history is s
   const y = years()[0];
   const set = BANK.filter((q) => q.src === y);
   await render(<Quiz />);
-  await fireEvent.press(screen.getByText(new RegExp(`^${y} ·`)));
+  await fireEvent.press(screen.getByText(new RegExp(`^${y} \\(`)));
   const wrong = (set[0].a + 1) % 4;
   await fireEvent.press(screen.getAllByRole('radio')[wrong]);
-  for (let k = 1; k < set.length; k++) await fireEvent.press(screen.getByText(/Skip ›|Next ›/));
+  for (let k = 1; k < set.length; k++) await fireEvent.press(screen.getByText(/^(Skip|Next)$/));
   await fireEvent.press(screen.getByText('Finish and see results'));
   expect(load<unknown[]>('quiz-history', []).length).toBe(1);
   expect(getDeck().some((c) => c.id === `pyq-${set[0].id}`)).toBe(true);

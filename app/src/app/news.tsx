@@ -104,7 +104,7 @@ export default function News() {
               {Object.keys(PAPER_NAME)
                 .filter((k) => stories.some((s) => s.papers.includes(k)))
                 .map((k) => (
-                  <Chip key={k} label={`${PAPER_NAME[k]} · ${stories.filter((s) => s.papers.includes(k)).length}`} selected={fil === k} onPress={() => setFil(fil === k ? null : k)} />
+                  <Chip key={k} label={`${PAPER_NAME[k]} (${stories.filter((s) => s.papers.includes(k)).length})`} selected={fil === k} onPress={() => setFil(fil === k ? null : k)} />
                 ))}
             </Row>
           </Section>
@@ -114,9 +114,9 @@ export default function News() {
               <Pressable key={s.id} onPress={() => setCur(i)} accessibilityRole="button" accessibilityLabel={`${s.h}${read(s.id) ? ', read' : ''}`}>
                 <Box tone={i === nextIdx ? undefined : read(s.id) ? 'soft' : undefined} style={{ marginTop: space.sm, borderColor: i === nextIdx ? p.band : p.line, borderWidth: i === nextIdx ? 2 : 1 }}>
                   <T v="label" color={read(s.id) ? p.done : p.mute}>
-                    {read(s.id) ? '✓ Read · ' : i === nextIdx ? 'Next · ' : ''}
-                    {fd(s.date)} · {s.papers.map((k) => PAPER_NAME[k] ?? k).join(' · ')}
-                    {s.anchors.includes(plan.anchor.id) ? ' · Today’s theme' : ''}
+                    {read(s.id) ? '✓ Read, ' : i === nextIdx ? 'Next, ' : ''}
+                    {fd(s.date)}, {s.papers.map((k) => PAPER_NAME[k] ?? k).join(', ')}
+                    {s.anchors.includes(plan.anchor.id) ? ', Today’s theme' : ''}
                   </T>
                   <T v="h3">{s.h}</T>
                 </Box>
@@ -157,7 +157,7 @@ export default function News() {
             }}
             onCard={(q, a) => {
               const s = stories[cur];
-              if (addCard({ id: s.id, q, a, src: 'news', sj: 'News · ' + fd(s.date), topics: s.topics, paper: s.topics[0] ? deckPaperOfTopic(s.topics[0]) : undefined })) {
+              if (addCard({ id: s.id, q, a, src: 'news', sj: 'News, ' + fd(s.date), topics: s.topics, paper: s.topics[0] ? deckPaperOfTopic(s.topics[0]) : undefined })) {
                 setCa({ ...load('hub-ca-' + dkey(), ca), card: [...ca.card, s.id] });
                 logStory(s, s.id);
               }
@@ -172,7 +172,7 @@ export default function News() {
         ) : null}
       </Sheet>
 
-      <Sheet open={!!quiz} onClose={() => setQuiz(null)} title={`${MONTHS[mi].n} · test`}>
+      <Sheet open={!!quiz} onClose={() => setQuiz(null)} title={`${MONTHS[mi].n}, test`}>
         {quiz && quiz.i < quiz.it.length ? (
           <>
             <T v="label">
@@ -193,7 +193,7 @@ export default function News() {
                       label="Missed it"
                       onPress={() => {
                         const s = quiz.it[quiz.i];
-                        addCard({ id: s.id, q: s.card.q, a: s.card.a, src: 'news', sj: 'News · ' + fd(s.date), topics: s.topics });
+                        addCard({ id: s.id, q: s.card.q, a: s.card.a, src: 'news', sj: 'News, ' + fd(s.date), topics: s.topics });
                         setQuiz({ ...quiz, i: quiz.i + 1, show: false });
                       }}
                     />
@@ -235,8 +235,8 @@ function StoryView({ s, i, n, todayAnchor, inMains, toggleMains, onCard, onDone 
   return (
     <View key={s.id}>
       <T v="label">
-        Story {i + 1} of {n} · {fd(s.date)}
-        {s.src ? ` · ${s.src}` : ''}
+        Story {i + 1} of {n}, {fd(s.date)}
+        {s.src ? `, ${s.src}` : ''}
       </T>
       <T v="h2" style={{ marginTop: 4 }}>
         {s.h}
@@ -244,7 +244,7 @@ function StoryView({ s, i, n, todayAnchor, inMains, toggleMains, onCard, onDone 
       {s.url ? (
         <Pressable onPress={() => (/^https:\/\//.test(s.url!) ? router.push({ pathname: '/reader', params: { url: s.url!, title: s.h } }) : Linking.openURL(s.url!))} accessibilityRole="link">
           <T v="small" color={p.band}>
-            Read it in the app ›
+            Read it in the app
           </T>
         </Pressable>
       ) : null}
@@ -262,7 +262,7 @@ function StoryView({ s, i, n, todayAnchor, inMains, toggleMains, onCard, onDone 
             </Row>
           ) : (
             <T key={k} v="body" style={{ marginTop: 6 }}>
-              · {f}
+             • {f}
             </T>
           ),
         )}
@@ -275,12 +275,12 @@ function StoryView({ s, i, n, todayAnchor, inMains, toggleMains, onCard, onDone 
           </Box>
           <Row style={{ flexWrap: 'wrap', marginTop: space.sm }}>
             {s.topics.map((t) => (
-              <Chip key={t} label={`${t} · ${topic(t)?.title.split(':')[0] ?? ''}`} onPress={() => router.push({ pathname: '/topic/[id]', params: { id: t } })} />
+              <Chip key={t} label={`${t}: ${topic(t)?.title.split(':')[0] ?? ''}`} onPress={() => router.push({ pathname: '/topic/[id]', params: { id: t } })} />
             ))}
           </Row>
           {s.anchors.map((a) => (
             <T key={a} v="small" style={{ marginTop: 4 }}>
-              {a} {anchor(a)?.title ?? ''} · {a === todayAnchor ? 'Today’s theme: use this story in today’s answer' : 'Saved as a current example for this theme (Ring 4)'}
+              {a} {anchor(a)?.title ?? ''}, {a === todayAnchor ? 'Today’s theme: use this story in today’s answer' : 'Saved as a current example for this theme (Ring 4)'}
             </T>
           ))}
         </Section>
@@ -364,7 +364,7 @@ function StoryView({ s, i, n, todayAnchor, inMains, toggleMains, onCard, onDone 
         </Section>
       ) : null}
 
-      <Button kind="next" label={`Done · ${i === n - 1 ? 'finish' : 'next story'}`} onPress={onDone} style={{ marginTop: space.xl }} />
+      <Button kind="next" label={`Done, ${i === n - 1 ? 'finish' : 'next story'}`} onPress={onDone} style={{ marginTop: space.xl }} />
     </View>
   );
 }
@@ -386,12 +386,12 @@ function MonthView({ mi, setMi, today, onTest }: { mi: number; setMi: (n: number
         <Button small kind="quiet" label="‹" disabled={mi === 0} onPress={() => setMi(mi - 1)} />
         <View style={{ alignItems: 'center' }}>
           <T v="h2">{M.n}</T>
-          <T v="small">{M.sofar ? 'So far · grows as you read' : 'Compilation'}</T>
+          <T v="small">{M.sofar ? 'So far, grows as you read' : 'Compilation'}</T>
         </View>
         <Button small kind="quiet" label="›" disabled={mi === MONTHS.length - 1} onPress={() => setMi(mi + 1)} />
       </Row>
       <T v="small" style={{ marginTop: space.sm }}>
-        {it.length} stories · {it.filter((s) => deck.has(s.id)).length} in your deck
+        {it.length} stories, {it.filter((s) => deck.has(s.id)).length} in your deck
       </T>
       <Button label={`Test yourself on ${it.length}`} onPress={() => onTest(it)} style={{ marginTop: space.md }} />
       {groups.map(([k, n]) => {
@@ -403,7 +403,7 @@ function MonthView({ mi, setMi, today, onTest }: { mi: number; setMi: (n: number
               <Box key={s.id} style={{ marginTop: space.sm }}>
                 <T v="label">
                   {fd(s.date)}
-                  {deck.has(s.id) ? ' · ✓ card' : ''}
+                  {deck.has(s.id) ? ', ✓ card' : ''}
                 </T>
                 <T v="h3">{s.h}</T>
                 {typeof s.facts[0] === 'string' ? <T v="small">{s.facts[0] as string}</T> : null}
@@ -418,7 +418,7 @@ function MonthView({ mi, setMi, today, onTest }: { mi: number; setMi: (n: number
             .filter((s) => !used.has(s.id))
             .map((s) => (
               <T key={s.id} v="body" style={{ marginTop: 4 }} color={p.ink}>
-                {fd(s.date)} · {s.h}
+                {fd(s.date)}, {s.h}
               </T>
             ))}
         </Section>

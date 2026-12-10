@@ -85,8 +85,8 @@ export default function Ethics() {
       </T>
       <T v="small">GS IV Section B is 120 marks of case studies. Drill the moves until they are automatic, then write the full answer.</T>
       <Row style={{ marginTop: space.md }}>
-        <Chip label="Guided · about 12 min" selected={mode === 'guided'} onPress={() => setMode('guided')} />
-        <Chip label="Quick · about 5 min" selected={mode === 'quick'} onPress={() => setMode('quick')} />
+        <Chip label="Guided, about 12 min" selected={mode === 'guided'} onPress={() => setMode('guided')} />
+        <Chip label="Quick, about 5 min" selected={mode === 'quick'} onPress={() => setMode('quick')} />
       </Row>
 
       <Section title={`${new Set(hist.map((h) => h.id)).size} of ${CASES.length} cases drilled`} hint="Original cases in UPSC’s shape, each with a model breakdown.">
@@ -96,7 +96,7 @@ export default function Ethics() {
             <Pressable key={c.id} onPress={() => setCur(c)} accessibilityRole="button" accessibilityLabel={c.title}>
               <Box tone={h ? 'soft' : undefined} style={{ marginTop: space.sm }}>
                 <T v="label" color={h ? p.done : p.mute}>
-                  {h ? `✓ Stakeholders ${Math.round(h.stake * 100)}% · course ${Math.round(h.course * 100)}%` : c.role}
+                  {h ? `✓ Stakeholders ${Math.round(h.stake * 100)}%, course ${Math.round(h.course * 100)}%` : c.role}
                 </T>
                 <T v="h3">{c.title}</T>
               </Box>
@@ -163,7 +163,7 @@ function Drill({ c, mode, onExit }: { c: EthCase; mode: Mode; onExit: () => void
     const r: DrillResult = { id: c.id, at: Date.now(), mode, stake: share('s', c.stakeholders.length), issues: mode === 'guided' ? issuesScore() : undefined, course: share('c', c.course.length), best: best === c.best };
     save(HIST_KEY, [...load<DrillResult[]>(HIST_KEY, []), r].slice(-200));
     const missS = c.stakeholders.filter((_, i) => !had['s' + i]);
-    const base = { src: 'quiz' as const, sj: 'Ethics · ' + c.title, topics: c.topics, paper: 'GS4' };
+    const base = { src: 'quiz' as const, sj: 'Ethics, ' + c.title, topics: c.topics, paper: 'GS4' };
     if (missS.length) addCard({ ...base, id: `eth-${c.id}-s`, q: `Case “${c.title}”: who are the stakeholders, and what does each stand to lose?`, a: c.stakeholders.map((s) => `${s.who}: ${s.stake}`).join('\n') });
     if (r.course < 1) addCard({ ...base, id: `eth-${c.id}-c`, q: `Case “${c.title}”: your first three steps?`, a: c.course.slice(0, 3).join('\n') });
     if (c.cite[0]) addCard({ ...base, id: `eth-${c.id}-q`, q: `Cite for “${c.issues[0].v}”: ${c.cite[0].name}?`, a: c.cite[0].line });
@@ -176,7 +176,7 @@ function Drill({ c, mode, onExit }: { c: EthCase; mode: Mode; onExit: () => void
     <Screen back="Cases" onBack={onExit} title={c.title}>
       <Row style={{ marginTop: space.md, justifyContent: 'space-between' }}>
         <T v="label">
-          {mode === 'guided' ? 'Guided' : 'Quick'} · step {Math.min(k + 1, steps.length - 1)} of {steps.length - 1}
+          {mode === 'guided' ? 'Guided' : 'Quick'}, step {Math.min(k + 1, steps.length - 1)} of {steps.length - 1}
         </T>
         <Chip label="Leave" onPress={onExit} />
       </Row>
@@ -234,7 +234,7 @@ function Drill({ c, mode, onExit }: { c: EthCase; mode: Mode; onExit: () => void
               </T>
               {c.issues.map((i) => (
                 <T key={i.v} v="body" style={{ marginTop: 4 }}>
-                  · <T v="h3">{i.v}</T>: {i.why}
+                 • <T v="h3">{i.v}</T>: {i.why}
                 </T>
               ))}
               <Button kind="next" label="Next: options" onPress={next} style={{ marginTop: space.md }} />
@@ -327,7 +327,7 @@ function Drill({ c, mode, onExit }: { c: EthCase; mode: Mode; onExit: () => void
           <T v="small" style={{ marginTop: space.md }}>
             What you missed is now in your revision deck.
           </T>
-          {CASES.some((x) => x.id === c.id) ? <Button kind="next" label="Write the full answer · 15 min" onPress={() => router.push({ pathname: '/answer', params: { q: 'eth-' + c.id } })} style={{ marginTop: space.lg }} /> : null}
+          {CASES.some((x) => x.id === c.id) ? <Button kind="next" label="Write the full answer, 15 min" onPress={() => router.push({ pathname: '/answer', params: { q: 'eth-' + c.id } })} style={{ marginTop: space.lg }} /> : null}
           <Button kind="quiet" label="Back to cases" onPress={onExit} style={{ marginTop: space.sm }} />
         </View>
       ) : null}

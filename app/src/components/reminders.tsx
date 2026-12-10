@@ -47,7 +47,7 @@ export function RemindersSection() {
         <Row key={r.k} style={{ justifyContent: 'space-between', marginTop: space.sm }}>
           <View style={{ flex: 1 }}>
             <T v="h3">
-              {fromMinutes(times[r.k])} · {r.t}
+              {fromMinutes(times[r.k])}, {r.t}
             </T>
             <T v="small">{r.d}</T>
           </View>

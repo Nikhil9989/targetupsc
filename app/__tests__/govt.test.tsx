@@ -77,7 +77,7 @@ test('map an Economic Survey chapter from its official PDF, save it, and the cou
   expect(url).toBe('http://server/v1/govt/map');
   const body = JSON.parse(init.body);
   expect(body).toMatchObject({ kind: 'survey', url: 'https://www.indiabudget.gov.in/economicsurvey/doc/eschapter/echap05.pdf' });
-  await fireEvent.press(screen.getByText('Save notes · 1 card'));
+  await fireEvent.press(screen.getByText('Save notes, 1 card'));
   const note = noteByUrl(SURVEY[4].url)!;
   expect(note.src).toBe('Economic Survey');
   expect(note.topics).toEqual([ECO]);
@@ -91,7 +91,7 @@ test('a 2nd ARC report maps from Claude’s knowledge and says so', async () => 
   await fireEvent.press(screen.getByText('2nd ARC'));
   await fireEvent.press(screen.getAllByText('Map to syllabus')[3]); // 4. Ethics in governance
   await waitFor(() => expect(screen.getByText(/not its full text/)).toBeTruthy());
-  await fireEvent.press(screen.getByText('Save notes · 1 card'));
+  await fireEvent.press(screen.getByText('Save notes, 1 card'));
   expect(Object.values(getNotes())[0].url).toBe('https://darpg.gov.in?issue=arc2-4');
 });
 
@@ -101,5 +101,5 @@ test('PIB releases show with their syllabus tags', async () => {
   await fireEvent.press(screen.getByText('Govt'));
   expect(screen.getByText('Cabinet approves a new fisheries scheme')).toBeTruthy();
   expect(screen.getByText('Allied sectors: fisheries')).toBeTruthy();
-  expect(screen.getByText(/1 release worth your time · 0 mapped/)).toBeTruthy();
+  expect(screen.getByText(/1 release worth your time, 0 mapped/)).toBeTruthy();
 });

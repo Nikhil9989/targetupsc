@@ -79,7 +79,7 @@ export default function Today() {
     if (!done.includes(j)) markFull();
     setDone(done.includes(j) ? done.filter((x) => x !== j) : [...done, j]);
   };
-  const kindLabel = t.kind === 'setup' ? 'Setup week · first theme' : t.kind === 'sweep' ? 'Sunday gap sweep' : t.kind === 'reread' ? 'NCERT reread week' : t.anchorNo ? `Theme ${t.anchorNo} of 71` : 'Today’s theme';
+  const kindLabel = t.kind === 'setup' ? 'Setup week, first theme' : t.kind === 'sweep' ? 'Sunday gap sweep' : t.kind === 'reread' ? 'NCERT reread week' : t.anchorNo ? `Theme ${t.anchorNo} of 71` : 'Today’s theme';
 
   return (
     <Screen>
@@ -87,7 +87,7 @@ export default function Today() {
         <View style={{ flex: 1 }}>
           <T v="h1">{greeting(tick)}</T>
           <T v="small">
-            {fmt(tick, { weekday: 'long', day: 'numeric', month: 'long' })} · Day {t.planDay}
+            {fmt(tick, { weekday: 'long', day: 'numeric', month: 'long' })}, day {t.planDay}
           </T>
         </View>
         <Row gap={space.md}>
@@ -139,7 +139,7 @@ export default function Today() {
           {b ? (
             <>
               <T v="label" style={{ textAlign: 'center' }} color={i === ni ? p.sun : p.mute}>
-                {done.includes(i) ? 'Done' : i === ni ? (hm(b.start) <= m ? 'Now' : 'Next') : hm(b.end) <= m ? 'Earlier' : 'Later'} · {b.start}–{b.end}
+                {done.includes(i) ? 'Done' : i === ni ? (hm(b.start) <= m ? 'Now' : 'Next') : hm(b.end) <= m ? 'Earlier' : 'Later'}, {b.start}–{b.end}
               </T>
               <T v="h2" style={{ textAlign: 'center', marginTop: 2 }} numberOfLines={2}>
                 {b.what}
@@ -148,7 +148,7 @@ export default function Today() {
                 {b.detail}
               </T>
               <Row style={{ marginTop: space.sm }}>
-                <Button small kind="next" label="▶ Start" onPress={() => b.act && router.push(ACT[b.act])} />
+                <Button small kind="next" label="Start" onPress={() => b.act && router.push(ACT[b.act])} />
                 <Button small kind={done.includes(i) ? 'done' : 'quiet'} label="✓" accessibilityLabel={done.includes(i) ? 'Mark not done' : 'Mark done'} onPress={() => toggleDone(i)} />
               </Row>
             </>
@@ -180,10 +180,10 @@ export default function Today() {
         {mat.length || parseLink(studioSync.link) ? (
           <View style={{ marginTop: space.md }}>
             <LinkRow
-              label="📡 Today’s material"
+              label="Today’s material"
               hint={
                 mat.length
-                  ? [['lecture', 'lecture'], ['video', 'video'], ['article', 'article']].map(([k, w]) => mat.filter((n) => (n.kind ?? 'article') === k).length && plural(mat.filter((n) => (n.kind ?? 'article') === k).length, w)).filter(Boolean).concat(plural(matCards.length, 'card')).join(' · ')
+                  ? [['lecture', 'lecture'], ['video', 'video'], ['article', 'article']].map(([k, w]) => mat.filter((n) => (n.kind ?? 'article') === k).length && plural(mat.filter((n) => (n.kind ?? 'article') === k).length, w)).filter(Boolean).concat(plural(matCards.length, 'card')).join(', ')
                   : 'Nothing in yet. Studio makes it from your lessons, channels and websites.'
               }
               right={mat.length ? String(mat.length) : undefined}
@@ -209,7 +209,7 @@ export default function Today() {
         {t.kind === 'sweep' ? (
           <Box>
             {t.sweep.map((id) => (
-              <LinkRow key={id} label={topic(id)?.title ?? id} hint={`${paperShort(id.split('.')[0])} · ${id}`} href={{ pathname: '/topic/[id]', params: { id } }} />
+              <LinkRow key={id} label={topic(id)?.title ?? id} hint={`${paperShort(id.split('.')[0])}, ${id}`} href={{ pathname: '/topic/[id]', params: { id } }} />
             ))}
           </Box>
         ) : (
@@ -236,7 +236,7 @@ export default function Today() {
 
       <Section title="Tomorrow" hint="Get it ready this evening, while you revise. Learn opens on it tomorrow.">
         <Box tone={tmr.ready ? 'done' : 'soft'}>
-          <LinkRow label={readyLine(tmr)} hint={tmr.ready ? 'Ready. Open to look ahead or add more' : 'Prepare tomorrow · evening block'} href="/prepare" right={tmr.ready ? '✓' : undefined} />
+          <LinkRow label={readyLine(tmr)} hint={tmr.ready ? 'Ready. Open to look ahead or add more' : 'Prepare it in the evening block'} href="/prepare" right={tmr.ready ? '✓' : undefined} />
         </Box>
       </Section>
 

@@ -14,6 +14,32 @@ Every screen is grounded in psychology. Each choice should name the principle be
 | Commitment and consistency | The aspirant's own written reason is shown every day. |
 | Certainty | Official dates and estimates are always labelled. |
 
+## Visual system (app, cleaned up 2026-12-10)
+
+The idea is the answer script. UPSC is decided in ink on ruled paper, so the app looks like a well-kept one: white paper, blue-black ink, hairline rules that carry the structure, one chakra-blue cover per screen, and saffron only on the next stroke of the pen. Tokens live in `app/src/theme/tokens.ts`; the shared pieces in `app/src/components/ui.tsx`.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| Paper | #ffffff | Ground |
+| Ink | #171b3d | Text. A blue-black, like answer-script ink, not a tinted grey-black |
+| Chakra blue | #1b2a8c | The one cover per screen, primary buttons, links |
+| Saffron | #ff8a1f | The single next action, exam days |
+| Done green | #1f9d6b | Finished |
+| Amber | #b26b00 | Mistakes (never red) |
+| Soft | #f4f5fa | Tiles |
+
+Type: Archivo for headings and numerals, Source Sans 3 for text. One scale on a 16 px base, about a minor third apart: label 13, small 14, body 16 (line 24), h3 17, h2 20, h1 28, numbers 24, hero 64. Numerals are heavy and tabular so counts don't jitter.
+
+| Rule | Why |
+| --- | --- |
+| Spend boldness in one place: the big numbers (days to Prelims, due counts, the countdown) and the day orbit. Everything around them stays quiet | Visual hierarchy, one dominant element per screen |
+| Surfaces follow hierarchy: one filled cover (radius 18), soft tiles with no outline (radius 12), and plain ruled rows for lists and navigation. Pill shapes only for actions and chips | Fewer boxes and lines means less to parse (cognitive load) |
+| Labels in sentence case, never tracked-out capitals; no label above a heading unless it says something the heading doesn't | Capitals read as shouting and slow reading |
+| Meta lines read as a sentence ("GS III, 150 words, 10 marks"), not strings joined with dots. Counts in chips go in brackets: "2020 (3)" | Plain language |
+| No arrows or glyphs inside button text; a button says what happens ("Start", "Next paper") | Clear calls to action |
+| Numbers only where the content is a real sequence (Learn's six steps, the four rings) | Structure is information |
+| No new ambient motion. Motion only answers a tap | Attention is the scarce resource |
+
 ## Screen 2: Today hub
 
 Layout (chosen 2026-12-09 from three concepts, `prototype/screens/hub-concepts.html`): Orbit + Constellation. The day is a clock ring of study blocks with only the current block in its centre; today's theme is a web linking every paper. Words are cut to labels, with one short hint under each section heading and details one tap away in sheets (cognitive load, picture superiority).
@@ -45,7 +71,7 @@ Optionals are set in one array (`OPTS`) at the top of the screen's script: PSIR 
 
 Tone: serious and resolute, one attempt and no fallback, but never anxious.
 
-Visual system: Archivo (figures, headings) and Source Sans 3 (text). White ground in light mode, deep navy (#0b1024) in dark mode.
+Visual system: see "Visual system" above. White ground in light mode, deep navy (#0b1024) in dark mode.
 
 ## Screen 3: Learn a theme (core learning module)
 

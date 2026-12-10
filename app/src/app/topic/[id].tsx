@@ -56,7 +56,7 @@ export default function TopicPage() {
       </Box>
 
       <Row style={{ marginTop: space.lg, flexWrap: 'wrap' }}>
-        <Button small kind="next" label="✦ Break it down" onPress={() => router.push({ pathname: '/tutor', params: { topic: t.id, from: 'topic' } })} />
+        <Button small kind="next" label="Break it down" onPress={() => router.push({ pathname: '/tutor', params: { topic: t.id, from: 'topic' } })} />
         {t.anchors[0] ? <Button small kind="ghost" label="Learn its theme" onPress={() => router.push({ pathname: '/learn', params: { anchor: t.anchors[0] } })} /> : null}
       </Row>
 
@@ -78,7 +78,7 @@ export default function TopicPage() {
           <View key={r.ring} style={{ marginBottom: space.md }}>
             <T v="h3" color={r.ring === t.entry_ring ? p.band : p.ink}>
               {r.ring}. {r.name}
-              {r.ring === t.entry_ring ? ' · start here' : ''}
+              {r.ring === t.entry_ring ? ', start here' : ''}
             </T>
             {(t.rings[String(r.ring)] ?? []).map((s) => (
               <T key={s} v="small">
@@ -99,7 +99,7 @@ export default function TopicPage() {
             return (
               <T key={ref} v="body" style={{ marginBottom: 4 }}>
                 {n.chapter}
-                <T v="small"> · {n.label}</T>
+                <T v="small">, {n.label}</T>
               </T>
             );
           })}
@@ -136,7 +136,7 @@ export default function TopicPage() {
               <LinkRow
                 key={n.id}
                 label={n.title}
-                hint={`${n.date} · ${n.src}${m ? ' · ' + m.how : ''}`}
+                hint={`${n.date}, ${n.src}${m ? ', ' + m.how : ''}`}
                 onPress={() => (n.url ? router.push({ pathname: '/reader', params: { url: n.url, title: n.title } }) : undefined)}
               />
             );
@@ -157,7 +157,7 @@ function PastQuestions({ id }: { id: string }) {
   if (!hits.length) return null;
   const shown = all ? hits : hits.slice(0, 4);
   return (
-    <Section title={`Asked by UPSC · ${hits.length}`} hint="From the official papers. Mains ones open in Write an answer.">
+    <Section title={`Asked by UPSC, ${hits.length}`} hint="From the official papers. Mains ones open in Write an answer.">
       {shown.map(({ paper: pp, q }) => (
         <Pressable
           key={q.id}
@@ -165,7 +165,7 @@ function PastQuestions({ id }: { id: string }) {
           onPress={() => (pp.stage === 'mains' ? router.push({ pathname: '/answer', params: { q: q.id } }) : router.push('/pyq'))}
           style={{ paddingVertical: 6, borderBottomWidth: 1, borderColor: p.line }}>
           <T v="label">
-            {paperLabel(pp)} · Q{q.n}
+            {paperLabel(pp)}, Q{q.n}
             {q.part ? ` (${q.part})` : ''}
           </T>
           <T v="body" numberOfLines={3}>

@@ -100,7 +100,7 @@ export default function Countdown() {
         </Row>
         <View style={{ alignItems: 'center', marginTop: space.md }}>
           <T v="small" color="#ffd2a8">
-            {GOALS[goal].sub} · Estimate
+            {GOALS[goal].sub} (estimate)
           </T>
         </View>
       </View>

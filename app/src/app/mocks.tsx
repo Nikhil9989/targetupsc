@@ -84,14 +84,14 @@ function Home({ onPaper, onMains }: { onPaper: (p: PaperId) => void; onMains: ()
       {nx ? (
         <View style={{ backgroundColor: p.bandBg, borderRadius: radius.lg, padding: space.xl, marginTop: space.lg }}>
           <T v="label" color={p.sun}>
-            {dd === 0 ? 'Mock today' : `Next mock · in ${dd} day${dd === 1 ? '' : 's'}`}
+            {dd === 0 ? 'Mock today' : `Next mock, in ${dd} day${dd === 1 ? '' : 's'}`}
           </T>
           <T v="h1" color="#fff">
             {nx.n}
           </T>
           <T v="small" color="#c9d0ff">
             {fd(nx.d)}
-            {nx.k === 'pre' || nx.k === 'dry' ? ' · 9:30 AM and 2:30 PM' : nx.k === 'exam' ? '' : ' · 9:00 AM'}
+            {nx.k === 'pre' || nx.k === 'dry' ? ', 9:30 AM and 2:30 PM' : nx.k === 'exam' ? '' : ', 9:00 AM'}
           </T>
           {nx.x ? (
             <T v="small" color="#c9d0ff" style={{ marginTop: space.sm }}>
@@ -113,7 +113,7 @@ function Home({ onPaper, onMains }: { onPaper: (p: PaperId) => void; onMains: ()
                 <T v="small">›</T>
               </Row>
               <T v="small">
-                {paperQuestions(k).length} questions · {Math.round(paperSeconds(k) / 60)} min · OMR sheet
+                {paperQuestions(k).length} questions, {Math.round(paperSeconds(k) / 60)} min, OMR sheet
               </T>
             </Box>
           </Pressable>
@@ -124,7 +124,7 @@ function Home({ onPaper, onMains }: { onPaper: (p: PaperId) => void; onMains: ()
               <T v="h3">Mains GS Paper I</T>
               <T v="small">›</T>
             </Row>
-            <T v="small">20 questions · 3 hours · write on paper</T>
+            <T v="small">20 questions, 3 hours, write on paper</T>
           </Box>
         </Pressable>
       </Section>
@@ -173,7 +173,7 @@ function Home({ onPaper, onMains }: { onPaper: (p: PaperId) => void; onMains: ()
             <View style={{ flex: 1 }}>
               <T v="h3">{m.n}</T>
               <T v="small">
-                {fd(m.d)} · {KIND_LABEL[m.k]} · {m.ph}
+                {fd(m.d)}, {KIND_LABEL[m.k]}, {m.ph}
               </T>
             </View>
           </Row>
@@ -208,14 +208,14 @@ function Check({ paper, onBack, onEnter }: { paper: PaperId; onBack: () => void;
   return (
     <Screen title={P.name} onBack={onBack}>
       <T v="small" style={{ marginTop: space.md }}>
-        {paperQuestions(paper).length} questions · {Math.round(paperSeconds(paper) / 60)} min · OMR · a full paper is {P.full}
+        {paperQuestions(paper).length} questions, {Math.round(paperSeconds(paper) / 60)} min, OMR, a full paper is {P.full}
       </T>
       {fixes.length ? (
         <Box tone="amber" style={{ marginTop: space.md }}>
           <T v="label">You said you would fix</T>
           {fixes.map((f) => (
             <T key={f} v="body">
-              · {f}
+             • {f}
             </T>
           ))}
         </Box>
@@ -244,7 +244,7 @@ function Check({ paper, onBack, onEnter }: { paper: PaperId; onBack: () => void;
           'Bells at 30 and 10 minutes left, scaled to this short paper. At zero the sheet is collected.',
         ].map((r) => (
           <T key={r} v="body" style={{ marginTop: 6 }}>
-            · {r}
+           • {r}
           </T>
         ))}
       </Section>
@@ -281,7 +281,7 @@ function ExamHall({ h, onDone }: { h: Hall; onDone: (R: Analysis, sent: number) 
     h.used = Math.min(h.dur, (now() - t0.current) / 1000);
     const R = analyse(h);
     let sent = 0;
-    for (const r of R.miss) if (addCard({ ...questionCard(r.q, `Mock · ${isPyq(r.q) ? 'PYQ ' + r.q.src : 'Practice'}`), paper: deckPaperOfTopic(r.q.t[0]) })) sent++;
+    for (const r of R.miss) if (addCard({ ...questionCard(r.q, `Mock, ${isPyq(r.q) ? 'PYQ ' + r.q.src : 'Practice'}`), paper: deckPaperOfTopic(r.q.t[0]) })) sent++;
     save('mock-history', [...load<MockRecord[]>('mock-history', []), { d: dayNo(), paper: h.paper, scaled: R.scaled, net: R.net, max: R.max }].slice(-60));
     // per-question detail for the review: what was shaded on the OMR, with the booklet's confidence and cuts
     logAttempts(R.rows.map((r) => ({ src: 'mock' as const, qid: r.q.id, p: r.q.p, t: r.q.t, ty: qType(r.q), res: r.res === 'right' ? 'right' : r.res === 'skip' ? 'blank' : 'wrong', cf: r.cf, cut: h.book[r.i].cut.length, secs: Math.round(h.book[r.i].time) })));
@@ -346,8 +346,8 @@ function ExamHall({ h, onDone }: { h: Hall; onDone: (R: Analysis, sent: number) 
         {note}
       </T>
       <Row style={{ marginTop: space.md }}>
-        <Chip label={`Booklet · ${h.book.filter((b) => b.tick >= 0).length} ticked`} selected={tab === 'bk'} onPress={() => (bank(), setTab('bk'))} />
-        <Chip label={`OMR sheet · ${shaded} shaded`} selected={tab === 'omr'} onPress={() => (bank(), setTab('omr'))} />
+        <Chip label={`Booklet, ${h.book.filter((b) => b.tick >= 0).length} ticked`} selected={tab === 'bk'} onPress={() => (bank(), setTab('bk'))} />
+        <Chip label={`OMR sheet, ${shaded} shaded`} selected={tab === 'omr'} onPress={() => (bank(), setTab('omr'))} />
       </Row>
 
       {tab === 'bk' ? (
@@ -358,7 +358,7 @@ function ExamHall({ h, onDone }: { h: Hall; onDone: (R: Analysis, sent: number) 
             ))}
           </Row>
           <T v="label" style={{ marginTop: space.md }}>
-            Q {i + 1} of {n} · {isPyq(q) ? 'UPSC ' + q.src : 'Practice'}
+            Q {i + 1} of {n}, {isPyq(q) ? 'UPSC ' + q.src : 'Practice'}
           </T>
           <QuestionBody q={q} />
           {q.o.map((o, j) => {
@@ -412,7 +412,7 @@ function ExamHall({ h, onDone }: { h: Hall; onDone: (R: Analysis, sent: number) 
           ) : null}
           <Row style={{ marginTop: space.lg }}>
             {i > 0 ? <Button kind="quiet" label="‹ Back" onPress={() => go(i - 1)} /> : null}
-            <View style={{ flex: 1 }}>{i < n - 1 ? <Button label="Next ›" onPress={() => go(i + 1)} /> : <Button label="Go to the OMR sheet" onPress={() => (bank(), setTab('omr'))} />}</View>
+            <View style={{ flex: 1 }}>{i < n - 1 ? <Button label="Next" onPress={() => go(i + 1)} /> : <Button label="Go to the OMR sheet" onPress={() => (bank(), setTab('omr'))} />}</View>
           </Row>
         </>
       ) : (
@@ -502,7 +502,7 @@ function Results({ h, R, sent, onHome }: { h: Hall; R: Analysis; sent: number; o
     <Screen title="Results" onBack={onHome}>
       <View style={{ backgroundColor: p.bandBg, borderRadius: radius.lg, padding: space.xl, marginTop: space.lg }}>
         <T v="label" color={p.sun}>
-          {PAPERS[h.paper].name} · {n} questions · {mmss(h.used)} of {mmss(h.dur)}
+          {PAPERS[h.paper].name}, {n} questions, {mmss(h.used)} of {mmss(h.dur)}
         </T>
         <Row style={{ marginTop: space.md, alignItems: 'center', gap: space.lg }}>
           <Ring value={Math.max(0, R.net) / R.max} size={96} color={p.sun}>
@@ -516,7 +516,7 @@ function Results({ h, R, sent, onHome }: { h: Hall; R: Analysis; sent: number; o
             </T>
             <T v="small" color="#c9d0ff">
               out of 200, scaled from {f2(R.net)} of {f2(R.max)}
-              {gs ? '' : ' · 66.67 needed to qualify'}
+              {gs ? '' : ', 66.67 needed to qualify'}
             </T>
             <T v="small" color="#c9d0ff">
               {R.lost ? `Negatives cost −${f2(R.lost)}` : 'No marks lost to negatives'}
@@ -592,7 +592,7 @@ function Results({ h, R, sent, onHome }: { h: Hall; R: Analysis; sent: number; o
               {L[k]}
             </T>
             <T v="small">
-              {R.B[k].n} tried · {R.B[k].r} right
+              {R.B[k].n} tried, {R.B[k].r} right
             </T>
             <T v="h3" color={R.B[k].net > 0 ? p.done : R.B[k].net < 0 ? p.est : p.mute}>
               {R.B[k].n ? (R.B[k].net > 0 ? '+' : '') + f2(R.B[k].net) : '–'}
@@ -618,7 +618,7 @@ function Results({ h, R, sent, onHome }: { h: Hall; R: Analysis; sent: number; o
         {R.miss.map((r) => (
           <Box key={r.q.id} style={{ marginTop: space.sm }}>
             <T v="label">
-              Q {r.i + 1} · {r.res === 'skip' ? 'Blank' : r.res === 'multi' ? 'Two bubbles' : r.res === 'wrong' ? `Shaded (${LET[h.omr[r.i][0]]})` : 'Right, a guess'}
+              Q {r.i + 1}, {r.res === 'skip' ? 'Blank' : r.res === 'multi' ? 'Two bubbles' : r.res === 'wrong' ? `Shaded (${LET[h.omr[r.i][0]]})` : 'Right, a guess'}
             </T>
             <T v="body" numberOfLines={3}>
               {r.q.q}
@@ -635,7 +635,7 @@ function Results({ h, R, sent, onHome }: { h: Hall; R: Analysis; sent: number; o
           {fixes.map((f) => (
             <Row key={f} style={{ justifyContent: 'space-between', alignItems: 'center', marginTop: 4 }}>
               <T v="body" style={{ flex: 1 }}>
-                · {f}
+               • {f}
               </T>
               <Button kind="quiet" small label="Drop" onPress={() => setFixes(fixes.filter((x) => x !== f))} />
             </Row>
@@ -700,7 +700,7 @@ function MainsMock({ onDone }: { onDone: () => void }) {
           <Row style={{ marginTop: space.md, justifyContent: 'space-between', alignItems: 'center' }}>
             <T v="num">{mmss(l)}</T>
             <T v="small">
-              {written} of 20 written · pace says Q{Math.min(20, shouldBe + 1)}
+              {written} of 20 written, pace says Q{Math.min(20, shouldBe + 1)}
             </T>
           </Row>
           <Bar value={used / DUR} color={written >= shouldBe ? p.done : p.sun} />
@@ -717,7 +717,7 @@ function MainsMock({ onDone }: { onDone: () => void }) {
               <Pressable key={k} onPress={() => !over && setDoneQ(doneQ.map((x, j) => (j === k ? !x : x)))} accessibilityRole="checkbox" accessibilityState={{ checked: doneQ[k] }}>
                 <Box tone={doneQ[k] ? 'done' : undefined} style={{ marginTop: space.sm }}>
                   <T v="label">
-                    Q{k + 1} · {m.marks} marks · {m.words} words · {m.min} min {doneQ[k] ? '· written ✓' : ''}
+                    Q{k + 1}, {m.marks} marks, {m.words} words, {m.min} min {doneQ[k] ? ', written ✓' : ''}
                   </T>
                   <T v="body">{q}</T>
                 </Box>

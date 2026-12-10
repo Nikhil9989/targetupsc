@@ -45,6 +45,6 @@ test('read a story, make a card in your own words', async () => {
   await fireEvent.changeText(screen.getByLabelText('Card back'), 'Four per cent, two to six band.');
   await fireEvent.press(screen.getByText('Add to deck'));
   expect(getDeck().find((c) => c.id === SAMPLE_TODAY[0].id)?.a).toBe('Four per cent, two to six band.');
-  await fireEvent.press(screen.getByText(/^Done ·/));
+  await fireEvent.press(screen.getByText(/^Done,/));
   expect(load<{ read: string[] }>('hub-ca-' + dkey(), { read: [] }).read).toEqual([SAMPLE_TODAY[0].id]);
 });

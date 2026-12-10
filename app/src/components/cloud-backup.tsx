@@ -63,7 +63,7 @@ export function CloudBackupSection() {
       setStep('off');
       setCode('');
       setCheck('');
-      return r.restored ? `Restored from your backup · ${r.pulled} items brought in. This phone now syncs too.` : 'First backup done. It now backs up on its own.';
+      return r.restored ? `Restored from your backup, ${r.pulled} items brought in. This phone now syncs too.` : 'First backup done. It now backs up on its own.';
     });
 
   if (cfg) {
@@ -72,7 +72,7 @@ export function CloudBackupSection() {
         <Box tone={st.lastError && (!st.lastAt || st.lastErrorAt! > st.lastAt) ? 'amber' : 'done'}>
           <T v="h3">{st.lastAt ? `Backed up ${ago(st.lastAt)}` : 'Not backed up yet'}</T>
           <T v="small">
-            {[cfg.device, kb(st.lastBytes), st.pulled ? `${st.pulled} changes brought in last time` : ''].filter(Boolean).join(' · ')}
+            {[cfg.device, kb(st.lastBytes), st.pulled ? `${st.pulled} changes brought in last time` : ''].filter(Boolean).join(', ')}
           </T>
           {st.lastError && (!st.lastAt || st.lastErrorAt! > st.lastAt) ? <T v="small">Last try {ago(st.lastErrorAt)}: {st.lastError}</T> : null}
         </Box>
@@ -87,8 +87,8 @@ export function CloudBackupSection() {
             {versions.map((v, i) => (
               <Row key={v.id} style={{ justifyContent: 'space-between', alignItems: 'center', paddingVertical: 6, borderBottomWidth: 1, borderColor: p.line }}>
                 <T v="body">
-                  {when(v.savedAt)} · {v.device} · {kb(v.bytes)}
-                  {i === 0 ? ' · latest' : ''}
+                  {when(v.savedAt)}, {v.device}, {kb(v.bytes)}
+                  {i === 0 ? ', latest' : ''}
                 </T>
                 {i > 0 ? (
                   <Button

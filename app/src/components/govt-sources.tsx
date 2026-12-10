@@ -168,9 +168,9 @@ function Collection({ tab, busy, onMap }: { tab: Exclude<GovtKind, 'yojana'>; bu
         return (
           <Box key={d.id} tone={saved ? 'soft' : undefined} style={{ marginTop: space.sm }}>
             <T v="label" color={saved ? p.done : p.mute}>
-              {saved ? '✓ Mapped · ' : ''}
+              {saved ? '✓ Mapped, ' : ''}
               {GOVT_LABEL[d.kind]}
-              {d.year ? ' · ' + d.year : ''}
+              {d.year ? ', ' + d.year : ''}
             </T>
             <T v="h3">{d.title}</T>
             <Row style={{ flexWrap: 'wrap', marginTop: 4 }}>
@@ -230,7 +230,7 @@ function PibFeed() {
     });
   return (
     <Section
-      title={items.length ? `${items.length} release${items.length === 1 ? '' : 's'} worth your time · ${items.filter((s) => noteByUrl(s.link)).length} mapped` : 'Press Information Bureau'}
+      title={items.length ? `${items.length} release${items.length === 1 ? '' : 's'} worth your time, ${items.filter((s) => noteByUrl(s.link)).length} mapped` : 'Press Information Bureau'}
       hint="Cabinet decisions, schemes, MoUs, reports and data, tagged to your syllabus. Courtesy releases are left out."
     >
       <Row style={{ flexWrap: 'wrap' }}>
@@ -249,22 +249,22 @@ function PibFeed() {
           <Pressable key={s.id} onPress={() => open(s)} accessibilityRole="button" accessibilityLabel={`${s.title}${done ? ', mapped' : ''}`}>
             <Box tone={done ? 'soft' : undefined} style={{ marginTop: space.sm }}>
               <T v="label" color={done ? p.done : p.mute}>
-                {done ? '✓ Mapped · ' : ''}PIB
+                {done ? '✓ Mapped, ' : ''}PIB
                 {s.published
-                  ? ' · ' +
+                  ? ', ' +
                     fmt(Date.parse(s.published), {
                       day: 'numeric',
                       month: 'short',
                     })
                   : ''}
-                {s.relevance >= 5 ? ' · ★ high value' : ''}
+                {s.relevance >= 5 ? ', ★ high value' : ''}
               </T>
               <T v="h3">{s.title}</T>
               {s.why ? <T v="small">{s.why}</T> : null}
               {s.topicIds.length ? (
                 <Row style={{ flexWrap: 'wrap', marginTop: 6 }}>
                   {s.topicIds.map((t) => (
-                    <Chip key={t} label={`${t} · ${(topic(t)?.title ?? '').split(':')[0].slice(0, 26)}`} />
+                    <Chip key={t} label={`${t}: ${(topic(t)?.title ?? '').split(':')[0].slice(0, 26)}`} />
                   ))}
                 </Row>
               ) : null}
@@ -307,7 +307,7 @@ function Yojana({ busy, onMap }: { busy: boolean; onMap: (title: string, month: 
       ) : (
         <Button
           style={{ marginTop: space.sm }}
-          label={`Map to syllabus · ${month}`}
+          label={`Map to syllabus, ${month}`}
           disabled={!aiConfigured() || title.trim().length < 3 || text.trim().length < 300}
           onPress={() => onMap(title.trim(), month, text.trim())}
         />

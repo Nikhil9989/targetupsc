@@ -55,7 +55,7 @@ describe('pairing with the PC', () => {
     expect(screen.getByText('Replaces old.example.com')).toBeTruthy();
     expect(getAiServer().url).toBe('https://old.example.com'); // nothing changes before Connect
     await fireEvent.press(screen.getByText('Connect'));
-    await waitFor(() => expect(screen.getByText('Connected to your PC · claude-opus-5-5')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('Connected to your PC, claude-opus-5-5')).toBeTruthy());
     expect(getAiServer()).toEqual({ url: 'https://desk.tail1234.ts.net', key: KEY });
     expect(fetchMock).toHaveBeenCalledWith('https://desk.tail1234.ts.net/v1/ping', expect.objectContaining({ headers: expect.objectContaining({ 'x-app-key': KEY }) }));
   });

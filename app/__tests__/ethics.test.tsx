@@ -54,7 +54,7 @@ describe('case bank', () => {
 test('a quick drill: write, compare, choose, plan; misses go to the deck', async () => {
   await render(<Ethics />);
   expect(screen.getByText('0 of 12 cases drilled')).toBeTruthy();
-  await fireEvent.press(screen.getByText('Quick · about 5 min'));
+  await fireEvent.press(screen.getByText('Quick, about 5 min'));
   await fireEvent.press(screen.getByLabelText('Tankers and the MLA'));
   await fireEvent.press(screen.getByText('Start'));
 
@@ -81,7 +81,7 @@ test('a quick drill: write, compare, choose, plan; misses go to the deck', async
   expect(h[0].stake).toBeLessThan(1);
   const ids = getDeck().map((d) => d.id);
   expect(ids).toEqual(expect.arrayContaining(['eth-e01-s', 'eth-e01-c', 'eth-e01-q']));
-  expect(screen.getByText('Write the full answer · 15 min')).toBeTruthy();
+  expect(screen.getByText('Write the full answer, 15 min')).toBeTruthy();
 
   await fireEvent.press(screen.getByText('Back to cases'));
   expect(screen.getByText('1 of 12 cases drilled')).toBeTruthy();
@@ -90,5 +90,5 @@ test('a quick drill: write, compare, choose, plan; misses go to the deck', async
 test('a guided drill adds the values step', async () => {
   await render(<Ethics />);
   await fireEvent.press(screen.getByLabelText('Tankers and the MLA'));
-  expect(screen.getByText('Guided · step 1 of 5')).toBeTruthy();
+  expect(screen.getByText('Guided, step 1 of 5')).toBeTruthy();
 });

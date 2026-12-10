@@ -50,7 +50,7 @@ export function IeFeed() {
       <Row style={{ marginTop: space.lg, justifyContent: 'space-between', alignItems: 'flex-end' }}>
         <View style={{ flex: 1 }}>
           <T v="h1">Indian Express</T>
-          <T v="small">{items.length ? `${items.length} exam-worthy stories · ${mapped} mapped` : 'Exam-worthy stories from today’s paper, tagged to your syllabus.'}</T>
+          <T v="small">{items.length ? `${items.length} exam-worthy stories, ${mapped} mapped` : 'Exam-worthy stories from today’s paper, tagged to your syllabus.'}</T>
         </View>
       </Row>
 
@@ -85,7 +85,7 @@ export function IeFeed() {
             {Object.keys(PAPER)
               .filter((k) => items.some((s) => s.papers.includes(k)))
               .map((k) => (
-                <Chip key={k} label={`${PAPER[k]} · ${items.filter((s) => s.papers.includes(k)).length}`} selected={fil === k} onPress={() => setFil(fil === k ? null : k)} />
+                <Chip key={k} label={`${PAPER[k]} (${items.filter((s) => s.papers.includes(k)).length})`} selected={fil === k} onPress={() => setFil(fil === k ? null : k)} />
               ))}
           </Row>
         </Section>
@@ -99,17 +99,17 @@ export function IeFeed() {
             <Pressable key={s.id} onPress={() => open(s.link, s.title, s.summary)} accessibilityRole="button" accessibilityLabel={`${s.title}${done ? ', mapped' : ''}`}>
               <Box tone={done ? 'soft' : undefined} style={{ marginTop: space.sm }}>
                 <T v="label" color={done ? p.done : p.mute}>
-                  {done ? '✓ Mapped · ' : ''}
+                  {done ? '✓ Mapped, ' : ''}
                   {s.feedName}
-                  {s.published ? ' · ' + fmt(Date.parse(s.published), { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : ''}
-                  {s.relevance >= 4 ? ' · ★ high value' : ''}
+                  {s.published ? ', ' + fmt(Date.parse(s.published), { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : ''}
+                  {s.relevance >= 4 ? ', ★ high value' : ''}
                 </T>
                 <T v="h3">{s.title}</T>
                 {s.why ? <T v="small">{s.why}</T> : null}
                 {s.topicIds.length ? (
                   <Row style={{ flexWrap: 'wrap', marginTop: 6 }}>
                     {s.topicIds.map((t) => (
-                      <Chip key={t} label={`${t} · ${short((topic(t)?.title ?? '').split(':')[0])}`} />
+                      <Chip key={t} label={`${t}: ${short((topic(t)?.title ?? '').split(':')[0])}`} />
                     ))}
                   </Row>
                 ) : null}

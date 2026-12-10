@@ -43,7 +43,7 @@ test('reviewed() skips the Learn screen’s older closing-answer entries', () =>
 
 test('type an answer, guess, review, save', async () => {
   await render(<Answer />);
-  await fireEvent.press(screen.getByText(/^▶ Start/));
+  await fireEvent.press(screen.getByText(/^Start,/));
   await fireEvent.press(screen.getByText('⌨ Type it'));
   await fireEvent.changeText(screen.getByLabelText('Your answer'), GOOD);
   await fireEvent.press(screen.getByText('Done: review it'));

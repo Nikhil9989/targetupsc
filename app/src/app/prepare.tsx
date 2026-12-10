@@ -55,14 +55,14 @@ export default function Prepare() {
 
   return (
     <Screen title="Prepare tomorrow" back="Today">
-      <T v="label">Tomorrow · {fmt(Date.parse(d.iso + 'T00:00:00+05:30'), { weekday: 'long', day: 'numeric', month: 'short' })}</T>
+      <T v="label">Tomorrow, {fmt(Date.parse(d.iso + 'T00:00:00+05:30'), { weekday: 'long', day: 'numeric', month: 'short' })}</T>
       <T v="h1">{title}</T>
       {d.t.kind !== 'sweep' ? <T v="small">{d.t.anchor.question}</T> : null}
 
       <Box tone={d.ready ? 'done' : 'soft'} style={{ marginTop: space.md }}>
         <T v="h3">{readyLine(d)}</T>
         <T v="small" style={{ marginTop: 4 }}>
-          {covered} of {d.topics.length} topics have material{d.lesson ? ` · ${LESSON_TEXT[d.lesson]}` : ''}
+          {covered} of {d.topics.length} topics have material{d.lesson ? `, ${LESSON_TEXT[d.lesson]}` : ''}
         </T>
         <View style={{ flexDirection: 'row', marginTop: space.sm, height: 8, borderRadius: 4, overflow: 'hidden', backgroundColor: p.line }}>
           <View style={{ flex: covered, backgroundColor: p.done }} />
@@ -78,7 +78,7 @@ export default function Prepare() {
           <LinkRow
             key={x.id}
             label={x.title}
-            hint={x.sections ? `${x.id} · ${x.sections} section${x.sections === 1 ? '' : 's'} from your material` : `${x.id} · not yet${x.ncert.length ? ` · start with NCERT: ${x.ncert.join('; ')}` : ''}`}
+            hint={x.sections ? `${x.id}, ${x.sections} section${x.sections === 1 ? '' : 's'} from your material` : `${x.id}, not yet${x.ncert.length ? `, start with NCERT: ${x.ncert.join('; ')}` : ''}`}
             right={x.sections ? '✓' : undefined}
             href={{ pathname: '/topic/[id]', params: { id: x.id } }}
           />
@@ -107,8 +107,8 @@ export default function Prepare() {
         {days.slice(1).map((x) => (
           <LinkRow
             key={x.iso}
-            label={`${fmt(Date.parse(x.iso + 'T00:00:00+05:30'), { weekday: 'short', day: 'numeric', month: 'short' })} · ${x.t.kind === 'sweep' ? 'Gap sweep' : x.t.anchor.title}`}
-            hint={`${x.topics.length - x.gaps} of ${x.topics.length} topics have material${x.lesson ? ` · ${LESSON_TEXT[x.lesson].toLowerCase()}` : ''}`}
+            label={`${fmt(Date.parse(x.iso + 'T00:00:00+05:30'), { weekday: 'short', day: 'numeric', month: 'short' })}, ${x.t.kind === 'sweep' ? 'Gap sweep' : x.t.anchor.title}`}
+            hint={`${x.topics.length - x.gaps} of ${x.topics.length} topics have material${x.lesson ? `, ${LESSON_TEXT[x.lesson].toLowerCase()}` : ''}`}
             right={x.ready ? '✓' : undefined}
             onPress={x.t.kind === 'sweep' ? undefined : () => router.push({ pathname: '/learn', params: { anchor: x.t.anchor.id } })}
           />

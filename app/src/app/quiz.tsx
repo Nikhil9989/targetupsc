@@ -71,20 +71,20 @@ export default function Quiz() {
               {t.anchor.title}
             </T>
             <T v="small" color="#c9d0ff">
-              {themeSet(t.anchor.id, t.anchor.topics).length} questions · about 10 min ›
+              {themeSet(t.anchor.id, t.anchor.topics).length} questions, about 10 min
             </T>
           </View>
         </Pressable>
         <Section title="PYQs by year" hint="Real UPSC questions, checked against the published keys.">
           <Row style={{ flexWrap: 'wrap' }}>
             {years().map((y) => (
-              <Chip key={y} label={`${y} · ${BANK.filter((q) => q.src === y).length}`} onPress={() => reset({ k: 'year', y })} />
+              <Chip key={y} label={`${y} (${BANK.filter((q) => q.src === y).length})`} onPress={() => reset({ k: 'year', y })} />
             ))}
           </Row>
         </Section>
         <Section title="More">
           <Row style={{ flexWrap: 'wrap' }}>
-            <Chip label={`CSAT · ${BANK.filter((q) => q.p === 'CSAT').length}`} onPress={() => reset({ k: 'csat' })} />
+            <Chip label={`CSAT (${BANK.filter((q) => q.p === 'CSAT').length})`} onPress={() => reset({ k: 'csat' })} />
             <Chip label="Mixed 10" onPress={() => reset({ k: 'mixed' })} />
           </Row>
         </Section>
@@ -123,7 +123,7 @@ export default function Quiz() {
       const y = ans[x.id];
       const lucky = y && y.pick === x.a && y.conf === 'guess';
       if (!y || y.pick !== x.a || lucky) {
-        addCard({ ...questionCard(x, `Quiz · ${isPyq(x) ? 'PYQ ' + x.src : x.p}`), paper: deckPaperOfTopic(x.t[0]) });
+        addCard({ ...questionCard(x, `Quiz, ${isPyq(x) ? 'PYQ ' + x.src : x.p}`), paper: deckPaperOfTopic(x.t[0]) });
       }
     }
     const weak = load<Record<string, { n: number; miss: number }>>('quiz-weak', {});
@@ -132,7 +132,7 @@ export default function Quiz() {
       weak[id] = { n: w.n + 1, miss: w.miss + (ans[x.id]?.pick === x.a ? 0 : 1) };
     }
     save('quiz-weak', weak);
-    const label = mode.k === 'theme' ? 'Theme · ' + t.anchor.title : mode.k === 'year' ? 'PYQ ' + mode.y : mode.k === 'csat' ? 'CSAT' : 'Mixed';
+    const label = mode.k === 'theme' ? 'Theme, ' + t.anchor.title : mode.k === 'year' ? 'PYQ ' + mode.y : mode.k === 'csat' ? 'CSAT' : 'Mixed';
     save('quiz-history', [...load<unknown[]>('quiz-history', []), { at: now(), mode: label, marks: s.marks, max: s.max }]);
     if (mode.k === 'theme') save('hub-qday-' + dkey(), Math.max(load('hub-qday-' + dkey(), 0), qs.length));
     setDone(true);
@@ -145,7 +145,7 @@ export default function Quiz() {
       </View>
       <Row style={{ marginTop: space.lg, justifyContent: 'space-between' }}>
         <T v="label">{isPyq(q) ? `UPSC Prelims ${q.src}` : `${q.p} practice`}</T>
-        <T v="label">{q.t.map((id) => topic(id)?.title.split(':')[0] ?? id).join(' · ')}</T>
+        <T v="label">{q.t.map((id) => topic(id)?.title.split(':')[0] ?? id).join(', ')}</T>
       </Row>
       <QuestionBody q={q} />
       <T v="small" style={{ marginTop: space.md }}>
@@ -192,7 +192,7 @@ export default function Quiz() {
       ) : null}
       <Row style={{ marginTop: space.xl }}>
         {i > 0 ? <Button kind="quiet" label="‹ Back" onPress={() => setI(i - 1)} /> : null}
-        <View style={{ flex: 1 }}>{i < qs.length - 1 ? <Button kind="primary" label={a.pick == null ? 'Skip ›' : 'Next ›'} onPress={() => setI(i + 1)} /> : <Button kind="next" label="Finish and see results" onPress={finish} />}</View>
+        <View style={{ flex: 1 }}>{i < qs.length - 1 ? <Button kind="primary" label={a.pick == null ? 'Skip' : 'Next'} onPress={() => setI(i + 1)} /> : <Button kind="next" label="Finish and see results" onPress={finish} />}</View>
       </Row>
     </Screen>
   );
@@ -208,7 +208,7 @@ function Results({ qs, ans, onAgain, onBack }: { qs: Question[]; ans: Record<str
           {s.marks}
         </T>
         <T v="small" color="#c9d0ff">
-          of {s.max} · {s.right} right · {s.wrong} wrong · {s.blank} blank
+          of {s.max}, {s.right} right, {s.wrong} wrong, {s.blank} blank
         </T>
       </Box>
       <Row style={{ marginTop: space.lg, justifyContent: 'space-between' }}>
@@ -239,7 +239,7 @@ function Results({ qs, ans, onAgain, onBack }: { qs: Question[]; ans: Record<str
             <Box key={q.id} tone={ok ? undefined : 'amber'} style={{ marginBottom: space.sm }}>
               <T v="label" color={ok ? p.done : p.amber}>
                 {ok ? '✓ Right' : a?.pick == null ? 'Blank' : `You chose (${LET[a.pick]})`}
-                {isPyq(q) ? ` · PYQ ${q.src}` : ''}
+                {isPyq(q) ? `, PYQ ${q.src}` : ''}
               </T>
               <T v="body" numberOfLines={3} style={{ marginTop: 4 }}>
                 {q.q}

@@ -27,7 +27,7 @@ function Bars({ rows }: { rows: { key: string; label: string; v: number; n: numb
               {r.label}
             </T>
             <T v="small">
-              {pct(r.v)} · {r.n}
+              {pct(r.v)}, {r.n}
             </T>
           </Row>
           <Bar value={r.v} color={r.v < 0.5 ? p.amber : p.band} />
@@ -68,8 +68,8 @@ export default function Review() {
             {pre.n ? pre.perTen : '–'}
           </T>
           <T v="small" color="#c9d0ff">
-            {pre.n ? `per 10 questions · ${pct(pre.acc)} right over ${pre.n} questions, last 120 days` : 'No questions answered yet'}
-            {pre.n >= 10 && pre30.n >= 10 ? (pre30.perTen === pre.perTen ? ' · same as a month ago' : ` · ${pre30.perTen > pre.perTen ? 'down' : 'up'} from ${pre30.perTen} a month ago`) : ''}
+            {pre.n ? `per 10 questions, ${pct(pre.acc)} right over ${pre.n} questions, last 120 days` : 'No questions answered yet'}
+            {pre.n >= 10 && pre30.n >= 10 ? (pre30.perTen === pre.perTen ? ', same as a month ago' : `, ${pre30.perTen > pre.perTen ? 'down' : 'up'} from ${pre30.perTen} a month ago`) : ''}
           </T>
         </Box>
       ) : (
@@ -81,8 +81,8 @@ export default function Review() {
             {mains.avg ?? '–'}
           </T>
           <T v="small" color="#c9d0ff">
-            {mains.n} reviewed answer{mains.n === 1 ? '' : 's'} · toppers’ band 4.5 to 5.5
-            {mains.outlines.cov != null ? ` · outlines hit ${pct(mains.outlines.cov)} of key points` : ''}
+            {mains.n} reviewed answer{mains.n === 1 ? '' : 's'}, toppers’ band 4.5 to 5.5
+            {mains.outlines.cov != null ? `, outlines hit ${pct(mains.outlines.cov)} of key points` : ''}
           </T>
         </Box>
       )}
@@ -150,7 +150,7 @@ export default function Review() {
                 <View style={{ flex: mix.opt.Statistics, height: 10, borderRadius: 5, backgroundColor: p.stat }} />
               </Row>
               <T v="small" style={{ marginTop: 4 }}>
-                PSIR {mix.opt.PSIR} min · Statistics {mix.opt.Statistics} min{mix.optWhy ? `. ${mix.optWhy}` : '. Even split until the scores differ.'}
+                PSIR {mix.opt.PSIR} min, Statistics {mix.opt.Statistics} min{mix.optWhy ? `. ${mix.optWhy}` : '. Even split until the scores differ.'}
               </T>
             </>
           ) : null}

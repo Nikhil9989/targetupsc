@@ -101,7 +101,7 @@ export default function Progress() {
     <Screen back="Today" title="Progress">
       <T v="label" style={{ marginTop: space.lg }}>
         Week of {fdn(mon)} to {fdn(mon + 6)}
-        {t.round ? ` · ${t.round.name}` : ' · before Round 1'}
+        {t.round ? `, ${t.round.name}` : ', before Round 1'}
       </T>
       <T v="h1">{new Date(now() + 330 * 60e3).getUTCDay() === 0 ? 'Sunday review' : 'This week so far'}</T>
       <Row style={{ marginTop: space.sm, flexWrap: 'wrap' }}>
@@ -124,7 +124,7 @@ export default function Progress() {
         ))}
       </Row>
 
-      <Section title="Syllabus reached" hint={`${linked} of ${total} topics at Ring ${t.ring} · tap a paper for what’s left`}>
+      <Section title="Syllabus reached" hint={`${linked} of ${total} topics at Ring ${t.ring}, tap a paper for what’s left`}>
         {byPaper.map((b) => (
           <Pressable key={b.paper.id} onPress={() => setPaperSheet(b.paper.id)} accessibilityRole="button" accessibilityLabel={`${b.paper.name}: ${b.linked} of ${b.total} topics`}>
             <Row style={{ marginTop: 6, alignItems: 'center' }}>
@@ -157,11 +157,11 @@ export default function Progress() {
       <Trend title="Quiz and mock accuracy" vals={W.map((w) => w.quiz)} max={100} fmt={(v) => `${v}%`} hint="Share of marks, negatives included." />
       <Section title="Where marks are lost" hint="From every quiz, round, mock and reviewed answer.">
         {topGaps.length ? topGaps.map((g) => <GapCard key={g.id} g={g} />) : <T v="body">No clear gap yet. The evening rounds build the picture.</T>}
-        <LinkRow label="Prelims and Mains review" hint="Subjects, question types, skills, pace · this week’s plan mix" href="/review" />
+        <LinkRow label="Prelims and Mains review" hint="Subjects, question types, skills, pace, this week’s plan mix" href="/review" />
       </Section>
 
-      <Trend title="Answers" vals={W.map((w) => (w.ans != null ? +w.ans.toFixed(1) : null))} max={7} fmt={(v) => v.toFixed(1)} hint={`Rubric marks out of 10; toppers’ band 4.5 to 5.5 · ${cur.ansN} this week`} />
-      <Trend title="Cards recalled on time" vals={W.map((w) => w.ret)} max={100} fmt={(v) => `${v}%`} hint={`${deck.size} cards · ${deck.leeches} stubborn · ${deck.dueTomorrow} due by tomorrow`} />
+      <Trend title="Answers" vals={W.map((w) => (w.ans != null ? +w.ans.toFixed(1) : null))} max={7} fmt={(v) => v.toFixed(1)} hint={`Rubric marks out of 10; toppers’ band 4.5 to 5.5, ${cur.ansN} this week`} />
+      <Trend title="Cards recalled on time" vals={W.map((w) => w.ret)} max={100} fmt={(v) => `${v}%`} hint={`${deck.size} cards, ${deck.leeches} stubborn, ${deck.dueTomorrow} due by tomorrow`} />
 
       {opts.length > 1 ? (
         <Section title="PSIR or Statistics?" hint={`Lock-in in ${lockDays} days (25 Jan 2028). Evidence builds each week.`}>
@@ -190,7 +190,7 @@ export default function Progress() {
               <Pressable style={{ flex: 1 }} onPress={() => router.push({ pathname: '/topic/[id]', params: { id } })} accessibilityRole="link">
                 <T v="h3">{tp?.title}</T>
                 <T v="small">
-                  {paperShort(tp?.paper ?? '')} · {id}
+                  {paperShort(tp?.paper ?? '')}, {id}
                 </T>
               </Pressable>
               <Button
@@ -253,7 +253,7 @@ export default function Progress() {
       </Section>
 
       {/* COMMIT */}
-      <Section title={`Commit · week of ${fdn(mon + 7)}`}>
+      <Section title={`Commit, week of ${fdn(mon + 7)}`}>
         {commit?.week === mon + 7 ? (
           <Box tone="done">
             <T v="label">This week closed</T>
@@ -318,7 +318,7 @@ export default function Progress() {
                 <>
                   <T v="small">{b.paper.name}</T>
                   <T v="label" style={{ marginTop: space.md }}>
-                    Not yet · {left.length}
+                    Not yet, {left.length}
                   </T>
                   {left.map((id) => (
                     <Pressable key={id} onPress={() => (setPaperSheet(null), router.push({ pathname: '/topic/[id]', params: { id } }))}>

@@ -108,7 +108,7 @@ export default function LightDay() {
         <T v="body">Logged as a rest day. It doesn’t count as a study day, and it doesn’t break anything either.</T>
         <Week />
         <Box tone="soft" style={{ marginTop: space.lg }}>
-          <T v="label">Tomorrow · {fmt(tomorrow.ms, { weekday: 'short', day: 'numeric', month: 'short' })}</T>
+          <T v="label">Tomorrow, {fmt(tomorrow.ms, { weekday: 'short', day: 'numeric', month: 'short' })}</T>
           <T v="body">A light day first (30 minutes) if you need it, then the full plan from the day after. Nothing piles up: {t.anchor.title} moves to Sunday’s sweep.</T>
         </Box>
         <Button kind="quiet" label="Feeling better? Make it a light day instead" onPress={() => (set({ rest: false }), logDay(null))} style={{ marginTop: space.lg }} />
@@ -126,7 +126,7 @@ export default function LightDay() {
           Done. Today counted.
         </T>
         <T v="small">
-          Light day · 30 min · {wc} study day{wc === 1 ? '' : 's'} this week
+          Light day, 30 min, {wc} study day{wc === 1 ? '' : 's'} this week
         </T>
         <Week />
         <Box tone="done" style={{ marginTop: space.lg }}>
@@ -134,7 +134,7 @@ export default function LightDay() {
           <T v="body">{c[1]}</T>
         </Box>
         <Box tone="soft" style={{ marginTop: space.md }}>
-          <T v="label">Tomorrow · {fmt(tomorrow.ms, { weekday: 'short', day: 'numeric', month: 'short' })}</T>
+          <T v="label">Tomorrow, {fmt(tomorrow.ms, { weekday: 'short', day: 'numeric', month: 'short' })}</T>
           <T v="body">
             First block at {tomorrow.first?.start}: {tomorrow.first?.what}. The plan picks up where it paused.
           </T>
@@ -199,7 +199,7 @@ export default function LightDay() {
           <MiniRevise ids={revQ} onDone={() => complete('rev')} />
         </Sheet>
         <Sheet open={open === 'ncert'} onClose={() => setOpen(null)} title="One NCERT section">
-          <NcertTask src={ncert ? `NCERT · ${ncert.b} (${ncert.cl}) · ${ncert.t}` : t.anchor.title} focus={L.written && L.map[0] ? `${L.map[0].k}: ${L.map[0].a}` : undefined} q={recall?.q} a={recall?.a} onDone={() => complete('ncert')} />
+          <NcertTask src={ncert ? `NCERT, ${ncert.b} (${ncert.cl}), ${ncert.t}` : t.anchor.title} focus={L.written && L.map[0] ? `${L.map[0].k}: ${L.map[0].a}` : undefined} q={recall?.q} a={recall?.a} onDone={() => complete('ncert')} />
         </Sheet>
         <Sheet open={open === 'news'} onClose={() => setOpen(null)} title="One news story">
           <T v="h3">{story.h}</T>
@@ -303,7 +303,7 @@ function MiniRevise({ ids, onDone }: { ids: string[]; onDone: () => void }) {
   return (
     <>
       <T v="label">
-        {ids.length - q.length + 1} of {ids.length} · {c.sj ?? ''}
+        {ids.length - q.length + 1} of {ids.length}, {c.sj ?? ''}
       </T>
       <T v="h3" style={{ marginTop: 6 }}>
         {c.q}
@@ -318,7 +318,7 @@ function MiniRevise({ ids, onDone }: { ids: string[]; onDone: () => void }) {
               <View key={l} style={{ flex: 1 }}>
                 <Button
                   kind={r === 0 ? 'quiet' : r === 1 ? 'primary' : 'ghost'}
-                  label={`${l} · ${intervalText(iv[r])}`}
+                  label={`${l}, ${intervalText(iv[r])}`}
                   onPress={() => {
                     rate(c.id, r as 0 | 1 | 2);
                     setQ(r === 0 ? [...q.slice(1), c.id] : q.slice(1));
@@ -383,7 +383,7 @@ function WordsTask({ prompt, model, words, chk, onChange, onDone }: { prompt: st
         accessibilityLabel="Your explanation"
         style={{ minHeight: 100, borderWidth: 1, borderColor: p.line, borderRadius: radius.sm, padding: space.md, marginTop: space.sm, fontFamily: fonts.body, fontSize: 16, color: p.ink, textAlignVertical: 'top' }}
       />
-      <T v="small">{n} words · about 30 is plenty</T>
+      <T v="small">{n} words, about 30 is plenty</T>
       {cmp ? (
         <>
           {model ? (

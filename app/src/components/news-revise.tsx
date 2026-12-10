@@ -49,13 +49,13 @@ export function NewsRevise({ todayAnchor }: { todayAnchor?: string }) {
         {label}
       </T>
       <T v="small">
-        {notes.length} {notes.length === 1 ? 'story' : 'stories'} · {plural(cards.length, 'card')}
-        {per === 'day' ? ` · ${set.length} news cards due now` : ''}
+        {notes.length} {notes.length === 1 ? 'story' : 'stories'}, {plural(cards.length, 'card')}
+        {per === 'day' ? `, ${set.length} news cards due now` : ''}
       </T>
 
       <Button
         kind={set.length ? 'next' : 'quiet'}
-        label={set.length ? (per === 'day' ? `Revise ${plural(set.length, 'due card')}` : `Test ${NAME[per].toLowerCase()} · ${plural(set.length, 'card')}`) : per === 'day' ? 'Nothing due · all caught up' : 'No cards yet for this period'}
+        label={set.length ? (per === 'day' ? `Revise ${plural(set.length, 'due card')}` : `Test ${NAME[per].toLowerCase()}, ${plural(set.length, 'card')}`) : per === 'day' ? 'Nothing due, all caught up' : 'No cards yet for this period'}
         disabled={!set.length}
         onPress={() => setRun({ cards: set, i: 0, show: false, ok: 0 })}
         style={{ marginTop: space.md }}
@@ -65,7 +65,7 @@ export function NewsRevise({ todayAnchor }: { todayAnchor?: string }) {
         <Section title="Where the news landed" hint={per === 'day' ? 'Today’s stories by paper.' : 'Papers and topics the news fed. Blank papers are where to read more.'}>
           <Row style={{ flexWrap: 'wrap' }}>
             {Object.keys(PAPER).map((k) => (
-              <Chip key={k} label={`${PAPER[k]} · ${cov.byPaper[k] ?? 0}`} color={cov.byPaper[k] ? p.band : p.mute} />
+              <Chip key={k} label={`${PAPER[k]} (${cov.byPaper[k] ?? 0})`} color={cov.byPaper[k] ? p.band : p.mute} />
             ))}
           </Row>
           {per !== 'day' && topTopics.length ? (
@@ -74,7 +74,7 @@ export function NewsRevise({ todayAnchor }: { todayAnchor?: string }) {
                 <Pressable key={t} onPress={() => router.push({ pathname: '/topic/[id]', params: { id: t } })} accessibilityRole="link">
                   <Row style={{ marginTop: 4 }}>
                     <T v="small" style={{ flex: 1 }} numberOfLines={1}>
-                      {t} · {topic(t)?.title ?? ''}
+                      {t}, {topic(t)?.title ?? ''}
                     </T>
                     <View style={{ width: 80 }}>
                       <Bar value={n / topTopics[0][1]} height={6} />
@@ -102,7 +102,7 @@ export function NewsRevise({ todayAnchor }: { todayAnchor?: string }) {
               <Row key={m} style={{ marginTop: 4, justifyContent: 'space-between' }}>
                 <T v="body">{fmt(Date.parse(m + '-01T00:00:00Z'), { month: 'long' })}</T>
                 <T v="small">
-                  {ns.length} stories · {cardsOf(ns).length} cards
+                  {ns.length} stories, {cardsOf(ns).length} cards
                 </T>
               </Row>
             );
@@ -116,7 +116,7 @@ export function NewsRevise({ todayAnchor }: { todayAnchor?: string }) {
             <Pressable key={n.id} onPress={() => (n.map ? setOpen(n) : n.url ? router.push({ pathname: '/reader', params: { url: n.url, title: n.title } }) : null)} accessibilityRole="button">
               <Box style={{ marginTop: space.sm, padding: space.md }}>
                 <T v="label">
-                  {n.date} · {n.src} · {n.papers.map((k) => PAPER[k] ?? k).join(' · ')}
+                  {n.date}, {n.src}, {n.papers.map((k) => PAPER[k] ?? k).join(', ')}
                 </T>
                 <T v="h3">{n.title}</T>
                 {n.map?.chain.find((c) => c.step === 'Syllabus') ? <T v="small">{n.map.chain.find((c) => c.step === 'Syllabus')!.text}</T> : null}
@@ -131,7 +131,7 @@ export function NewsRevise({ todayAnchor }: { todayAnchor?: string }) {
           {mains.slice(0, 12).map((m, i) => (
             <T key={i} v="body" style={{ marginTop: 6 }}>
               <T v="body" style={{ fontFamily: fonts.bodyBold }}>
-                {PAPER[m.paper.toUpperCase()] ?? m.paper} · {m.marks}m.{' '}
+                {PAPER[m.paper.toUpperCase()] ?? m.paper}, {m.marks}m.{' '}
               </T>
               {m.q}
             </T>
@@ -156,11 +156,11 @@ export function NewsRevise({ todayAnchor }: { todayAnchor?: string }) {
         ) : null}
       </Sheet>
 
-      <Sheet open={!!run} onClose={() => setRun(null)} title={run ? `${NAME[per]} · revision` : undefined}>
+      <Sheet open={!!run} onClose={() => setRun(null)} title={run ? `${NAME[per]}, revision` : undefined}>
         {run && run.i < run.cards.length ? (
           <>
             <T v="label">
-              {run.i + 1} of {run.cards.length} · {run.cards[run.i].sj}
+              {run.i + 1} of {run.cards.length}, {run.cards[run.i].sj}
             </T>
             <T v="h3" style={{ marginTop: 4 }}>
               {run.cards[run.i].q}
