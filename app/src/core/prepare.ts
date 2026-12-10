@@ -7,6 +7,7 @@ import { lessonSource } from '@/content/lessons';
 import { sectionsForTopic } from '@/content/packs';
 import { ncertChapter, topic } from '@/content/syllabus';
 
+import { sweepFor } from './radar';
 import { today, type Today } from './schedule';
 import { DAY, isoDay, now } from './time';
 
@@ -30,7 +31,7 @@ export interface DayReady {
 export function dayReady(offset = 1, ms = now()): DayReady {
   const at = ms + offset * DAY;
   const t = today(at);
-  const ids = t.kind === 'sweep' ? t.sweep : t.anchor.topics;
+  const ids = t.kind === 'sweep' ? sweepFor(isoDay(at)) : t.anchor.topics;
   const topics = ids.map((id) => {
     const tp = topic(id);
     return { id, title: tp?.title ?? id, sections: sectionsForTopic(id).length, ncert: [...new Set((tp?.ncert ?? []).map((r) => ncertChapter(r).chapter))].slice(0, 2) };

@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Nikhil9989/teachmebetter/contracts/upsc-topic-tree.schema.json#1.8.0",
+  "title": "UPSC topic tree 1.8.0",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "const": "topic-tree"
+    },
+    "topicId": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "description": "The syllabus topic's title"
+    },
+    "syllabusVersion": {
+      "type": "string"
+    },
+    "rev": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991,
+      "description": "Goes up by one every time the tree changes"
+    },
+    "updatedAt": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "s": {
+            "type": "string",
+            "description": "s1, s2… the source's id inside this tree"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "lecture",
+              "video",
+              "document",
+              "ncert",
+              "article",
+              "lesson"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "sourceId": {
+            "description": "A lecture's or document's content pack sourceId",
+            "type": "string"
+          },
+          "noteId": {
+            "description": "A news note's id (ie-…): articles, videos and lectures in Today's material",
+            "type": "string"
+          },
+          "anchorId": {
+            "description": "The theme whose lesson pack this is",
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "date": {
+            "description": "YYYY-MM-DD the learner met it",
+            "type": "string"
+          }
+        },
+        "required": [
+          "s",
+          "kind",
+          "title"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "m1, m2… stable while the tree is only added to"
+          },
+          "parent": {
+            "type": "string",
+            "description": "The parent node's id, or \"\" for a main concept of the topic"
+          },
+          "label": {
+            "type": "string"
+          },
+          "gloss": {
+            "type": "string"
+          },
+          "pts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "from": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "s ids of the sources that teach this point"
+                }
+              },
+              "required": [
+                "text",
+                "from"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "from": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "s": {
+                  "type": "string",
+                  "description": "A source's s id"
+                },
+                "t": {
+                  "description": "Seconds into a lecture or video where it is taught",
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "page": {
+                  "description": "A document's page",
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "s"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Every place a source teaches this node, to jump back to"
+          },
+          "brief": {
+            "description": "Only ever mentioned in passing: worth a deep dive",
+            "type": "boolean"
+          },
+          "cards": {
+            "description": "Ids of revision cards the sources made on this node (app deck ids: <noteId>-k<key> for tree cards, tmb-<key> for pack cards)",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "parent",
+          "label",
+          "gloss",
+          "pts",
+          "from"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Flat, in reading order (depth first)"
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "node": {
+            "type": "string",
+            "description": "The node it is about"
+          },
+          "about": {
+            "type": "string",
+            "description": "What the sources disagree on, a few words"
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "from": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "text",
+                "from"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Each source's version, at least two"
+          }
+        },
+        "required": [
+          "node",
+          "about",
+          "claims"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Where sources disagree; both versions kept"
+    },
+    "unplaced": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "description": "Source items the merge could not place and that were added as they were under their own node"
+    }
+  },
+  "required": [
+    "contract",
+    "kind",
+    "topicId",
+    "title",
+    "syllabusVersion",
+    "rev",
+    "updatedAt",
+    "sources",
+    "nodes",
+    "conflicts",
+    "unplaced"
+  ],
+  "additionalProperties": false
+}

@@ -4,6 +4,19 @@ The pack is what the UPSC app (Nikhil9989/targetupsc) reads from TeachMeBetter. 
 a **minor** version adds optional fields (old apps keep working), a **major** version changes or removes
 something (the app must be updated first). See INTEGRATION.md for the update steps.
 
+## 1.8.0
+2026-12-10. Master topic trees (module `mastertree`). New `contracts/upsc-topic-tree.schema.json` and
+`contracts/sample-tree.json`: for one syllabus topic, everything the learner's sources teach on it (lecture and video
+concept trees cut to the main concepts tagged with the topic, lecture and document sections, NCERT books, news notes,
+the theme's lesson) folded into ONE tree, `{contract, kind: "topic-tree", topicId, title, rev, updatedAt, sources,
+nodes, conflicts, unplaced}`. `sources` lists each source once (`s`, `kind` lecture|video|document|ncert|article|lesson,
+and `noteId`, `sourceId` or `anchorId` to open it); every node's `from` says where each source teaches it (`t` seconds
+or `page`), every point's `from` names its sources, and a node's `cards` are the deck ids of the cards the sources made
+on it (`<noteId>-k<key>`, `tmb-<key>`). `conflicts` keep both versions where sources disagree. The manifest gains an
+optional `trees` list (`{topicId, rev, updatedAt, sources, nodes}`); `GET upsc/trees/<topicId>` returns one. Apps on
+1.7.x ignore them. The gap radar's rules (none / thin / covered) are in src/modules/mastertree/radar.ts and copied by
+the app (app/src/core/radar.ts).
+
 ## 1.7.0
 2026-12-10. Concept trees (module `concepttree`). A lecture or video news note can carry the new optional `tree`: the
 whole lecture as a concept tree, `{v: 1, root, builtAt, nodes, coverage}`. `nodes` is a flat list in reading order

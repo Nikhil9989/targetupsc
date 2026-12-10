@@ -9,6 +9,7 @@ import { RemindersOffer } from '@/components/reminders';
 import { ThemeWeb } from '@/components/theme-web';
 import { Bar, Box, Button, Chip, LinkRow, Row, Screen, Section, Sheet, T, Why } from '@/components/ui';
 import { coverageByPaper, getCov } from '@/core/coverage';
+import { sweepFor } from '@/core/radar';
 import { getDeck, queue, DECK_KEY } from '@/core/deck';
 import { PRELIMS } from '@/core/exam';
 import { useProfile } from '@/core/profile';
@@ -229,10 +230,10 @@ export default function Today() {
         </Pressable>
       ) : (
         <>
-      <Section title={t.kind === 'sweep' ? 'Sunday gap sweep' : 'Today’s theme'} hint={t.kind === 'sweep' ? 'Six topics no anchor has reached yet.' : 'One theme, seen from every paper. Tap a circle.'} right={<T v="label">{kindLabel}</T>}>
+      <Section title={t.kind === 'sweep' ? 'Sunday gap sweep' : 'Today’s theme'} hint={t.kind === 'sweep' ? 'Six topics your sources cover least: none at all first, then thin ones.' : 'One theme, seen from every paper. Tap a circle.'} right={<T v="label">{kindLabel}</T>}>
         {t.kind === 'sweep' ? (
           <Box>
-            {t.sweep.map((id) => (
+            {sweepFor(isoDay()).map((id) => (
               <LinkRow key={id} label={topic(id)?.title ?? id} hint={paperShort(id.split('.')[0])} href={{ pathname: '/topic/[id]', params: { id } }} />
             ))}
           </Box>

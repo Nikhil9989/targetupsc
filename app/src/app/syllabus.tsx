@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { Box, Chip, LinkRow, Row, Screen, Section, T, Why } from '@/components/ui';
-import { coverageByPaper, getCov, sweepPicks } from '@/core/coverage';
+import { coverageByPaper, getCov } from '@/core/coverage';
+import { sweepRank } from '@/core/radar';
 import { useProfile } from '@/core/profile';
 import { today } from '@/core/schedule';
 import { ANCHORS, DEPTH_QUEUE, paperShort, sectionsOf, topic } from '@/content/syllabus';
@@ -118,8 +119,9 @@ export default function SyllabusMap() {
         A blue outline means the topic also needs a depth slot.
       </T>
 
-      <Section title="Sunday gap sweep" hint="Six topics from the papers with the least coverage.">
-        {sweepPicks(cov).map((id) => (
+      <Section title="Sunday gap sweep" hint="Topics your sources cover least (none at all, then thin), ones no theme reached first.">
+        <LinkRow label="Gap radar" hint="Every topic: covered, thin, or no source yet" href="/radar" />
+        {sweepRank(cov).map((id) => (
           <LinkRow key={id} label={topic(id)?.title ?? id} hint={`${paperShort(id.split('.')[0])}, ${id}`} href={{ pathname: '/topic/[id]', params: { id } }} />
         ))}
       </Section>

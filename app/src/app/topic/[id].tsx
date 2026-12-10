@@ -11,6 +11,8 @@ import { byTopic, paperLabel } from '@/content/pyq';
 import { notesForTopic } from '@/content/reading';
 import { anchor, linkedTopics, ncertChapter, paper, paperShort, RINGS, topic, treePlace } from '@/content/syllabus';
 import { useKV } from '@/data/kv';
+import { TopicTreeView } from '@/components/topic-tree';
+import { radarAll } from '@/core/radar';
 import { fonts, paperColor, radius, space, usePalette } from '@/theme/tokens';
 
 const PYQ = { H: 'Asked most years', M: 'Asked every few years', L: 'Rare' };
@@ -24,6 +26,7 @@ export default function TopicPage() {
   useKV('tmb-packs', {});
   useKV('news-notes', {});
   const [enrich] = useKV<Record<string, EnrichPack>>(ENRICH_KEY, {});
+  useKV('tmb-trees', {});
   const [notes, setNotes] = useKV<Record<string, string>>('lib-notes', {});
   if (!t) {
     return (
@@ -40,6 +43,7 @@ export default function TopicPage() {
   const pc = paperColor(p, t.paper);
   const place = treePlace(t.id);
   const linked = linkedTopics(t.id);
+  const rad = radarAll().get(t.id)!;
   return (
     <Screen back="Back" title={t.id}>
       {place ? <Breadcrumb paperId={t.paper} section={t.section} heading={place.section?.heading ?? t.section} n={place.index + 1} of={place.siblings.length} /> : null}
@@ -47,6 +51,7 @@ export default function TopicPage() {
         <Chip label={paperShort(t.paper)} color={pc} selected />
         <Chip label={`PYQ: ${PYQ[t.pyq]}`} color={t.pyq === 'H' ? p.sun : p.mute} />
         {t.depth ? <Chip label="Needs a depth slot" color={p.band} /> : null}
+        <Chip label={rad.state === 'covered' ? 'Sources: covered' : rad.state === 'thin' ? 'Sources: thin' : 'No source yet'} color={rad.state === 'covered' ? p.done : rad.state === 'thin' ? p.amber : p.mute} onPress={() => router.push('/radar')} />
       </Row>
       <T v="h1" style={{ marginTop: space.sm }}>
         {t.title}
@@ -67,6 +72,28 @@ export default function TopicPage() {
       </Row>
 
       <PastQuestions id={t.id} />
+
+      <Section
+        title="One tree from all your sources"
+        hint={rad.tree ? 'Every lecture, video, book and article on this topic, merged. Revise this once instead of each source.' : undefined}>
+        {rad.tree ? (
+          <TopicTreeView tree={rad.tree} />
+        ) : (
+          <T v="small">
+            {rad.sources.length > 0
+              ? `${rad.sources.length} source${rad.sources.length === 1 ? '' : 's'} so far (${rad.sources.map((s) => s.title).slice(0, 3).join('; ')}). Studio merges them into one tree; it arrives with the next sync.`
+              : 'No lecture, video, PDF or article has covered this topic yet. Start with the NCERT chapters below, or add a class in Studio.'}
+          </T>
+        )}
+        {rad.state !== 'covered' && rad.sources.length ? (
+          <Box tone="amber" style={{ marginTop: space.sm }}>
+            <T v="label" color={p.amber}>
+              Thin so far
+            </T>
+            <T v="small">{rad.reasons.join('. ')}. It is on the gap radar for a Sunday sweep.</T>
+          </Box>
+        ) : null}
+      </Section>
 
       <Section title="Your notes" hint="In your own words. Saved on this phone, searchable in the Library.">
         <TextInput

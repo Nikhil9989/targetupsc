@@ -4,13 +4,14 @@ import { Pressable, TextInput, View } from 'react-native';
 
 import { GapCard } from '@/components/gap-card';
 import { Bar, Box, Button, Chip, LinkRow, Row, Screen, Section, Sheet, T, Why } from '@/components/ui';
-import { coverageByPaper, getCov, markLinked, sweepPicks } from '@/core/coverage';
+import { coverageByPaper, getCov, markLinked } from '@/core/coverage';
+import { sweepFor, sweepRank } from '@/core/radar';
 import { PRELIMS } from '@/core/exam';
 import { mainsReview, prelimsReview } from '@/core/gaps';
 import { useProfile } from '@/core/profile';
 import { COMMIT_KEY, deckHealth, mondayOf, OBSTACLES, optionalEvidence, weekStats, type Commit } from '@/core/progress';
 import { today as todayOf } from '@/core/schedule';
-import { DAY, dayNo, dayNoOfIso, fmt, now } from '@/core/time';
+import { DAY, dayNo, dayNoOfIso, fmt, isoDay, now } from '@/core/time';
 import { ANCHORS, paperShort, topic } from '@/content/syllabus';
 import { load, save, useKV } from '@/data/kv';
 import { fonts, radius, space, usePalette } from '@/theme/tokens';
@@ -49,7 +50,7 @@ export default function Progress() {
   const deck = deckHealth();
   const ev = optionalEvidence();
   const t = todayOf();
-  const sweep = useMemo(() => (t.kind === 'sweep' && t.sweep.length ? t.sweep : sweepPicks(cov, 6)), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const sweep = useMemo(() => (t.kind === 'sweep' ? sweepFor(isoDay()) : sweepRank(cov)), []); // eslint-disable-line react-hooks/exhaustive-deps
   const closed = Object.keys(load<Record<string, number>>('themes-closed', {})).length;
   const planned = t.round ? Math.min(ANCHORS.length, Math.max(0, Math.round(((dayNo() - dayNoOfIso(t.round.start)) / 7) * 6))) : 0;
   const behind = planned - closed;

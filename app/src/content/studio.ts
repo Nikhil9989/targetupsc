@@ -1,8 +1,8 @@
 /**
  * TeachMeBetter Studio sync. Studio serves packs on its phone link, http://<computer>:<port>/phone/#k=<key> at home,
  * or https://<pc>.<tailnet>.ts.net/studio/phone/#k=<key> from anywhere (Tailscale Funnel), at
- * <base>/phone/api/upsc/{manifest,packs/<id>,lessons/<anchor>,enrich/<anchor>,news,overrides} with the key in x-tmb-key.
- * Card rewrites waiting in tmb-outbox go first, then changed packs, lessons, teacher's layers and Indian Express notes come down.
+ * <base>/phone/api/upsc/{manifest,packs/<id>,lessons/<anchor>,enrich/<anchor>,trees/<topic>,news,overrides} with the key in x-tmb-key.
+ * Card rewrites waiting in tmb-outbox go first, then changed packs, lessons, teacher's layers, topic trees and Indian Express notes come down.
  * Engine owns content, app owns progress. Contract: contracts/teachmebetter (major PACK_MAJOR).
  */
 import { checkPack, getPacks, PACK_MAJOR, type Pack } from '@/content/packs';
@@ -10,6 +10,7 @@ import { load, save } from '@/data/kv';
 import { checkLesson, getLessonPacks, LESSONS_KEY, type LessonPack } from '@/content/lesson-packs';
 import { checkEnrich, ENRICH_KEY, getEnrich, type EnrichPack } from '@/content/enrich';
 import { dropStudioNote, importStudioNote, type StudioNewsNote } from '@/content/reading';
+import { getTrees, readTopicTree, TREES_KEY, type TopicTree } from '@/content/topic-trees';
 
 export interface SyncState {
   link: string;
@@ -73,7 +74,7 @@ export async function syncStudio(fetchImpl: typeof fetch = fetch): Promise<{ got
       await call('overrides', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ edits: out }) });
       save(OUTBOX_KEY, []);
     }
-    const m = await call<{ contract: string; packs: { sourceId: string; updatedAt: string }[]; deleted: { sourceId: string }[]; lessons?: { anchorId: string; rev: number; updatedAt: string }[]; enrichments?: { anchorId: string; rev: number; updatedAt: string }[] }>('manifest' + (st.last ? '?since=' + encodeURIComponent(st.last) : ''));
+    const m = await call<{ contract: string; packs: { sourceId: string; updatedAt: string }[]; deleted: { sourceId: string }[]; lessons?: { anchorId: string; rev: number; updatedAt: string }[]; enrichments?: { anchorId: string; rev: number; updatedAt: string }[]; trees?: { topicId: string; rev: number; updatedAt: string }[] }>('manifest' + (st.last ? '?since=' + encodeURIComponent(st.last) : ''));
     if (+String(m.contract).split('.')[0] !== PACK_MAJOR) throw new Error(`Studio sends pack format ${m.contract}; this app reads ${PACK_MAJOR}.x. Update the app first.`);
     const packs: Record<string, Pack> = { ...getPacks() };
     const fresh = new Set<string>();
@@ -115,6 +116,19 @@ export async function syncStudio(fetchImpl: typeof fetch = fetch): Promise<{ got
       if (e.updatedAt > last) last = e.updatedAt;
     }
     save(ENRICH_KEY, enrich);
+    // Master topic trees (contract 1.8.0+): every source on a topic merged into one tree. Older Studios send none.
+    const trees: Record<string, TopicTree> = { ...getTrees() };
+    let treesIn = 0;
+    for (const e of m.trees ?? []) {
+      if (typeof e?.topicId !== 'string' || (trees[e.topicId]?.rev ?? 0) >= e.rev) continue;
+      const t = readTopicTree(await call<unknown>('trees/' + encodeURIComponent(e.topicId)));
+      if (!t) continue; // a tree this app can't read: skip it, keep syncing the rest
+      trees[t.topicId] = t;
+      treesIn++;
+      if (e.updatedAt > last) last = e.updatedAt;
+    }
+    if (treesIn) save(TREES_KEY, trees);
+    got += treesIn;
     // News notes: Indian Express articles captured in Chrome (contract 1.3.0+) and, since 1.4.0, notes Studio made from
     // the YouTube channels and websites you follow (kind, moments; same call). An older Studio, or
     // its capture module switched off, answers 404: nothing to do.
