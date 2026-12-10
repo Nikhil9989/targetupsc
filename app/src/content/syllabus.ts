@@ -115,3 +115,61 @@ export function ncertRow(bookTitle: string, chapter: string) {
   const b = NCERT_BOOKS.find((x) => x.title === bookTitle);
   return { url: b ? ncertUrl(b.id) : null, chapter };
 }
+
+// ---- Tree and graph navigation ----
+// The syllabus is a tree (paper › section › topic) with a graph on top (themes link topics across papers).
+// Browse by the tree; show the graph one hop at a time, each link labelled with the theme behind it.
+
+export const sectionOf = (paperId: string, code: string) => SECTIONS.find((s) => s.paper === paperId && s.code === code);
+export const sectionsOf = (paperId: string) => SECTIONS.filter((s) => s.paper === paperId);
+export const topicsInSection = (paperId: string, code: string) => TOPICS.filter((t) => t.paper === paperId && t.section === code);
+
+/** Where a topic sits in the tree: its section, its place in it, and its neighbours either side. */
+export function treePlace(id: string) {
+  const t = topicById.get(id);
+  if (!t) return null;
+  const siblings = topicsInSection(t.paper, t.section);
+  const i = siblings.findIndex((x) => x.id === id);
+  return {
+    section: sectionOf(t.paper, t.section),
+    siblings,
+    index: i,
+    prev: siblings[i - 1],
+    next: siblings[i + 1],
+  };
+}
+
+export interface LinkedTopic {
+  id: string;
+  /** Themes both topics share, the reason for the link. */
+  via: string[];
+}
+
+/**
+ * Topics one hop away through shared themes. Most shared themes first; on a tie, the more specific link first
+ * (a topic reached by few themes says more than an Essay topic reached by many). At most two per paper, so the
+ * list spans papers the way a Mains answer should.
+ */
+export function linkedTopics(id: string, n = 5): LinkedTopic[] {
+  const t = topicById.get(id);
+  if (!t) return [];
+  const via = new Map<string, string[]>();
+  for (const a of t.anchors) {
+    for (const other of anchorById.get(a)?.topics ?? []) {
+      if (other === id) continue;
+      via.set(other, [...(via.get(other) ?? []), a]);
+    }
+  }
+  const spread = (o: string) => topicById.get(o)?.anchors.length ?? 99;
+  const ranked = [...via.entries()].sort((x, y) => y[1].length - x[1].length || spread(x[0]) - spread(y[0]) || x[0].localeCompare(y[0]));
+  const perPaper = new Map<string, number>();
+  const out: LinkedTopic[] = [];
+  for (const [o, v] of ranked) {
+    const pp = topicById.get(o)?.paper ?? '';
+    if ((perPaper.get(pp) ?? 0) >= 2) continue;
+    perPaper.set(pp, (perPaper.get(pp) ?? 0) + 1);
+    out.push({ id: o, via: v });
+    if (out.length >= n) break;
+  }
+  return out;
+}
