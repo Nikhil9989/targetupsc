@@ -165,3 +165,18 @@ test('a lecture note keeps its course, lecture id and lesson tag, and groups by 
   ]);
   void other;
 });
+
+test('a lecture renamed or moved to another course in Studio takes its new name and course at the next sync, cards too', () => {
+  importStudioNote(lecture);
+  const before = getNotes()[lecture.id];
+  // Same rev: nothing new.
+  expect(importStudioNote({ ...lecture, title: 'Autodone' })).toBe(false);
+  expect(importStudioNote({ ...lecture, rev: before.studio! + 1, title: 'Harappan town planning', section: 'Ancient History' })).toBe(true);
+  const n = getNotes()[lecture.id];
+  expect(n.title).toBe('Harappan town planning');
+  expect(n.course).toBe('Ancient History');
+  expect(n.cardIds).toEqual(before.cardIds); // no doubles
+  const cards = getDeck().filter((c) => n.cardIds.includes(c.id));
+  expect(cards.length).toBe(n.cardIds.length);
+  expect(cards.every((c) => c.sj === 'News · Harappan town planning')).toBe(true);
+});

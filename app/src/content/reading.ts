@@ -7,7 +7,7 @@
  * call and drops it.
  */
 import type { ArticleMap, FeedItem } from '@/ai/client';
-import { addCard, deckPaperOfTopic, getDeck, removeCard, type Card } from '@/core/deck';
+import { addCard, deckPaperOfTopic, getDeck, removeCard, updateCard, type Card } from '@/core/deck';
 import { getProfile } from '@/core/profile';
 import { dayNo, isoDay } from '@/core/time';
 import { ANCHORS, topic, TOPICS } from '@/content/syllabus';
@@ -193,6 +193,11 @@ export function importStudioNote(n: StudioNewsNote, today = dayNo()): boolean {
   if (typeof n.minutes === 'number') extra.minutes = n.minutes;
   if (Array.isArray(n.moments)) extra.moments = n.moments.filter((m) => typeof m?.t === 'number' && typeof m.label === 'string').slice(0, 20);
   save(NOTES_KEY, { ...getNotes(), [n.id]: { ...note, ...extra, date: old?.date ?? (/^\d{4}-\d{2}-\d{2}$/.test(n.date) ? n.date : note.date), studio: n.rev } });
+  // Renamed in Studio (a lecture given its real name): the cards already in the deck carry the new name too.
+  if (old && old.title !== note.title) {
+    const sj = 'News · ' + note.title.slice(0, 60);
+    for (const id of note.cardIds) updateCard(id, { sj });
+  }
   return true;
 }
 
