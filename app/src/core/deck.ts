@@ -119,6 +119,38 @@ export function addCard(card: Omit<Card, 'due'> & { due?: number }, today = dayN
   return true;
 }
 
+/**
+ * Studio sent a newer version of what some cards came from (a re-mapped note, a rebuilt tree, a pack whose cards
+ * were edited or dropped). Cards still in it take its new text, unless you rewrote them here (their text is no
+ * longer what Studio sent before); `patch` (the source's name) applies to all of them. Cards it dropped leave
+ * the deck if you never reviewed them; reviewed ones keep their history. Returns the ids that left.
+ */
+export function refreshCards(now: Map<string, { q: string; a: string }>, before: Map<string, { q: string; a: string }>, dropped: Iterable<string>, patch: Partial<Card> = {}): Set<string> {
+  const drop = new Set([...dropped].filter((id) => !now.has(id)));
+  const gone = new Set<string>();
+  let changed = false;
+  const next = getDeck().flatMap((c) => {
+    const w = now.get(c.id);
+    if (w) {
+      const b = before.get(c.id);
+      const mine = !!b && (c.q !== b.q || c.a !== b.a); // rewritten by you: keep your words
+      const text = !mine && (c.q !== w.q || c.a !== w.a) ? { q: w.q, a: w.a } : {};
+      const p = Object.fromEntries(Object.entries(patch).filter(([k, v]) => JSON.stringify(c[k as keyof Card]) !== JSON.stringify(v)));
+      if (!Object.keys(text).length && !Object.keys(p).length) return [c];
+      changed = true;
+      return [{ ...c, ...p, ...text }];
+    }
+    if (drop.has(c.id) && !c.reps) {
+      changed = true;
+      gone.add(c.id);
+      return [];
+    }
+    return [c];
+  });
+  if (changed) saveDeck(next);
+  return gone;
+}
+
 export function updateCard(id: string, patch: Partial<Card>) {
   saveDeck(getDeck().map((c) => (c.id === id ? { ...c, ...patch } : c)));
 }

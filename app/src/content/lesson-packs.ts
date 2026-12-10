@@ -97,6 +97,7 @@ export function fromLessonPack(base: Lesson, p: LessonPack): Lesson {
 export function diagramsForTopic(topicId: string): Diagram[] {
   return Object.values(getLessonPacks())
     .filter((p) => !checkLesson(p))
+    .sort((a, b) => a.anchorId.localeCompare(b.anchorId)) // in theme order, not the order they synced
     .flatMap((p) => fromPack(p.diagrams, p.builtFrom))
     .filter((d) => d.topicIds.includes(topicId));
 }

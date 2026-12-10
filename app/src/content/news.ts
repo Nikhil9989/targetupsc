@@ -63,6 +63,7 @@ const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'Ju
 export function liveArchive(): Story[] {
   const seen = new Set<string>();
   return keys('ca-live-')
+    .sort() // the earliest day a story came in keeps it
     .flatMap((k) => load<Story[] | null>(k, null) ?? [])
     .filter((s) => s && !seen.has(s.id) && seen.add(s.id))
     .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.id < b.id ? -1 : 1));

@@ -7,7 +7,8 @@
  * call and drops it.
  */
 import type { ArticleMap, FeedItem } from '@/ai/client';
-import { addCard, deckPaperOfTopic, getDeck, removeCard, updateCard, type Card } from '@/core/deck';
+import { addCard, deckPaperOfTopic, getDeck, refreshCards, removeCard, updateCard, type Card } from '@/core/deck';
+import { idTime } from '@/content/packs';
 import { getProfile } from '@/core/profile';
 import { dayNo, isoDay } from '@/core/time';
 import { ANCHORS, topic, TOPICS } from '@/content/syllabus';
@@ -59,18 +60,19 @@ export const watchUrl = (url: string, t = 0) => {
   return id ? `https://youtu.be/${id}${t > 0 ? `?t=${Math.floor(t)}` : ''}` : url;
 };
 
-/** Lectures of a day grouped by course (site · course), courses with the newest lesson first. */
 /**
  * When a Studio note's lesson happened. A Studio lecture id starts with its recording start in UTC
  * (YYYYMMDDHHmm-…), which also keeps lessons watched in a row in their order; else the note's capturedAt.
  */
 export function happenedAt(n: { lectureId?: string; capturedAt?: string }): number | undefined {
-  const m = typeof n.lectureId === 'string' ? n.lectureId.match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})-/) : null;
-  if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
+  const at = idTime(n.lectureId);
+  if (at !== undefined) return at;
   const t = n.capturedAt ? Date.parse(n.capturedAt) : NaN;
   return Number.isFinite(t) ? t : undefined;
 }
 const whenOf = (n: NewsNote) => n.at ?? happenedAt(n) ?? n.savedAt;
+/** Newest first by the day it is filed under, then by when it happened (never by when the phone got it). */
+const newestFirst = (a: NewsNote, b: NewsNote) => (a.date < b.date ? 1 : a.date > b.date ? -1 : whenOf(b) - whenOf(a) || b.id.localeCompare(a.id));
 
 /** Lectures by course, each course's lessons in the order you watched them, courses by their first lesson. */
 export function byCourse(notes: NewsNote[]) {
@@ -189,6 +191,17 @@ export interface StudioNewsNote {
 /** How many Prelims drills from a Studio note join the deck (all its cards do); the rest stay on the note. */
 export const STUDIO_DRILLS = 2;
 
+/** The deck cards a Studio note makes, by id: with a concept tree its leaves (else the map's cards), and the first drills. */
+function studioCards(id: string, map?: ArticleMap, tree?: ConceptTree | null) {
+  const out = new Map<string, { q: string; a: string }>();
+  if (!map) return out;
+  const leaves = tree ? leafCards(tree) : [];
+  if (leaves.length < 3) map.cards.forEach((c, i) => out.set(`${id}-c${i}`, { q: c.q, a: c.a }));
+  map.prelimsDrills.slice(0, STUDIO_DRILLS).forEach((d, i) => out.set(`${id}-d${i}`, drillCard(d)));
+  for (const c of leaves) out.set(treeCardId(id, c.key), { q: c.q, a: c.a });
+  return out;
+}
+
 /**
  * File an article Studio mapped on the PC into the news revision, like "Save" after mapping it here: the note
  * (dated the day you read it), all its cards and the first drills into the FSRS deck, due today. An article you
@@ -236,6 +249,12 @@ export function importStudioNote(n: StudioNewsNote, today = dayNo()): boolean {
       if (addCard({ id, q: c.q, a: c.a, src: 'news', sj, topics, paper: deckPaperOfTopic(topics[0]), from: { source: n.id, at: c.node.t } }, today)) added.push(id);
     }
     extra.cardIds = [...new Set([...note.cardIds, ...added])];
+  }
+  // A newer rev (mapped again, tree rebuilt): cards it still has take its text, cards it dropped leave unless reviewed.
+  if (old?.studio !== undefined) {
+    const now = studioCards(n.id, map, tree);
+    const gone = refreshCards(now, studioCards(n.id, old.map, old.tree), old.cardIds);
+    if (gone.size) extra.cardIds = (extra.cardIds ?? note.cardIds).filter((id) => !gone.has(id));
   }
   save(NOTES_KEY, { ...getNotes(), [n.id]: { ...note, ...extra, date: old?.date ?? (/^\d{4}-\d{2}-\d{2}$/.test(n.date) ? n.date : note.date), studio: n.rev } });
   // Renamed in Studio (a lecture given its real name): the cards already in the deck carry the new name too.
@@ -317,7 +336,7 @@ export function logStory(s: { id: string; date: string; h: string; url?: string;
 export const notesForTopic = (topicId: string) =>
   Object.values(getNotes())
     .filter((n) => n.topics.includes(topicId) || n.map?.mapping.some((m) => m.topicId === topicId))
-    .sort((a, b) => (a.date < b.date ? 1 : -1));
+    .sort(newestFirst);
 
 /* ---------- The day's material (Studio's sources and captures, by the day they came in) ---------- */
 
@@ -327,9 +346,12 @@ export const materialOn = (iso = isoDay()) =>
     .filter((n) => n.studio !== undefined && n.date === iso && n.map)
     .sort((a, b) => whenOf(b) - whenOf(a) || b.id.localeCompare(a.id));
 
-/** The day's cards to revise: due ones first, then the rest of that day's cards (a second look the same evening). */
+/**
+ * The day's cards to revise, in the order you met them (the lessons in watching order, each note's cards in its
+ * own order): due ones first, then the rest of that day's cards (a second look the same evening).
+ */
 export function materialCards(notes: NewsNote[], today = dayNo(), deck: Card[] = getDeck()) {
-  const cs = cardsOf(notes, deck);
+  const cs = cardsOf([...notes].sort((a, b) => whenOf(a) - whenOf(b) || a.id.localeCompare(b.id)), deck);
   return [...cs.filter((c) => (c.due ?? today) <= today), ...cs.filter((c) => (c.due ?? today) > today)];
 }
 
@@ -340,12 +362,13 @@ export const periodKey = (iso: string, p: Period) => (p === 'day' ? iso : p === 
 export const notesIn = (p: Period, iso = isoDay()) =>
   Object.values(getNotes())
     .filter((n) => periodKey(n.date, p) === periodKey(iso, p))
-    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : b.savedAt - a.savedAt));
+    .sort(newestFirst);
 
-/** Deck cards that came from these notes (the deck is the one FSRS store; notes just point into it). */
+/** Deck cards that came from these notes, in the notes' order (the deck is the one FSRS store; notes just point into it). */
 export function cardsOf(notes: NewsNote[], deck: Card[] = getDeck()) {
-  const ids = new Set(notes.flatMap((n) => n.cardIds));
-  return deck.filter((c) => ids.has(c.id) && !c.sus);
+  const pos = new Map<string, number>();
+  for (const n of notes) for (const id of n.cardIds) if (!pos.has(id)) pos.set(id, pos.size);
+  return deck.filter((c) => pos.has(c.id) && !c.sus).sort((a, b) => pos.get(a.id)! - pos.get(b.id)!);
 }
 
 /**
@@ -354,7 +377,11 @@ export function cardsOf(notes: NewsNote[], deck: Card[] = getDeck()) {
  */
 export function reviewSet(p: Period, iso = isoDay(), today = dayNo(), max = p === 'day' ? 40 : p === 'month' ? 25 : 40) {
   const deck = getDeck();
-  if (p === 'day') return deck.filter((c) => c.src === 'news' && !c.sus && (c.due ?? today) <= today).slice(0, max);
+  if (p === 'day')
+    return deck
+      .filter((c) => c.src === 'news' && !c.sus && (c.due ?? today) <= today)
+      .sort((a, b) => (a.due ?? today) - (b.due ?? today)) // longest waiting first, not the first ones the phone got
+      .slice(0, max);
   const weak = (c: Card) => (c.s ?? 0) - 3 * (c.lapses ?? 0);
   return cardsOf(notesIn(p, iso), deck)
     .sort((a, b) => weak(a) - weak(b))
