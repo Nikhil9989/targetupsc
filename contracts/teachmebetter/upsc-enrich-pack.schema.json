@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Nikhil9989/teachmebetter/contracts/upsc-enrich-pack.schema.json#1.6.0",
+  "title": "UPSC teacher's layer 1.6.0",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "const": "enrich"
+    },
+    "anchorId": {
+      "type": "string",
+      "description": "Anchor theme ID from the syllabus map, e.g. A05"
+    },
+    "title": {
+      "type": "string"
+    },
+    "syllabusVersion": {
+      "type": "string"
+    },
+    "rev": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "updatedAt": {
+      "type": "string"
+    },
+    "researchedOn": {
+      "type": "string",
+      "description": "YYYY-MM-DD (India time) of the web research; the latest data is as of this day"
+    },
+    "builtFrom": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sourceId": {
+            "type": "string"
+          },
+          "section": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sourceId",
+          "section",
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "description": "The learner's sections the points build on"
+    },
+    "searches": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991,
+      "description": "Web searches and page reads used"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "nuance",
+              "correction",
+              "latest",
+              "history",
+              "link",
+              "question"
+            ]
+          },
+          "topicIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Syllabus topic IDs of the theme this point belongs to"
+          },
+          "head": {
+            "type": "string",
+            "description": "The teacher's point in one line"
+          },
+          "body": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "2 to 4 short lines that explain it"
+          },
+          "claim": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "description": "What the learner's material says"
+                  },
+                  "ref": {
+                    "type": "string",
+                    "description": "\"<sourceId>:<section>\""
+                  }
+                },
+                "required": [
+                  "text",
+                  "ref"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The claim in the learner's material this builds on or corrects; null when it adds something new"
+          },
+          "asOf": {
+            "description": "When a figure is from, e.g. \"2025-26\" or \"March 2026\"",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timeline": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "when": {
+                  "type": "string"
+                },
+                "what": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "when",
+                "what"
+              ],
+              "additionalProperties": false
+            },
+            "description": "For how a topic evolved; [] otherwise"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Other syllabus topic IDs this connects to (kind link); may be outside the theme"
+          },
+          "why": {
+            "type": "string",
+            "description": "Why it matters in the exam, one line"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "description": "A page the web search or fetch really returned"
+                },
+                "publisher": {
+                  "type": "string",
+                  "description": "E.g. PIB, RBI, Economic Survey 2025-26, The Lancet"
+                }
+              },
+              "required": [
+                "title",
+                "url",
+                "publisher"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "verified": {
+            "type": "boolean",
+            "description": "false: a factual point no returned source backs. Shown apart, never as a card"
+          },
+          "card": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "q": {
+                    "type": "string"
+                  },
+                  "a": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "q",
+                  "a"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "topicIds",
+          "head",
+          "body",
+          "claim",
+          "asOf",
+          "timeline",
+          "links",
+          "why",
+          "sources",
+          "verified",
+          "card"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "contract",
+    "kind",
+    "anchorId",
+    "title",
+    "syllabusVersion",
+    "rev",
+    "updatedAt",
+    "researchedOn",
+    "builtFrom",
+    "searches",
+    "items"
+  ],
+  "additionalProperties": false
+}

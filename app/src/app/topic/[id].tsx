@@ -2,7 +2,9 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 
+import { TeacherAdds } from '@/components/teacher-adds';
 import { Box, Button, Chip, LinkRow, Row, Screen, Section, T } from '@/components/ui';
+import { ENRICH_KEY, teacherPoints, type EnrichPack } from '@/content/enrich';
 import { getCov, markDepth, markLinked } from '@/core/coverage';
 import { sectionsForTopic } from '@/content/packs';
 import { byTopic, paperLabel } from '@/content/pyq';
@@ -21,6 +23,7 @@ export default function TopicPage() {
   const [cov] = useKV('syl-cov', getCov());
   useKV('tmb-packs', {});
   useKV('news-notes', {});
+  const [enrich] = useKV<Record<string, EnrichPack>>(ENRICH_KEY, {});
   const [notes, setNotes] = useKV<Record<string, string>>('lib-notes', {});
   if (!t) {
     return (
@@ -143,6 +146,14 @@ export default function TopicPage() {
           <T v="small">Nothing yet. Lectures and PDFs you process in Studio show up here after a sync.</T>
         )}
       </Section>
+
+      {t ? (
+        Object.values(enrich)
+          .filter((e) => teacherPoints(e, [t.id]).length)
+          .map((e) => (
+            <TeacherAdds key={e.anchorId} items={teacherPoints(e, [t.id])} anchorId={e.anchorId} themeTitle={e.title} researchedOn={e.researchedOn} title={`Teacher adds, from ${anchor(e.anchorId)?.title ?? e.title}`} />
+          ))
+      ) : null}
 
       <Section title="In the news" hint="Articles you mapped to this topic: the current examples for your answers.">
         {reading.length ? (

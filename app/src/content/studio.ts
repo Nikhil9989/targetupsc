@@ -1,13 +1,14 @@
 /**
  * TeachMeBetter Studio sync. Studio serves packs on its phone link, http://<computer>:<port>/phone/#k=<key> at home,
  * or https://<pc>.<tailnet>.ts.net/studio/phone/#k=<key> from anywhere (Tailscale Funnel), at
- * <base>/phone/api/upsc/{manifest,packs/<id>,lessons/<anchor>,news,overrides} with the key in x-tmb-key.
- * Card rewrites waiting in tmb-outbox go first, then changed packs, lessons and Indian Express notes come down.
+ * <base>/phone/api/upsc/{manifest,packs/<id>,lessons/<anchor>,enrich/<anchor>,news,overrides} with the key in x-tmb-key.
+ * Card rewrites waiting in tmb-outbox go first, then changed packs, lessons, teacher's layers and Indian Express notes come down.
  * Engine owns content, app owns progress. Contract: contracts/teachmebetter (major PACK_MAJOR).
  */
 import { checkPack, getPacks, PACK_MAJOR, type Pack } from '@/content/packs';
 import { load, save } from '@/data/kv';
 import { checkLesson, getLessonPacks, LESSONS_KEY, type LessonPack } from '@/content/lesson-packs';
+import { checkEnrich, ENRICH_KEY, getEnrich, type EnrichPack } from '@/content/enrich';
 import { dropStudioNote, importStudioNote, type StudioNewsNote } from '@/content/reading';
 
 export interface SyncState {
@@ -72,7 +73,7 @@ export async function syncStudio(fetchImpl: typeof fetch = fetch): Promise<{ got
       await call('overrides', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ edits: out }) });
       save(OUTBOX_KEY, []);
     }
-    const m = await call<{ contract: string; packs: { sourceId: string; updatedAt: string }[]; deleted: { sourceId: string }[]; lessons?: { anchorId: string; rev: number; updatedAt: string }[] }>('manifest' + (st.last ? '?since=' + encodeURIComponent(st.last) : ''));
+    const m = await call<{ contract: string; packs: { sourceId: string; updatedAt: string }[]; deleted: { sourceId: string }[]; lessons?: { anchorId: string; rev: number; updatedAt: string }[]; enrichments?: { anchorId: string; rev: number; updatedAt: string }[] }>('manifest' + (st.last ? '?since=' + encodeURIComponent(st.last) : ''));
     if (+String(m.contract).split('.')[0] !== PACK_MAJOR) throw new Error(`Studio sends pack format ${m.contract}; this app reads ${PACK_MAJOR}.x. Update the app first.`);
     const packs: Record<string, Pack> = { ...getPacks() };
     const fresh = new Set<string>();
@@ -102,6 +103,18 @@ export async function syncStudio(fetchImpl: typeof fetch = fetch): Promise<{ got
       if (e.updatedAt > last) last = e.updatedAt;
     }
     save(LESSONS_KEY, lessons);
+    // The teacher's layer (contract 1.6.0+): web-checked points on top of your material, one per theme.
+    const enrich: Record<string, EnrichPack> = { ...getEnrich() };
+    for (const e of m.enrichments ?? []) {
+      if ((enrich[e.anchorId]?.rev ?? 0) >= e.rev) continue;
+      const x = await call<EnrichPack>('enrich/' + encodeURIComponent(e.anchorId));
+      const bad = checkEnrich(x);
+      if (bad) throw new Error(`Teacher's layer ${e.anchorId}: ${bad}`);
+      enrich[e.anchorId] = x;
+      got++;
+      if (e.updatedAt > last) last = e.updatedAt;
+    }
+    save(ENRICH_KEY, enrich);
     // News notes: Indian Express articles captured in Chrome (contract 1.3.0+) and, since 1.4.0, notes Studio made from
     // the YouTube channels and websites you follow (kind, moments; same call). An older Studio, or
     // its capture module switched off, answers 404: nothing to do.

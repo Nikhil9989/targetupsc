@@ -68,6 +68,11 @@ def validate(v, schema: dict, root: dict, path: str, out: list[str]) -> None:
         out.append(f"{path}: matches none of the allowed shapes ({trials[0]})")
         return
     t = schema.get("type")
+    if isinstance(t, list):  # e.g. ["string", "null"] for a nullable field
+        if not any(TYPES[x](v) for x in t):
+            out.append(f"{path}: expected one of {t}, got {type(v).__name__}")
+            return
+        t = next(x for x in t if TYPES[x](v))
     if t and not TYPES[t](v):
         out.append(f"{path}: expected {t}, got {type(v).__name__}")
         return
@@ -170,6 +175,24 @@ def main() -> int:
     else:
         packs_note = ""
 
+    # The teacher's layer (since 1.6.0): the sample must match its schema and use known topic and anchor IDs.
+    eschema_file = CONTRACT / "upsc-enrich-pack.schema.json"
+    if eschema_file.exists():
+        eschema = json.loads(eschema_file.read_text())
+        enrich = json.loads((CONTRACT / "sample-enrich.json").read_text())
+        out = []
+        validate(enrich, eschema, eschema, "enrich", out)
+        for e in out[:10]:
+            fail(f"contracts/teachmebetter/sample-enrich.json: {e}")
+        if enrich.get("anchorId") not in {a["id"] for a in syllabus["anchors"]}:
+            fail(f"sample-enrich.json: anchor {enrich.get('anchorId')} not in the syllabus map")
+        eids = {t for i in enrich.get("items", []) for t in i["topicIds"] + i["links"]}
+        if eids - known:
+            fail(f"sample-enrich.json: topic IDs not in the syllabus map: {', '.join(sorted(eids - known))}")
+        if any(i["sources"] for i in enrich.get("items", []) if not i["verified"]) or any(i["card"] for i in enrich.get("items", []) if not i["verified"]):
+            fail("sample-enrich.json: an unverified point carries sources or a card")
+        packs_note += " + sample teacher's layer"
+
     # Indian Express notes (since 1.3.0): GET upsc/news, read by app/src/content/reading.ts importStudioNote.
     nschema_file = CONTRACT / "upsc-news-note.schema.json"
     if nschema_file.exists():
@@ -190,7 +213,7 @@ def main() -> int:
 
     if args.engine:
         eng = pathlib.Path(args.engine)
-        for f in ("upsc-content-pack.schema.json", "sample-pack.json", "upsc-lesson-pack.schema.json", "sample-lesson.json", "upsc-news-note.schema.json", "sample-news.json", "CHANGELOG.md"):
+        for f in ("upsc-content-pack.schema.json", "sample-pack.json", "upsc-lesson-pack.schema.json", "sample-lesson.json", "upsc-enrich-pack.schema.json", "sample-enrich.json", "upsc-news-note.schema.json", "sample-news.json", "CHANGELOG.md"):
             theirs = eng / "contracts" / f
             if not theirs.exists() or theirs.read_bytes() != (CONTRACT / f).read_bytes():
                 fail(f"contracts/teachmebetter/{f} differs from {theirs}: run scripts/sync-teachmebetter.sh {eng}")
