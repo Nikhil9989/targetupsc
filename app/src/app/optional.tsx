@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Linking, Pressable, TextInput, View } from 'react-native';
 
+import { Bullets, Ladder } from '@/components/lesson-visuals';
 import { Bar, Box, Button, Chip, LinkRow, Row, Screen, Section, Sheet, T, Why } from '@/components/ui';
 import { countWords } from '@/core/explain';
 import { finishOptTopic, getOptStudy, OPT_KEY, optToday, optTopics, sectionName, type Opt, type OptEntry } from '@/core/optional';
@@ -43,7 +44,7 @@ export default function OptionalScreen() {
         {NAME[o]}
       </T>
       <Row style={{ justifyContent: 'space-between', marginTop: 4 }}>
-        <T v="small">
+        <T v="note">
           {done} of {ts.length} topics done, in syllabus order
         </T>
         <Pressable onPress={() => setListOpen(true)} accessibilityRole="button">
@@ -65,69 +66,77 @@ export default function OptionalScreen() {
         <>
           <Section title={doneToday ? 'Done today' : 'Today’s topic'} hint={`${paperShort(tp.paper)}, ${sectionName(tp)}, topic ${index + 1} of ${ts.length}`}>
             <View style={{ borderLeftWidth: 4, borderLeftColor: color, paddingLeft: space.md }}>
-              <T v="h2">{tp.title}</T>
-              <T v="small" style={{ marginTop: 2 }}>
+              <T v="h1" style={{ fontSize: 24, lineHeight: 30 }}>{tp.title}</T>
+              <T v="note" style={{ marginTop: 4 }}>
                 {tp.pyq === 'H' ? 'Asked often in past papers.' : tp.pyq === 'M' ? 'Asked now and then in past papers.' : 'Asked rarely in past papers.'}
               </T>
             </View>
           </Section>
 
-          <Section title="1. Read" hint={level === 0 ? 'New to it: start with the basic text, then the standard book.' : 'Go straight to the standard book; the basic text is there if a part is unclear.'}>
-            {(tp.rings['1'] ?? []).length ? (
-              <Box tone="soft">
-                <T v="label">Start with</T>
-                {tp.rings['1'].map((x) => (
-                  <T key={x} v="body" style={{ marginTop: 4 }}>
-                    {x}
-                  </T>
-                ))}
-                {tp.ncert.map((ref) => {
-                  const n = ncertChapter(ref);
-                  return n.url ? (
-                    <Pressable key={ref} accessibilityRole="link" onPress={() => Linking.openURL(n.url!)}>
-                      <T v="small" color={p.band} style={{ fontFamily: fonts.bodyBold, marginTop: 4 }}>
-                        Open {n.book?.title} on ncert.nic.in: {n.chapter}
+          {/* Read, read deeper, recall: a real sequence, drawn as a ladder so the next rung is always obvious. */}
+          <Section title="Today’s three steps" hint={level === 0 ? 'New to it: start with the basic text, then the standard book.' : 'Go straight to the standard book; the basic text is there if a part is unclear.'}>
+            <Ladder
+              color={color}
+              rungs={[
+                ...((tp.rings['1'] ?? []).length
+                  ? [
+                      {
+                        title: 'Start with the basics',
+                        hint: 'Get the shape of the idea first.',
+                        body: (
+                          <View>
+                            <Bullets items={tp.rings['1']} color={color} />
+                            {tp.ncert.map((ref) => {
+                              const n = ncertChapter(ref);
+                              return n.url ? (
+                                <Pressable key={ref} accessibilityRole="link" onPress={() => Linking.openURL(n.url!)} hitSlop={6}>
+                                  <T v="note" color={p.band} style={{ fontFamily: fonts.bodyBold, marginTop: 6 }}>
+                                    Open {n.book?.title} on ncert.nic.in: {n.chapter}
+                                  </T>
+                                </Pressable>
+                              ) : null;
+                            })}
+                          </View>
+                        ),
+                      },
+                    ]
+                  : []),
+                {
+                  title: 'Read the standard book',
+                  hint: 'The depth the exam expects.',
+                  body: (tp.rings['2'] ?? []).length ? <Bullets items={tp.rings['2']} color={color} /> : undefined,
+                },
+                {
+                  title: 'Close the book and recall',
+                  hint: 'Write what you remember, in your own words. Recalling fixes it better than rereading.',
+                  done: doneToday,
+                  body: doneToday ? (
+                    <Box tone="done">
+                      <T v="read">{study[tp.id]?.recall || 'Done.'}</T>
+                      <T v="note" style={{ marginTop: space.sm }}>
+                        Marked on your syllabus map. Tomorrow: {ts[index + 1]?.title ?? 'the second pass'}.
                       </T>
-                    </Pressable>
-                  ) : null;
-                })}
-              </Box>
-            ) : null}
-            <Box style={{ marginTop: space.sm }}>
-              <T v="label">Standard books</T>
-              {(tp.rings['2'] ?? []).map((x) => (
-                <T key={x} v="body" style={{ marginTop: 4 }}>
-                  {x}
-                </T>
-              ))}
-            </Box>
-          </Section>
-
-          <Section title="2. Close the book and recall" hint="Write what you remember, in your own words. Recalling fixes it better than rereading.">
-            {doneToday ? (
-              <Box tone="done">
-                <T v="small">{study[tp.id]?.recall || 'Done.'}</T>
-                <T v="small" style={{ marginTop: space.sm }}>
-                  Marked on your syllabus map. Tomorrow: {ts[index + 1]?.title ?? 'the second pass'}.
-                </T>
-              </Box>
-            ) : (
-              <>
-                <TextInput
-                  multiline
-                  value={recall}
-                  onChangeText={setRecall}
-                  placeholder="The main idea, the thinkers or formulas, one example, one link to GS."
-                  placeholderTextColor={p.mute}
-                  accessibilityLabel="What I remember"
-                  style={{ minHeight: 150, borderWidth: 1, borderColor: p.line, borderRadius: radius.sm, padding: space.md, fontFamily: fonts.body, fontSize: 16, lineHeight: 23, color: p.ink, textAlignVertical: 'top' }}
-                />
-                <T v="small" style={{ marginTop: 4 }}>
-                  {w} words{w < 60 ? ', aim for 60 or more' : ''}
-                </T>
-                <Button style={{ marginTop: space.md }} kind="done" disabled={w < 30} label={w < 30 ? 'Write at least 30 words to finish' : 'Done: mark this topic'} onPress={() => finishOptTopic(tp.id, recall)} />
-              </>
-            )}
+                    </Box>
+                  ) : (
+                    <>
+                      <TextInput
+                        multiline
+                        value={recall}
+                        onChangeText={setRecall}
+                        placeholder="The main idea, the thinkers or formulas, one example, one link to GS."
+                        placeholderTextColor={p.mute}
+                        accessibilityLabel="What I remember"
+                        style={{ minHeight: 160, borderWidth: 1, borderColor: p.line, borderRadius: radius.sm, padding: space.md, fontFamily: fonts.body, fontSize: 17, lineHeight: 27, color: p.ink, textAlignVertical: 'top' }}
+                      />
+                      <T v="note" style={{ marginTop: 4 }}>
+                        {w} words{w < 60 ? ', aim for 60 or more' : ''}
+                      </T>
+                      <Button style={{ marginTop: space.md }} kind="done" disabled={w < 30} label={w < 30 ? 'Write at least 30 words to finish' : 'Done: mark this topic'} onPress={() => finishOptTopic(tp.id, recall)} />
+                    </>
+                  ),
+                },
+              ]}
+            />
           </Section>
 
           <Section title="Go deeper" hint="When the recall shows a gap.">
