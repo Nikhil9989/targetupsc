@@ -11,6 +11,7 @@ import { topic } from '@/content/syllabus';
 import { ANCHORS } from '@/content/syllabus';
 import { load, memoryBackend, setBackend } from '@/data/kv';
 import { getCov } from '@/core/coverage';
+import { at, setClock } from '@/core/time';
 
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), back: jest.fn(), replace: jest.fn(), canGoBack: () => true, setParams: jest.fn() },
@@ -22,7 +23,11 @@ jest.mock('react-native-safe-area-context', () => {
   return { SafeAreaView: View, SafeAreaProvider: View, useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) };
 });
 
-beforeEach(() => setBackend(memoryBackend()));
+beforeEach(() => {
+  setBackend(memoryBackend());
+  // a fixed day whose theme is A01, the monsoon (the setup week before round 1); the real date moves on
+  setClock(() => at(2026, 12, 10, 9));
+});
 
 describe('lessons', () => {
   test('A01 carries the written monsoon content with working regex rubrics', () => {
