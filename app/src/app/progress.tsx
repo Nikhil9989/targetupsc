@@ -8,7 +8,8 @@ import { coverageByPaper, getCov, markLinked } from '@/core/coverage';
 import { sweepFor, sweepRank } from '@/core/radar';
 import { PRELIMS } from '@/core/exam';
 import { mainsReview, prelimsReview } from '@/core/gaps';
-import { FOCUS_KEY, UNLOCKS_KEY, unlocksInWeek, type Unlock } from '@/core/focus';
+import { debtWeek, fmtMin } from '@/core/debt';
+import { FOCUS_KEY, UNLOCKS_KEY, unlocksInWeek, URGES_KEY, urgeStats, WAKE_LOG, type Unlock, type Urge } from '@/core/focus';
 import { useProfile } from '@/core/profile';
 import { COMMIT_KEY, deckHealth, mondayOf, OBSTACLES, optionalEvidence, weekStats, type Commit } from '@/core/progress';
 import { today as todayOf } from '@/core/schedule';
@@ -349,10 +350,20 @@ const inputStyle = (p: ReturnType<typeof usePalette>) => ({ borderWidth: 1, bord
 /** Focus lock in the weekly review: every emergency unlock, with the reason given at the time (self-monitoring). */
 function FocusWeek({ mon }: { mon: number }) {
   const p = usePalette();
-  const [prefs] = useKV<{ on?: boolean }>(FOCUS_KEY, {});
+  const [prefs] = useKV<{ on?: boolean; wake?: boolean }>(FOCUS_KEY, {});
   const [all] = useKV<Unlock[]>(UNLOCKS_KEY, []);
+  const [urgeList] = useKV<Urge[]>(URGES_KEY, []);
+  const [wakes] = useKV<Record<string, number>>(WAKE_LOG, {});
   const list = unlocksInWeek(mon, all);
   const last = unlocksInWeek(mon - 7, all).length;
+  const u = urgeStats(mon, urgeList);
+  // the week's debt as it stands at its end (or now, mid-week)
+  const debt = debtWeek(Math.min(now(), (mon + 7) * DAY - 330 * 60000 - 1));
+  const up = Object.keys(wakes).filter((k) => {
+    const [y, m, d] = k.split('-').map(Number);
+    const dn = Math.floor(Date.UTC(y, m - 1, d) / DAY);
+    return dn >= mon && dn < mon + 7;
+  }).length;
   if (!prefs.on && !all.length)
     return (
       <Section title="Focus lock" hint="Off. It keeps other apps closed until the day’s work is done.">
@@ -360,19 +371,41 @@ function FocusWeek({ mon }: { mon: number }) {
       </Section>
     );
   return (
-    <Section title="Focus lock" hint={list.length ? `Emergency unlocks this week, with your reasons. Last week: ${last}.` : `No emergency unlocks this week. Last week: ${last}.`}>
-      {list.map((u) => (
-        <Row key={u.at} style={{ paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: p.line, alignItems: 'flex-start' }}>
+    <Section title="Focus" hint="What the lock saw this week. Read it as data, not a verdict.">
+      <Row>
+        {[
+          [String(u.week), `locked apps tried (last week ${u.last})`],
+          [String(list.length), `emergency unlocks (last week ${last})`],
+          [debt.left ? fmtMin(debt.left) : '0', 'study debt left'],
+        ].map(([v, l]) => (
+          <Box key={l} style={{ flex: 1, padding: space.md }}>
+            <T v="h2">{v}</T>
+            <T v="small">{l}</T>
+          </Box>
+        ))}
+      </Row>
+      {u.top.length ? (
+        <T v="small" style={{ marginTop: space.sm }}>
+          Reached for most: {u.top.map(([a, n]) => `${a} (${n})`).join(', ')}.
+        </T>
+      ) : null}
+      {prefs.wake ? (
+        <T v="small" style={{ marginTop: 4 }}>
+          Up with the wake-up cards on {up} of 7 days.
+        </T>
+      ) : null}
+      {list.map((x) => (
+        <Row key={x.at} style={{ paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: p.line, alignItems: 'flex-start' }}>
           <T v="small" style={{ width: 88, fontFamily: fonts.head }}>
-            {fmt(u.at, { weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })}
+            {fmt(x.at, { weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })}
           </T>
           <View style={{ flex: 1 }}>
-            <T v="body">{u.reason}</T>
-            <T v="small">During {u.label}</T>
+            <T v="body">{x.reason}</T>
+            <T v="small">During {x.label}</T>
           </View>
         </Row>
       ))}
-      <LinkRow label="Focus lock settings" href="/focus" />
+      <LinkRow label="Focus lock and partner report" href="/focus" />
     </Section>
   );
 }

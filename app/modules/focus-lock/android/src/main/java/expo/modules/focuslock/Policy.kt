@@ -11,7 +11,9 @@ import org.json.JSONObject
 /**
  * The lock schedule the app writes (as JSON) and the service reads. The app works out the windows from
  * the day plan, so the phone never needs the app running to know when to lock:
- *  { on, windows: [{ id, start, end, label, detail }], allow: [package], contacts: [{ name, phone }], unlockUntil }
+ *  { on, windows: [{ id, start, end, label, detail }], allow: [package], contacts: [{ name, phone }], unlockUntil,
+ *    leisure: [package], leisureUntil, leisureLine, ifThen }
+ * Leisure apps stay closed all day except in the leisure window earned by finishing the day's blocks.
  * Times are absolute milliseconds. A window the person has earned (task done) is simply left out.
  */
 data class LockWindow(val id: String, val start: Long, val end: Long, val label: String, val detail: String)
@@ -23,7 +25,14 @@ class Policy(
   val allow: Set<String>,
   val contacts: List<Contact>,
   val unlockUntil: Long,
+  val leisure: Set<String> = emptySet(),
+  val leisureUntil: Long = 0L,
+  val leisureLine: String = "",
+  val ifThen: String = "",
 ) {
+  /** A leisure app outside its earned window, while the lock is on and no emergency unlock runs. */
+  fun leisureLocked(pkg: String, now: Long): Boolean = on && now >= unlockUntil && pkg in leisure && now >= leisureUntil
+
   fun active(now: Long): LockWindow? =
     if (!on || now < unlockUntil) null else windows.firstOrNull { it.start <= now && now < it.end }
 
@@ -71,7 +80,13 @@ class Policy(
         val phone = c.optString("phone")
         if (phone.isNotBlank()) contacts.add(Contact(c.optString("name", phone), phone))
       }
-      return Policy(o.optBoolean("on", false), windows, allow, contacts, o.optLong("unlockUntil", 0L))
+      val le = o.optJSONArray("leisure")
+      val leisure = mutableSetOf<String>()
+      if (le != null) for (i in 0 until le.length()) leisure.add(le.getString(i))
+      return Policy(
+        o.optBoolean("on", false), windows, allow, contacts, o.optLong("unlockUntil", 0L),
+        leisure, o.optLong("leisureUntil", 0L), o.optString("leisureLine", ""), o.optString("ifThen", ""),
+      )
     }
 
     /**

@@ -16,6 +16,12 @@ interface FocusLockNative {
   openAppInfo(): void;
   alwaysAllowed(): string[];
   listApps(): Promise<InstalledApp[]>;
+  drainUrges(): string;
+  setWakeAlarm(on: boolean, hour: number, minute: number): void;
+  stopWakeAlarm(): void;
+  isRinging(): boolean;
+  canFullScreen(): boolean;
+  openFullScreenSettings(): void;
 }
 
 let mod: FocusLockNative | null | undefined;
@@ -62,3 +68,25 @@ export async function listApps(): Promise<InstalledApp[]> {
     return [];
   }
 }
+
+const safe = <T,>(f: () => T | undefined, fb: T): T => {
+  try {
+    return f() ?? fb;
+  } catch {
+    return fb;
+  }
+};
+
+/** Locked apps opened since the last call: { t: ms, p: package, a: app name, l: the lock }. */
+export interface RawUrge {
+  t: number;
+  p: string;
+  a: string;
+  l: string;
+}
+export const drainUrges = (): RawUrge[] => safe(() => JSON.parse(native()?.drainUrges() ?? '[]') as RawUrge[], []);
+export const setWakeAlarm = (on: boolean, hour: number, minute: number) => safe(() => native()?.setWakeAlarm(on, hour, minute), undefined);
+export const stopWakeAlarm = () => safe(() => native()?.stopWakeAlarm(), undefined);
+export const isRinging = () => safe(() => native()?.isRinging(), false);
+export const canFullScreen = () => safe(() => native()?.canFullScreen(), true);
+export const openFullScreenSettings = () => safe(() => native()?.openFullScreenSettings(), undefined);

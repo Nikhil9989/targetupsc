@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { AppState, Pressable, TextInput, View } from 'react-native';
+import { AppState, Linking, Pressable, TextInput, View } from 'react-native';
 
 import { Box, Button, Chip, Ring, Row, Screen, Section, Sheet, T, Why } from '@/components/ui';
 import { hrefOf } from '@/core/block-nav';
@@ -26,11 +26,14 @@ import {
   type LockWindow,
   type Unlock,
 } from '@/core/focus';
+import { debtWeek, fmtMin, repay, REPAYS_KEY } from '@/core/debt';
+import { dayProgress, leisureKey, leisureLine, leisureUntil, startLeisure, URGES_KEY, urgeStats, WAKE_CARDS, type Urge } from '@/core/focus';
+import { markSent, reportWeek, smsUrl, weekReport, whatsappUrl } from '@/core/partner';
 import { useProfile } from '@/core/profile';
 import { mondayOf } from '@/core/progress';
 import { dayPlan, today as todayOf } from '@/core/schedule';
 import { dkey, fmt, fromMinutes, hm, isoDay, now, plural } from '@/core/time';
-import { alwaysAllowed, listApps, lockSupported, openAccessibility, openAppInfo, serviceOn, type InstalledApp } from '@/data/focus-native';
+import { alwaysAllowed, canFullScreen, listApps, openFullScreenSettings, lockSupported, openAccessibility, openAppInfo, serviceOn, type InstalledApp } from '@/data/focus-native';
 import { useKV } from '@/data/kv';
 import { fonts, radius, space, usePalette } from '@/theme/tokens';
 
@@ -54,8 +57,11 @@ export default function Focus() {
   const [session] = useKV(SESSION_KEY, null);
   const [until] = useKV<number>(UNLOCK_UNTIL_KEY, 0);
   const [unlocks] = useKV<Unlock[]>(UNLOCKS_KEY, []);
+  const [urges] = useKV<Urge[]>(URGES_KEY, []);
+  const [repays] = useKV(REPAYS_KEY, []);
+  const [leisureAt] = useKV<number | null>(leisureKey(tick), null);
   const [note, setNote] = useState('');
-  const [picker, setPicker] = useState(false);
+  const [picker, setPicker] = useState<null | 'allow' | 'leisure'>(null);
   const [sos, setSos] = useState(false);
 
   useEffect(() => {
@@ -80,6 +86,10 @@ export default function Focus() {
   const supported = lockSupported();
   const unlockedNow = prefs.on && until > tick;
   const weekUnlocks = unlocksInWeek(mondayOf(tick), unlocks);
+  const urge = useMemo(() => urgeStats(mondayOf(tick), urges), [urges, tick]);
+  const debt = useMemo(() => debtWeek(tick), [tick, repays, done, days, light]); // eslint-disable-line react-hooks/exhaustive-deps
+  const prog = useMemo(() => dayProgress(tick), [tick, done, light]); // eslint-disable-line react-hooks/exhaustive-deps
+  const lUntil = leisureUntil(tick, prefs);
   const todayEnd = tick + 24 * 3600e3;
   const upcoming = windows.filter((w) => w.start < todayEnd).slice(0, 8);
   const bedFrom = fromMinutes((hm(profile.wake) - SLEEP_MIN + 24 * 60) % (24 * 60));
@@ -211,10 +221,29 @@ export default function Focus() {
         </Section>
       ) : null}
 
+      {debt.left > 0 || debt.paying ? (
+        <Section title="Study debt" hint="Skipped block minutes this week. Pay them back with the phone locked, best on Sunday. Monday starts at zero.">
+          <Box tone={debt.paying ? 'soft' : 'amber'}>
+            <T v="num">{fmtMin(debt.left)}</T>
+            <T v="small">{debt.paying ? `Paying back now, until ${clock(debt.paying.end)}` : `owed, ${fmtMin(debt.paid)} paid back so far`}</T>
+            {!debt.paying ? (
+              <Row style={{ flexWrap: 'wrap', marginTop: space.sm }}>
+                {[30, 60, 90]
+                  .filter((m, k) => k === 0 || m <= debt.left + 15)
+                  .map((m) => (
+                    <Chip key={m} label={`Pay ${m} minutes`} onPress={() => repay(m)} />
+                  ))}
+              </Row>
+            ) : null}
+          </Box>
+        </Section>
+      ) : null}
+
       <Section title="When it locks" hint="Each one is a promise to your future self. Turning one off waits until no lock is on.">
         <Toggle label="Study blocks" hint="Every block of the day plan, until ticked done or its time is up" on={prefs.blocks} onPress={() => change({ blocks: !prefs.blocks })} />
         <Toggle label="Evening round" hint="From the quiz block until today’s round is done" on={prefs.round} onPress={() => change({ round: !prefs.round })} />
         <Toggle label="Bedtime" hint={`${bedFrom} to ${profile.wake}, eight hours of sleep`} on={prefs.bedtime} onPress={() => change({ bedtime: !prefs.bedtime })} />
+        <Toggle label="Mock exam hours" hint="On mock days: 09:30 to 11:30 and 14:30 to 16:30 (Mains 09:00 to 12:00, 14:00 to 17:00)" on={prefs.exam} onPress={() => change({ exam: !prefs.exam })} />
         {prefs.on ? (
           <View style={{ marginTop: space.md }}>
             <T v="small">Lock now, on top of the plan</T>
@@ -222,6 +251,7 @@ export default function Focus() {
               {[25, 50, 90].map((m) => (
                 <Chip key={m} label={`${m} minutes`} onPress={() => startSession(m)} />
               ))}
+              <Chip label="Rehearse a paper, 2 hours" onPress={() => startSession(120, 'Exam-hour rehearsal')} />
             </Row>
           </View>
         ) : null}
@@ -237,13 +267,46 @@ export default function Focus() {
         ) : (
           <T v="body">No extra apps yet. Maps, a payments app or your calendar are the usual ones.</T>
         )}
-        <Button small kind="quiet" label="Choose apps" onPress={() => setPicker(true)} style={{ marginTop: space.sm, alignSelf: 'flex-start' }} disabled={!supported} />
+        <Button small kind="quiet" label="Choose apps" onPress={() => setPicker('allow')} style={{ marginTop: space.sm, alignSelf: 'flex-start' }} disabled={!supported} />
+      </Section>
+
+      <Section title="Earned leisure" hint={`Apps you enjoy stay closed all day and open for ${prefs.leisureMin} minutes once the day’s blocks are done. The reward comes after the work.`}>
+        {prefs.leisure.length ? (
+          <Row style={{ flexWrap: 'wrap' }}>
+            {prefs.leisure.map((pkg) => (
+              <Chip key={pkg} label={`${prefs.names[pkg] ?? pkg}  ✕`} onPress={() => change({ leisure: prefs.leisure.filter((x) => x !== pkg) })} />
+            ))}
+          </Row>
+        ) : (
+          <T v="body">None yet. YouTube, Instagram or a game are the usual ones.</T>
+        )}
+        <Row style={{ marginTop: space.sm, flexWrap: 'wrap' }}>
+          <Button small kind="quiet" label="Choose leisure apps" onPress={() => setPicker('leisure')} disabled={!supported} />
+          {[30, 45, 60].map((m) => (
+            <Chip key={m} label={`${m} min`} selected={prefs.leisureMin === m} onPress={() => change({ leisureMin: m })} />
+          ))}
+        </Row>
+        {prefs.leisure.length ? (
+          <Box tone={prog.earned && !leisureAt ? 'done' : 'soft'} style={{ marginTop: space.md }}>
+            <T v="body">{leisureLine(tick, prefs)}</T>
+            {prog.earned && !leisureAt ? <Button kind="next" small label={`Start my ${prefs.leisureMin} minutes`} onPress={() => startLeisure()} style={{ marginTop: space.sm, alignSelf: 'flex-start' }} /> : null}
+            {lUntil > tick ? <T v="small">Open until {clock(lUntil)}.</T> : null}
+          </Box>
+        ) : null}
       </Section>
 
       <Contacts prefs={prefs} onChange={(contacts) => change({ contacts })} />
 
-      <Section title="This week" hint="Emergency unlocks show up in the Sunday review, with your reasons.">
+      <WakeSection prefs={prefs} wake={profile.wake} supported={supported} onChange={(wake) => change({ wake })} />
+
+      <PartnerSection prefs={prefs} onChange={(partner) => change({ partner })} tick={tick} />
+
+      <Section title="This week" hint="Emergency unlocks and locked apps you tried both show up in the Sunday review.">
         <T v="body">{weekUnlocks.length ? `${plural(weekUnlocks.length, 'emergency unlock')} since Monday.` : 'No emergency unlocks since Monday.'}</T>
+        <T v="body" style={{ marginTop: 6 }}>
+          {urge.week ? `You reached for a locked app ${plural(urge.week, 'time')} (last week ${urge.last}). Most: ${urge.top.map(([a, n]) => `${a} (${n})`).join(', ')}.` : 'No locked app tried since Monday.'}
+        </T>
+        {urge.week ? <UrgeBars days={urge.days} /> : null}
       </Section>
 
       <Why
@@ -255,10 +318,31 @@ export default function Focus() {
           ['Bedtime', 'Sleep is when the day’s learning settles (memory consolidation).'],
           ['Light days soften it', 'On a hard day the study locks step back and bedtime stays: bending beats breaking (what-the-hell effect).'],
           ['One saffron action', 'When locked, the only bright button is the task itself (salience).'],
+          ['Study debt', 'Skipped minutes stay on the books until paid back: lost time stings more than a missed goal, and an open debt keeps itself in mind (loss aversion, Zeigarnik effect).'],
+          ['Earned leisure', 'Fun that only opens after the work makes the work the way to it (Premack principle, temptation bundling).'],
+          ['Mock exam hours', 'Practising at the real paper times trains the mind to peak then (context-dependent memory).'],
+          ['Urge log', 'Seeing how often you reach for the phone, and the count falling week by week, weakens the habit (self-monitoring).'],
+          ['Wake-up cards', 'An alarm that needs recall can’t be snoozed half-asleep, and it rides on a habit you already have (habit stacking).'],
+          ['A partner', 'A promise someone else will hear about is kept far more often (social accountability).'],
         ]}
       />
 
-      <AppPicker open={picker} onClose={() => setPicker(false)} prefs={prefs} onChange={(allow, names) => change({ allow, names })} />
+      <AppPicker
+        open={picker === 'allow'}
+        title="Apps that stay open"
+        chosen={prefs.allow}
+        hide={prefs.leisure}
+        onClose={() => setPicker(null)}
+        onChange={(allow, names) => change({ allow, names: { ...prefs.names, ...names } })}
+      />
+      <AppPicker
+        open={picker === 'leisure'}
+        title="Leisure apps"
+        chosen={prefs.leisure}
+        hide={prefs.allow}
+        onClose={() => setPicker(null)}
+        onChange={(leisure, names) => change({ leisure, names: { ...prefs.names, ...names } })}
+      />
       <EmergencySheet open={sos} onClose={() => setSos(false)} lock={lock} wait={waitSeconds(tick)} nth={weekUnlocks.length + 1} />
     </Screen>
   );
@@ -341,7 +425,7 @@ function Contacts({ prefs, onChange }: { prefs: FocusPrefs; onChange: (c: FocusP
   );
 }
 
-function AppPicker({ open, onClose, prefs, onChange }: { open: boolean; onClose: () => void; prefs: FocusPrefs; onChange: (allow: string[], names: Record<string, string>) => void }) {
+function AppPicker({ open, title, chosen, hide, onClose, onChange }: { open: boolean; title: string; chosen: string[]; hide: string[]; onClose: () => void; onChange: (pkgs: string[], names: Record<string, string>) => void }) {
   const p = usePalette();
   const [apps, setApps] = useState<InstalledApp[] | null>(null);
   const [q, setQ] = useState('');
@@ -350,19 +434,15 @@ function AppPicker({ open, onClose, prefs, onChange }: { open: boolean; onClose:
     const always = new Set(alwaysAllowed());
     listApps().then((list) => setApps(list.filter((a) => !always.has(a.pkg))));
   }, [open, apps]);
-  const shown = (apps ?? []).filter((a) => a.label.toLowerCase().includes(q.toLowerCase()));
+  const shown = (apps ?? []).filter((a) => !hide.includes(a.pkg) && a.label.toLowerCase().includes(q.toLowerCase()));
   return (
-    <Sheet open={open} onClose={onClose} title="Apps that stay open">
+    <Sheet open={open} onClose={onClose} title={title}>
       <TextInput value={q} onChangeText={setQ} placeholder="Search apps" placeholderTextColor={p.mute} style={{ borderWidth: 1, borderColor: p.line, borderRadius: radius.sm, padding: space.md, fontFamily: fonts.body, fontSize: 16, color: p.ink, marginBottom: space.sm }} />
       {apps == null ? <T v="body">Reading your apps…</T> : !shown.length ? <T v="body">No apps match.</T> : null}
       {shown.map((a) => {
-        const on = prefs.allow.includes(a.pkg);
+        const on = chosen.includes(a.pkg);
         return (
-          <Pressable
-            key={a.pkg}
-            accessibilityRole="checkbox"
-            accessibilityState={{ checked: on }}
-            onPress={() => onChange(on ? prefs.allow.filter((x) => x !== a.pkg) : [...prefs.allow, a.pkg], { ...prefs.names, [a.pkg]: a.label })}>
+          <Pressable key={a.pkg} accessibilityRole="checkbox" accessibilityState={{ checked: on }} onPress={() => onChange(on ? chosen.filter((x) => x !== a.pkg) : [...chosen, a.pkg], { [a.pkg]: a.label })}>
             <Row style={{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: p.line }}>
               <T v="body" style={{ flex: 1 }}>
                 {a.label}
@@ -444,5 +524,90 @@ function EmergencySheet({ open, onClose, lock, wait, nth }: { open: boolean; onC
         </>
       )}
     </Sheet>
+  );
+}
+
+function UrgeBars({ days }: { days: number[] }) {
+  const p = usePalette();
+  const max = Math.max(1, ...days);
+  const DN = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+  return (
+    <Row style={{ marginTop: space.md, alignItems: 'flex-end', height: 64 }} gap={6}>
+      {days.map((n, i) => (
+        <View key={i} style={{ flex: 1, alignItems: 'center' }}>
+          <View style={{ width: '70%', height: Math.max(2, (n / max) * 44), borderRadius: 3, backgroundColor: n ? p.amber : p.soft }} />
+          <T v="small" style={{ fontSize: 12 }}>
+            {DN[i]}
+          </T>
+        </View>
+      ))}
+    </Row>
+  );
+}
+
+function WakeSection({ prefs, wake, supported, onChange }: { prefs: FocusPrefs; wake: string; supported: boolean; onChange: (on: boolean) => void }) {
+  const [log] = useKV<Record<string, number>>('wake-log', {});
+  const full = canFullScreen();
+  const ups = Object.keys(log).length;
+  return (
+    <Section title="Wake-up alarm" hint={`At ${wake} an alarm rings and stops only after ${WAKE_CARDS} revision cards. Change the time in Settings.`}>
+      <Toggle label="Wake-up proof" hint={prefs.wake ? `Rings every day at ${wake}${ups ? `, stopped with cards on ${plural(ups, 'day')} so far` : ''}` : 'Off'} on={prefs.wake} onPress={() => onChange(!prefs.wake)} />
+      {prefs.wake && supported && !full ? (
+        <Box tone="amber" style={{ marginTop: space.sm }}>
+          <T v="body">Let the alarm show over the lock screen: allow full-screen notifications for UPSC Prepare. Without it, it still rings and shows a notification.</T>
+          <Button small kind="quiet" label="Allow full-screen alarm" onPress={() => openFullScreenSettings()} style={{ marginTop: space.sm, alignSelf: 'flex-start' }} />
+        </Box>
+      ) : null}
+      {prefs.wake ? <Button small kind="quiet" label="Try the cards now" onPress={() => router.push('/wake')} style={{ marginTop: space.sm, alignSelf: 'flex-start' }} /> : null}
+    </Section>
+  );
+}
+
+function PartnerSection({ prefs, onChange, tick }: { prefs: FocusPrefs; onChange: (p: FocusPrefs['partner']) => void; tick: number }) {
+  const p = usePalette();
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [preview, setPreview] = useState(false);
+  const input = { borderWidth: 1, borderColor: p.line, borderRadius: radius.sm, padding: space.md, fontFamily: fonts.body, fontSize: 16, color: p.ink, flex: 1 };
+  const mon = reportWeek(tick);
+  const text = preview ? weekReport(mon, tick) : '';
+  const send = (url: string) => {
+    Linking.openURL(url).catch(() => {});
+    markSent(mon, tick);
+  };
+  return (
+    <Section title="Accountability partner" hint="One person who gets a plain report of your week every Sunday evening: days, blocks, debt, unlocks with reasons. You send it with one tap.">
+      {prefs.partner ? (
+        <>
+          <Row style={{ paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: p.line }}>
+            <View style={{ flex: 1 }}>
+              <T v="body" style={{ fontFamily: fonts.bodyBold }}>
+                {prefs.partner.name}
+              </T>
+              <T v="small">{prefs.partner.phone}</T>
+            </View>
+            <Button small kind="quiet" label="Remove" onPress={() => onChange(null)} />
+          </Row>
+          <Button small kind="quiet" label={preview ? 'Hide the report' : 'See this week’s report'} onPress={() => setPreview(!preview)} style={{ marginTop: space.sm, alignSelf: 'flex-start' }} />
+          {preview ? (
+            <Box tone="soft" style={{ marginTop: space.sm }}>
+              <T v="small">{text}</T>
+              <Row style={{ marginTop: space.md }}>
+                <Button small label="Send on WhatsApp" onPress={() => send(whatsappUrl(prefs.partner!.phone, text))} />
+                <Button small kind="quiet" label="Send as SMS" onPress={() => send(smsUrl(prefs.partner!.phone, text))} />
+              </Row>
+            </Box>
+          ) : null}
+        </>
+      ) : (
+        <>
+          <Row>
+            <TextInput value={name} onChangeText={setName} placeholder="Name" placeholderTextColor={p.mute} style={input} accessibilityLabel="Partner name" />
+            <TextInput value={phone} onChangeText={setPhone} placeholder="Number" placeholderTextColor={p.mute} keyboardType="phone-pad" style={input} accessibilityLabel="Partner number" />
+          </Row>
+          <Button small kind="quiet" label="Set partner" disabled={!phone.trim() || !name.trim()} onPress={() => onChange({ name: name.trim(), phone: phone.trim() })} style={{ marginTop: space.sm, alignSelf: 'flex-start' }} />
+        </>
+      )}
+    </Section>
   );
 }

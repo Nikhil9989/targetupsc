@@ -1,9 +1,11 @@
 package expo.modules.focuslock
 
+import android.app.NotificationManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.provider.Settings
 import expo.modules.kotlin.exception.Exceptions
 import expo.modules.kotlin.modules.Module
@@ -44,6 +46,32 @@ class FocusLockModule : Module() {
 
     Function("alwaysAllowed") {
       Policy.alwaysAllowed(context).toList()
+    }
+
+    // Urge log: every locked app that was opened since the last call, then cleared.
+    Function("drainUrges") {
+      Urges.drain(context)
+    }
+
+    // Wake-up proof.
+    Function("setWakeAlarm") { on: Boolean, hour: Int, minute: Int ->
+      WakeAlarm.set(context, on, hour, minute)
+    }
+    Function("stopWakeAlarm") {
+      WakeService.stop(context)
+    }
+    Function("isRinging") {
+      WakeService.ringing
+    }
+    Function("canFullScreen") {
+      if (Build.VERSION.SDK_INT >= 34) {
+        (context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).canUseFullScreenIntent()
+      } else true
+    }
+    Function("openFullScreenSettings") {
+      val i = if (Build.VERSION.SDK_INT >= 34) Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:" + context.packageName))
+        else Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + context.packageName))
+      context.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
     AsyncFunction("listApps") {

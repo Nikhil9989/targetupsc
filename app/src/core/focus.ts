@@ -14,6 +14,7 @@
  *    is shorter. A rest day keeps only bedtime.
  */
 import { getDays } from './days';
+import { SCHEDULE } from './mocks';
 import { getProfile, type Profile } from './profile';
 import { doneRound, windowOf } from './rounds';
 import { dayPlan, today as todayOf, type Block } from './schedule';
@@ -39,8 +40,30 @@ export interface FocusPrefs {
   allow: string[];
   names: Record<string, string>;
   contacts: FocusContact[];
+  /** Mock days lock the phone during the real paper hours. */
+  exam: boolean;
+  /** Leisure apps: closed until the day's blocks are done, then open for leisureMin minutes. */
+  leisure: string[];
+  leisureMin: number;
+  /** Wake-up proof: the alarm at the wake time stops only after this many cards. */
+  wake: boolean;
+  /** The person who gets the Sunday report. */
+  partner: FocusContact | null;
 }
-export const DEFAULT_FOCUS: FocusPrefs = { on: false, blocks: true, round: true, bedtime: true, allow: [], names: {}, contacts: [] };
+export const DEFAULT_FOCUS: FocusPrefs = {
+  on: false,
+  blocks: true,
+  round: true,
+  bedtime: true,
+  allow: [],
+  names: {},
+  contacts: [],
+  exam: true,
+  leisure: [],
+  leisureMin: 45,
+  wake: false,
+  partner: null,
+};
 export const getFocus = (): FocusPrefs => ({ ...DEFAULT_FOCUS, ...load<Partial<FocusPrefs>>(FOCUS_KEY, {}) });
 
 export interface Unlock {
@@ -64,7 +87,7 @@ export const WAIT_S = { full: 60, soft: 20 };
 /** Sleep before the wake time. Matches the lights-out reminder. */
 export const SLEEP_MIN = 8 * 60;
 
-export type LockKind = 'block' | 'round' | 'bed' | 'session';
+export type LockKind = 'block' | 'round' | 'bed' | 'session' | 'exam';
 export interface LockWindow {
   id: string;
   kind: LockKind;
@@ -78,6 +101,26 @@ export interface LockWindow {
 }
 
 const startOfDay = (dn: number) => dn * DAY - IST;
+
+/**
+ * Exam-hour rehearsal: on a mock day the phone locks during the real paper hours (Prelims 09:30 to 11:30 and
+ * 14:30 to 16:30, Mains 09:00 to 12:00 and 14:00 to 17:00), so the mind gets used to peaking then
+ * (context-dependent memory, time-of-day practice). These don't open early: an exam doesn't.
+ */
+export const EXAM_HOURS = { pre: [['09:30', '11:30'], ['14:30', '16:30']], mains: [['09:00', '12:00'], ['14:00', '17:00']] } as const;
+export function examWindows(iso: string, dayStart: number): LockWindow[] {
+  const m = SCHEDULE.find((x) => x.d === iso && x.k !== 'lock');
+  if (!m) return [];
+  const hours = m.k === 'mains' || m.k === 'opt' ? EXAM_HOURS.mains : EXAM_HOURS.pre;
+  return hours.map(([a, b], i) => ({
+    id: `exam-${iso}-${i}`,
+    kind: 'exam' as const,
+    start: dayStart + hm(a) * 60000,
+    end: dayStart + hm(b) * 60000,
+    label: `${m.n}, paper ${i + 1}`,
+    detail: `${a} to ${b}, the real exam hours. Sit it in Practice, mock exam hall.`,
+  }));
+}
 
 /** Light or rest, from the light-day screen or the study-days log. */
 export function dayMode(ms = now()): 'full' | 'light' | 'rest' {
@@ -134,6 +177,7 @@ export function lockWindows(ms = now(), opts: { days?: number; profile?: Profile
         out.push({ id: `b-${k}-${i}`, kind: 'block', start: abs(b.start), end: abs(b.end), label: b.what, detail: `${b.start} to ${b.end}. ${b.detail}`, block: i, day: k });
       });
     }
+    if (prefs.exam) out.push(...examWindows(isoDay(mid), startOfDay(dn)));
     if (prefs.bedtime) out.push({ id: `bed-${k}`, kind: 'bed', start: bedStart, end: wakeNext, label: 'Bedtime', detail: `Until ${profile.wake}. Calls and alarms still come through.` });
   }
   const s = load<Session | null>(SESSION_KEY, null);
@@ -141,7 +185,7 @@ export function lockWindows(ms = now(), opts: { days?: number; profile?: Profile
   return out.filter((w) => w.end > ms && w.end > w.start).sort((a, b) => a.start - b.start);
 }
 
-const RANK: Record<LockKind, number> = { session: 0, block: 1, round: 2, bed: 3 };
+const RANK: Record<LockKind, number> = { session: 0, exam: 1, block: 2, round: 3, bed: 4 };
 
 export const unlockedUntil = () => load<number>(UNLOCK_UNTIL_KEY, 0);
 
@@ -167,8 +211,96 @@ export function policy(ms = now()) {
     allow: prefs.allow,
     contacts: prefs.contacts.filter((c) => c.phone.trim()),
     unlockUntil: unlockedUntil(),
+    leisure: prefs.leisure,
+    leisureUntil: leisureUntil(ms),
+    leisureLine: leisureLine(ms, prefs),
+    ifThen: ifThenLine(ms),
   };
 }
+
+/* ---------- Earned leisure (Premack principle, temptation bundling) ---------- */
+
+export const leisureKey = (ms = now()) => 'leisure-' + dkey(ms);
+/** Blocks done and blocks planned today. A finished light day earns it too. */
+export function dayProgress(ms = now()) {
+  const k = dkey(ms);
+  const plan = dayPlan(todayOf(ms), getProfile(), isoDay(ms));
+  const done = load<number[]>('hub-plan-' + k, []).filter((i) => i < plan.length);
+  const light = load<{ on?: boolean; done?: string[] } | null>('light-' + k, null);
+  const lightDone = !!light?.on && (light.done?.length ?? 0) >= 4;
+  return { done: new Set(done).size, total: plan.length, earned: lightDone || (plan.length > 0 && new Set(done).size >= plan.length) };
+}
+export const leisureStart = (ms = now()) => load<number | null>(leisureKey(ms), null);
+export function leisureUntil(ms = now(), prefs = getFocus()) {
+  const s = leisureStart(ms);
+  return s ? s + prefs.leisureMin * 60000 : 0;
+}
+export function leisureLine(ms = now(), prefs = getFocus()) {
+  const d = dayProgress(ms);
+  const s = leisureStart(ms);
+  if (s) return leisureUntil(ms, prefs) > ms ? `Open until ${clock(leisureUntil(ms, prefs))}.` : 'Today’s leisure is used. It comes back tomorrow, once the blocks are done.';
+  if (d.earned) return `Earned. Open UPSC Prepare, Focus lock, and start your ${prefs.leisureMin} minutes.`;
+  return `Opens for ${prefs.leisureMin} minutes once all ${d.total} of today’s blocks are done. ${d.done} done so far.`;
+}
+/** Start today's leisure window, once a day, after the blocks are done. */
+export function startLeisure(ms = now()) {
+  if (!dayProgress(ms).earned || leisureStart(ms)) return false;
+  save(leisureKey(ms), ms);
+  return true;
+}
+
+/* ---------- If-then plan of the day (implementation intentions) ---------- */
+
+export interface IfThen {
+  if: string;
+  then: string;
+  at: number;
+}
+export const ifThenKey = (ms = now()) => 'ifthen-' + dkey(ms);
+export const getIfThen = (ms = now()) => load<IfThen | null>(ifThenKey(ms), null);
+export function ifThenLine(ms = now()) {
+  const x = getIfThen(ms);
+  return x ? `If ${x.if}, then ${x.then}.` : '';
+}
+
+/* ---------- Urge log (self-monitoring) ---------- */
+
+export interface Urge {
+  t: number;
+  /** Package and app name. */
+  p: string;
+  a: string;
+  /** The lock it ran into. */
+  l: string;
+}
+export const URGES_KEY = 'focus-urges';
+export const getUrges = () => load<Urge[]>(URGES_KEY, []);
+/** Adds what the phone recorded; keeps the last 3000. */
+export function addUrges(list: Urge[]) {
+  if (!list.length) return;
+  const have = getUrges();
+  const seen = new Set(have.map((u) => u.t + u.p));
+  const merged = [...have, ...list.filter((u) => !seen.has(u.t + u.p))].sort((a, b) => a.t - b.t).slice(-3000);
+  save(URGES_KEY, merged);
+}
+export function urgeStats(monday: number, list = getUrges()) {
+  const inWeek = (m: number) => list.filter((u) => dayNo(u.t) >= m && dayNo(u.t) < m + 7);
+  const week = inWeek(monday);
+  const byApp = new Map<string, number>();
+  week.forEach((u) => byApp.set(u.a, (byApp.get(u.a) ?? 0) + 1));
+  const days = Array.from({ length: 7 }, (_, i) => week.filter((u) => dayNo(u.t) === monday + i).length);
+  return { week: week.length, last: inWeek(monday - 7).length, top: [...byApp.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3), days };
+}
+
+/* ---------- Wake-up proof ---------- */
+
+export const WAKE_LOG = 'wake-log';
+/** Day key to the time the alarm was stopped by answering cards. */
+export const getWakeLog = () => load<Record<string, number>>(WAKE_LOG, {});
+export function logWake(ms = now()) {
+  save(WAKE_LOG, { ...getWakeLog(), [dkey(ms)]: ms });
+}
+export const WAKE_CARDS = 3;
 
 /** Seconds an emergency unlock makes you wait today. */
 export const waitSeconds = (ms = now()) => (dayMode(ms) === 'full' ? WAIT_S.full : WAIT_S.soft);
@@ -197,6 +329,11 @@ export function loosens(prev: FocusPrefs, next: FocusPrefs) {
     (prev.blocks && !next.blocks) ||
     (prev.round && !next.round) ||
     (prev.bedtime && !next.bedtime) ||
+    (prev.exam && !next.exam) ||
+    (prev.wake && !next.wake) ||
+    (!!prev.partner && !next.partner) ||
+    prev.leisure.some((p) => !next.leisure.includes(p)) ||
+    next.leisureMin > prev.leisureMin ||
     next.allow.some((p) => !prev.allow.includes(p))
   );
 }

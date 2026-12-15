@@ -34,9 +34,17 @@ class BlockActivity : Activity() {
   private val mute = Color.parseColor("#5B6080")
   private val soft = Color.parseColor("#F4F5FA")
 
+  private val isLeisure get() = intent?.getStringExtra("id") == "leisure"
+
+  private fun over(): Boolean {
+    val policy = Policy.load(this)
+    val now = System.currentTimeMillis()
+    return if (isLeisure) now < policy.unlockUntil || now < policy.leisureUntil || !policy.on else policy.active(now) == null
+  }
+
   private val closeWhenOver = object : Runnable {
     override fun run() {
-      if (Policy.load(this@BlockActivity).active(System.currentTimeMillis()) == null) {
+      if (over()) {
         finish()
         return
       }
@@ -114,23 +122,33 @@ class BlockActivity : Activity() {
   private fun render() {
     val policy = Policy.load(this)
     val now = System.currentTimeMillis()
-    val w = policy.active(now)
-    if (w == null) {
+    if (over()) {
       finish()
       return
     }
+    val w = if (isLeisure) null else policy.active(now)
     val root = LinearLayout(this).apply {
       orientation = LinearLayout.VERTICAL
       setPadding(dp(28), dp(56), dp(28), dp(32))
       setBackgroundColor(Color.WHITE)
     }
-    val night = w.id.startsWith("bed")
-    root.addView(text(if (night) "Phone is resting" else "Locked for focus", 15f, saffron, bold = true))
-    root.addView(text(w.label, 28f, ink, bold = true, top = 6))
-    if (w.detail.isNotBlank()) root.addView(text(w.detail, 16f, mute, top = 6))
-    val opens = if (night) "Opens at ${hhmm(w.end)}. Sleep is when today’s learning settles."
-      else "Opens at ${hhmm(w.end)}, or as soon as you finish this in UPSC Prepare."
-    root.addView(text(opens, 17f, ink, top = 20))
+    val night = w != null && w.id.startsWith("bed")
+    if (w == null) {
+      root.addView(text("Earned, not given", 15f, saffron, bold = true))
+      root.addView(text("Leisure opens later", 28f, ink, bold = true, top = 6))
+      root.addView(text(policy.leisureLine.ifBlank { "Finish today’s blocks and it opens for a while, on your terms." }, 17f, ink, top = 20))
+    } else {
+      root.addView(text(if (night) "Phone is resting" else "Locked for focus", 15f, saffron, bold = true))
+      root.addView(text(w.label, 28f, ink, bold = true, top = 6))
+      if (w.detail.isNotBlank()) root.addView(text(w.detail, 16f, mute, top = 6))
+      val opens = if (night) "Opens at ${hhmm(w.end)}. Sleep is when today’s learning settles."
+        else "Opens at ${hhmm(w.end)}, or as soon as you finish this in UPSC Prepare."
+      root.addView(text(opens, 17f, ink, top = 20))
+    }
+    if (policy.ifThen.isNotBlank()) {
+      root.addView(text("Your plan for today", 15f, mute, bold = true, top = 24))
+      root.addView(text(policy.ifThen, 17f, ink, top = 4))
+    }
 
     root.addView(button(if (night) "Open UPSC Prepare" else "Do it now in UPSC Prepare", blue, Color.WHITE, top = 28) {
       val open = Intent(Intent.ACTION_VIEW, Uri.parse("targetupsc://focus")).setPackage(packageName).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

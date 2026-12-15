@@ -40,27 +40,38 @@ class FocusLockService : AccessibilityService() {
     check(pkg)
   }
 
-  private fun allowed(pkg: String, policy: Policy): Boolean {
-    val now = System.currentTimeMillis()
+  private fun refreshAlways(now: Long) {
     // Installed apps change rarely; refresh the always-open set every ten minutes.
     if (now - alwaysAt > 600_000) {
       always = Policy.alwaysAllowed(this)
       alwaysAt = now
     }
-    return pkg in always || pkg in policy.allow
   }
+
+  private fun allowed(pkg: String, policy: Policy): Boolean = pkg in always || pkg in policy.allow
 
   private fun check(pkg: String) {
     val policy = Policy.load(this)
     val now = System.currentTimeMillis()
-    val w = policy.active(now) ?: return
-    if (allowed(pkg, policy)) return
+    refreshAlways(now)
+    val w = policy.active(now)
+    val extras: Intent.() -> Unit
+    val lockName: String
+    if (w != null && !allowed(pkg, policy)) {
+      lockName = w.label
+      extras = { putExtra("id", w.id) }
+    } else if (policy.leisureLocked(pkg, now) && pkg !in always) {
+      lockName = "Earned leisure"
+      extras = { putExtra("id", "leisure") }
+    } else return
     // The lock screen is already coming up: don't stack it.
     if (now - lastBlockAt < 800) return
     lastBlockAt = now
+    Urges.record(this, pkg, lockName)
     val i = Intent(this, BlockActivity::class.java)
       .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NO_ANIMATION)
       .putExtra("blocked", pkg)
+    i.extras()
     try {
       startActivity(i)
     } catch (e: Exception) {

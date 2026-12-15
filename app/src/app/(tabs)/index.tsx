@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
+import { DebtRow, IfThenCard, PartnerCard } from '@/components/discipline';
 import { Orbit } from '@/components/orbit';
 import { RemindersOffer } from '@/components/reminders';
 import { ThemeWeb } from '@/components/theme-web';
@@ -133,6 +134,8 @@ export default function Today() {
           </Box>
         </Pressable>
       ) : null}
+      <PartnerCard tick={tick} />
+      <IfThenCard tick={tick} />
       {(yest === 'light' || yest === 'rest') && wb !== dkey(tick) ? (
         <Box tone="done" style={{ marginTop: space.md }}>
           <T v="h3">Welcome back</T>
@@ -210,6 +213,7 @@ export default function Today() {
         <View style={{ marginTop: space.md }}>
           <LinkRow label="Focus lock" hint={focusLine} right={focusKV.on ? 'On' : undefined} href="/focus" />
         </View>
+        <DebtRow tick={tick} />
         {mat.length || parseLink(studioSync.link) ? (
           <View style={{ marginTop: space.md }}>
             <LinkRow

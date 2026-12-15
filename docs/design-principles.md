@@ -500,3 +500,19 @@ The ten light-day screenshots that were in `prototype/screens/` moved to `docs/s
 | When locked, the only saffron action is "Do it now" | Salience | The next step is the task itself. |
 
 Honest limit: no app can stop an uninstall from a computer or a restart into safe mode. Committing ahead of time is what makes the lock hold.
+
+## Commitment features around the lock (2026-12-15)
+
+Asked for as "features that turn an aspirant into a serious one". All live on the Focus lock screen, with cards on Today where they need an answer, and show up in the Sunday review.
+
+| Feature | Where | Principle | How it works |
+| --- | --- | --- | --- |
+| Today's if-then | Today card, lock screen | Implementation intentions (Gollwitzer) | Pick what could derail today, write the response. Shown on the lock screen all day. Key `ifthen-<day>`. |
+| Study debt | Today row, Focus, Sunday review | Loss aversion, Zeigarnik effect, fresh start | Skipped block minutes on past full days this week (light and rest days owe nothing, counted only from the day it arrived). Paid back in a locked session, credited when it ends. Monday starts at zero. Keys `debt-since`, `debt-repays`. |
+| Wake-up proof | Focus, `/wake` | Habit stacking, testing effect | An exact alarm at the wake time (native, re-arms itself daily and after a restart) rings until three cards (or practice MCQs on a new deck) are answered. 30-minute safety stop. Key `wake-log`. |
+| Urge log | Focus, Sunday review | Self-monitoring, urge surfing | Each locked app opened is recorded on the phone and read into `focus-urges`. Weekly count, last week, top apps, a bar per day in amber (never red). |
+| Earned leisure | Focus | Premack principle, temptation bundling | Chosen apps stay closed all day; once every block (or a light day) is done, one window of 30/45/60 minutes. Key `leisure-<day>`. |
+| Mock exam hours | Focus toggle, "Rehearse a paper, 2 hours" | Context-dependent memory | On mock days the phone locks during the real paper hours (Prelims 09:30–11:30, 14:30–16:30; Mains 09:00–12:00, 14:00–17:00). They don't open early. |
+| Accountability partner | Focus, Today card Sunday evening and Monday | Social accountability, audience effect | One person gets a plain report (days, blocks, debt, unlocks with reasons, urges, wake-ups, next week's focus), sent by WhatsApp or SMS with one tap from the phone. Key `partner-sent`. |
+
+All the switches above follow the lock's precommitment rule: turning one off, removing a leisure app, raising leisure minutes or removing the partner waits until no lock is on.
