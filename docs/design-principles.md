@@ -482,3 +482,21 @@ Every prototype screen is now reachable from the hub in one or two taps, and the
 | Library topic sheet links to the topic page and Teach Me Better (`?from=library`) | Information scent | From a topic you can go deeper or get it re-explained without hunting. Teach Me Better's back button returns to where it was opened from. |
 
 The ten light-day screenshots that were in `prototype/screens/` moved to `docs/screenshots/light-day/`.
+
+## Focus lock (app, 2026-12-15)
+
+`/focus`, opened from Today (the Focus lock row under the counters) and Settings. Android only: a local Expo module (`app/modules/focus-lock`) runs an Accessibility Service that reads only which app comes to the front. During a lock, any app that is not always open or allowed is covered by a plain lock screen naming the task and when it ends. Logic in `app/src/core/focus.ts`; the schedule is pushed to the phone by `app/src/data/focus-sync.ts` whenever something that decides a lock changes.
+
+| Element | Principle | Reasoning |
+| --- | --- | --- |
+| Each study block locks the phone until it is ticked done or its time is up | Premack principle, earned reward | The phone becomes the reward for finishing, given the moment the work is done. |
+| Breaks between blocks stay free | Reactance | A lock that never lets go gets switched off. Fair rules are kept. |
+| Evening round: locked from the quiz block until the round is done | Stopping cue, testing effect | The day ends with retrieval, not a scroll. |
+| Bedtime: eight hours before the wake time until the wake time | Memory consolidation | Sleep is when the day's learning settles. Calls and alarms still come through. |
+| Loosening (switching off, turning a lock off, allowing a new app) waits until no lock is on; tightening is always allowed | Precommitment, Ulysses contract | Choices made calmly hold when the urge comes. |
+| Emergency unlock: a written reason, a 60-second wait, 15 minutes open, logged | Friction, cooling-off, self-monitoring | Most urges pass in a minute; real emergencies still get through. Reasons show in the Sunday review. |
+| Light day: study locks off, the 30 light minutes locked, bedtime stays, a 20-second wait. Rest day: bedtime only | What-the-hell effect, self-compassion | Bending beats breaking. |
+| Calls, alarms, home screen, keyboard and this app are always open; emergency contacts are one tap on the lock screen; Settings and the installer stay closed during a lock | Safety, removing the easy way out | Nothing that matters is ever blocked, and the one-tap escapes are. |
+| When locked, the only saffron action is "Do it now" | Salience | The next step is the task itself. |
+
+Honest limit: no app can stop an uninstall from a computer or a restart into safe mode. Committing ahead of time is what makes the lock hold.

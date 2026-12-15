@@ -11,6 +11,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ensureDeck } from '@/core/deck';
 import { listen, reschedule } from '@/data/notify';
 import { autoSync } from '@/data/sync';
+import { startFocusSync } from '@/data/focus-sync';
 import { autoStudio } from '@/content/studio';
 import { usePalette } from '@/theme/tokens';
 
@@ -28,6 +29,8 @@ export default function RootLayout() {
 
   useEffect(() => {
     ensureDeck();
+    // Focus lock: the phone's lock schedule follows the plan and what's done.
+    const stopFocus = startFocusSync();
     // Cloud backup: shortly after start, and each time the app goes to the background.
     const t = setTimeout(() => autoSync('start'), 4000);
     // Studio (the PC): new lectures, lessons and Indian Express notes, on start and when you come back.
@@ -46,6 +49,7 @@ export default function RootLayout() {
       clearTimeout(t2);
       sub.remove();
       stop();
+      stopFocus();
     };
   }, []);
 

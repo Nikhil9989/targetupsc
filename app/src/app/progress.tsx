@@ -8,6 +8,7 @@ import { coverageByPaper, getCov, markLinked } from '@/core/coverage';
 import { sweepFor, sweepRank } from '@/core/radar';
 import { PRELIMS } from '@/core/exam';
 import { mainsReview, prelimsReview } from '@/core/gaps';
+import { FOCUS_KEY, UNLOCKS_KEY, unlocksInWeek, type Unlock } from '@/core/focus';
 import { useProfile } from '@/core/profile';
 import { COMMIT_KEY, deckHealth, mondayOf, OBSTACLES, optionalEvidence, weekStats, type Commit } from '@/core/progress';
 import { today as todayOf } from '@/core/schedule';
@@ -210,6 +211,8 @@ export default function Progress() {
         })}
       </Section>
 
+      <FocusWeek mon={mon} />
+
       {/* REFLECT */}
       <Section title="Reflect">
         <T v="label">One win this week</T>
@@ -342,3 +345,34 @@ export default function Progress() {
 }
 
 const inputStyle = (p: ReturnType<typeof usePalette>) => ({ borderWidth: 1, borderColor: p.line, borderRadius: radius.sm, padding: space.sm, marginTop: 4, fontFamily: fonts.body, fontSize: 15, color: p.ink });
+
+/** Focus lock in the weekly review: every emergency unlock, with the reason given at the time (self-monitoring). */
+function FocusWeek({ mon }: { mon: number }) {
+  const p = usePalette();
+  const [prefs] = useKV<{ on?: boolean }>(FOCUS_KEY, {});
+  const [all] = useKV<Unlock[]>(UNLOCKS_KEY, []);
+  const list = unlocksInWeek(mon, all);
+  const last = unlocksInWeek(mon - 7, all).length;
+  if (!prefs.on && !all.length)
+    return (
+      <Section title="Focus lock" hint="Off. It keeps other apps closed until the day’s work is done.">
+        <LinkRow label="Set up the focus lock" href="/focus" />
+      </Section>
+    );
+  return (
+    <Section title="Focus lock" hint={list.length ? `Emergency unlocks this week, with your reasons. Last week: ${last}.` : `No emergency unlocks this week. Last week: ${last}.`}>
+      {list.map((u) => (
+        <Row key={u.at} style={{ paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: p.line, alignItems: 'flex-start' }}>
+          <T v="small" style={{ width: 88, fontFamily: fonts.head }}>
+            {fmt(u.at, { weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })}
+          </T>
+          <View style={{ flex: 1 }}>
+            <T v="body">{u.reason}</T>
+            <T v="small">During {u.label}</T>
+          </View>
+        </Row>
+      ))}
+      <LinkRow label="Focus lock settings" href="/focus" />
+    </Section>
+  );
+}

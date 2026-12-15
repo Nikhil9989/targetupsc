@@ -105,6 +105,10 @@ export default function Settings() {
         </Row>
       </Section>
 
+      <Section title="Focus lock" hint="Other apps stay closed during study blocks and at night until the work is done.">
+        <LinkRow label="Focus lock" hint="Locks, apps that stay open, emergency contacts" href="/focus" />
+      </Section>
+
       <RemindersSection />
 
       <RevisionGapSection />
