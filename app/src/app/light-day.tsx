@@ -4,6 +4,7 @@ import { Pressable, TextInput, View } from 'react-native';
 
 import { Box, Button, Chip, Ring, Row, Screen, Section, Sheet, T, Why } from '@/components/ui';
 import { addCard, getDeck, intervalText, queue, rate } from '@/core/deck';
+import { FOCUS_KEY, getFocus, startSession } from '@/core/focus';
 import { logDay, recentLight, week, weekCount, yesterday } from '@/core/days';
 import { preview } from '@/core/fsrs';
 import { useProfile } from '@/core/profile';
@@ -49,6 +50,8 @@ export default function LightDay() {
   const t = todayOf();
   const L = lessonFor(t.anchor.id);
   const [S, setS] = useKV<LightState>('light-' + dkey(), fresh());
+  const [focusKV] = useKV<{ on?: boolean }>(FOCUS_KEY, {});
+  const focusOn = !!focusKV.on;
   const [open, setOpen] = useState<TaskId | null>(null);
   const [ca, setCa] = useKV<{ read: string[]; card: string[] }>('hub-ca-' + dkey(), { read: [], card: [] });
   const [live] = useKV<Story[] | null>('ca-live-' + dkey(), null);
@@ -184,6 +187,7 @@ export default function LightDay() {
         })}
         <T v="small" style={{ marginTop: space.md }}>
           Today’s full plan is paused, not missed. {t.anchor.title} moves to Sunday’s gap sweep.
+          {focusOn ? ' Focus lock: the phone stays locked for these 30 minutes, the other study locks are off today, and bedtime stays.' : ''}
         </T>
         <Button
           kind="quiet"
@@ -283,7 +287,15 @@ export default function LightDay() {
         </Box>
       ) : null}
       <View style={{ marginTop: space.xl, gap: space.sm }}>
-        <Button kind="next" label="Make it a light day" onPress={() => set({ on: true, rest: false, q: revQ })} />
+        <Button
+          kind="next"
+          label="Make it a light day"
+          onPress={() => {
+            set({ on: true, rest: false, q: revQ });
+            // Focus lock bends instead of breaking: the 30 minutes are locked, the rest of today's study locks step back.
+            if (getFocus().on) startSession(30, 'Light day, 30 minutes');
+          }}
+        />
         <Button kind="quiet" label="Unwell? Rest today" onPress={() => (set({ rest: true, on: true }), logDay('rest'))} />
       </View>
       <Why

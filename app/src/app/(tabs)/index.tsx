@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
+import { DebtRow, IfThenCard, PartnerCard } from '@/components/discipline';
 import { Orbit } from '@/components/orbit';
 import { RemindersOffer } from '@/components/reminders';
 import { ThemeWeb } from '@/components/theme-web';
@@ -16,6 +17,7 @@ import { useProfile } from '@/core/profile';
 import { hrefOf } from '@/core/block-nav';
 import { dayPlan, firstRoundStart, today as todayInfo } from '@/core/schedule';
 import { dayReady, readyLine } from '@/core/prepare';
+import { activeLock, FOCUS_KEY, lockWindows, nextLock, UNLOCK_UNTIL_KEY } from '@/core/focus';
 import { DAY, dkey, fmt, greeting, hm, now, nowMinutes, dayNo, isoDay, plural } from '@/core/time';
 import { paperShort, topic } from '@/content/syllabus';
 import { materialCards, materialOn } from '@/content/reading';
@@ -50,6 +52,18 @@ export default function Today() {
   const [studioSync] = useKV(SYNC_KEY, getSync());
   const mat = useMemo(() => materialOn(isoDay(tick)), [tick, notesKV]); // eslint-disable-line react-hooks/exhaustive-deps
   const matCards = useMemo(() => materialCards(mat, dayNo(tick), deck), [mat, deck, tick]);
+  const [focusKV] = useKV<{ on?: boolean }>(FOCUS_KEY, {});
+  const [unlockKV] = useKV<number>(UNLOCK_UNTIL_KEY, 0);
+  const focusLine = useMemo(() => {
+    if (!focusKV.on) return 'Keep other apps closed until the day’s work is done';
+    const ws = lockWindows(tick);
+    const lk = activeLock(tick, ws);
+    const hhmm = (ms: number) => fmt(ms, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    if (lk) return lk.kind === 'block' || lk.kind === 'round' ? `Locked for ${lk.label}: opens at ${hhmm(lk.end)}, or when you tick it done` : `Locked until ${hhmm(lk.end)}`;
+    if (unlockKV > tick) return `Emergency unlock until ${hhmm(unlockKV)}`;
+    const nx = nextLock(tick, ws);
+    return nx ? `Next lock at ${hhmm(nx.start)}: ${nx.label}` : 'No lock ahead';
+  }, [focusKV, unlockKV, tick, done, qDone, days]); // eslint-disable-line react-hooks/exhaustive-deps
   const [sel, setSel] = useState(-1);
   const [webPaper, setWebPaper] = useState<string | null>(null);
   const [listOpen, setListOpen] = useState(false);
@@ -120,6 +134,8 @@ export default function Today() {
           </Box>
         </Pressable>
       ) : null}
+      <PartnerCard tick={tick} />
+      <IfThenCard tick={tick} />
       {(yest === 'light' || yest === 'rest') && wb !== dkey(tick) ? (
         <Box tone="done" style={{ marginTop: space.md }}>
           <T v="h3">Welcome back</T>
@@ -194,6 +210,10 @@ export default function Today() {
           <LinkRow label="📰 Indian Express" hint="The paper inside the app, signed in. Map any article to your syllabus." href={{ pathname: '/news', params: { view: 'ie' } }} />
           <LinkRow label="🏛 PIB and govt sources" hint="PIB releases, Economic Survey, Budget, 2nd ARC, Yojana" href={{ pathname: '/news', params: { view: 'govt' } }} />
         </Box>
+        <View style={{ marginTop: space.md }}>
+          <LinkRow label="Focus lock" hint={focusLine} right={focusKV.on ? 'On' : undefined} href="/focus" />
+        </View>
+        <DebtRow tick={tick} />
         {mat.length || parseLink(studioSync.link) ? (
           <View style={{ marginTop: space.md }}>
             <LinkRow

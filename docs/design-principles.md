@@ -482,3 +482,37 @@ Every prototype screen is now reachable from the hub in one or two taps, and the
 | Library topic sheet links to the topic page and Teach Me Better (`?from=library`) | Information scent | From a topic you can go deeper or get it re-explained without hunting. Teach Me Better's back button returns to where it was opened from. |
 
 The ten light-day screenshots that were in `prototype/screens/` moved to `docs/screenshots/light-day/`.
+
+## Focus lock (app, 2026-12-15)
+
+`/focus`, opened from Today (the Focus lock row under the counters) and Settings. Android only: a local Expo module (`app/modules/focus-lock`) runs an Accessibility Service that reads only which app comes to the front. During a lock, any app that is not always open or allowed is covered by a plain lock screen naming the task and when it ends. Logic in `app/src/core/focus.ts`; the schedule is pushed to the phone by `app/src/data/focus-sync.ts` whenever something that decides a lock changes.
+
+| Element | Principle | Reasoning |
+| --- | --- | --- |
+| Each study block locks the phone until it is ticked done or its time is up | Premack principle, earned reward | The phone becomes the reward for finishing, given the moment the work is done. |
+| Breaks between blocks stay free | Reactance | A lock that never lets go gets switched off. Fair rules are kept. |
+| Evening round: locked from the quiz block until the round is done | Stopping cue, testing effect | The day ends with retrieval, not a scroll. |
+| Bedtime: eight hours before the wake time until the wake time | Memory consolidation | Sleep is when the day's learning settles. Calls and alarms still come through. |
+| Loosening (switching off, turning a lock off, allowing a new app) waits until no lock is on; tightening is always allowed | Precommitment, Ulysses contract | Choices made calmly hold when the urge comes. |
+| Emergency unlock: a written reason, a 60-second wait, 15 minutes open, logged | Friction, cooling-off, self-monitoring | Most urges pass in a minute; real emergencies still get through. Reasons show in the Sunday review. |
+| Light day: study locks off, the 30 light minutes locked, bedtime stays, a 20-second wait. Rest day: bedtime only | What-the-hell effect, self-compassion | Bending beats breaking. |
+| Calls, alarms, home screen, keyboard and this app are always open; emergency contacts are one tap on the lock screen; Settings and the installer stay closed during a lock | Safety, removing the easy way out | Nothing that matters is ever blocked, and the one-tap escapes are. |
+| When locked, the only saffron action is "Do it now" | Salience | The next step is the task itself. |
+
+Honest limit: no app can stop an uninstall from a computer or a restart into safe mode. Committing ahead of time is what makes the lock hold.
+
+## Commitment features around the lock (2026-12-15)
+
+Asked for as "features that turn an aspirant into a serious one". All live on the Focus lock screen, with cards on Today where they need an answer, and show up in the Sunday review.
+
+| Feature | Where | Principle | How it works |
+| --- | --- | --- | --- |
+| Today's if-then | Today card, lock screen | Implementation intentions (Gollwitzer) | Pick what could derail today, write the response. Shown on the lock screen all day. Key `ifthen-<day>`. |
+| Study debt | Today row, Focus, Sunday review | Loss aversion, Zeigarnik effect, fresh start | Skipped block minutes on past full days this week (light and rest days owe nothing, counted only from the day it arrived). Paid back in a locked session, credited when it ends. Monday starts at zero. Keys `debt-since`, `debt-repays`. |
+| Wake-up proof | Focus, `/wake` | Habit stacking, testing effect | An exact alarm at the wake time (native, re-arms itself daily and after a restart) rings until three cards (or practice MCQs on a new deck) are answered. 30-minute safety stop. Key `wake-log`. |
+| Urge log | Focus, Sunday review | Self-monitoring, urge surfing | Each locked app opened is recorded on the phone and read into `focus-urges`. Weekly count, last week, top apps, a bar per day in amber (never red). |
+| Earned leisure | Focus | Premack principle, temptation bundling | Chosen apps stay closed all day; once every block (or a light day) is done, one window of 30/45/60 minutes. Key `leisure-<day>`. |
+| Mock exam hours | Focus toggle, "Rehearse a paper, 2 hours" | Context-dependent memory | On mock days the phone locks during the real paper hours (Prelims 09:30–11:30, 14:30–16:30; Mains 09:00–12:00, 14:00–17:00). They don't open early. |
+| Accountability partner | Focus, Today card Sunday evening and Monday | Social accountability, audience effect | One person gets a plain report (days, blocks, debt, unlocks with reasons, urges, wake-ups, next week's focus), sent by WhatsApp or SMS with one tap from the phone. Key `partner-sent`. |
+
+All the switches above follow the lock's precommitment rule: turning one off, removing a leisure app, raising leisure minutes or removing the partner waits until no lock is on.

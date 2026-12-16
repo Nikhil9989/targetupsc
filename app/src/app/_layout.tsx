@@ -11,6 +11,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ensureDeck } from '@/core/deck';
 import { listen, reschedule } from '@/data/notify';
 import { autoSync } from '@/data/sync';
+import { startFocusSync } from '@/data/focus-sync';
+import { isRinging } from '@/data/focus-native';
 import { autoStudio } from '@/content/studio';
 import { usePalette } from '@/theme/tokens';
 
@@ -28,12 +30,19 @@ export default function RootLayout() {
 
   useEffect(() => {
     ensureDeck();
+    // Focus lock: the phone's lock schedule follows the plan and what's done.
+    const stopFocus = startFocusSync();
+    const t3 = setTimeout(() => isRinging() && router.push('/wake'), 500);
     // Cloud backup: shortly after start, and each time the app goes to the background.
     const t = setTimeout(() => autoSync('start'), 4000);
     // Studio (the PC): new lectures, lessons and Indian Express notes, on start and when you come back.
     const t2 = setTimeout(() => autoStudio(), 6000);
     const sub = AppState.addEventListener('change', (s) => {
-      if (s === 'active') autoStudio();
+      if (s === 'active') {
+        autoStudio();
+        // the wake-up alarm is ringing: straight to the three cards
+        if (isRinging()) router.push('/wake');
+      }
       if (s !== 'background') return;
       autoSync('background');
       reschedule().catch(() => {}); // reminders follow today's plan and skip a quiz already done
@@ -44,8 +53,10 @@ export default function RootLayout() {
     return () => {
       clearTimeout(t);
       clearTimeout(t2);
+      clearTimeout(t3);
       sub.remove();
       stop();
+      stopFocus();
     };
   }, []);
 
