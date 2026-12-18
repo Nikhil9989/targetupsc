@@ -19,6 +19,8 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BOOKS = ROOT / "syllabus" / "books"
 OUT = ROOT / "app" / "src" / "content" / "generated" / "books.json"
+# The website reads the same data (website/README.md).
+WEB_OUT = ROOT / "website" / "data" / "books.json"
 
 # Which group each part of a unit belongs to in the reader (matched on the section title).
 GROUPS = [
@@ -276,11 +278,14 @@ def build():
 def main():
     text = json.dumps(build(), ensure_ascii=False, separators=(",", ":")) + "\n"
     if "--check" in sys.argv:
-        if not OUT.exists() or OUT.read_text() != text:
-            sys.exit("app/src/content/generated/books.json is stale: run python3 scripts/build_book_units.py")
-        print("books.json is up to date")
+        for o in (OUT, WEB_OUT):
+            if not o.exists() or o.read_text() != text:
+                sys.exit(f"{o.relative_to(ROOT)} is stale: run python3 scripts/build_book_units.py")
+        print("books.json is up to date (app and website)")
         return
-    OUT.write_text(text)
+    for o in (OUT, WEB_OUT):
+        o.parent.mkdir(parents=True, exist_ok=True)
+        o.write_text(text)
     d = json.loads(text)
     for s in d["subjects"]:
         print(f"{s['id']}: {len(s['units'])} units, " + ", ".join(f"{u['id']} ({len(u['cards'])} cards, {len(u['mcqs'])} MCQs)" for u in s["units"]))
