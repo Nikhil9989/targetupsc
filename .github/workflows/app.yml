@@ -15,7 +15,7 @@ jobs:
       - name: App syllabus data matches syllabus/syllabus-map.json
         run: python3 scripts/build_app_data.py --check
       - name: Book units match syllabus/books
-        run: python3 scripts/build_book_units.py --check
+        run: python3 scripts/build_book_units.py --check --strict
       - name: Anchor lessons pass their checks
         run: |
           python3 scripts/lessons/build_lessons.py --check
