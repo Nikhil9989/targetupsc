@@ -2,8 +2,9 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, TextInput, View } from 'react-native';
 
-import { Box, Chip, Row, Screen, Section, T, Why } from '@/components/ui';
+import { Box, Chip, LinkRow, Row, Screen, Section, T, Why } from '@/components/ui';
 import { getCov } from '@/core/coverage';
+import { SUBJECTS } from '@/content/books';
 import { getPacks, packsInOrder, type Pack } from '@/content/packs';
 import { PAPERS, paperShort, SECTIONS, TOPICS } from '@/content/syllabus';
 import { useKV } from '@/data/kv';
@@ -86,6 +87,14 @@ export default function Library() {
           })}
         </>
       )}
+
+      {!hits && SUBJECTS.length ? (
+        <Section title="Books" hint="Standard books mapped to the syllabus, taught unit by unit.">
+          {SUBJECTS.map((b) => (
+            <LinkRow key={b.id} label={b.title} hint={`${b.books[0].title} · ${b.units.length} unit${b.units.length === 1 ? '' : 's'} ready`} onPress={() => router.push({ pathname: '/book', params: { subject: b.id } })} />
+          ))}
+        </Section>
+      ) : null}
 
       <Section title="From TeachMeBetter Studio" hint="Lectures and PDFs turned into notes and cards on your desktop.">
         {lectures.length ? (

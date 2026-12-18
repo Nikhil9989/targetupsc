@@ -19,6 +19,7 @@ import { lessonFor, type Lesson } from '@/content/lessons';
 import { ENRICH_KEY, teacherCards, teacherPoints, unverified, type EnrichPack } from '@/content/enrich';
 import { ncertRow, paperShort, RINGS, topic } from '@/content/syllabus';
 import { Linking } from 'react-native';
+import { SUBJECTS } from '@/content/books';
 import { load, save, useKV } from '@/data/kv';
 import { fonts, paperColor, radius, space, usePalette } from '@/theme/tokens';
 
@@ -163,6 +164,14 @@ export default function Learn() {
         <Button style={{ marginTop: space.xl }} kind="next" label={`Next: ${STEPS[S.step + 1].t}, ${STEPS[S.step + 1].m} min`} onPress={() => put({ step: S.step + 1 })} />
       ) : null}
       {params.anchor && params.anchor !== t.anchor.id ? <Button kind="ghost" style={{ marginTop: space.md }} label="Back to today’s theme" onPress={() => router.setParams({ anchor: undefined })} /> : null}
+
+      {SUBJECTS.length ? (
+        <View style={{ marginTop: space.xl }}>
+          {SUBJECTS.map((b) => (
+            <LinkRow key={b.id} label={`Study from the book: ${b.title}`} hint={`${b.books[0].title}, by stage and chapter · ${b.units.length} unit${b.units.length === 1 ? '' : 's'} ready`} onPress={() => router.push({ pathname: '/book', params: { subject: b.id } })} />
+          ))}
+        </View>
+      ) : null}
 
       <Why
         items={[

@@ -11,6 +11,7 @@ import { byTopic, paperLabel } from '@/content/pyq';
 import { notesForTopic } from '@/content/reading';
 import { anchor, linkedTopics, ncertChapter, paper, paperShort, RINGS, topic, treePlace } from '@/content/syllabus';
 import { useKV } from '@/data/kv';
+import { unitsForTopic } from '@/content/books';
 import { TopicTreeView } from '@/components/topic-tree';
 import { Boards } from '@/components/board';
 import { diagramsForTopic, LESSONS_KEY } from '@/content/lesson-packs';
@@ -140,6 +141,14 @@ export default function TopicPage() {
               </T>
             );
           })}
+        </Section>
+      ) : null}
+
+      {unitsForTopic(t.id).length ? (
+        <Section title="Taught from the book" hint="Units that teach this topic from zero: learn, see it, go deeper, test yourself.">
+          {unitsForTopic(t.id).map((u) => (
+            <LinkRow key={u.id} label={u.title} hint={`Book pages ${u.pages} · ${u.cards.length} cards, ${u.mcqs.length} questions`} onPress={() => router.push(`/unit/${u.id}`)} />
+          ))}
         </Section>
       ) : null}
 
