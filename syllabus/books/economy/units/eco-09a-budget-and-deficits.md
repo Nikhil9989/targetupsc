@@ -152,6 +152,18 @@ Union Budget (Art. 112)
 
 Sources: [PIB: Budget 2026-27 at a glance](https://pib.gov.in/PressReleasePage.aspx?PRID=2221389); [The Statesman on FY27 fiscal deficit and borrowing](https://www.thestatesman.com/business/budget-fy27-fiscal-deficit-pegged-at-4-3-pc-market-borrowings-set-at-rs-17-2-lakh-cr-1503549826.html); [Budget at a Glance](https://www.indiabudget.gov.in/doc/Budget_at_Glance/bag5.pdf).
 
+## 7a. Then and now (how the numbers moved)
+Older figures are kept on purpose: the book, a question paper or an interviewer may quote them. Say the year with every number.
+
+| Indicator | Book era (2022-23 / BE 2023-24) | In between | Latest (date) | Trend |
+|---|---|---|---|---|
+| Fiscal deficit (% GDP) | 6.4% (2022-23 RE); 5.9% (2023-24 BE) | 4.4% (2025-26 RE) | **4.3%** (2026-27 BE) | Steady consolidation |
+| Revenue deficit (% GDP) | 4.1% (2022-23 RE); 2.9% (2023-24 BE) | - | **1.5%** (2026-27 BE) | Falling: less borrowing for day-to-day spending |
+| Capital expenditure | ₹7.28 lakh crore (2022-23 RE); ₹10.0 lakh crore (2023-24 BE) | - | **₹12.22 lakh crore** (2026-27 BE) | Capex push continues |
+| Total expenditure | ₹45.03 lakh crore (2023-24 BE) | - | **₹53.47 lakh crore** (2026-27 BE) | Up about 19% |
+
+Sources for the older figures: [PRS: Union Budget 2023-24 analysis](https://prsindia.org/budgets/parliament/union-budget-2023-24-analysis). Latest figures: section 7.
+
 ## 8. On the board
 **Diagram 1: from receipts to deficits (flow)**
 ```
@@ -207,6 +219,7 @@ Keys the evaluator checks:
 12. Q: Fiscal deficit target for 2026-27? A: 4.3% of GDP. *Refresh each Budget (1 February).*
 13. Q: Centre's capex in Budget 2026-27? A: ₹12.22 lakh crore (3.1% of GDP); effective capex ₹17.15 lakh crore.
 14. Q: Revenue deficit in Budget 2026-27? A: 1.5% of GDP.
+15. Q: Fiscal deficit: Budget 2023-24 vs Budget 2026-27? A: 5.9% of GDP (2023-24 BE; 6.4% in 2022-23 RE) vs 4.3% (2026-27 BE). *Then and now.*
 
 ## 12. Practice
 **Prelims**

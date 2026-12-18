@@ -134,6 +134,17 @@ Financial markets
 
 Sources: [PRS on the Securities Markets Code, 2025](https://prsindia.org/billtrack/the-securities-markets-code-2025); [Business Standard on the unified securities code](https://www.business-standard.com/markets/news/securities-laws-set-for-reset-as-fm-introduces-bill-for-unified-code-125121801089_1.html). For the policy rates, see eco-04a (RBI MPC statement, December 2026).
 
+## 7a. Then and now (how the numbers moved)
+Older figures are kept on purpose: the book, a question paper or an interviewer may quote them. Say the year with every number.
+
+| Indicator | Book era (2022-23 / BE 2023-24) | In between | Latest (date) | Trend |
+|---|---|---|---|---|
+| Repo rate (anchor for call money) | 6.50% (Feb 2023) | 5.25% (Dec 2025) | **6.00%** (Dec 2026) | Tightening again |
+| Securities law | SEBI Act 1992, SCRA 1956, Depositories Act 1996 separate | Securities Markets Code, 2025 introduced (18 Dec 2025) | Committee report 23 Jul 2026; **Bill pending** | Moving to one code |
+| SDF (floor of the corridor) | 6.25% (Feb 2023) | - | **5.75%** (Dec 2026) | Moves with repo |
+
+Sources for the older figures: [RBI monetary policy statement, 8 February 2023](https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=55178). Latest figures: section 7.
+
 ## 8. On the board
 **Diagram 1: two markets by time (compare)**
 ```
@@ -191,6 +202,7 @@ Keys the evaluator checks:
 12. Q: Settlement cycle in Indian equity markets? A: T+1 (fully from January 2023).
 13. Q: What does the Securities Markets Code, 2025 merge? A: SEBI Act 1992, SCRA 1956 and Depositories Act 1996. *Refresh when passed.*
 14. Q: What is TREPS? A: Tri-party repo on CCIL, the main market repo for short-term borrowing.
+15. Q: Which three laws would the Securities Markets Code merge? A: SEBI Act 1992, Securities Contracts (Regulation) Act 1956, Depositories Act 1996. *Then and now.*
 
 ## 12. Practice
 **Prelims**

@@ -122,6 +122,10 @@ function Part({ u, s, done, onDone }: { u: Unit; s: UnitSection; done: boolean; 
       {s.special === 'explain' ? <ExplainBack u={u} /> : null}
       {s.special === 'cards' ? <Cards u={u} /> : null}
       {s.special === 'mcqs' ? <Mcqs u={u} /> : null}
+      {s.special === 'trend' ? (
+        // Old figures are kept on purpose: an exam or interviewer may quote them, and the trend is the story.
+        <T v="small" color={p.mute}>Older figures are kept on purpose. Say the year with the number: "that was the 2023-24 figure; it is now…"</T>
+      ) : null}
       {s.blocks.length ? (
         <View style={{ marginTop: s.special ? space.lg : 0 }}>
           <Blocks blocks={s.blocks} />

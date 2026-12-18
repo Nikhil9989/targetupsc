@@ -25,7 +25,10 @@ test('every unit hangs on the hierarchy: subject, chapter, sections, syllabus', 
   expect(UNITS.length).toBeGreaterThan(0);
   const b = SUBJECTS[0].books[0];
   UNITS.forEach((u) => {
-    expect(u.sections.length).toBe(15);
+    // 15 parts plus "7a. Then and now", where older figures are kept beside the latest (Nikhil, 2026-12-18).
+    expect(u.sections.length).toBe(16);
+    expect(u.sections.some((s) => s.special === 'trend')).toBe(true);
+    expect((u.trend ?? []).length).toBeGreaterThanOrEqual(4);
     GROUPS.forEach((g) => expect(u.sections.some((s) => s.group === g.id)).toBe(true));
     u.syllabus.forEach((t) => expect(topic(t)).toBeTruthy());
     expect(unitsForChapter(b, u.bookSections[0].split('.')[0])).toContainEqual(u);

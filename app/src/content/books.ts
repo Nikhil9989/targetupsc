@@ -17,7 +17,7 @@ export type GroupId = 'learn' | 'see' | 'deeper' | 'test';
 export const GROUPS: { id: GroupId; title: string; hint: string }[] = [
   { id: 'learn', title: 'Learn', hint: 'Start here: the idea, the words, how it is built' },
   { id: 'see', title: 'See it', hint: 'The tree, memory hooks and the board' },
-  { id: 'deeper', title: 'Go deeper', hint: 'India’s system, live data, traps, links' },
+  { id: 'deeper', title: 'Go deeper', hint: 'India’s system, live data, then and now, traps, links' },
   { id: 'test', title: 'Test yourself', hint: 'Explain it back, cards, questions' },
 ];
 
@@ -26,7 +26,7 @@ export interface UnitSection {
   title: string;
   group: GroupId;
   blocks: Block[];
-  special?: 'tree' | 'cards' | 'mcqs' | 'explain';
+  special?: 'tree' | 'cards' | 'mcqs' | 'explain' | 'trend';
 }
 
 export interface Unit {
@@ -46,6 +46,8 @@ export interface Unit {
   mcqs: { q: string; options: string[]; answer: number; why: string }[];
   explain: { kind: string; prompt: string; keys: string[] }[];
   tree: MapNode;
+  /** "Then and now" rows (header first): older figures kept beside the latest, for trends and old-number questions. */
+  trend?: string[][] | null;
 }
 
 /** Compact TOC row: [number, title, page, layer, topics, children, stale?]. */

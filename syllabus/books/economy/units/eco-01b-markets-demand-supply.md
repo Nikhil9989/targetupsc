@@ -150,6 +150,17 @@ Markets and prices
 
 Sources: [The Policy Edge on CPI November 2026 (14 Dec 2026)](https://www.policyedge.in/p/retail-inflation-edges-up-to-617-in-november-2026-as-food-inflation-reaches-904); [MoSPI CPI press release, November 2026](https://www.mospi.gov.in/uploads/latestReleases/latest_release_1797244360891_8394876e-f412-48b4-b0b5-0ebbf643aa45_Press_Release_of_CPI_for_November_2026.pdf).
 
+## 7a. Then and now (how the numbers moved)
+Older figures are kept on purpose: the book, a question paper or an interviewer may quote them. Say the year with every number.
+
+| Indicator | Book era (2022-23 / BE 2023-24) | In between | Latest (date) | Trend |
+|---|---|---|---|---|
+| Retail (CPI) inflation | 6.7% average in 2022-23; peak 7.8% (April 2022) | 2.75% (January 2026, new series) | **6.17%** (November 2026) | Fell to a low in early 2026, rising again with the oil shock and food prices |
+| Food inflation | Main driver of the 2022 spike (vegetables, cereals) | - | **9.04%** (November 2026); onions +117.87% | Supply shocks keep returning: the demand-supply story in action |
+| Repo rate (RBI response) | 6.50% (8 February 2023) | 5.25% (December 2025) | **6.00%** (4 December 2026) | Cut through 2025, raised again in late 2026 |
+
+Sources for the older figures: [Adda247 summary of RBI Annual Report 2022-23](https://currentaffairs.adda247.com/rbis-annual-report-2022-2023); [RBI monetary policy statement, 8 February 2023](https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=55178). Latest figures: section 7.
+
 ## 8. On the board
 **Diagram 1: equilibrium and a supply shock (structure)**
 ```
@@ -210,6 +221,7 @@ Keys the evaluator checks:
 13. Q: Which law does CCI enforce? A: The Competition Act, 2002 (against cartels and abuse of dominance).
 14. Q: What is a price floor in Indian farming? A: MSP: a minimum price the government guarantees for mandated crops.
 15. Q: Onion price rise in November 2026 CPI? A: About 118% year on year (food inflation 9.04%). *Refresh monthly.*
+16. Q: CPI inflation: book era average vs November 2026? A: 6.7% in 2022-23 (peak 7.8% in April 2022); 6.17% in November 2026. *Then and now.*
 
 ## 12. Practice
 **Prelims**

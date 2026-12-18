@@ -154,6 +154,18 @@ Taxation
 
 Sources: [News on AIR: GST 2.0 completes one year](https://newsonair.gov.in/gst-2-0-completes-one-year-simplifies-tax-structure-and-improves-compliance/); [News on AIR: November 2026 GST collections](https://newsonair.gov.in/gross-gst-collections-rise-over-27-to-%e2%82%b92-16-lakh-crore-in-november/); [PIB: GST reforms 2025 document](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/sep/doc202594628401.pdf); [India.gov.in: GST Reforms 2025](https://www.india.gov.in/spotlight/gst-reforms-2025); [PIB: Budget 2026-27 at a glance](https://pib.gov.in/PressReleasePage.aspx?PRID=2221389); [Income Tax Department: Income-tax Act 2025 in force from 1 April 2026](https://www.incometaxindia.gov.in/documents/d/guest/press-release-income-tax-act-2025-comes-into-force-from-01-april-2026-pdf); [Business Today: zero tax up to ₹12 lakh](https://www.businesstoday.in/amp/personal-finance/tax/story/income-tax-reboot-budget-2025-rejigged-tax-rules-for-2026-zero-tax-up-to-rs12-lakh-easier-compliance-new-act-ahead-509018-2026-01-01).
 
+## 7a. Then and now (how the numbers moved)
+Older figures are kept on purpose: the book, a question paper or an interviewer may quote them. Say the year with every number.
+
+| Indicator | Book era (2022-23 / BE 2023-24) | In between | Latest (date) | Trend |
+|---|---|---|---|---|
+| Gross GST collection | ₹18.10 lakh crore in 2022-23 (₹1.51 lakh crore a month) | ₹1.70 lakh crore (Nov 2025) | **₹2.16 lakh crore** (Nov 2026) | Rising after the 2025 rate cuts |
+| GST slabs | 5, 12, 18, 28% (+ cess) | - | **5 and 18%** (+ 40% for sin goods) from 22 Sep 2025 | Simplified to two main rates |
+| Gross tax revenue (Centre) | ₹33.61 lakh crore (2023-24 BE) | - | **₹44.04 lakh crore** (2026-27 BE) | Up about 31% |
+| Income-tax law | Income-tax Act, 1961 | - | **Income-tax Act, 2025** (from 1 April 2026) | New law |
+
+Sources for the older figures: [PIB: GST revenue March 2023 and 2022-23](https://pib.gov.in/PressReleasePage.aspx?PRID=1912850); [PRS: Union Budget 2023-24 analysis](https://prsindia.org/budgets/parliament/union-budget-2023-24-analysis). Latest figures: section 7.
+
 ## 8. On the board
 **Diagram 1: impact vs incidence (flow)**
 ```
@@ -211,6 +223,7 @@ Keys the evaluator checks:
 12. Q: Income up to what level pays zero tax under the new regime? A: ₹12 lakh (₹12.75 lakh for salaried with standard deduction).
 13. Q: Base corporate tax rate since 2019 for firms forgoing exemptions? A: 22% (plus surcharge and cess).
 14. Q: Gross GST collection in November 2026? A: Over ₹2.16 lakh crore (+27%). *Refresh monthly (1st of each month).*
+15. Q: GST slab structure in the book vs now? A: 5/12/18/28% in the book; 5% and 18% (plus 40% for sin goods) since 22 September 2025. *Then and now.*
 
 ## 12. Practice
 **Prelims**

@@ -147,6 +147,17 @@ Inflation
 
 Sources: [The Policy Edge on CPI November 2026](https://www.policyedge.in/p/retail-inflation-edges-up-to-617-in-november-2026-as-food-inflation-reaches-904); [OneIndia on 13th straight rise](https://www.oneindia.com/business/cpi-inflation-hits-6-17-in-november-marks-13th-straight-monthly-rise-in-india-highest-since-octob-8288869.html); [Business Today on WPI November 2026](https://www.businesstoday.in/india/story/indias-wholesale-inflation-eases-to-11-92-in-november-why-fuel-and-power-remain-a-concern-573067-2026-12-14); [RBI policy statement, 4 Dec 2026](https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116); [Business Today on the 2026-31 target](https://www.businesstoday.in/latest/economy/story/govt-retains-inflation-target-at-4-with-2-6-band-for-next-five-years-522390-2026-03-25).
 
+## 7a. Then and now (how the numbers moved)
+Older figures are kept on purpose: the book, a question paper or an interviewer may quote them. Say the year with every number.
+
+| Indicator | Book era (2022-23 / BE 2023-24) | In between | Latest (date) | Trend |
+|---|---|---|---|---|
+| CPI inflation | 6.7% (2022-23 average); peak 7.8% Apr 2022 | 2.75% (Jan 2026, new CPI base 2024) | **6.17%** (Nov 2026) | Above the 6% upper band again |
+| Inflation target | 4% ± 2% (set 2016, renewed 2021) | - | **4% ± 2%** renewed 25 March 2026 for 2026-31 | Unchanged framework |
+| Repo rate | 6.50% (Feb 2023) | 5.25% (Dec 2025) | **6.00%** (Dec 2026) | Policy turned to tightening |
+
+Sources for the older figures: [Adda247 summary of RBI Annual Report 2022-23](https://currentaffairs.adda247.com/rbis-annual-report-2022-2023); [RBI monetary policy statement, 8 February 2023](https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=55178). Latest figures: section 7.
+
 ## 8. On the board
 **Diagram 1: two roads to higher prices (cause)**
 ```
@@ -204,6 +215,7 @@ Keys the evaluator checks:
 13. Q: CPI inflation in November 2026? A: 6.17% (food 9.04%). *Refresh monthly.*
 14. Q: WPI inflation in November 2026, and its driver? A: 11.92%, led by fuel and power at 31.22%. *Refresh monthly.*
 15. Q: Repo rate after the December 2026 MPC? A: 6.00% (raised 50 bps). *Refresh after each MPC.*
+16. Q: Inflation target: book era vs now? A: 4% ± 2% then; same 4% ± 2% renewed on 25 March 2026 for 2026-31. *Then and now.*
 
 ## 12. Practice
 **Prelims**

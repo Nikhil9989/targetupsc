@@ -150,6 +150,18 @@ Banking system
 
 Sources: [The Policy Edge on PMJDY at 12 years](https://www.policyedge.in/p/jan-dhan-accounts-reach-5909-crore-as-scheme-completes-12-years-deposits-cross-316-lakh-crore); [Outlook Business on PSB consolidation plans (2026)](https://www.outlookbusiness.com/news/psb-consolidation-to-gain-momentum-in-2026-as-govt-eyes-big-world-class-banks); [Business Today on the RBI FSR (June 2026)](https://www.businesstoday.in/latest/corporate/story/bank-npas-may-edge-up-to-1-9-by-fy28-despite-stronger-balance-sheets-rbi-in-financial-stability-report-540134-2026-06-30); [Kotak Neo on the deposit insurance proposal](https://www.kotakneo.com/news/personal-finance/government-bank-deposit-insurance-cover-7-5-lakh-finance-ministry-pmo-proposal/).
 
+## 7a. Then and now (how the numbers moved)
+Older figures are kept on purpose: the book, a question paper or an interviewer may quote them. Say the year with every number.
+
+| Indicator | Book era (2022-23 / BE 2023-24) | In between | Latest (date) | Trend |
+|---|---|---|---|---|
+| Gross NPA ratio (SCBs) | 3.9% (March 2023, a decade low) | - | **1.8%** (March 2026) | Steady clean-up |
+| PMJDY accounts | 50.09 crore; deposits ₹2.03 lakh crore (Aug 2023) | - | **59.09 crore**; ₹3.17 lakh crore (Aug 2026) | Growing, deposits up over 55% |
+| Women share of PMJDY accounts | 55.6% (Aug 2023) | - | 55.7% (Aug 2026) | Stable majority |
+| Public sector banks | 12 (since April 2020) | 12 | 12 (more mergers discussed) | Unchanged so far |
+
+Sources for the older figures: [RBI Financial Stability Report, June 2023](https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=55943); [Business Standard: GNPA at decadal best of 3.9%](https://business-standard.com/finance/news/gnpas-fall-to-decadal-best-of-3-9-in-march-set-to-improve-further-rbi-123062800645_1.html); [PIB: PMJDY completes 9 years (August 2023)](https://www.pib.gov.in/PressReleasePage.aspx?PRID=1952793). Latest figures: section 7.
+
 ## 8. On the board
 **Diagram 1: who serves whom (compare)**
 ```
@@ -204,6 +216,7 @@ Keys the evaluator checks:
 13. Q: When did the SHG-Bank Linkage Programme begin? A: 1992 (NABARD).
 14. Q: PMJDY accounts in August 2026? A: 59.09 crore, deposits about ₹3.17 lakh crore. *Refresh yearly (28 August anniversary).*
 15. Q: RBI Financial Inclusion Index in 2026? A: 67 (from 53.9 in 2018). *Refresh yearly.*
+16. Q: Gross NPA ratio: March 2023 vs March 2026? A: 3.9% vs 1.8%. *Then and now.*
 
 ## 12. Practice
 **Prelims**

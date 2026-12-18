@@ -26,7 +26,7 @@ WEB_OUT = ROOT / "website" / "data" / "books.json"
 GROUPS = [
     ("learn", "Learn", ["before you start", "big idea", "definitions", "how it is built"]),
     ("see", "See it", ["concept tree", "memory hooks", "on the board"]),
-    ("deeper", "Go deeper", ["india's system", "live data", "common confusions", "links to other", "refresh"]),
+    ("deeper", "Go deeper", ["india's system", "live data", "then and now", "common confusions", "links to other", "refresh"]),
     ("test", "Test yourself", ["explain it back", "flashcards", "practice"]),
 ]
 
@@ -213,6 +213,14 @@ def parse_unit(path):
             sec["special"] = "mcqs"
             cut = next((i for i, b in enumerate(bl) if "Mains" in b["s"] if "s" in b), len(bl))
             sec["blocks"] = bl[cut:]
+        elif "then and now" in low:
+            # Nikhil: old figures are kept beside the new ones, to show the trend and to answer
+            # a question or interviewer quoting an older number.
+            tb = next((b for b in bl if b["t"] == "table"), None)
+            if not tb or len(tb["rows"]) < 4:
+                raise SystemExit(f"{path.name}: 'Then and now' needs a table with at least 3 rows")
+            extra["trend"] = tb["rows"]
+            sec["special"] = "trend"
         elif "explain it back" in low:
             extra["explain"] = explains_from(bl)
             sec["special"] = "explain"
@@ -225,7 +233,7 @@ def parse_unit(path):
         "ring1": meta.get("ring1_ncert", []), "buildsOn": meta.get("builds_on", []),
         "time": meta.get("time", ""), "checked": meta.get("data_checked", ""), "fills": meta.get("fills", []),
         "sections": sections, "cards": extra.get("cards", []), "mcqs": extra.get("mcqs", []),
-        "explain": extra.get("explain", []), "tree": extra.get("tree"),
+        "explain": extra.get("explain", []), "tree": extra.get("tree"), "trend": extra.get("trend"),
     }
     problems = []
     if not u["tree"]:
@@ -307,6 +315,9 @@ def main():
         if "--strict" in sys.argv:
             for sub in json.loads(text)["subjects"]:
                 c = sub["unitCoverage"]
+                no_trend = [u["id"] for u in sub["units"] if not u.get("trend")]
+                if no_trend:
+                    sys.exit(f"{sub['id']}: units without a 'Then and now' table: {' '.join(no_trend)}")
                 if c["missing"] or c["topicsMissing"] or c["thinOpen"]:
                     sys.exit(f"{sub['id']}: units leave gaps ({len(c['missing'])} entries, {c['topicsMissing']}, {len(c['thinOpen'])} thin spots); run with --gaps")
         return
@@ -318,7 +329,10 @@ def main():
         c = s["unitCoverage"]
         print(f"{s['id']}: {len(s['units'])} units, {sum(len(u['cards']) for u in s['units'])} cards, {sum(len(u['mcqs']) for u in s['units'])} MCQs")
         print(f"  book entries taught: {c['taught']} of {c['entries']}; syllabus lines without a unit: {len(c['topicsMissing'])}; thin spots open: {len(c['thinOpen'])}")
+        no_trend = [u["id"] for u in s["units"] if not u.get("trend")]
+        print(f"  units with a 'Then and now' table: {len(s['units']) - len(no_trend)} of {len(s['units'])}")
         if "--gaps" in sys.argv:
+            print("  no 'Then and now' yet:", " ".join(no_trend))
             print("  missing entries:", " ".join(c["missing"]))
             print("  topics:", c["topicsMissing"])
             print("  thin:", c["thinOpen"])

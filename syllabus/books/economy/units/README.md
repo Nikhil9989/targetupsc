@@ -15,6 +15,7 @@ Every unit has these sections, in this order:
 | 5 | Memory hooks | card hints |
 | 6 | India's system (layer 2: Mains) + history | lesson `angles` |
 | 7 | Live data (layer 3) with sources | Teacher adds (`latest`, `history`) |
+| 7a | Then and now: one table with columns Indicator, Book era (2022-23 or BE 2023-24), In between, Latest (with date), Trend; at least 3 rows. Old figures are never deleted on refresh, they move here (Nikhil, 2026-12-18) | Teacher adds (`history`) |
 | 8 | On the board | `diagrams` (flow, cause, compare) |
 | 9 | Common confusions | Teacher adds (`correction`) |
 | 10 | Explain it back, with keys | lesson `explain` |

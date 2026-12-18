@@ -141,6 +141,17 @@ Public debt and fiscal policy
 
 Sources: [PIB: Budget 2026-27 at a glance](https://pib.gov.in/PressReleasePage.aspx?PRID=2221389); [PRS: Report of the 16th Finance Commission for 2026-31](https://prsindia.org/policy/report-summaries/report-of-the-16th-finance-commission-for-2026-31); [16th FC report, Volume 1](https://www.indiabudget.gov.in/doc/16fcvol1.pdf); [Business Today on the new GDP-contribution criterion](https://www.businesstoday.in/latest/economy/story/finance-commission-introduces-new-parameter-of-contribution-of-state-to-gdp-in-horizontal-devolution-514076-2026-02-01); [ICRA on the 16th FC](https://www.icra.in/Research/ViewResearchReport/6763).
 
+## 7a. Then and now (how the numbers moved)
+Older figures are kept on purpose: the book, a question paper or an interviewer may quote them. Say the year with every number.
+
+| Indicator | Book era (2022-23 / BE 2023-24) | In between | Latest (date) | Trend |
+|---|---|---|---|---|
+| Central debt (% GDP) | About 57% (2021-22, expected to stay there in 2023-24) | 56.1% (2025-26) | **55.6%** (2026-27 BE); goal 50 ± 1% by 2030-31 | Debt anchor replaces deficit target |
+| Tax devolution | ₹10.21 lakh crore (2023-24 BE), 15th FC share 41% | - | **₹15.26 lakh crore** (2026-27), 16th FC share 41% | Same share, bigger pie |
+| Interest payments | 41% of revenue receipts (2023-24 BE) | - | still the largest single expense | High: why debt reduction matters |
+
+Sources for the older figures: [PRS: Union Budget 2023-24 analysis](https://prsindia.org/budgets/parliament/union-budget-2023-24-analysis). Latest figures: section 7.
+
 ## 8. On the board
 **Diagram 1: India's fiscal deficit path (timeline)**
 ```
@@ -205,6 +216,7 @@ Keys the evaluator checks:
 13. Q: Condition for debt-to-GDP to fall? A: Nominal growth above the interest rate with a small primary deficit.
 14. Q: What are automatic stabilisers? A: Taxes and transfers that change automatically with the cycle, smoothing it.
 15. Q: State fiscal deficit limit recommended by the 16th FC? A: 3% of GSDP each year.
+16. Q: Vertical devolution share: 15th vs 16th Finance Commission? A: 41% in both. *Then and now.*
 
 ## 12. Practice
 **Prelims**

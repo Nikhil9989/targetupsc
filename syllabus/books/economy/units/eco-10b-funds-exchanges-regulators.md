@@ -138,6 +138,17 @@ Funds, exchanges and regulators
 
 Sources: [PIB, Ministry of Finance](https://pib.gov.in/PressReleasePage.aspx?PRID=2206011); [Business Today on the Sabka Bima Sabki Raksha Bill](https://www.businesstoday.in/personal-finance/insurance/story/sabka-bima-sabki-raksha-amendment-of-insurance-laws-bill-passed-in-parliament-key-details-here-507128-2025-12-17); [LiveLaw on the 100% insurance FDI bill](https://www.livelaw.in/news-updates/parliament-passes-sabka-bima-sabki-raksha-bill-allows-100-fdi-in-insurance-sector-513872); [PRS on the Securities Markets Code](https://prsindia.org/billtrack/the-securities-markets-code-2025); [Indian Masterminds on GIFT City's GFCI ranking](https://indianmasterminds.com/news/gift-city-global-financial-centre-ranking-banking-assets-2026-257585/); [IFSCA key highlights](https://ifsca.gov.in/Home).
 
+## 7a. Then and now (how the numbers moved)
+Older figures are kept on purpose: the book, a question paper or an interviewer may quote them. Say the year with every number.
+
+| Indicator | Book era (2022-23 / BE 2023-24) | In between | Latest (date) | Trend |
+|---|---|---|---|---|
+| FDI cap in insurance | 74% (from 2021) | - | **100%** (Sabka Bima Sabki Raksha Act, Dec 2025) | Fully opened |
+| Insurance penetration | 4.2% (2021); life 3.2% | - | low by global standards | Slow rise |
+| GIFT City GFCI rank | - | 46th | **37th** (GFCI 40) | Rising as a global centre |
+
+Sources for the older figures: [PRS: Economic Survey 2022-23 summary](https://prsindia.org/policy/report-summaries/economic-survey-2022-23). Latest figures: section 7.
+
 ## 8. On the board
 **Diagram 1: the regulator map (structure)**
 ```
@@ -194,6 +205,7 @@ Keys the evaluator checks:
 13. Q: Insurance FDI cap after the 2025 law? A: 100% (Sabka Bima Sabki Raksha Act).
 14. Q: Who chairs the FSDC? A: The Union Finance Minister.
 15. Q: GIFT City's GFCI rank in 2026? A: 37th (up from 46th). *Refresh with each GFCI (March, September).*
+16. Q: Insurance FDI cap in the book era vs now? A: 74% vs 100% (Dec 2025 law). *Then and now.*
 
 ## 12. Practice
 **Prelims**

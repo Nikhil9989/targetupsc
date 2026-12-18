@@ -149,6 +149,17 @@ Measuring and controlling inflation
 
 Sources: [MoSPI CPI press release, November 2026](https://www.mospi.gov.in/uploads/latestReleases/latest_release_1797244360891_8394876e-f412-48b4-b0b5-0ebbf643aa45_Press_Release_of_CPI_for_November_2026.pdf); [The Policy Edge on CPI November 2026](https://www.policyedge.in/p/retail-inflation-edges-up-to-617-in-november-2026-as-food-inflation-reaches-904); [Business Today on WPI November 2026](https://www.businesstoday.in/india/story/indias-wholesale-inflation-eases-to-11-92-in-november-why-fuel-and-power-remain-a-concern-573067-2026-12-14); [Business Today on the new CPI series](https://www.businesstoday.in/latest/economy/story/cpi-inflation-base-revision-whats-changed-why-it-matters-515940-2026-02-12); [Drishti IAS on WPI base 2022-23 and PPI](https://www.drishtiias.com/daily-updates/daily-news-analysis/wpi-base-year-revised-to-2022-23-and-producer-price-index/print_manually); [RBI policy statement, 4 Dec 2026](https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116).
 
+## 7a. Then and now (how the numbers moved)
+Older figures are kept on purpose: the book, a question paper or an interviewer may quote them. Say the year with every number.
+
+| Indicator | Book era (2022-23 / BE 2023-24) | In between | Latest (date) | Trend |
+|---|---|---|---|---|
+| CPI base year | 2012 (book era) | - | **2024** (new CPI from January 2026) | New basket, new weights; compare carefully |
+| WPI base year | 2011-12 (book era) | - | **2022-23** | Updated with the GDP base |
+| CPI inflation | 6.7% (2022-23) | 2.75% (Jan 2026) | **6.17%** (Nov 2026) | Rising for 13 months |
+
+Sources for the older figures: [Adda247 summary of RBI Annual Report 2022-23](https://currentaffairs.adda247.com/rbis-annual-report-2022-2023). Latest figures: section 7.
+
 ## 8. On the board
 **Diagram 1: same month, three readings (bars)**
 ```
@@ -206,6 +217,7 @@ Keys the evaluator checks:
 13. Q: Which committee recommended CPI as RBI's anchor? A: Urjit Patel Committee (2014).
 14. Q: When did India's PPI start, and what will it replace? A: June 2026; it will replace WPI after a five-year transition.
 15. Q: CPI and WPI inflation in November 2026? A: CPI 6.17%, WPI 11.92%. *Refresh monthly.*
+16. Q: CPI base year in the book vs now? A: 2012 in the book; 2024 in the new CPI (from January 2026). *Then and now.*
 
 ## 12. Practice
 **Prelims**

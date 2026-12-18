@@ -167,6 +167,17 @@ Monetary instruments
 
 Sources: [RBI policy statement, 4 Dec 2026](https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116); [Entri summary of CRR changes, citing RBI circulars](https://entri.app/explore/gk/rbi-crr-cut-2026/); [RBI master direction on CRR and SLR](https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13160).
 
+## 7a. Then and now (how the numbers moved)
+Older figures are kept on purpose: the book, a question paper or an interviewer may quote them. Say the year with every number.
+
+| Indicator | Book era (2022-23 / BE 2023-24) | In between | Latest (date) | Trend |
+|---|---|---|---|---|
+| Repo / SDF / MSF | 6.50 / 6.25 / 6.75% (Feb 2023) | 5.25 / 5.00 / 5.50% (Dec 2025) | **6.00 / 5.75 / 6.25%** (Dec 2026) | Corridor moves with the repo |
+| CRR | 4.5% (raised May 2022) | 4% (Dec 2024) | **3%** (cut in steps Sep-Nov 2025) | Falling: more lendable funds |
+| SLR | 18% | 18% | **18%** | Unchanged |
+
+Sources for the older figures: [RBI monetary policy statement, 8 February 2023](https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=55178). Latest figures: section 7.
+
 ## 8. On the board
 **Diagram 1: the corridor (structure)**
 ```
@@ -218,6 +229,7 @@ Keys the evaluator checks:
 13. Q: What are PSLCs? A: Tradable certificates that let banks buy or sell PSL achievement.
 14. Q: What is EBLR? A: External benchmark lending rate (from October 2019) linking new floating retail and MSE loans to a benchmark like the repo rate.
 15. Q: CRR and SLR in December 2026? A: CRR 3%, SLR 18%. *Refresh after policy changes.*
+16. Q: CRR in the book era vs now? A: 4.5% (from May 2022) vs 3% (after cuts in late 2025). *Then and now.*
 
 ## 12. Practice
 **Prelims**
