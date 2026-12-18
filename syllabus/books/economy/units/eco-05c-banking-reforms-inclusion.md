@@ -156,6 +156,17 @@ PMJDY (2014: account, RuPay card, ₹2 lakh accident cover, overdraft); PMSBY (a
 
 Sources: [RBI press release on NSFI 2025-30](https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=61712); [News on AIR on NSFI 2025-30](https://www.newsonair.gov.in/rbi-governor-sanjay-malhotra-unveils-national-strategy-for-financial-inclusion-2025-30); [DFS Annual Report 2025-26](https://financialservices.gov.in/sites/default/files/2026-05/DFS-ANNUAL-REPORT-ENGLISH-2025-26.pdf); [Business Standard on Digital Banking Units](https://www.business-standard.com/article/finance/digital-banking-units-to-further-augment-digital-infra-says-rbi-governor-122101600419_1.html); [The Policy Edge on PMJDY at 12 years](https://www.policyedge.in/p/jan-dhan-accounts-reach-5909-crore-as-scheme-completes-12-years-deposits-cross-316-lakh-crore).
 
+## 7a. Then and now (how the numbers moved)
+Older figures are kept on purpose: the book, a question paper or an interviewer may quote them. Say the year with every number.
+
+| Indicator | Book era (2022-23 / BE 2023-24) | In between | Latest (date) | Trend |
+|---|---|---|---|---|
+| Financial inclusion strategy | NSFI 2019-24 | - | **NSFI 2025-30** (1 Dec 2025, 47 action points, Panch-Jyoti) | Next five-year strategy |
+| RBI FI-Index | 53.9 (2018 baseline) | - | **67** (2026) | Rising, led by usage |
+| PMJDY accounts | 50.09 crore (Aug 2023) | - | **59.09 crore** (Aug 2026) | Growing |
+
+Sources for the older figures: [PIB: PMJDY completes 9 years (August 2023)](https://www.pib.gov.in/PressReleasePage.aspx?PRID=1952793). Latest figures: section 7.
+
 ## 8. On the board
 **Diagram 1: the reform timeline (timeline)**
 ```
@@ -207,6 +218,7 @@ Keys the evaluator checks:
 12. Q: Why did India need a new DFI? A: Old DFIs became banks; banks face asset-liability mismatch funding long infrastructure projects.
 13. Q: When was NSFI 2025-30 released and how many action points? A: 1 December 2025; 47.
 14. Q: What are the Panch-Jyoti? A: The five objectives of NSFI 2025-30.
+15. Q: Which financial inclusion strategy came after NSFI 2019-24? A: NSFI 2025-30, released 1 December 2025. *Then and now.*
 
 ## 12. Practice
 **Prelims**

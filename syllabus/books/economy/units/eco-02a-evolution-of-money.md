@@ -130,6 +130,17 @@ Evolution of money
 
 Sources: [Business Standard via inkl on RBI Annual Report CBDC data](https://www.inkl.com/news/retail-central-bank-digital-currency-in-circulation-falls-by-24-in-fy26); [Decrypt on Budget 2026 crypto tax](https://decrypt.co/356601/no-relief-for-crypto-investors-as-india-retains-current-crypto-tax-in-budget-2026?rand=52368); [Inc42 on the parliamentary panel review](https://inc42.com/buzz/centre-flags-crypto-as-high-risk-as-parliamentary-panel-reviews-vda-framework/).
 
+## 7a. Then and now (how the numbers moved)
+Older figures are kept on purpose: the book, a question paper or an interviewer may quote them. Say the year with every number.
+
+| Indicator | Book era (2022-23 / BE 2023-24) | In between | Latest (date) | Trend |
+|---|---|---|---|---|
+| e-rupee (CBDC) | Pilots: wholesale 1 Nov 2022, retail 1 Dec 2022 | ₹1,016.46 crore retail in circulation (March 2025) | **₹771.66 crore** (March 2026) | Launched, grew, then fell 24% as use stayed low |
+| Tax on crypto (VDAs) | 30% tax + 1% TDS (from Budget 2022-23) | unchanged | **unchanged** in Budget 2026-27 | Stable, cautious stance; framework under review |
+| UPI value in a year | ₹139 lakh crore (2022-23) | - | ₹31.13 lakh crore in **one month** (November 2026) | Digital money now dominates retail payments |
+
+Sources for the older figures: [PIB, Finance Ministry: UPI 2017-18 to 2022-23](https://pib.gov.in/PressReleasePage.aspx?PRID=1987764). Latest figures: section 7.
+
 ## 8. On the board
 **Diagram 1: the evolution timeline (timeline)**
 ```
@@ -183,6 +194,7 @@ Keys the evaluator checks:
 13. Q: When was demonetisation announced? A: 8 November 2016 (₹500 and ₹1,000 notes).
 14. Q: Retail e-rupee in circulation at end-March 2026? A: ₹771.66 crore, down 24% in a year. *Refresh yearly (RBI Annual Report).*
 15. Q: Name one programmable CBDC use in India. A: PDS food subsidy paid in programmable e-rupee (Gujarat, Puducherry, Chandigarh).
+16. Q: Retail e-rupee in circulation: March 2025 vs March 2026? A: ₹1,016.46 crore vs ₹771.66 crore (down 24%). *Then and now.*
 
 ## 12. Practice
 **Prelims**

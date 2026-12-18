@@ -161,6 +161,17 @@ Tax concepts and integrity
 
 Sources: [IBTimes on India's tax-to-GDP ratio (Bank of Baroda)](https://www.ibtimes.co.in/indias-tax-gdp-ratio-reaches-19-6-pc-structural-reforms-key-further-gains-report-896765); [International Tax Review on the end of the equalisation levy](https://www.internationaltaxreview.com/article/2a68rfy5bw2ycq1zyexqx/the-oecd-tax-agreement-spells-the-end-for-indias-equalisation-levy); [PIB: Budget 2026-27 at a glance](https://pib.gov.in/PressReleasePage.aspx?PRID=2221389); [Deloitte: India tax highlights 2026](https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-indiahighlights-2026.pdf).
 
+## 7a. Then and now (how the numbers moved)
+Older figures are kept on purpose: the book, a question paper or an interviewer may quote them. Say the year with every number.
+
+| Indicator | Book era (2022-23 / BE 2023-24) | In between | Latest (date) | Trend |
+|---|---|---|---|---|
+| Centre gross tax revenue | ₹33.61 lakh crore (2023-24 BE) | - | **₹44.04 lakh crore** (2026-27 BE, 11.2% of GDP) | Rising with growth and compliance |
+| Equalisation levy | 6% on online ads; 2% on e-commerce (2020) | 2% removed (Aug 2024); 6% removed (Apr 2025) | **Abolished** | Replaced by global tax deal approach |
+| Income-tax law | 1961 Act | - | 2025 Act in force (1 April 2026) | Simplified law |
+
+Sources for the older figures: [PRS: Union Budget 2023-24 analysis](https://prsindia.org/budgets/parliament/union-budget-2023-24-analysis). Latest figures: section 7.
+
 ## 8. On the board
 **Diagram 1: how black money is made and washed (flow)**
 ```
@@ -217,6 +228,7 @@ Keys the evaluator checks:
 12. Q: Status of India's equalisation levy? A: 2% levy dropped from August 2024; 6% levy on online ads dropped from April 2025.
 13. Q: India's combined tax-to-GDP ratio (2026 report)? A: About 19.6%. *Refresh yearly.*
 14. Q: What is CRS? A: OECD Common Reporting Standard for automatic exchange of financial account information.
+15. Q: What happened to India's equalisation levy? A: The 2% levy went in August 2024 and the 6% levy on online ads in April 2025. *Then and now.*
 
 ## 12. Practice
 **Prelims**

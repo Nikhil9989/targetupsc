@@ -176,6 +176,17 @@ Bank health
 
 Sources: [Business Today on the RBI FSR (June 2026)](https://www.businesstoday.in/latest/corporate/story/bank-npas-may-edge-up-to-1-9-by-fy28-despite-stronger-balance-sheets-rbi-in-financial-stability-report-540134-2026-06-30); [Business Today on IBC recovery in Q2 FY27](https://www.businesstoday.in/latest/corporate/story/ibc-creditors-recover-more-in-q2fy27-but-haircuts-still-near-70-570834-2026-12-02); [Outlook Business on RBI's 2027 ECL norms](https://www.outlookbusiness.com/economy-and-policy/banks-cant-delay-bad-loan-recognition-now-heres-what-rbis-2027-credit-loss-norms-mean); [RBI Master Directions](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13400); [Business Standard on NARCL acquisitions](https://www.business-standard.com/industry/news/narcl-s-stressed-asset-acquisitions-set-to-cross-1-68-trillion-125070101418_1.html); [IIMA: 10 Years of IBC (2026)](https://iima.ac.in/sites/default/files/2026-10/Publication-10%20Years%20of%20IBC_Chapter_2026.pdf).
 
+## 7a. Then and now (how the numbers moved)
+Older figures are kept on purpose: the book, a question paper or an interviewer may quote them. Say the year with every number.
+
+| Indicator | Book era (2022-23 / BE 2023-24) | In between | Latest (date) | Trend |
+|---|---|---|---|---|
+| Gross NPA ratio (SCBs) | 3.9% (March 2023) | - | **1.8%** (March 2026); 1.9% projected for March 2028 | Multi-decade low |
+| Loan-loss provisioning | Incurred-loss model (book era) | ECL norms finalised | **Expected Credit Loss from 1 April 2027** | From backward- to forward-looking |
+| IBC resolution plans per quarter | - | 42 (Q2 FY26) | **91** (Q2 FY27); 30.4% realisation | More plans, but deep haircuts |
+
+Sources for the older figures: [RBI Financial Stability Report, June 2023](https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=55943); [Business Standard: GNPA at decadal best of 3.9%](https://business-standard.com/finance/news/gnpas-fall-to-decadal-best-of-3-9-in-march-set-to-improve-further-rbi-123062800645_1.html). Latest figures: section 7.
+
 ## 8. On the board
 **Diagram 1: the life of a bad loan (flow)**
 ```
@@ -244,6 +255,7 @@ Keys the evaluator checks:
 16. Q: SCB gross NPA ratio in March 2026? A: 1.8% (projected 1.9% by March 2028). *Refresh with each FSR (June, December).*
 17. Q: When does RBI's Expected Credit Loss framework start? A: 1 April 2027.
 18. Q: What share of admitted claims did IBC creditors realise in Q2 FY27? A: 30.4% (haircut near 70%). *Refresh quarterly.*
+19. Q: Gross NPA ratio in the book era vs now? A: 3.9% (March 2023) vs 1.8% (March 2026). *Then and now.*
 
 ## 12. Practice
 **Prelims**

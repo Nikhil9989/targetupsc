@@ -124,6 +124,17 @@ Money supply
 
 Sources: [Free Press Journal on UPI November 2026](https://www.freepressjournal.in/tech/scan-pay-repeat-indias-upi-transactions-surge-21-to-2472-billion-in-november); [Business Today on daily UPI record](https://www.businesstoday.in/latest/trends/photo/upi-in-november-about-9500-payments-every-second-and-a-record-824-million-a-day-570538-2026-12-01); [Inc42 on month-on-month dip](https://inc42.com/buzz/upi-transactions-fall-2-9-mom-to-24-72-bn-in-november/).
 
+## 7a. Then and now (how the numbers moved)
+Older figures are kept on purpose: the book, a question paper or an interviewer may quote them. Say the year with every number.
+
+| Indicator | Book era (2022-23 / BE 2023-24) | In between | Latest (date) | Trend |
+|---|---|---|---|---|
+| UPI transactions | 8,375 crore in all of 2022-23 (₹139 lakh crore) | - | **2,472 crore in November 2026 alone** (₹31.13 lakh crore) | Roughly 3.5 times the book-era monthly pace |
+| UPI share of digital payments (volume) | 62% (2022-23) | - | dominant; 824 million payments a day (Nov 2026) | Rising |
+| Repo rate (price of money) | 6.50% (Feb 2023) | 5.25% (Dec 2025) | **6.00%** (Dec 2026) | Easing cycle, then tightening |
+
+Sources for the older figures: [PIB, Finance Ministry: UPI 2017-18 to 2022-23](https://pib.gov.in/PressReleasePage.aspx?PRID=1987764); [RBI monetary policy statement, 8 February 2023](https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=55178). Latest figures: section 7.
+
 ## 8. On the board
 **Diagram 1: the multiplier chain (flow)**
 ```
@@ -179,6 +190,7 @@ Keys the evaluator checks:
 13. Q: Who chaired the 1998 Working Group on Money Supply? A: Y.V. Reddy (new aggregates NM0-NM3, L1-L3).
 14. Q: UPI transactions in November 2026? A: 24.72 billion, worth ₹31.13 lakh crore. *Refresh monthly.*
 15. Q: Is money supply a stock or a flow? A: A stock (measured on a date).
+16. Q: UPI: whole of 2022-23 vs one month in 2026? A: 8,375 crore transactions in 2022-23; 2,472 crore in November 2026 alone. *Then and now.*
 
 ## 12. Practice
 **Prelims**

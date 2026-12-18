@@ -163,6 +163,17 @@ National income measures
 
 Sources: [MoSPI provisional estimates 2025-26, PIB (5 Jun 2026)](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jun/doc202665884801.pdf); [MoSPI press note, Q2 2026-27](https://www.mospi.gov.in/uploads/release_calendar/1796035887893_Press_Note_on_GDP_Estimates_for_Q2_2026-27.pdf).
 
+## 7a. Then and now (how the numbers moved)
+Older figures are kept on purpose: the book, a question paper or an interviewer may quote them. Say the year with every number.
+
+| Indicator | Book era (2022-23 / BE 2023-24) | In between | Latest (date) | Trend |
+|---|---|---|---|---|
+| Real GDP growth | 7.2% (2022-23, old series) | 7.1% (2024-25) | **7.7%** (2025-26, new series) | Steady 7%+ |
+| Base year | 2011-12 | - | **2022-23** | New series from Feb 2026 |
+| Growth projection used in the book | 6.5% for 2023-24 (Economic Survey 2022-23, range 6-6.8%) | - | Actual growth came out higher | Projections are not outcomes: quote with the source year |
+
+Sources for the older figures: [PIB, MoSPI: provisional estimates 2022-23 (31 May 2023)](https://pib.gov.in/PressReleasePage.aspx?PRID=1928682); [PRS: Economic Survey 2022-23 summary](https://prsindia.org/policy/report-summaries/economic-survey-2022-23). Latest figures: section 7.
+
 ## 8. On the board
 **Diagram 1: the ladder (flow)**
 ```
@@ -224,6 +235,7 @@ Keys the evaluator checks:
 13. Q: Which body publishes India's national accounts? A: NSO under MoSPI.
 14. Q: India's real GDP growth in 2025-26 (provisional)? A: 7.7% (MoSPI, 5 June 2026). *Refresh at each release.*
 15. Q: India's per capita NNI in 2025-26 at current prices? A: ₹2,08,090. *Refresh yearly.*
+16. Q: Real GDP growth: 2022-23 (old series) vs 2025-26 (new series)? A: 7.2% vs 7.7%. *Then and now.*
 
 ## 12. Practice
 **Prelims**

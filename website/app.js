@@ -258,6 +258,7 @@
     if (q.special === 'explain') sec.appendChild(explain(u));
     if (q.special === 'cards') sec.appendChild(cards(u));
     if (q.special === 'mcqs') sec.appendChild(mcqs(u));
+    if (q.special === 'trend') sec.appendChild(h('p', { class: 'muted', text: 'Older figures are kept on purpose. Say the year with the number: "that was the 2023-24 figure; it is now…"' }));
     if (q.blocks.length) sec.appendChild(blocks(q.blocks));
     sec.appendChild(h('button', {
       class: 'btn quiet', style: 'margin-top:14px', type: 'button', text: done ? '✓ Done (click to undo)' : 'Got it',

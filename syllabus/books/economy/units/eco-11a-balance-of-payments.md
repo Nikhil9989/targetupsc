@@ -2,7 +2,7 @@
 unit: eco-11a
 title: Balance of Payments
 book: SIQ-ECO-2E
-book_sections: ["11.1", "11.2", "11.2.1", "11.2.2", "11.2.3", "11.3", "11.3.1", "11.3.2", "11.3.3"]
+book_sections: ["11", "11.1", "11.2", "11.2.1", "11.2.2", "11.2.3", "11.3", "11.3.1", "11.3.2", "11.3.3"]
 book_pages: "226-236"
 source_mode: official   # written to the book's TOC from RBI, IMF and NCERT; no page photos
 level: beginner         # assumes no economics background
@@ -172,6 +172,18 @@ Balance of Payments
 
 Sources: [RBI, BoP Q2 2026-27 (1 Dec 2026)](https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64095); [reserves, RBI WSS via Times of Oman (5 Dec 2026)](https://timesofoman.com/article/179949-indias-forex-reserves-rise-1316-billion-year-on-year-to-69939-billion-rbi); [FCNR(B) window, Outlook Business (4 Sep 2026)](https://www.outlookbusiness.com/amp/story/economy-and-policy/how-130-billion-of-nri-money-has-helped-india-lift-the-rupee).
 
+## 7a. Then and now (how the numbers moved)
+Older figures are kept on purpose: the book, a question paper or an interviewer may quote them. Say the year with every number.
+
+| Indicator | Book era (2022-23 / BE 2023-24) | In between | Latest (date) | Trend |
+|---|---|---|---|---|
+| Current account deficit | $67.0 bn, 2.0% of GDP (2022-23) | - | 1.4% of GDP (H1 2026-27); 2.0% in Q2 | Moderate and financeable |
+| Forex reserves | $578.78 bn (31 March 2023) | - | **$699.39 bn** (27 Nov 2026) | Up about $120 bn |
+| Net services receipts | $143.3 bn (whole of 2022-23) | - | $53.9 bn in **one quarter** (Q2 2026-27) | Services surplus keeps growing |
+| Net FDI | $28.0 bn (2022-23) | - | $6.1 bn (Q2 2026-27) | Net FDI has weakened |
+
+Sources for the older figures: [RBI: balance of payments, Q4 2022-23](https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=55933); [Business Standard: reserves $578.78 bn, 31 March 2023](https://business-standard.com/amp/finance/news/at-578-78-bn-india-s-forex-reserves-rise-to-over-eight-month-high-123033100744_1.html); [Business Standard: rupee weakens 7.8% in FY23](https://business-standard.com/amp/economy/news/rupee-weakens-7-8-against-us-dollar-in-fy23-most-since-fy20-123033100951_1.html). Latest figures: section 7.
+
 ## 8. On the board
 **Diagram 1: where the deficit is paid from (flow)**
 ```
@@ -230,6 +242,7 @@ Keys the evaluator checks:
 13. Q: India's record CAD year and level? A: 2012-13, 4.8% of GDP (the taper tantrum period).
 14. Q: India's CAD in Q2 2026-27? A: US$ 19.2 billion, 2.0% of GDP (RBI, 1 Dec 2026). *Refresh quarterly.*
 15. Q: Why did NRI deposits surge in 2026? A: RBI's special FCNR(B) window (June to August 2026) to support the rupee after the oil shock.
+16. Q: Forex reserves: March 2023 vs November 2026? A: $578.78 bn vs $699.39 bn. *Then and now.*
 
 ## 12. Practice
 **Prelims**

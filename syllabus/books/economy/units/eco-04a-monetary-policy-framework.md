@@ -141,6 +141,17 @@ Monetary policy
 
 Sources: [RBI policy statement, 4 Dec 2026](https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116); [SCC Online on the October 2026 hike](https://www.scconline.com/blog/post/2026/10/09/rbi-hikes-repo-rate-to-5-50-percent-october-2026/); [Business Today on the 2026-31 target](https://www.businesstoday.in/latest/economy/story/govt-retains-inflation-target-at-4-with-2-6-band-for-next-five-years-522390-2026-03-25).
 
+## 7a. Then and now (how the numbers moved)
+Older figures are kept on purpose: the book, a question paper or an interviewer may quote them. Say the year with every number.
+
+| Indicator | Book era (2022-23 / BE 2023-24) | In between | Latest (date) | Trend |
+|---|---|---|---|---|
+| Repo rate | 6.50% (8 Feb 2023, end of the 2022-23 hike cycle) | 5.25% (Dec 2025, after cuts) | **6.00%** (4 Dec 2026) | Hike → cut → hike |
+| First hike after Feb 2023 | - | - | 9 October 2026 (to 5.50%) | Over three and a half years without a hike |
+| Inflation target | 4% ± 2% | - | 4% ± 2% (renewed March 2026) | Unchanged |
+
+Sources for the older figures: [RBI monetary policy statement, 8 February 2023](https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=55178). Latest figures: section 7.
+
 ## 8. On the board
 **Diagram 1: the transmission chain (flow)**
 ```
@@ -195,6 +206,7 @@ Keys the evaluator checks:
 13. Q: Repo rate after 4 December 2026? A: 6.00% (raised 50 bps). *Refresh after each MPC.*
 14. Q: When was the 4% target last renewed, and till when? A: 25 March 2026, for April 2026 to March 2031.
 15. Q: What is a "hawkish" stance? A: A bias towards tighter policy (higher rates) to fight inflation.
+16. Q: Repo rate: book era, end-2025 and now? A: 6.50% (Feb 2023); 5.25% (Dec 2025); 6.00% (Dec 2026). *Then and now.*
 
 ## 12. Practice
 **Prelims**

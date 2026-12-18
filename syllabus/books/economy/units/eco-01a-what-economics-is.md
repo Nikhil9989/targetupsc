@@ -141,6 +141,17 @@ Economics: choosing under scarcity
 
 Sources: [ThePrint on the new series (Feb 2026)](https://theprint.in/economy/indias-gdp-to-grow-7-6-pc-in-fy26-after-revamp-of-calculation-framework/2865859); [PW Only IAS on sector shares in the new series](https://pwonlyias.com/current-affairs/indias-new-gdp-series-2022-23-base-year/); [MoSPI press note, GDP Q2 2026-27](https://www.mospi.gov.in/uploads/release_calendar/1796035887893_Press_Note_on_GDP_Estimates_for_Q2_2026-27.pdf); [The Policy Edge summary (30 Nov 2026)](https://www.policyedge.in/p/indias-gdp-grows-79-in-julyseptember-2026-as-investment-and-exports-offset-weak-farm-and-mining-output).
 
+## 7a. Then and now (how the numbers moved)
+Older figures are kept on purpose: the book, a question paper or an interviewer may quote them. Say the year with every number.
+
+| Indicator | Book era (2022-23 / BE 2023-24) | In between | Latest (date) | Trend |
+|---|---|---|---|---|
+| GDP base year | 2011-12 (book uses this series) | still 2011-12 in 2025 | **2022-23** (new series from 27 Feb 2026) | Ninth base revision; old growth figures are not directly comparable |
+| Agriculture share of GVA | 18.2% (2022-23, new series); old series showed 16.5% | - | **16.2%** (2025-26, new series) | Falling share as services and industry grow faster |
+| Real GDP growth | 7.2% in 2022-23 (old series, May 2023) | 7.1% in 2024-25 | **7.7%** in 2025-26; 7.9% in Q2 2026-27 | Fast and steady, around 7% |
+
+Sources for the older figures: [PIB, MoSPI: provisional estimates 2022-23 (31 May 2023)](https://pib.gov.in/PressReleasePage.aspx?PRID=1928682). Latest figures: section 7.
+
 ## 8. On the board
 **Diagram 1: the PPC (structure)**
 ```
@@ -199,6 +210,7 @@ Keys the evaluator checks:
 13. Q: Organised vs unorganised sector, one difference? A: Organised units are registered and follow labour laws (fixed hours, paid leave, PF); unorganised units do not.
 14. Q: Base year of India's new GDP series? A: 2022-23 (released 27 February 2026). *Refresh at the next base revision.*
 15. Q: Agriculture's share of GVA in 2025-26 in the new series? A: About 16.2% (MoSPI new series). *Refresh yearly.*
+16. Q: What was the GDP base year in the book, and what is it now? A: 2011-12 in the book; 2022-23 since 27 February 2026. *Then and now.*
 
 ## 12. Practice
 **Prelims**

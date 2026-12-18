@@ -154,6 +154,17 @@ Estimating GDP and its limits
 
 Sources: [MoSPI provisional estimates 2025-26, PIB (5 Jun 2026)](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jun/doc202665884801.pdf); [The Policy Edge on Q2 2026-27](https://www.policyedge.in/p/indias-gdp-grows-79-in-julyseptember-2026-as-investment-and-exports-offset-weak-farm-and-mining-output); [ThePrint on the new GDP series](https://theprint.in/economy/indias-gdp-to-grow-7-6-pc-in-fy26-after-revamp-of-calculation-framework/2865859); [ThePrint on HDR 2026 (1 Dec 2026)](https://theprint.in/india/india-enters-high-human-development-club-for-first-time-ranks-127th-in-undps-2026-report/3115437/); [Deccan Herald on WHR 2026](https://www.deccanherald.com/india/india-ranks-116th-in-world-happiness-report-2026-behind-pakistan-bangladesh-3938004).
 
+## 7a. Then and now (how the numbers moved)
+Older figures are kept on purpose: the book, a question paper or an interviewer may quote them. Say the year with every number.
+
+| Indicator | Book era (2022-23 / BE 2023-24) | In between | Latest (date) | Trend |
+|---|---|---|---|---|
+| HDI value and rank | 0.633, rank 132 (HDR 2021-22) | 0.685, rank 130 (HDR 2025) | **0.700, rank 127** (HDR 2026): High category | Steady climb into the high category |
+| World Happiness Report rank | 126 (2023) | 118 (2025) | **116** (2026) | Slowly improving |
+| Real GDP growth | 7.2% (2022-23) | 7.1% (2024-25) | **7.7%** (2025-26) | High growth |
+
+Sources for the older figures: [PIB, MoSPI: provisional estimates 2022-23 (31 May 2023)](https://pib.gov.in/PressReleasePage.aspx?PRID=1928682). Latest figures: section 7.
+
 ## 8. On the board
 **Diagram 1: three doors into one room (structure)**
 ```
@@ -212,6 +223,7 @@ Keys the evaluator checks:
 13. Q: India's HDI and rank in HDR 2026? A: 0.700, 127 of 193; first time in the High category. *Refresh yearly.*
 14. Q: India's rank in the World Happiness Report 2026? A: 116th. *Refresh yearly.*
 15. Q: Private consumption share of GDP in 2025-26? A: About 56.7% (current prices). *Refresh yearly.*
+16. Q: India's HDI rank: HDR 2021-22 vs HDR 2026? A: 132 (0.633) vs 127 (0.700, high category). *Then and now.*
 
 ## 12. Practice
 **Prelims**
