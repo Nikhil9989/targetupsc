@@ -4,139 +4,270 @@ title: Balance of Payments
 book: SIQ-ECO-2E
 book_sections: ["11.1", "11.2", "11.2.1", "11.2.2", "11.2.3", "11.3", "11.3.1", "11.3.2", "11.3.3"]
 book_pages: "226-236"
-source_mode: official   # this chapter is not a photo chapter: facts from RBI, checked against the book's TOC
+source_mode: official   # written to the book's TOC from RBI, IMF and NCERT; no page photos
+level: beginner         # assumes no economics background
 syllabus: [GS3.ECO.09, PRE.CUR.05]
 anchors: [A15, A41, A38]
 ring1_ncert: ["E12: Open Economy Macroeconomics"]
 builds_on: ["Ch 2 Money", "Ch 6 National Income", "Ch 10 Financial Market"]
+time: "Day 1: sections 0-5 (about 75 min). Day 2: sections 6-12 (about 60 min)"
 data_checked: 2026-12-18
 ---
 
-# Balance of Payments
+# Balance of Payments: India's account with the world
 
-## 1. Where it sits
-- **Ring 3, India in the world.** Read this after Money (Ch 2), National Income (Ch 6) and Financial Market (Ch 10).
-- **Ring 1 first:** NCERT Class 12 Macroeconomics, chapter "Open Economy Macroeconomics", the BoP section.
-- **It leads to:** exchange rates (11.5 and 11.6), the 1991 crisis (11.4) and trade agreements (11.9).
-- **Anchor days it feeds:** A41 West Asia, oil and the diaspora (oil bills and remittances both sit in this account), A15 Trade, tariffs and the WTO, A38 India and China (the trade deficit).
-- **Syllabus:** GS3.ECO.09 External sector. Prelims economy.
+## 0. Before you start (the words you need)
+You need four ideas before BoP makes sense. Each takes one minute.
 
-## 2. Notes
-
-### Layer 1: Concepts
-**What it is.** The Balance of Payments (BoP) records every economic transaction between residents of India and the rest of the world over a period (a quarter or a year). It uses double entry, so the whole account always balances. When people say "BoP deficit", they mean one part of it is in deficit.
-
-**The two big accounts**
-
-| Account | What goes in it | Examples |
+| Word | Plain meaning | Example |
 |---|---|---|
-| **Current account** | Flows that do not create a claim to be repaid later | Goods trade, services, income, transfers |
-| **Capital account** (RBI's name for capital plus financial account) | Flows that change who owns assets or who owes debt | FDI, FPI, loans, NRI deposits |
+| **Resident** | Someone (a person, firm or government) whose main economic home is India, whatever their passport | Infosys is a resident; a US company's office in Delhi is also a resident |
+| **Foreign exchange (forex)** | Money of other countries: dollars, euros, yen | To buy oil from Saudi Arabia, India pays in dollars |
+| **Transaction** | Anything bought, sold, lent, borrowed, given or invested | Selling software, borrowing a loan, sending money home |
+| **Asset and liability** | An asset is something you own or are owed; a liability is something you owe | A loan you took is your liability and the lender's asset |
 
-**Inside the current account**
-1. **Merchandise trade:** exports and imports of goods. India's largest imports are crude oil, electronics and gold.
-2. **Invisibles:** everything not physically shipped.
-   - *Services:* software, IT-enabled services, travel, transport.
-   - *Primary income:* interest, dividends and profits paid or received, plus wages of short-term workers abroad.
-   - *Secondary income:* one-way transfers, mainly **remittances** sent home by Indians abroad.
+**Why countries need foreign money at all.** India does not make enough oil, gold or chips, so it must buy them abroad, and sellers want dollars. India earns dollars by selling things abroad (software, rice, medicines), and when Indians abroad send money home. When India spends more dollars than it earns, it must borrow them, attract them as investment, or draw from its savings of dollars. The BoP is the record of all of this.
 
-**Inside the capital account**
-- **Foreign investment:** FDI (a lasting stake in a company) and FPI (shares and bonds bought for returns).
-- **Loans:** External Commercial Borrowings (ECBs), external assistance and short-term trade credit.
-- **Banking capital:** mainly NRI deposits.
-- **Other capital.**
+## 1. The big idea in one story
+Think of a family's yearly money diary.
 
-**Forex reserves.** Reserves are foreign currency assets, gold, Special Drawing Rights (SDRs) and the reserve tranche position (RTP) with the IMF. They absorb whatever the two accounts leave over:
+- **Day-to-day money (the current account):** salary comes in, while groceries, rent and school fees go out. If more goes out than comes in, the family has a **deficit**.
+- **Borrowing and investing (the capital account):** to cover the gap, the family takes a bank loan, or a relative invests in their shop. This money comes in, but someday it must be repaid or shared.
+- **The cupboard savings (reserves):** whatever is left over goes into the cupboard. If the loans were not enough, the family takes money out of the cupboard.
 
-> Current account + Capital account + Errors and omissions = Change in reserves
+At the end of the year, every rupee is accounted for: the diary always balances. A country works the same way, only in dollars.
 
-In RBI tables, a *rise* in reserves is printed with a **minus sign**, because the money is used to buy foreign assets. This trips up many students.
+## 2. Concept definitions (learn these exactly)
+1. **Balance of Payments (BoP):** a systematic record of all economic transactions between the residents of a country and the rest of the world over a given period, usually a quarter or a year.
+2. **Double entry:** every transaction is written twice, once as a credit (money in) and once as a debit (money out), so the total always balances.
+3. **Current account:** records trade in goods and services, income flows and one-way transfers. These flows **do not create a future claim**: nobody has to pay them back.
+4. **Capital account:** records flows that **change ownership of assets or create debt**: investment, loans and deposits. (The IMF splits this into a small "capital account" and a "financial account". RBI reports both together as the capital account, and so does UPSC.)
+5. **Visible trade (merchandise):** export and import of physical goods.
+6. **Invisibles:** everything in the current account that is not goods, namely services, primary income and secondary income.
+7. **Primary income:** payment for the use of labour or capital, such as interest, dividends, profits and wages of short-term workers abroad.
+8. **Secondary income (transfers):** one-way payments with nothing given back, mainly **remittances**.
+9. **FDI (Foreign Direct Investment):** a foreign investor takes a lasting stake (10% or more of a company) and a say in how it is run.
+10. **FPI (Foreign Portfolio Investment):** buying shares or bonds for returns, without control. It can leave in minutes: "hot money".
+11. **ECB (External Commercial Borrowing):** loans Indian companies take from abroad.
+12. **NRI deposits:** money Indians living abroad keep in Indian bank accounts, such as FCNR(B) and NRE accounts.
+13. **Forex reserves:** foreign assets held by RBI to pay for imports and defend the rupee. India's reserves have four parts: foreign currency assets, gold, SDRs and the reserve tranche position with the IMF.
+14. **SDR (Special Drawing Right):** an IMF reserve asset, valued on a basket of five currencies (US dollar, euro, Chinese yuan, Japanese yen and British pound).
+15. **Reserve tranche position:** the part of India's IMF quota that India can draw at any time without conditions.
+16. **Current account deficit (CAD):** current payments exceed current receipts.
+17. **Capital account surplus:** more capital comes in than goes out.
+18. **Overall BoP balance:** current account plus capital account. A surplus adds to reserves; a deficit takes from them.
+19. **Errors and omissions:** a statistical balancing figure for transactions that were missed or mis-recorded.
 
-**Deficits**
-- **Current account deficit (CAD):** payments for goods, services, income and transfers exceed receipts. The country must pay for the gap with capital inflows or with its reserves.
-- **Capital account deficit:** more capital leaves than comes in. This is rare for India and is a warning sign (capital flight).
-- **Overall BoP surplus or deficit:** the current account plus the capital account. A surplus adds to reserves and a deficit drains them.
+## 3. How it is built (layer 1: concepts)
 
-### Layer 2: India's system
-- **Why India runs a CAD:** a large merchandise deficit, driven by oil, gold and electronics. Two strengths offset part of it: services exports (IT) and remittances. India is the world's largest recipient of remittances.
-- **How the CAD is financed:** FDI is the most stable source. FPI and short-term debt are "hot money" that can leave fast. A CAD financed by hot money is risky, which is why the composition of inflows matters as much as their size.
-- **How big a CAD is safe:** there is no fixed rule. A CAD of about 2.5% of GDP is often cited as manageable for India. A wider gap financed by volatile money is what turns into a crisis (1991, and the 2013 "taper tantrum").
-- **Twin deficits:** a high fiscal deficit tends to widen the CAD, because government borrowing and spending pull in imports.
-- **The link to the rupee:** a wide CAD means more demand for dollars, which puts pressure on the rupee. RBI then sells reserves or draws in deposits (see Layer 3).
+### The equation
+> Current account + Capital account + Errors and omissions = Change in forex reserves
 
-### Layer 3: Live data (as of 18 Dec 2026)
-- **Q2 2026-27 (Jul to Sep):** CAD of US$ 19.2 billion, 2.0% of GDP. In Q2 2025-26 it was US$ 18.8 billion, 2.1% of GDP.
-  - Merchandise trade deficit: US$ 88.6 billion
-  - Net services receipts: US$ 53.9 billion
-  - Remittances: US$ 39.3 billion
-  - Net primary income outgo: US$ 21.7 billion
-- **Capital side, same quarter:**
-  - Net FDI: US$ 6.1 billion
-  - Net FPI: US$ 0.3 billion
-  - Net ECB: US$ 7.5 billion
-  - NRI deposits: **US$ 122.8 billion**
-  - Reserves rose US$ 74.9 billion (BoP basis)
-- **H1 2026-27 (Apr to Sep):** CAD of US$ 25.4 billion, 1.4% of GDP.
-- **Why NRI deposits jumped:** the rupee fell after the US-Iran conflict in late February 2026, with crude oil near US$ 100 a barrel and FPIs selling. In June 2026 RBI opened a special swap window that drew in FCNR(B) deposits. It closed early on 31 August because inflows far exceeded estimates. This echoes the 2013 FCNR(B) swap window during the taper tantrum.
-- **Reserves:** US$ 699.39 billion on 27 Nov 2026. That is foreign currency assets of US$ 585.04 billion, gold of US$ 91.19 billion, SDRs of US$ 18.41 billion and the IMF reserve position of US$ 4.73 billion.
+If India earns less than it spends (a CAD), the gap must be filled by capital coming in. Any extra capital is added to reserves. If capital is short, reserves are drawn down.
 
-Sources: [RBI press release, BoP Q2 2026-27 (1 Dec 2026)](https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64095); [Times of Oman / RBI WSS, reserves (5 Dec 2026)](https://timesofoman.com/article/179949-indias-forex-reserves-rise-1316-billion-year-on-year-to-69939-billion-rbi); [Outlook Business on the FCNR(B) window (4 Sep 2026)](https://www.outlookbusiness.com/amp/story/economy-and-policy/how-130-billion-of-nri-money-has-helped-india-lift-the-rupee).
+### The two accounts in detail
 
-## 3. On the board
+**Current account**
+1. **Goods (merchandise):** India imports more goods than it exports, so this line is almost always in deficit. The main imports are crude oil, electronics and gold.
+2. **Services:** software and IT services, business services, travel and transport. India earns a big surplus here.
+3. **Primary income:** India pays more interest and profit to foreigners than it receives, so this line is a net outflow.
+4. **Secondary income:** mainly remittances. This is a big inflow; India is the world's largest receiver of remittances.
+
+**Capital account**
+1. **Foreign investment:** FDI and FPI.
+2. **Loans:** ECBs, external assistance (from the World Bank or ADB) and short-term trade credit.
+3. **Banking capital:** mainly NRI deposits.
+4. **Rupee debt service and other capital.**
+
+### A common trap: the minus sign
+In RBI tables, an **increase** in reserves is printed with a **minus sign**. This is because the reserves are a use of the money, where it ends up. A reserve figure of "-74.9" means reserves went **up** by 74.9.
+
+### Worked example
+| Item | US$ billion |
+|---|---|
+| Goods exports | 100 |
+| Goods imports | -160 |
+| Services (net) | +40 |
+| Remittances (net) | +25 |
+| Primary income (net) | -10 |
+| **Current account** | **-5 (CAD)** |
+| FDI (net) | +8 |
+| FPI (net) | -2 |
+| Loans and deposits (net) | +6 |
+| **Capital account** | **+12** |
+| **Overall balance** | **+7, so reserves rise by 7** |
+
+Try it yourself. If FPI had been -12 instead of -2, what happens to reserves? (Answer: the capital account becomes +2 and the overall balance is -3, so reserves fall by 3.)
+
+## 4. Concept tree (mind map)
 ```
-            CURRENT ACCOUNT                        CAPITAL ACCOUNT
-  goods ──┐                                  ┌── FDI (stable)
- services ├──► CAD  (-19.2 bn, Q2 FY27) ──►──┤── FPI (hot)
-  income  │      must be paid for by         ├── ECB, loans
-transfers ┘                                  └── NRI deposits (+122.8 bn)
-                              │
-                              ▼
-                  what is left over moves RESERVES
-                  (+74.9 bn in Q2 FY27, printed as "-74.9")
+Balance of Payments
+├── Current account (no repayment)
+│   ├── Goods (visible trade): usually deficit; oil, gold, electronics
+│   └── Invisibles
+│       ├── Services: surplus; software, IT-BPM, travel
+│       ├── Primary income: net outflow; interest, dividends, profits
+│       └── Secondary income: big inflow; remittances
+├── Capital account (creates claims)
+│   ├── Foreign investment
+│   │   ├── FDI: stable, 10% or more stake
+│   │   └── FPI: hot money, shares and bonds
+│   ├── Loans: ECB, external assistance, trade credit
+│   ├── Banking capital: NRI deposits (FCNR-B, NRE)
+│   └── Other capital
+├── Errors and omissions
+└── Change in reserves (balancing item)
+    ├── Foreign currency assets
+    ├── Gold
+    ├── SDRs
+    └── Reserve tranche with the IMF
 ```
-What to notice: the deficit on the left is paid for from the right. Q2 was unusual because one item on the right, NRI deposits, was huge.
 
-## 4. Explain it back
-> Your cousin asks: "If India spends more abroad than it earns, why are our forex reserves going *up*?" Explain in under 120 words, using the words current account, capital account and reserves.
+## 5. Memory hooks
+- **"Current is Consumed, Capital is Claimed."** Current flows are used up and never repaid. Capital flows create a claim that someone must repay or share.
+- **The current account is G-S-P-S, "Good Services Pay Salaries":** Goods, Services, Primary income, Secondary income.
+- **Reserves are F-G-S-R, "Forex Gold Saves Rupee":** Foreign currency assets, Gold, SDR, Reserve tranche.
+- **FDI is a marriage, FPI is a date.** FDI stays for years; FPI can leave tonight.
+- **Minus means more.** In RBI tables, a minus sign on reserves means they went up.
 
-What the evaluator looks for:
-- The current account and the capital account are separate.
-- A CAD can sit alongside a bigger capital inflow.
-- The leftover adds to reserves.
-- Bonus: naming this quarter's NRI deposit surge.
+## 6. India's system (layer 2: what Mains asks)
+**Why India runs a CAD.** India's goods deficit is big because of three imports: oil (India buys most of its crude abroad), gold (a cultural and savings habit) and electronics. Services and remittances cover a large part of it, but not all.
 
-## 5. Recall cards
-1. Q: The two main accounts of the BoP? A: The current account and the capital account. Change in reserves is the balancing item.
-2. Q: Are remittances in the current account or the capital account? A: Current account (secondary income, one-way transfers).
-3. Q: Is interest paid on an ECB in the current account? A: Yes, as primary income. The ECB loan itself is in the capital account.
-4. Q: The four components of India's forex reserves? A: Foreign currency assets, gold, SDRs and the reserve tranche position with the IMF.
-5. Q: Why is a rise in reserves shown with a minus sign? A: It is a use of funds: the money goes to buy foreign assets.
-6. Q: Which capital inflow is the most stable? A: FDI. FPI and short-term debt are "hot money".
-7. Q: Twin deficits? A: A fiscal deficit and a current account deficit together. Each tends to feed the other.
-8. Q: India's CAD in Q2 2026-27? A: US$ 19.2 billion, 2.0% of GDP (RBI, 1 Dec 2026). *Refresh each quarter.*
+**How it is paid for.** The quality of the money that fills the gap matters as much as the amount:
+- **FDI:** stable, brings technology, hard to pull out.
+- **FPI and short-term debt:** quick to leave when global interest rates rise or fear spreads.
+- **NRI deposits:** loyal, but still a liability that must be repaid in dollars when it matures.
 
-## 6. Practice
+**How big a CAD is safe.** There is no fixed rule. Around 2.5% of GDP is often treated as manageable for India. Danger comes when a wide CAD meets hot money that leaves.
+
+**Twin deficits.** When the government spends far more than it earns (a fiscal deficit), the country often also spends more abroad than it earns. Each deficit tends to feed the other.
+
+**The link to the rupee.** A wide CAD means India needs more dollars, so the rupee weakens. RBI can sell dollars from its reserves to slow the fall. A weaker rupee in turn makes imports such as oil cost more, which feeds inflation (link to Ch 3).
+
+**Three crises to know (history)**
+| Year | What happened | Lesson |
+|---|---|---|
+| **1991** | CAD widened, the Gulf War pushed oil prices up and NRIs pulled deposits out. Reserves fell to about two weeks of imports and India pledged gold abroad to borrow. | It led to the 1991 reforms (Ch 7.11, 11.4). |
+| **2013** | The "taper tantrum": the US signalled tighter money, FPI left, the CAD hit a record 4.8% of GDP in 2012-13, and the rupee fell sharply. RBI opened an FCNR(B) swap window. | Hot money is fickle. |
+| **2026** | The US-Iran conflict pushed crude near US$ 100 and FPI sold. RBI opened a special FCNR(B) window that drew huge NRI deposits. | Deposits can be a buffer, but they are borrowed time. |
+
+## 7. Live data (layer 3, checked 18 Dec 2026)
+**Q2 2026-27 (July to September)**
+| Item | US$ billion |
+|---|---|
+| Current account deficit | 19.2 (2.0% of GDP), against 18.8 (2.1%) a year earlier |
+| Goods trade deficit | 88.6 |
+| Net services receipts | 53.9 |
+| Remittances | 39.3 |
+| Net primary income outgo | 21.7 |
+| Net FDI | 6.1 |
+| Net FPI | 0.3 |
+| Net ECB | 7.5 |
+| NRI deposits | **122.8** |
+| Reserves (BoP basis) | rose by 74.9 |
+
+- **April to September 2026 (H1):** CAD of US$ 25.4 billion, 1.4% of GDP.
+- **Reserves on 27 Nov 2026:** US$ 699.39 billion. That is foreign currency assets of US$ 585.04 billion, gold of US$ 91.19 billion, SDRs of US$ 18.41 billion and the IMF reserve position of US$ 4.73 billion.
+- **The 2026 FCNR(B) window:** it opened in June 2026 and was meant to run to 30 September. RBI closed it early on 31 August because inflows far exceeded the roughly US$ 70 billion that SBI research had expected.
+
+Sources: [RBI, BoP Q2 2026-27 (1 Dec 2026)](https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64095); [reserves, RBI WSS via Times of Oman (5 Dec 2026)](https://timesofoman.com/article/179949-indias-forex-reserves-rise-1316-billion-year-on-year-to-69939-billion-rbi); [FCNR(B) window, Outlook Business (4 Sep 2026)](https://www.outlookbusiness.com/amp/story/economy-and-policy/how-130-billion-of-nri-money-has-helped-india-lift-the-rupee).
+
+## 8. On the board
+**Diagram 1: where the deficit is paid from (flow)**
+```
+ earn less than spend          fill the gap with              leftover
+ ┌───────────────────┐        ┌──────────────────┐        ┌───────────┐
+ │  CURRENT ACCOUNT  │  CAD   │ CAPITAL ACCOUNT  │  net   │  RESERVES │
+ │ goods  -88.6      │ ─────► │ FDI     +6.1     │ ─────► │  +74.9    │
+ │ services +53.9    │ -19.2  │ FPI     +0.3     │        │ (Q2 FY27) │
+ │ remit   +39.3     │        │ ECB     +7.5     │        └───────────┘
+ │ income  -21.7     │        │ NRI dep +122.8   │
+ └───────────────────┘        └──────────────────┘
+```
+What to notice: the deficit on the left is paid for from the middle. The leftover lands in reserves.
+
+**Diagram 2: the rupee chain (cause)**
+```
+Oil price up → import bill up → CAD widens → more demand for dollars
+     → rupee weakens → imports cost more → inflation (Ch 3)
+                          ↑
+          RBI sells reserves or draws in deposits to slow it
+```
+
+## 9. Common confusions
+- **"A BoP deficit means the BoP doesn't balance."** No. The BoP always balances; a deficit is in one part, usually the current account or the overall balance before reserves.
+- **"Remittances are capital."** No. They are one-way transfers, so they go in the current account.
+- **"Interest on a foreign loan is in the capital account."** No. The loan is capital, but the interest is primary income in the current account.
+- **"NRI deposits are part of reserves."** No. They are a capital inflow that can raise reserves, but they are a liability of Indian banks.
+- **"A CAD is always bad."** No. A fast-growing country that imports machines may run a moderate CAD for good reasons. What matters is size and how it is financed.
+
+## 10. Explain it back
+**Prompt 1 (foundation):** "Explain to a Class 10 student why India's BoP always balances even when India imports more than it exports. Use the family diary idea."
+Keys the evaluator checks:
+- Double entry
+- The current account and the capital account are separate
+- Reserves are the balancing item
+
+**Prompt 2 (application):** "Your cousin asks: if India spends more abroad than it earns, why are our forex reserves going up? Answer in under 120 words."
+Keys the evaluator checks:
+- A CAD can exist alongside a bigger capital inflow
+- The leftover goes to reserves
+- Bonus: name this quarter's NRI deposit surge
+
+## 11. Flashcards
+1. Q: What is the BoP? A: A record of all economic transactions between residents of a country and the rest of the world over a period.
+2. Q: Why does the BoP always balance? A: Double entry: every transaction is a credit and a debit.
+3. Q: The four parts of the current account? A: Goods, services, primary income, secondary income (G-S-P-S).
+4. Q: What are invisibles? A: Services, primary income and secondary income: everything in the current account except goods.
+5. Q: Are remittances current or capital? A: Current account (secondary income).
+6. Q: Is interest paid on an ECB current or capital? A: Current account, as primary income. The ECB loan itself is capital.
+7. Q: What makes a flow "capital" rather than "current"? A: It creates a claim or changes ownership of an asset (it must be repaid or shared).
+8. Q: The four components of India's forex reserves? A: Foreign currency assets, gold, SDRs and the reserve tranche with the IMF (F-G-S-R).
+9. Q: What is an SDR? A: An IMF reserve asset valued on a basket of five currencies: USD, euro, yuan, yen, pound.
+10. Q: In RBI tables, what does a minus sign on reserves mean? A: Reserves increased.
+11. Q: FDI and FPI: which is "hot money"? A: FPI. FDI is a lasting stake of 10% or more.
+12. Q: What is the twin deficit problem? A: A fiscal deficit and a CAD together, each feeding the other.
+13. Q: India's record CAD year and level? A: 2012-13, 4.8% of GDP (the taper tantrum period).
+14. Q: India's CAD in Q2 2026-27? A: US$ 19.2 billion, 2.0% of GDP (RBI, 1 Dec 2026). *Refresh quarterly.*
+15. Q: Why did NRI deposits surge in 2026? A: RBI's special FCNR(B) window (June to August 2026) to support the rupee after the oil shock.
+
+## 12. Practice
 **Prelims**
-1. Which of the following are recorded in the current account of India's BoP? (1) Remittances from Indians working abroad (2) Interest paid on external commercial borrowings (3) FDI inflows (4) Software service exports.
+1. Which of the following are recorded in the current account of India's BoP? (1) Remittances from Indians abroad (2) Interest paid on ECBs (3) FDI inflows (4) Software service exports.
    (a) 1 and 4 only (b) 1, 2 and 4 only (c) 2, 3 and 4 only (d) 1, 2, 3 and 4.
-   **Answer: (b).** FDI goes in the capital account.
-2. Consider the following: (1) SDRs are part of India's forex reserves. (2) NRI deposits are part of India's forex reserves. Which is/are correct?
-   **Answer: 1 only.** NRI deposits are a capital inflow. They can raise reserves, but they are not themselves a reserve asset.
-3. A country has a current account deficit of US$ 20 billion and a capital account surplus of US$ 30 billion, and errors are nil. Its reserves:
+   **Answer: (b).** FDI is in the capital account.
+2. Which of the following are part of India's foreign exchange reserves? (1) SDRs (2) Gold (3) NRI deposits (4) Reserve tranche position in the IMF.
+   (a) 1 and 2 only (b) 1, 2 and 4 only (c) 2, 3 and 4 only (d) 1, 2, 3 and 4.
+   **Answer: (b).** NRI deposits are a liability of banks, not a reserve asset.
+3. A country has a CAD of US$ 20 billion and a capital account surplus of US$ 30 billion, with errors nil. Its reserves:
    (a) fall by 10 billion (b) rise by 10 billion (c) rise by 50 billion (d) do not change.
    **Answer: (b).**
+4. "Invisibles" in the BoP include:
+   (a) Only services (b) Services and transfers but not income (c) Services, primary income and secondary income (d) Services and capital flows.
+   **Answer: (c).**
+5. Which of these is the most stable way to finance a current account deficit?
+   (a) FPI in equities (b) Short-term trade credit (c) FDI (d) Short-term NRI deposits.
+   **Answer: (c).**
 
 **Mains (GS3, 150 words, 10 marks)**
 "India runs a persistent current account deficit, yet its foreign exchange reserves have kept rising. Explain, and discuss whether the way the deficit is financed matters."
 
 Answer skeleton:
 - **Intro:** define the BoP and the CAD. Give the Q2 FY27 CAD at 2.0% of GDP.
-- **Body 1:** reserves are the balancing item. When capital inflows exceed the CAD, reserves rise. Give the Q2 FY27 numbers.
-- **Body 2:** the quality of financing. FDI is stable, while FPI and short-term debt are hot money. Use 1991 and 2013 as examples, and the 2026 FCNR(B) window as a deposit-led buffer that is itself a liability.
-- **Body 3:** structural fixes. Cut oil dependence (renewables), make more electronics at home (PLI), grow services exports, settle trade in rupees.
-- **Conclusion:** a moderate CAD financed by stable flows is sustainable. Watch how inflows are made up, not only the headline number.
+- **Body 1:** reserves are the balancing item. Capital inflows above the CAD raise reserves; give the Q2 FY27 numbers.
+- **Body 2:** quality of financing. FDI is stable; FPI and short-term debt are fickle. Use 1991 and 2013 as cases, and the 2026 FCNR(B) window as a buffer that is still a liability.
+- **Body 3:** structural fixes. Cut oil dependence (renewables), make electronics at home (PLI), grow services exports, settle trade in rupees.
+- **Conclusion:** a moderate CAD financed by stable flows is sustainable. Watch how the inflows are made up, not just the headline.
 
-## 7. Refresh flags
-- The CAD and trade figures change every quarter. Next RBI release: Q3 2026-27, due around March 2027.
+## 13. Links to other topics
+- **Ch 3 Inflation:** a weak rupee raises import prices.
+- **Ch 4 Monetary policy:** RBI uses reserves and rates to steady the rupee.
+- **Ch 9 Public finance:** twin deficits.
+- **Ch 11.5 to 11.7:** exchange rates and convertibility come next.
+- **GS2 IR:** West Asia (oil, diaspora), the US (tariffs, interest rates).
+- **Essay:** "Self-reliance in an interdependent world".
+
+## 14. Refresh flags
+- The CAD and trade figures change every quarter. Next RBI release: Q3 2026-27, around March 2027.
 - Reserves change every week (RBI Weekly Statistical Supplement, Fridays).
-- The FCNR(B) deposits from the 2026 window will mature in later years and flow out. Watch for this in 2027-28 news.
+- The FCNR(B) deposits from the 2026 window will mature in later years. Watch for outflows in 2027-28 news.
