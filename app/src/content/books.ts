@@ -74,6 +74,8 @@ export interface Subject {
   coverage: { topic: string; title: string; sections: number; pages: number; status: 'covered' | 'thin' | 'missing' }[];
   thin: { topic: string; need: string; book: string; fill: string }[];
   topicTitles: Record<string, string>;
+  /** What the units still leave out of the book and the syllabus (built by scripts/build_book_units.py). */
+  unitCoverage: { entries: number; taught: number; missing: string[]; topicsMissing: string[]; thinOpen: string[] };
   units: Unit[];
 }
 

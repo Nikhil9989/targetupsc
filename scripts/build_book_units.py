@@ -223,7 +223,7 @@ def parse_unit(path):
         "bookSections": meta.get("book_sections", []), "pages": meta.get("book_pages", ""),
         "syllabus": meta.get("syllabus", []), "anchors": meta.get("anchors", []),
         "ring1": meta.get("ring1_ncert", []), "buildsOn": meta.get("builds_on", []),
-        "time": meta.get("time", ""), "checked": meta.get("data_checked", ""),
+        "time": meta.get("time", ""), "checked": meta.get("data_checked", ""), "fills": meta.get("fills", []),
         "sections": sections, "cards": extra.get("cards", []), "mcqs": extra.get("mcqs", []),
         "explain": extra.get("explain", []), "tree": extra.get("tree"),
     }
@@ -244,6 +244,27 @@ def parse_unit(path):
 def compact_toc(nodes):
     return [[n["n"], n["title"], n["page"], n["layer"], n["topics"], compact_toc(n["children"])] + ([n["stale"]] if n.get("stale") and not n["children"] else [])
             for n in nodes]
+
+
+def toc_numbers(nodes):
+    for n in nodes:
+        yield n["n"]
+        yield from toc_numbers(n["children"])
+
+
+def unit_coverage(d, units):
+    """What the units still leave out: book entries, syllabus lines and thin spots (Nikhil: no topic uncovered)."""
+    taught = {n for u in units for n in u["bookSections"]}
+    entries = [n for b in d["books"] for n in toc_numbers(b["toc"])]
+    on_syllabus = {t for u in units for t in u["syllabus"]}
+    filled = {f for u in units for f in u["fills"]}
+    return {
+        "entries": len(entries),
+        "taught": sum(1 for n in entries if n in taught),
+        "missing": [n for n in entries if n not in taught],
+        "topicsMissing": [c["topic"] for c in d["coverage"] if c["topic"] not in on_syllabus],
+        "thinOpen": [t["topic"] + ": " + t["need"] for t in d["thin_spots"] if t["topic"] not in filled],
+    }
 
 
 def build():
@@ -269,6 +290,7 @@ def build():
             })
         subjects.append({
             "id": s, "title": s.title(), "layers": d["layers"], "books": books,
+            "unitCoverage": unit_coverage(d, units),
             "coverage": d["coverage"], "thin": d["thin_spots"], "topicTitles": d["topic_titles"],
             "units": units,
         })
@@ -282,13 +304,24 @@ def main():
             if not o.exists() or o.read_text() != text:
                 sys.exit(f"{o.relative_to(ROOT)} is stale: run python3 scripts/build_book_units.py")
         print("books.json is up to date (app and website)")
+        if "--strict" in sys.argv:
+            for sub in json.loads(text)["subjects"]:
+                c = sub["unitCoverage"]
+                if c["missing"] or c["topicsMissing"] or c["thinOpen"]:
+                    sys.exit(f"{sub['id']}: units leave gaps ({len(c['missing'])} entries, {c['topicsMissing']}, {len(c['thinOpen'])} thin spots); run with --gaps")
         return
     for o in (OUT, WEB_OUT):
         o.parent.mkdir(parents=True, exist_ok=True)
         o.write_text(text)
     d = json.loads(text)
     for s in d["subjects"]:
-        print(f"{s['id']}: {len(s['units'])} units, " + ", ".join(f"{u['id']} ({len(u['cards'])} cards, {len(u['mcqs'])} MCQs)" for u in s["units"]))
+        c = s["unitCoverage"]
+        print(f"{s['id']}: {len(s['units'])} units, {sum(len(u['cards']) for u in s['units'])} cards, {sum(len(u['mcqs']) for u in s['units'])} MCQs")
+        print(f"  book entries taught: {c['taught']} of {c['entries']}; syllabus lines without a unit: {len(c['topicsMissing'])}; thin spots open: {len(c['thinOpen'])}")
+        if "--gaps" in sys.argv:
+            print("  missing entries:", " ".join(c["missing"]))
+            print("  topics:", c["topicsMissing"])
+            print("  thin:", c["thinOpen"])
 
 
 if __name__ == "__main__":
