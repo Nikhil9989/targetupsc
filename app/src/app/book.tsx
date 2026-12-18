@@ -40,6 +40,9 @@ export default function BookScreen() {
           {s.units.length} unit{s.units.length === 1 ? '' : 's'} ready, {done} finished
         </T>
         <T v="small">Each unit teaches a part of the book from zero, in four groups: Learn, See it, Go deeper, Test yourself.</T>
+        <T v="small" style={{ marginTop: 4 }}>
+          {s.unitCoverage.taught} of {s.unitCoverage.entries} book sections taught so far.
+        </T>
         {lastUnit ? (
           <Pressable accessibilityRole="link" onPress={() => router.push(`/unit/${lastUnit.id}`)} style={{ marginTop: space.md, backgroundColor: p.bandBg, borderRadius: radius.md, padding: space.md }}>
             <T v="label" color={p.onBand}>

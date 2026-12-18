@@ -152,6 +152,7 @@
       h('div', { class: 'box' },
         h('h3', { text: plural(s.units.length, 'unit') + ' ready, ' + done + ' finished' }),
         h('small', { text: 'Each unit teaches a part of the book from zero, in four groups: Learn, See it, Go deeper, Test yourself.' }),
+        h('small', { text: s.unitCoverage.taught + ' of ' + s.unitCoverage.entries + ' book sections taught so far.' }),
         last && subjectOfUnit(last) === s ? continueCard(last) : null),
       h('h2', { text: 'Read it in three passes' }),
       h('small', { text: 'Read one layer across all chapters before going deeper: the big picture first.' }),
