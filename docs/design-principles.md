@@ -125,6 +125,20 @@ Study screens are read for hours on a phone, so they get their own rules on top 
 
 Mind map data (`MapNode` in `app/src/content/lessons.ts`): `{ k, a?, pts?, kids? }`, nested. Old flat `{ k, a }` maps still work. The server's lesson writer asks for branch points and 2 to 4 sub-ideas with their own points; maps built from the syllabus go paper, then topic, with a topic's sub-parts as that node's points.
 
+## Book pages: the website and the unit screen (2026-12-21)
+
+Nikhil, looking at the Economy book on the website: "UI is the problem, let's fix it to make it more readable." The book pages now follow the reading-screen rules above. Before and after: `docs/screenshots/book-readable/`.
+
+| Rule | Principle | Reasoning |
+| --- | --- | --- |
+| Side contents as a quiet map: stages as small headings, chapters as rows, units only under the chapter you are in, in plain ink; only the unit you are on is coloured | Cognitive load, single focal point | Fifty bold blue links competed with the lesson for attention; a short map is scanned in a glance. |
+| Unit facts (syllabus, read first, builds on, facts checked) as labelled rows instead of a pile of grey lines | Chunking, scanning | The eye can skip reference facts and land on the lesson; a label tells you what each line is without reading it. |
+| Desktop text 18 on a 30 line, phone 17 on 28; hints 15 on 22; nothing below 15 except tiny labels | Legibility | A desk screen sits further away than a phone; 14 px grey hints were the hardest text to read. |
+| Each part is one chunk: a hairline above, 48 px before it, the heading with its hint right under it, then the text with 16 px between paragraphs and 10 px between list points | Gestalt proximity, chunking | Things that belong together sit close; parts that are separate are clearly apart, so a long unit reads as steps, not a wall. |
+| Sentence-case labels everywhere, no tracked capitals; meta as sentences, not dot-joined | Visual system | Capitals read as shouting and slow reading. |
+| Book page: one "Continue" (or "Start here") cover first, then three numbers, then the passes | Goal-gradient, one next action | The next step is obvious before anything else on the page. |
+| Dark mode text a touch softer (#e4e7f4) and the page set to dark colour-scheme, so scrollbars and inputs are dark too | Glare, halation | Near-white on near-black blooms over long reading; the white scrollbar was a bright stripe beside the text. |
+
 ## Teacher adds: the teacher's layer in Learn (2026-12-10)
 
 Nikhil (2026-12-10): content from notes, lectures and other sources should be refined and extended with recent, accurate
