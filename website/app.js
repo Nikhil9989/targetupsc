@@ -82,7 +82,8 @@
     }
     return Promise.all([get(RAW), get('')]).then(function (two) {
       var seen = {};
-      DECKS = two[0].concat(two[1]).filter(function (d) { if (seen[d.id]) return false; seen[d.id] = 1; return true; });
+      // The deployed copy first (served by this site); GitHub adds decks pushed since the last deploy.
+      DECKS = two[1].concat(two[0]).filter(function (d) { if (seen[d.id]) return false; seen[d.id] = 1; return true; });
     });
   }
   /** Slide decks as one row of buttons: open to read through, or go straight to presenting. */
