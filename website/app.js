@@ -16,6 +16,10 @@
   var KIND = { foundation: 'Explain the basics', application: 'Apply it', link: 'Link it', compare: 'Compare' };
   var READ_KEY = 'book-unit-read'; // same key as the app
   var DATA = null;
+  // Slide decks (NotebookLM exports turned into images by scripts/build_decks.py). Read from GitHub first, so a
+  // pushed deck shows up here and in the app without a redeploy; the copy deployed with the site is the fallback.
+  var RAW = 'https://raw.githubusercontent.com/Nikhil9989/targetupsc/master/website/';
+  var DECKS = [];
 
   // ---------- small helpers ----------
   function h(tag, attrs) {
@@ -64,6 +68,34 @@
   }
   function readOf(u) { return (load(READ_KEY, {})[u.id] || []).filter(function (id) { return u.sections.some(function (s) { return s.id === id; }); }); }
   function progress(u) { return readOf(u).length / u.sections.length; }
+  function subjectOfBook(b) { return DATA.subjects.filter(function (s) { return s.books.indexOf(b) >= 0; })[0].id; }
+  function decksFor(test) { return DECKS.filter(test); }
+  function deckById(id) { return decksFor(function (d) { return d.id === id; })[0]; }
+  function slideUrl(d, i) { return d.base + 'decks/' + d.subject + '/' + d.id + '/' + (i < 9 ? '0' : '') + (i + 1) + '.webp?v=' + d.v; }
+  function deckName(d) { return d.label ? d.title + ' (' + d.label + ')' : d.title; }
+  function loadDecks() {
+    function get(base) {
+      return fetch(base + 'data/decks.json', { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.json() : { decks: [] }; })
+        .then(function (m) { return (m.decks || []).map(function (d) { d.base = base; return d; }); })
+        .catch(function () { return []; });
+    }
+    return Promise.all([get(RAW), get('')]).then(function (two) {
+      var seen = {};
+      DECKS = two[0].concat(two[1]).filter(function (d) { if (seen[d.id]) return false; seen[d.id] = 1; return true; });
+    });
+  }
+  /** Slide decks as one row of buttons: open to read through, or go straight to presenting. */
+  function deckLinks(list, compact) {
+    if (!list.length) return null;
+    return h('div', { class: 'decks' + (compact ? ' compact' : '') }, list.map(function (d) {
+      return h('div', { class: 'deck' },
+        h('a', { class: 'deck-open', href: '#/d/' + d.id },
+          h('img', { src: slideUrl(d, 0), alt: '', loading: 'lazy', width: d.w, height: d.h }),
+          h('span', null, h('b', { text: d.label ? 'Slides: ' + d.label : 'Slides' }), h('small', { text: plural(d.slides, 'slide') }))),
+        h('button', { class: 'btn primary', type: 'button', text: 'Present', onclick: function () { present(d, 0); } }));
+    }));
+  }
   function markRead(u, sid, on) {
     var r = load(READ_KEY, {}), cur = r[u.id] || [];
     r[u.id] = on ? cur.filter(function (x) { return x !== sid; }).concat([sid]) : cur.filter(function (x) { return x !== sid; });
@@ -188,6 +220,14 @@
               h('p', { class: 'hint', text: plural(st.chapters.length, 'chapter') + ', ' + plural(cu.length, 'unit') + (cd ? ', ' + cd + ' finished' : '') }),
               h('div', { class: 'chapters' }, st.chapters.map(function (c) { return chapter(b, c); }))));
         }))),
+      h('section', { class: 'block' },
+        h('h2', { text: 'Slide decks' }),
+        (function () {
+          var ds = decksFor(function (d) { return d.subject === s.id; });
+          return ds.length ? [h('p', { class: 'hint', text: plural(ds.length, 'deck') + ' made from these units in NotebookLM. Open one to read it through, or present it full screen.' }),
+            h('a', { class: 'btn quiet', href: '#/slides/' + s.id, text: 'See all slide decks' })]
+            : h('p', { class: 'hint', text: 'No decks yet. Make one in NotebookLM from a unit (exports/notebooklm/README.md), download it as PDF, and add it with scripts/build_decks.py.' });
+        })()),
       s.thin.length ? h('section', { class: 'block' },
         h('h2', { text: 'Where the book is thin' }),
         h('p', { class: 'hint', text: 'Syllabus lines it covers lightly, and where the units fill them from.' }),
@@ -208,6 +248,7 @@
         h('span', { class: 'num' + (us.length ? ' has' : ''), text: c.n }),
         h('span', null, h('h3', { text: c.title }), h('small', { text: c.pages + ' pages, ' + (us.length ? plural(us.length, 'unit') + ' ready' : 'units coming') + (c.needs.length ? '. Read after chapter ' + c.needs.join(', ') : '') }))));
     var inner = h('div', { class: 'inner' },
+      deckLinks(decksFor(function (d) { return d.subject === subjectOfBook(b) && d.chapter === Number(c.n) && !d.unit; }), true),
       us.map(function (u) {
         var p = progress(u);
         return h('a', { class: 'unitcard', href: '#/u/' + u.id },
@@ -251,6 +292,7 @@
         h('p', { class: 'label', text: 'Pages ' + u.pages + ', book sections ' + u.bookSections[0] + ' to ' + u.bookSections[u.bookSections.length - 1] }),
         h('h1', { text: u.title }),
         h('div', { class: 'cover-prog' }, bar(pr), h('span', { text: read.length + ' of ' + u.sections.length + ' parts done' }))),
+      deckLinks(decksFor(function (d) { return d.unit === u.id; })),
       // Reference facts closed on a phone and a narrow desk; on a wide screen they sit in the right rail instead.
       h('details', { class: 'about' }, h('summary', { text: 'About this unit: syllabus, what to read first, time' }), facts.cloneNode(true)),
       steps(u, g, read),
@@ -463,6 +505,151 @@
     return h('div', null, wrap, summary);
   }
 
+  // ---------- slide decks ----------
+  function slides(sid) {
+    var s = DATA.subjects.filter(function (x) { return x.id === sid; })[0];
+    if (!s) return notFound();
+    var b = s.books[0];
+    setCrumbs([{ t: 'Books', href: '#/' }, { t: s.title, href: '#/s/' + s.id }, { t: 'Slide decks' }]);
+    setSide(s, null);
+    var ds = decksFor(function (d) { return d.subject === s.id; });
+    var chs = [];
+    ds.forEach(function (d) { if (chs.indexOf(d.chapter) < 0) chs.push(d.chapter); });
+    show(h('div', { class: 'page' },
+      h('p', { class: 'label', text: b.title }),
+      h('h1', { text: 'Slide decks' }),
+      h('p', { class: 'lede', text: 'Read a deck through at your own pace, or press Present to show it full screen. Arrow keys or a tap on either side move between slides.' }),
+      ds.length ? chs.map(function (n) {
+        var c = [].concat.apply([], b.stages.map(function (st) { return st.chapters; })).filter(function (x) { return Number(x.n) === n; })[0];
+        return h('section', { class: 'block' },
+          h('h2', { text: 'Chapter ' + n + (c ? ': ' + c.title : '') }),
+          ds.filter(function (d) { return d.chapter === n; }).map(function (d) {
+            return h('div', { class: 'deck-row' }, h('h3', { text: deckName(d) }), deckLinks([d], true));
+          }));
+      }) : h('p', { class: 'box', text: 'No decks yet. Make one in NotebookLM from a unit, download it as PDF, and add it with scripts/build_decks.py.' })), 'Slide decks');
+  }
+
+  function deck(id, at) {
+    var d = deckById(id);
+    if (!d) return notFound();
+    var s = DATA.subjects.filter(function (x) { return x.id === d.subject; })[0];
+    var u = d.unit ? unitById(d.unit) : null;
+    var i = Math.max(0, Math.min(d.slides - 1, (parseInt(at, 10) || 1) - 1));
+    setCrumbs([{ t: 'Books', href: '#/' }, s ? { t: s.title, href: '#/s/' + s.id } : null, u ? { t: u.title, href: '#/u/' + u.id } : null, { t: 'Slides' }].filter(Boolean));
+    setSide(s, u);
+    var img = h('img', { class: 'slide', alt: '', width: d.w, height: d.h });
+    var count = h('span', { class: 'count', 'aria-live': 'polite' });
+    var strip = h('ol', { class: 'thumbs', 'aria-label': 'All slides' });
+    var prev = h('button', { class: 'nav prev', type: 'button', 'aria-label': 'Previous slide', text: '‹', onclick: function () { go(i - 1); } });
+    var next = h('button', { class: 'nav next', type: 'button', 'aria-label': 'Next slide', text: '›', onclick: function () { go(i + 1); } });
+    for (var k = 0; k < d.slides; k++) (function (k) {
+      strip.appendChild(h('li', null, h('button', { type: 'button', 'aria-label': 'Slide ' + (k + 1), onclick: function () { go(k); } },
+        h('img', { src: slideUrl(d, k), alt: '', loading: 'lazy', width: d.w, height: d.h }), h('span', { text: String(k + 1) }))));
+    })(k);
+    function go(n) {
+      i = Math.max(0, Math.min(d.slides - 1, n));
+      img.src = slideUrl(d, i);
+      img.alt = 'Slide ' + (i + 1) + ' of ' + d.slides;
+      count.textContent = (i + 1) + ' / ' + d.slides;
+      prev.disabled = i === 0; next.disabled = i === d.slides - 1;
+      strip.querySelectorAll('li').forEach(function (li, j) { li.classList.toggle('here', j === i); if (j === i && li.scrollIntoView) li.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
+      history.replaceState(null, '', '#/d/' + d.id + '/' + (i + 1));
+      [i - 1, i + 1].forEach(function (j) { if (j >= 0 && j < d.slides) new Image().src = slideUrl(d, j); });
+    }
+    show(h('div', { class: 'viewer' },
+      h('p', { class: 'label', text: (d.label ? d.label + ' deck, ' : '') + plural(d.slides, 'slide') + ', made ' + d.made }),
+      h('h1', { text: d.title }),
+      h('div', { class: 'slidebox' }, img, prev, next),
+      h('div', { class: 'bar-row' }, count,
+        h('span', { class: 'keys', text: '← → to move, F to present' }),
+        h('button', { class: 'btn primary', type: 'button', text: 'Present', onclick: function () { present(d, i); } })),
+      strip,
+      u ? h('p', { class: 'hint' }, 'Check every number against the unit: ', h('a', { href: '#/u/' + u.id + '/deeper', text: 'live data in ' + u.title })) : null), d.title + ', slides');
+    go(i);
+    swipe(main.querySelector('.slidebox'), function (dir) { go(i + dir); });
+    keyHandler = function (e) {
+      if (document.querySelector('.present')) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(i + 1); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(i - 1); }
+      else if (e.key === 'f' || e.key === 'F') present(d, i);
+    };
+  }
+  var keyHandler = null;
+  /** A horizontal swipe of more than 40 px: dir is +1 for the next slide, -1 for the previous one. */
+  function swipe(el, fn) {
+    var x0 = null, y0 = null;
+    el.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    el.addEventListener('touchend', function (e) {
+      if (x0 == null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { fn(dx < 0 ? 1 : -1); if (e.cancelable) e.preventDefault(); }
+    });
+  }
+  document.addEventListener('keydown', function (e) { if (keyHandler && location.hash.indexOf('#/d/') === 0) keyHandler(e); });
+
+  /**
+   * Full-screen presenting: black around the slide, nothing else. Keys (arrows, space, Page Up/Down as sent by a
+   * clicker, Home, End, B for a black screen), a tap on the right or left half, or a swipe. Controls fade after 2 s.
+   */
+  function present(d, start) {
+    var i = start || 0, black = false, idle = null;
+    var img = h('img', { alt: '' });
+    var count = h('span', { class: 'count' });
+    var prog = h('i');
+    var ctl = h('div', { class: 'ctl' },
+      h('button', { type: 'button', 'aria-label': 'Previous slide', text: '‹', onclick: function (e) { e.stopPropagation(); go(i - 1); } }),
+      count,
+      h('button', { type: 'button', 'aria-label': 'Next slide', text: '›', onclick: function (e) { e.stopPropagation(); go(i + 1); } }),
+      h('button', { type: 'button', class: 'x', text: 'Exit', onclick: function (e) { e.stopPropagation(); close(); } }));
+    var root = h('div', { class: 'present', role: 'dialog', 'aria-label': d.title + ', presenting', tabindex: '-1' }, img, h('div', { class: 'prog' }, prog), ctl);
+    function go(n) {
+      i = Math.max(0, Math.min(d.slides - 1, n));
+      black = false; root.classList.remove('black');
+      img.src = slideUrl(d, i);
+      img.alt = 'Slide ' + (i + 1) + ' of ' + d.slides;
+      count.textContent = (i + 1) + ' / ' + d.slides;
+      prog.style.width = ((i + 1) / d.slides * 100) + '%';
+      [i + 1, i + 2].forEach(function (j) { if (j < d.slides) new Image().src = slideUrl(d, j); });
+    }
+    function wake() { root.classList.add('awake'); clearTimeout(idle); idle = setTimeout(function () { root.classList.remove('awake'); }, 2000); }
+    function key(e) {
+      var k = e.key;
+      if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Enter' || k === 'n') go(i + 1);
+      else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace' || k === 'p') go(i - 1);
+      else if (k === 'Home') go(0);
+      else if (k === 'End') go(d.slides - 1);
+      else if (k === 'b' || k === 'B' || k === '.') { black = !black; root.classList.toggle('black', black); }
+      else if (k === 'Escape' || k === 'q') return close();
+      else return;
+      e.preventDefault(); e.stopPropagation();
+    }
+    function close() {
+      document.removeEventListener('keydown', key, true);
+      document.removeEventListener('fullscreenchange', onFs);
+      if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+      root.remove();
+      document.body.classList.remove('presenting');
+      if (location.hash.indexOf('#/d/' + d.id) === 0) route2(i);
+    }
+    function onFs() { if (!document.fullscreenElement && root.isConnected && root.dataset.fs) close(); }
+    swipe(root, function (dir) { wake(); go(i + dir); });
+    root.addEventListener('click', function (e) { wake(); go(i + (e.clientX > window.innerWidth / 3 ? 1 : -1)); });
+    root.addEventListener('mousemove', wake);
+    document.addEventListener('keydown', key, true);
+    document.addEventListener('fullscreenchange', onFs);
+    document.body.appendChild(root);
+    document.body.classList.add('presenting');
+    // Full screen, and on a phone turn to landscape so the slide fills it (Android Chrome allows this once full screen).
+    if (root.requestFullscreen) root.requestFullscreen().then(function () {
+      root.dataset.fs = '1';
+      if (screen.orientation && screen.orientation.lock && d.w > d.h && matchMedia('(pointer: coarse)').matches) screen.orientation.lock('landscape').catch(function () {});
+    }).catch(function () {});
+    root.focus();
+    go(i); wake();
+  }
+  /** Back on the reading view after presenting, at the slide you stopped on. */
+  function route2(i) { if (location.hash.indexOf('#/d/') === 0) { var p = location.hash.slice(2).split('/'); deck(p[1], i + 1); } }
+
   function notFound() {
     setCrumbs([{ t: 'Books', href: '#/' }]);
     setSide(null);
@@ -474,6 +661,8 @@
     var p = (location.hash || '#/').slice(2).split('/');
     if (p[0] === 's' && p[1]) return book(p[1]);
     if (p[0] === 'u' && p[1]) return unit(p[1], p[2]);
+    if (p[0] === 'd' && p[1]) return deck(p[1], p[2]);
+    if (p[0] === 'slides' && p[1]) return slides(p[1]);
     return home();
   }
 
@@ -494,6 +683,7 @@
 
   fetch('data/books.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) { DATA = d; window.addEventListener('hashchange', route); route(); })
+    .then(function (d) { DATA = d; return loadDecks(); })
+    .then(function () { window.addEventListener('hashchange', route); route(); })
     .catch(function () { main.textContent = ''; main.appendChild(h('p', { text: 'Could not load the book data. Reload the page to try again.' })); });
 })();

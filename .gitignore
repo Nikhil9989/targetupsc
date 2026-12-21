@@ -1,2 +1,4 @@
 .pyq-cache/
 __pycache__/
+decks/**/*.pdf
+decks/**/*.pptx

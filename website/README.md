@@ -13,6 +13,7 @@ Plain static files, no build step and no framework:
 | `style.css` | Same colours and fonts as the app (`app/src/theme/tokens.ts`), light and dark |
 | `data/books.json` | Generated. Do not edit by hand |
 | `fonts/` | Archivo and Source Sans 3 (SIL Open Font License), self-hosted |
+| `decks/`, `data/decks.json` | Generated slide images and their list (`scripts/build_decks.py`, see `decks/README.md`). Read from GitHub first, so new decks need no redeploy |
 | `vercel.json` | Caching and security headers for Vercel |
 
 ## Updating the content
