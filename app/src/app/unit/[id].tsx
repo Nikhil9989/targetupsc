@@ -3,9 +3,11 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 
 import { MindMap } from '@/components/lesson-visuals';
+import { DeckRow } from '@/components/slides';
 import { Blocks, Rich } from '@/components/unit-blocks';
 import { Bar, Box, Button, Row, Screen, Section, T, Why } from '@/components/ui';
 import { cardId, GROUPS, READ_KEY, sectionsIn, unitById, unitProgress, type GroupId, type ReadState, type Unit, type UnitSection } from '@/content/books';
+import { useDecks } from '@/content/decks';
 import { topic } from '@/content/syllabus';
 import { addCard, deckPaperOfTopic, DECK_KEY, type Card } from '@/core/deck';
 import { useKV } from '@/data/kv';
@@ -23,6 +25,7 @@ export default function UnitScreen() {
   const [read, setRead] = useKV<ReadState>(READ_KEY, {});
   const [, setLast] = useKV<string | null>('book-last', null);
   const [g, setG] = useState<GroupId>('learn');
+  const decks = useDecks().filter((d) => d.unit === String(id));
   useEffect(() => {
     if (u) setLast(u.id);
   }, [u?.id]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -50,6 +53,10 @@ export default function UnitScreen() {
       <T v="note" style={{ marginTop: space.xs }}>
         {u.time}
       </T>
+      {/* Slides made from this unit, when there are any: read through or present (dual coding). */}
+      {decks.map((d) => (
+        <DeckRow key={d.id} d={d} />
+      ))}
       {/* Reference facts as labelled rows, so the eye can skip them and land on the lesson (cognitive load). */}
       <View style={{ marginTop: space.md, gap: space.sm }}>
         <Fact k="Syllabus">

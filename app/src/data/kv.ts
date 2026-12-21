@@ -41,7 +41,7 @@ export function memoryBackend(seed: Record<string, unknown> = {}): Backend {
 /** Per-key last-change time in ms; negative = deleted at that time. Lives on this device only. */
 export const MTIMES = '__mtimes';
 /** Keys that describe this device and never leave it in a backup. */
-export const LOCAL_KEYS = new Set([MTIMES, 'sync-cfg', 'sync-state', 'ai-server']);
+export const LOCAL_KEYS = new Set([MTIMES, 'sync-cfg', 'sync-state', 'ai-server', 'decks-cache']);
 let mtimes: Record<string, number> | null = null;
 
 export function getMtimes(): Record<string, number> {

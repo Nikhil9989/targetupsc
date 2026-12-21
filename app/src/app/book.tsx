@@ -2,7 +2,9 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { Bar, Box, Row, Screen, Section, T, Why } from '@/components/ui';
+import { Bar, Box, LinkRow, Row, Screen, Section, T, Why } from '@/components/ui';
+import { DeckRow } from '@/components/slides';
+import { useDecks } from '@/content/decks';
 import { READ_KEY, SUBJECTS, subjectOf, tocChapter, unitProgress, unitsForChapter, type Book, type ReadState, type TocRow } from '@/content/books';
 import { useLayerColors } from '@/components/unit-blocks';
 import { useKV } from '@/data/kv';
@@ -20,10 +22,12 @@ export default function BookScreen() {
   const [read] = useKV<ReadState>(READ_KEY, {});
   const [last] = useKV<string | null>('book-last', null);
   const [open, setOpen] = useState<string | null>(null);
+  const decks = useDecks();
   if (!s) return <Screen back="Back" title="Books"><T v="body" style={{ marginTop: space.lg }}>No books mapped yet.</T></Screen>;
   const b = s.books[0];
   const lastUnit = s.units.find((u) => u.id === last);
   const done = s.units.filter((u) => unitProgress(u, read) >= 1).length;
+  const deckCount = decks.filter((d) => d.subject === s.id).length;
 
   return (
     <Screen back="Back" title={s.title}>
@@ -57,6 +61,10 @@ export default function BookScreen() {
           </Pressable>
         ) : null}
       </Box>
+
+      <View style={{ marginTop: space.md }}>
+        <LinkRow label="Slide decks" hint={deckCount ? `${deckCount} made from these units in NotebookLM. Read through or present.` : 'None yet. Make one in NotebookLM from a unit.'} href="/slides" right={deckCount ? String(deckCount) : undefined} />
+      </View>
 
       <Section title="Read it in three passes" hint="Read one layer across all chapters before going deeper: the big picture first.">
         {Object.entries(s.layers).map(([k, l]) => (
@@ -108,6 +116,8 @@ function Chapter({ b, n, title, pages, needs, open, onToggle, read }: { b: Book;
   const lc = useLayerColors();
   const units = unitsForChapter(b, n);
   const row = tocChapter(b, n);
+  const sid = SUBJECTS.find((s) => s.books.includes(b))?.id;
+  const decks = useDecks().filter((d) => d.subject === sid && d.chapter === Number(n) && !d.unit);
   return (
     <View style={{ borderBottomWidth: 1, borderBottomColor: p.line }}>
       <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} accessibilityLabel={`Chapter ${n}, ${title}`} onPress={onToggle} style={{ paddingVertical: 12, flexDirection: 'row', alignItems: 'center', gap: space.md }}>
@@ -128,6 +138,9 @@ function Chapter({ b, n, title, pages, needs, open, onToggle, read }: { b: Book;
       </Pressable>
       {open ? (
         <View style={{ paddingLeft: space.md, paddingBottom: space.md }}>
+          {decks.map((d) => (
+            <DeckRow key={d.id} d={d} title={d.label ? `Chapter slides: ${d.label}` : 'Chapter slides'} />
+          ))}
           {units.map((u) => {
             const pr = unitProgress(u, read);
             return (
