@@ -125,6 +125,25 @@ Study screens are read for hours on a phone, so they get their own rules on top 
 
 Mind map data (`MapNode` in `app/src/content/lessons.ts`): `{ k, a?, pts?, kids? }`, nested. Old flat `{ k, a }` maps still work. The server's lesson writer asks for branch points and 2 to 4 sub-ideas with their own points; maps built from the syllabus go paper, then topic, with a topic's sub-parts as that node's points.
 
+## Book pages: the website and the unit screen (2026-12-21)
+
+Nikhil, looking at the Economy book on the website: "UI is the problem, let's fix it to make it more readable", then "revise the layout, better spacing, layout and everything." Before and after: `docs/screenshots/book-readable/`.
+
+Layout. Contents sit on the left edge (a drawer behind the menu button below 1100 px), the page is centred in the rest. Reading text is held to about 68 characters a line (720 px); a wide screen (1360 px and up) spends its extra width on a rail beside the text, never on longer lines.
+
+| Rule | Principle | Reasoning |
+| --- | --- | --- |
+| Unit page opens with one blue cover: where it sits in the book, the title, and a saffron bar of parts done | One focal point, endowed progress | You see what this is and how far you are before anything else. |
+| The four groups as a step bar (numbered circles on one line, filled green when done, the current one blue, "2 of 3" under each), sticky under the top bar | Goal-gradient, orientation | The end is always in sight; a tab strip did not say these are steps in order. |
+| Each part: "Part 2 of 4", the heading, its hint, the text, then "Got it" with what it means ("when you could explain this part to someone") | Chunking, metacognition | The count tells you how much is left; the button asks for a judgement, not a click. |
+| End of a step: a soft block saying what comes next and one saffron button; the last step offers the next unit | Implementation intention, one next action | No dead end at the bottom of a long page. |
+| Wide screens: a rail listing the parts in this step (the one you are reading marked, done ones ticked) and the unit's facts | Orientation, cognitive load | Where you are and what is left without scrolling; facts out of the reading line. Narrower screens get the facts in a closed "About this unit" row. |
+| Side contents as a quiet map: stages as small headings, chapters as rows, units only under the chapter you are in; only the unit you are on is coloured | Cognitive load, single focal point | Fifty bold blue links competed with the lesson for attention. |
+| Book page: title on the left and "Continue" / "Start here" on the right; three numbers; the three passes as three tiles side by side; the stages as one numbered path down the page with chapters under each | Advance organiser, spiral curriculum | The whole plan reads as a shape first, then the detail opens chapter by chapter. |
+| Desktop text 18 on a 30 line, phone 17 on 28; hints 15 on 22; 16 px between paragraphs, 10 px between list points | Legibility, Gestalt proximity | A desk screen sits further away than a phone; things that belong together sit close. |
+| Sentence-case labels, no tracked capitals; meta as sentences | Visual system | Capitals read as shouting and slow reading. |
+| Dark mode text a touch softer (#e4e7f4) and dark colour-scheme, so scrollbars and inputs are dark too | Glare | Near-white on near-black blooms over long reading; the white scrollbar was a bright stripe. |
+
 ## Teacher adds: the teacher's layer in Learn (2026-12-10)
 
 Nikhil (2026-12-10): content from notes, lectures and other sources should be refined and extended with recent, accurate

@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 
 import { MindMap } from '@/components/lesson-visuals';
@@ -44,25 +44,41 @@ export default function UnitScreen() {
   return (
     <Screen back="Book" title={`Pages ${u.pages}`}>
       <T v="label" style={{ marginTop: space.lg }}>
-        Book sections {u.bookSections[0]}–{u.bookSections[u.bookSections.length - 1]}
+        Book sections {u.bookSections[0]} to {u.bookSections[u.bookSections.length - 1]}
       </T>
       <T v="h1">{u.title}</T>
-      <T v="small">{u.time}</T>
-      <View style={{ marginTop: space.sm }}>
-        {u.syllabus.map((t) => (
-          <Pressable key={t} accessibilityRole="link" onPress={() => router.push(`/topic/${t}`)} style={{ paddingVertical: 4 }}>
-            <T v="small" color={p.band}>
-              Syllabus: {topic(t)?.title ?? t} ›
-            </T>
-          </Pressable>
-        ))}
+      <T v="note" style={{ marginTop: space.xs }}>
+        {u.time}
+      </T>
+      {/* Reference facts as labelled rows, so the eye can skip them and land on the lesson (cognitive load). */}
+      <View style={{ marginTop: space.md, gap: space.sm }}>
+        <Fact k="Syllabus">
+          {u.syllabus.map((t) => (
+            <Pressable key={t} accessibilityRole="link" onPress={() => router.push(`/topic/${t}`)} style={{ paddingVertical: 2 }}>
+              <T v="note" color={p.band}>
+                {topic(t)?.title ?? t}
+              </T>
+            </Pressable>
+          ))}
+        </Fact>
+        {u.ring1.length ? (
+          <Fact k="Read first">
+            <T v="note" color={p.ink}>NCERT {u.ring1.join('; ')}</T>
+          </Fact>
+        ) : null}
+        {u.buildsOn.length ? (
+          <Fact k="Builds on">
+            <T v="note" color={p.ink}>{u.buildsOn.join(', ')}</T>
+          </Fact>
+        ) : null}
+        <Fact k="Facts checked">
+          <T v="note" color={p.ink}>{u.checked}</T>
+        </Fact>
       </View>
-      {u.buildsOn.length ? <T v="small" style={{ marginTop: space.sm }}>Builds on: {u.buildsOn.join(', ')}.</T> : null}
-      {u.ring1.length ? <T v="small">Ring 1 first: NCERT {u.ring1.join(', ')}.</T> : null}
-      <View style={{ marginTop: space.md }}>
+      <View style={{ marginTop: space.lg }}>
         <Bar value={unitProgress(u, read)} color={p.done} />
-        <T v="small" style={{ marginTop: 4 }}>
-          {mine.length} of {u.sections.length} parts done · facts checked {u.checked}
+        <T v="note" style={{ marginTop: 6 }}>
+          {mine.length} of {u.sections.length} parts done
         </T>
       </View>
 
@@ -89,7 +105,7 @@ export default function UnitScreen() {
           );
         })}
       </Row>
-      <T v="small" style={{ marginTop: space.sm }}>
+      <T v="note" style={{ marginTop: space.sm }}>
         {GROUPS[gi].hint}
       </T>
 
@@ -112,26 +128,36 @@ export default function UnitScreen() {
   );
 }
 
+/** One labelled reference row: the label on its own line in the muted ink, the value under it. */
+function Fact({ k, children }: { k: string; children: ReactNode }) {
+  return (
+    <View>
+      <T v="note">{k}</T>
+      {children}
+    </View>
+  );
+}
+
 function Part({ u, s, done, onDone }: { u: Unit; s: UnitSection; done: boolean; onDone: (on: boolean) => void }) {
   const p = usePalette();
   const title = s.title.replace(/\s*\(.*\)\s*$/, '');
   const sub = s.title.match(/\((.*)\)\s*$/)?.[1];
   return (
-    <Section title={title} hint={sub ? sub[0].toUpperCase() + sub.slice(1) : undefined} right={done ? <T v="small" color={p.done}>✓ done</T> : undefined}>
+    <Section title={title} hint={sub ? sub[0].toUpperCase() + sub.slice(1) : undefined} right={done ? <T v="note" color={p.done}>Done</T> : undefined}>
       {s.special === 'tree' ? <MindMap center={u.tree.k} nodes={u.tree.kids ?? []} levels /> : null}
       {s.special === 'explain' ? <ExplainBack u={u} /> : null}
       {s.special === 'cards' ? <Cards u={u} /> : null}
       {s.special === 'mcqs' ? <Mcqs u={u} /> : null}
       {s.special === 'trend' ? (
         // Old figures are kept on purpose: an exam or interviewer may quote them, and the trend is the story.
-        <T v="small" color={p.mute}>Older figures are kept on purpose. Say the year with the number: "that was the 2023-24 figure; it is now…"</T>
+        <T v="note" color={p.mute}>Older figures are kept on purpose. Say the year with the number: "that was the 2023-24 figure; it is now…"</T>
       ) : null}
       {s.blocks.length ? (
         <View style={{ marginTop: s.special ? space.lg : 0 }}>
           <Blocks blocks={s.blocks} />
         </View>
       ) : null}
-      <Button style={{ marginTop: space.md }} small kind="quiet" label={done ? '✓ Done (tap to undo)' : 'Got it'} onPress={() => onDone(!done)} />
+      <Button style={{ marginTop: space.md }} small kind="quiet" label={done ? 'Done (tap to undo)' : 'Got it'} onPress={() => onDone(!done)} />
     </Section>
   );
 }

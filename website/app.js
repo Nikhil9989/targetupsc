@@ -85,17 +85,25 @@
   function setSide(s, hereUnit) {
     side.textContent = '';
     var shell = document.querySelector('.shell');
-    if (!s) { shell.classList.remove('with-side'); return; }
+    var nb = document.getElementById('navbtn');
+    if (!s) { shell.classList.remove('with-side'); nb.hidden = true; return; }
     shell.classList.add('with-side');
+    nb.hidden = false;
     var b = s.books[0];
     var nav = h('nav', { class: 'side' });
-    nav.appendChild(h('a', { href: '#/s/' + s.id, text: s.title + ': whole book' }));
+    nav.appendChild(h('a', { class: 'whole' + (hereUnit ? '' : ' here'), href: '#/s/' + s.id, text: s.title + ': the whole book' }));
+    // Stages, then chapters; only the chapter you are in is open, so the list stays a short map, not a wall of links.
     b.stages.forEach(function (st, i) {
-      nav.appendChild(h('div', { class: 'side-title', text: 'Stage ' + (i + 1) + ': ' + st.name }));
+      nav.appendChild(h('p', { class: 'side-title' }, h('span', { text: 'Stage ' + (i + 1) }), st.name));
       st.chapters.forEach(function (c) {
         var us = unitsForChapter(b, c.n);
-        nav.appendChild(us.length ? h('a', { href: '#/u/' + us[0].id, text: c.n + '. ' + c.title }) : h('span', { class: 'off', text: c.n + '. ' + c.title }));
-        us.forEach(function (u) { nav.appendChild(h('a', { class: 'unit' + (u === hereUnit ? ' here' : ''), href: '#/u/' + u.id, text: u.title, 'aria-current': u === hereUnit ? 'page' : null })); });
+        var name = [h('span', { class: 'n', text: c.n }), h('span', { text: c.title })];
+        if (!us.length) { nav.appendChild(h('span', { class: 'ch off' }, name)); return; }
+        nav.appendChild(h('details', { class: 'ch', open: us.indexOf(hereUnit) >= 0 }, h('summary', null, name),
+          us.map(function (u) {
+            var p = progress(u);
+            return h('a', { class: 'unit' + (u === hereUnit ? ' here' : '') + (p >= 1 ? ' fin' : ''), href: '#/u/' + u.id, text: u.title, 'aria-current': u === hereUnit ? 'page' : null });
+          })));
       });
     });
     side.appendChild(nav);
@@ -106,6 +114,7 @@
   }
   function show(nodes, title) {
     main.textContent = '';
+    document.body.classList.remove('nav-open');
     add(main, nodes);
     document.title = title ? title + ' · UPSC Prepare' : 'UPSC Prepare: study from the book';
     window.scrollTo(0, 0);
@@ -132,10 +141,12 @@
     ]);
   }
 
-  function continueCard(u) {
+  function continueCard(u, word) {
+    var p = progress(u);
     return h('a', { class: 'continue', href: '#/u/' + u.id },
-      h('p', { class: 'label', text: 'Continue' }), h('h3', { text: u.title }), bar(progress(u)));
+      h('p', { class: 'label', text: (word || 'Continue') + (p > 0 && p < 1 ? ', ' + Math.round(p * 100) + '% read' : '') }), h('h3', { text: u.title }), p > 0 ? bar(p) : null);
   }
+  function stat(n, what) { return h('div', null, h('b', { text: String(n) }), h('span', { text: what })); }
 
   function book(sid) {
     var s = DATA.subjects.filter(function (x) { return x.id === sid; })[0];
@@ -145,40 +156,48 @@
     var last = unitById(load('book-last', null));
     setCrumbs([{ t: 'Books', href: '#/' }, { t: s.title }]);
     setSide(s, null);
-    show([
-      h('p', { class: 'label', text: 'Ring ' + b.ring + ': the standard book' }),
-      h('h1', { text: b.title }),
-      h('small', { text: b.publisher + ', ' + b.edition + ' edition. The book’s own data is as of ' + b.dataAsOf + '; units bring it up to date from official sources.' }),
-      h('div', { class: 'box' },
-        h('h3', { text: plural(s.units.length, 'unit') + ' ready, ' + done + ' finished' }),
-        h('small', { text: 'Each unit teaches a part of the book from zero, in four groups: Learn, See it, Go deeper, Test yourself.' }),
-        h('small', { text: s.unitCoverage.taught + ' of ' + s.unitCoverage.entries + ' book sections taught so far.' }),
-        last && subjectOfUnit(last) === s ? continueCard(last) : null),
-      h('h2', { text: 'Read it in three passes' }),
-      h('small', { text: 'Read one layer across all chapters before going deeper: the big picture first.' }),
-      h('ul', { class: 'layers' }, Object.keys(s.layers).map(function (k) {
-        var l = s.layers[k];
-        return h('li', null, h('span', { class: 'dot l' + k }), h('div', null, h('h3', null, l.name + ' ', h('small', { style: 'display:inline', text: '· ' + (b.pagesByLayer[k] || 0) + ' pages' })), h('small', { text: l.what })));
-      })),
-      b.stages.map(function (st, i) {
-        return [
-          h('h2', { text: 'Stage ' + (i + 1) + ': ' + st.name }),
-          i === 0 ? h('small', { text: 'Start here. Each stage builds on the one before.' }) : null,
-          st.chapters.map(function (c) { return chapter(b, c); }),
-        ];
-      }),
-      s.thin.length ? [
+    show(h('div', { class: 'page' },
+      // Hero: what the book is on the left, the one next action on the right (one focal point, goal-gradient).
+      h('header', { class: 'hero' },
+        h('div', null,
+          h('p', { class: 'label', text: 'Ring ' + b.ring + ': the standard book' }),
+          h('h1', { text: b.title }),
+          h('p', { class: 'lede', text: b.publisher + ', ' + b.edition + ' edition. The book’s own data is as of ' + b.dataAsOf + '; units bring it up to date from official sources.' })),
+        last && subjectOfUnit(last) === s ? continueCard(last) : continueCard(s.units[0], 'Start here')),
+      h('div', { class: 'stats' },
+        stat(s.units.length, 'units ready'), stat(done, 'finished'),
+        stat(s.unitCoverage.taught + ' / ' + s.unitCoverage.entries, 'book sections taught')),
+      h('section', { class: 'block' },
+        h('h2', { text: 'Read it in three passes' }),
+        h('p', { class: 'hint', text: 'Read one layer across all chapters before going deeper: the big picture first.' }),
+        h('ol', { class: 'passes' }, Object.keys(s.layers).map(function (k) {
+          var l = s.layers[k];
+          return h('li', { class: 'l' + k }, h('span', { class: 'pass-n', text: 'Pass ' + k }), h('h3', { text: l.name }), h('p', { class: 'hint', text: l.what }), h('span', { class: 'pages', text: (b.pagesByLayer[k] || 0) + ' pages' }));
+        }))),
+      // Stages as one path down the page: a numbered marker per stage on a single line (a real sequence, so numbered).
+      h('section', { class: 'block' },
+        h('h2', { text: 'The path through the book' }),
+        h('p', { class: 'hint', text: 'Start at stage 1. Each stage builds on the one before. Open a chapter to see its units and every section of the book.' }),
+        h('ol', { class: 'path' }, b.stages.map(function (st, i) {
+          var cu = [].concat.apply([], st.chapters.map(function (c) { return unitsForChapter(b, c.n); }));
+          var cd = cu.filter(function (u) { return progress(u) >= 1; }).length;
+          return h('li', { class: 'stage' + (cu.length && cd === cu.length ? ' fin' : '') },
+            h('span', { class: 'stage-n', text: String(i + 1) }),
+            h('div', { class: 'stage-body' },
+              h('h3', { class: 'stage-name', text: st.name }),
+              h('p', { class: 'hint', text: plural(st.chapters.length, 'chapter') + ', ' + plural(cu.length, 'unit') + (cd ? ', ' + cd + ' finished' : '') }),
+              h('div', { class: 'chapters' }, st.chapters.map(function (c) { return chapter(b, c); }))));
+        }))),
+      s.thin.length ? h('section', { class: 'block' },
         h('h2', { text: 'Where the book is thin' }),
-        h('small', { text: 'Syllabus lines it covers lightly, and where the units fill them from.' }),
-        s.thin.map(function (t) { return h('div', { class: 'chapter', style: 'padding:10px 0' }, h('h3', { text: t.need }), h('small', { text: 'Fill from: ' + t.fill })); }),
-      ] : null,
+        h('p', { class: 'hint', text: 'Syllabus lines it covers lightly, and where the units fill them from.' }),
+        h('div', { class: 'thin' }, s.thin.map(function (t) { return h('div', null, h('h3', { text: t.need }), h('p', { class: 'hint', text: 'Fill from: ' + t.fill })); }))) : null,
       why([
-        ['Stages, core first', 'New ideas stick when they hang on ones you already have (advance organiser, schema building).'],
+        ['Stages as one path, core first', 'New ideas stick when they hang on ones you already have (advance organiser, schema building).'],
         ['Chapters closed until opened', 'One chapter at a time keeps the page light (progressive disclosure, cognitive load).'],
-        ['A dot per section for its layer', 'You see at a glance what to read now and what to leave for a later pass (spiral curriculum).'],
-        ['Continue on top with a bar', 'Picking up where you stopped is one click, and a part-filled bar pulls you to finish (Zeigarnik, goal-gradient).'],
-      ]),
-    ], s.title);
+        ['Three passes side by side', 'You see the whole plan at once and what to leave for a later pass (spiral curriculum).'],
+        ['Continue at the top', 'Picking up where you stopped is one click, and a part-filled bar pulls you to finish (Zeigarnik, goal-gradient).'],
+      ])), s.title);
   }
 
   function chapter(b, c) {
@@ -187,13 +206,13 @@
     var d = h('details', { class: 'chapter' },
       h('summary', null,
         h('span', { class: 'num' + (us.length ? ' has' : ''), text: c.n }),
-        h('span', null, h('h3', { text: c.title }), h('small', { text: c.pages + ' pages' + (c.needs.length ? ' · after Ch ' + c.needs.join(', ') : '') + ' · ' + (us.length ? plural(us.length, 'unit') + ' ready' : 'units coming') }))));
+        h('span', null, h('h3', { text: c.title }), h('small', { text: c.pages + ' pages, ' + (us.length ? plural(us.length, 'unit') + ' ready' : 'units coming') + (c.needs.length ? '. Read after chapter ' + c.needs.join(', ') : '') }))));
     var inner = h('div', { class: 'inner' },
       us.map(function (u) {
         var p = progress(u);
         return h('a', { class: 'unitcard', href: '#/u/' + u.id },
-          h('p', { class: 'label', text: 'Unit · pages ' + u.pages }), h('h3', { text: u.title }),
-          h('small', { text: p >= 1 ? 'Finished' : p > 0 ? Math.round(p * 100) + '% read' : u.sections.length + ' parts · ' + u.cards.length + ' cards · ' + u.mcqs.length + ' questions' }), bar(p));
+          h('h3', { text: u.title }),
+          h('small', { text: 'Pages ' + u.pages + '. ' + (p >= 1 ? 'Finished' : p > 0 ? Math.round(p * 100) + '% read' : u.sections.length + ' parts, ' + u.cards.length + ' cards, ' + u.mcqs.length + ' questions') }), bar(p));
       }),
       row ? h('ul', { class: 'toc' }, [].concat.apply([], row[5].map(function (r) {
         return [tocLine(r, false)].concat(r[5].map(function (k) { return tocLine(k, true); }));
@@ -204,7 +223,7 @@
   function tocLine(r, sub) {
     return h('li', { class: sub ? 'sub' : null },
       h('span', { class: 'dot sm l' + r[3], title: 'Layer ' + r[3] }),
-      h('span', { class: 't' }, r[0] + ' ' + r[1], r[6] ? h('span', { class: 'stale', text: ' · update: ' + r[6] }) : null),
+      h('span', { class: 't' }, r[0] + ' ' + r[1], r[6] ? h('span', { class: 'stale', text: ' (update: ' + r[6] + ')' }) : null),
       h('span', { class: 'p', text: 'p' + r[2] }));
   }
 
@@ -218,52 +237,101 @@
     setSide(s, u);
     var read = readOf(u);
     var gi = GROUPS.indexOf(g), next = GROUPS[gi + 1];
-    show([
-      h('p', { class: 'label', text: 'Book sections ' + u.bookSections[0] + '–' + u.bookSections[u.bookSections.length - 1] + ' · pages ' + u.pages }),
-      h('h1', { text: u.title }),
-      h('small', { text: u.time }),
-      h('p', { style: 'margin-top:8px' }, u.syllabus.map(function (t) { return h('small', { text: 'Syllabus: ' + (s.topicTitles[t] || t) }); })),
-      u.buildsOn.length ? h('small', { text: 'Builds on: ' + u.buildsOn.join(', ') + '.' }) : null,
-      u.ring1.length ? h('small', { text: 'Ring 1 first: NCERT ' + u.ring1.join(', ') + '.' }) : null,
-      bar(progress(u)),
-      h('small', { style: 'margin-top:4px', text: read.length + ' of ' + u.sections.length + ' parts done · facts checked ' + u.checked }),
-      h('div', { class: 'tabs', role: 'tablist' }, GROUPS.map(function (x, i) {
-        var ss = u.sections.filter(function (q) { return q.group === x.id; });
-        var dn = ss.filter(function (q) { return read.indexOf(q.id) >= 0; }).length;
-        return h('button', {
-          role: 'tab', 'aria-selected': String(x === g), class: dn === ss.length ? 'full' : null,
-          'aria-label': x.title + ', ' + dn + ' of ' + ss.length + ' done',
-          onclick: function () { location.hash = '#/u/' + u.id + '/' + x.id; },
-        }, h('b', { text: dn === ss.length ? '✓' : String(i + 1) }), h('span', { text: x.title }));
-      })),
-      h('small', { style: 'margin-top:8px', text: g.hint }),
-      u.sections.filter(function (q) { return q.group === g.id; }).map(function (q) { return part(u, q, read.indexOf(q.id) >= 0); }),
-      next ? h('a', { class: 'btn next wide', href: '#/u/' + u.id + '/' + next.id, text: 'Next: ' + next.title }) : h('a', { class: 'btn quiet wide', href: '#/s/' + s.id, text: 'Back to the book' }),
+    var parts = u.sections.filter(function (q) { return q.group === g.id; });
+    var pr = progress(u);
+    var facts = h('dl', { class: 'facts' },
+      fact('Syllabus', u.syllabus.map(function (t) { return h('span', { text: s.topicTitles[t] || t }); })),
+      u.ring1.length ? fact('Read first', 'NCERT ' + u.ring1.join('; ')) : null,
+      u.buildsOn.length ? fact('Builds on', u.buildsOn.join(', ')) : null,
+      fact('Time', u.time),
+      fact('Facts checked', u.checked));
+    var reading = h('div', { class: 'reading' },
+      // One cover per screen: the unit's name and how far you are, in the chakra blue (visual system).
+      h('header', { class: 'cover' },
+        h('p', { class: 'label', text: 'Pages ' + u.pages + ', book sections ' + u.bookSections[0] + ' to ' + u.bookSections[u.bookSections.length - 1] }),
+        h('h1', { text: u.title }),
+        h('div', { class: 'cover-prog' }, bar(pr), h('span', { text: read.length + ' of ' + u.sections.length + ' parts done' }))),
+      // Reference facts closed on a phone and a narrow desk; on a wide screen they sit in the right rail instead.
+      h('details', { class: 'about' }, h('summary', { text: 'About this unit: syllabus, what to read first, time' }), facts.cloneNode(true)),
+      steps(u, g, read),
+      h('p', { class: 'step-hint' }, h('b', { text: 'Step ' + (gi + 1) + ' of 4. ' }), g.hint + '.'),
+      parts.map(function (q, k) { return part(u, q, read.indexOf(q.id) >= 0, k, parts.length); }),
+      h('div', { class: 'step-end' },
+        next ? [h('p', { class: 'hint', text: 'That is step ' + (gi + 1) + '. Next: ' + next.hint.charAt(0).toLowerCase() + next.hint.slice(1) + '.' }),
+          h('a', { class: 'btn next', href: '#/u/' + u.id + '/' + next.id, text: 'Go to ' + next.title })]
+          : [h('p', { class: 'hint', text: 'That is the whole unit. Come back tomorrow for the cards, then move on.' }),
+            nextUnit(s, u) ? h('a', { class: 'btn next', href: '#/u/' + nextUnit(s, u).id, text: 'Next unit' }) : null,
+            h('a', { class: 'btn quiet', href: '#/s/' + s.id, text: 'Back to the book' })]),
       why([
-        ['Four groups, one on screen', 'Fifteen parts at once is a wall; four steps are startable (chunking, cognitive load).'],
+        ['Four steps, one on screen', 'Fifteen parts at once is a wall; four steps are startable (chunking, cognitive load).'],
+        ['A step bar that fills', 'Seeing how close the end is makes you finish (goal-gradient, endowed progress).'],
         ['Words and a story before definitions', 'A plain picture first gives the exact terms something to attach to (advance organiser, concrete before abstract).'],
-        ['Tree beside the text', 'Words plus a picture are remembered better than words alone (dual coding).'],
+        ['Parts listed beside the text', 'You always know where you are and what is left, without scrolling (orientation, cognitive load).'],
         ['Explain it back before the answers', 'Producing it shows what you really know (Feynman technique, generation effect).'],
-        ['Questions answer instantly', 'Quick feedback fixes errors while fresh (testing effect).'],
-      ]),
-    ], u.title);
+      ]));
+    var rail = h('aside', { class: 'rail', 'aria-label': 'In this step' },
+      h('p', { class: 'rail-title', text: 'In this step' }),
+      h('ol', { class: 'rail-parts' }, parts.map(function (q) {
+        return h('li', { class: read.indexOf(q.id) >= 0 ? 'fin' : null }, h('a', { href: '#/u/' + u.id + '/' + g.id, 'data-part': q.id, text: shortTitle(q.title),
+          onclick: function (e) { e.preventDefault(); var t = document.getElementById(q.id); if (t) t.scrollIntoView({ block: 'start' }); } }));
+      })),
+      h('p', { class: 'rail-title', text: 'About this unit' }), facts);
+    show(h('div', { class: 'unit-grid' }, reading, rail), u.title);
+    spy(rail);
   }
 
-  function part(u, q, done) {
-    var title = q.title.replace(/\s*\(.*\)\s*$/, '');
+  function shortTitle(t) { return t.replace(/\s*\(.*\)\s*$/, ''); }
+  function nextUnit(s, u) { var i = s.units.indexOf(u); return s.units[i + 1]; }
+
+  /** The four steps as one bar: a filled circle for done, the current one in blue, a line joining them. */
+  function steps(u, g, read) {
+    return h('nav', { class: 'steps', 'aria-label': 'Steps in this unit' }, GROUPS.map(function (x, i) {
+      var ss = u.sections.filter(function (q) { return q.group === x.id; });
+      var dn = ss.filter(function (q) { return read.indexOf(q.id) >= 0; }).length;
+      var cls = 'step' + (x === g ? ' now' : '') + (dn === ss.length ? ' fin' : '');
+      return h('a', { class: cls, href: '#/u/' + u.id + '/' + x.id, 'aria-current': x === g ? 'step' : null, 'aria-label': x.title + ', ' + dn + ' of ' + ss.length + ' done' },
+        h('span', { class: 'step-dot', text: dn === ss.length ? '✓' : String(i + 1) }),
+        h('span', { class: 'step-name', text: x.title }),
+        h('span', { class: 'step-count', text: dn + ' of ' + ss.length }));
+    }));
+  }
+
+  /** Marks the part you are reading in the rail. Only changes a highlight, no motion. */
+  var spyObs = null;
+  function spy(rail) {
+    if (spyObs) spyObs.disconnect();
+    if (!('IntersectionObserver' in window)) return;
+    spyObs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        rail.querySelectorAll('a[data-part]').forEach(function (a) { a.classList.toggle('here', a.getAttribute('data-part') === e.target.id); });
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    main.querySelectorAll('section.part').forEach(function (x) { spyObs.observe(x); });
+  }
+
+  function fact(k, v) { return h('div', null, h('dt', { text: k }), h('dd', null, v)); }
+
+  function part(u, q, done, k, n) {
+    var title = shortTitle(q.title);
     var sub = (q.title.match(/\((.*)\)\s*$/) || [])[1];
-    var sec = h('section', { class: 'part', id: q.id },
-      h('header', null, h('h2', { style: 'margin:0', text: title }), sub ? h('span', { class: 'sub', text: sub }) : null, done ? h('span', { class: 'ok', text: '✓ done' }) : null));
+    var sec = h('section', { class: 'part' + (done ? ' fin' : ''), id: q.id },
+      h('header', null,
+        h('p', { class: 'part-n', text: 'Part ' + (k + 1) + ' of ' + n }),
+        h('h2', { text: title }),
+        sub ? h('p', { class: 'hint', text: sub.charAt(0).toUpperCase() + sub.slice(1) }) : null));
     if (q.special === 'tree') sec.appendChild(tree(u.tree));
     if (q.special === 'explain') sec.appendChild(explain(u));
     if (q.special === 'cards') sec.appendChild(cards(u));
     if (q.special === 'mcqs') sec.appendChild(mcqs(u));
-    if (q.special === 'trend') sec.appendChild(h('p', { class: 'muted', text: 'Older figures are kept on purpose. Say the year with the number: "that was the 2023-24 figure; it is now…"' }));
+    if (q.special === 'trend') sec.appendChild(h('p', { class: 'hint', text: 'Older figures are kept on purpose. Say the year with the number: "that was the 2023-24 figure; it is now…"' }));
     if (q.blocks.length) sec.appendChild(blocks(q.blocks));
-    sec.appendChild(h('button', {
-      class: 'btn quiet', style: 'margin-top:14px', type: 'button', text: done ? '✓ Done (click to undo)' : 'Got it',
-      onclick: function () { markRead(u, q.id, !done); var y = window.scrollY; route(); window.scrollTo(0, y); },
-    }));
+    sec.appendChild(h('footer', { class: 'part-end' },
+      h('button', {
+        class: 'btn ' + (done ? 'quiet' : 'primary'), type: 'button', text: done ? 'Done. Click to undo' : 'Got it',
+        onclick: function () { markRead(u, q.id, !done); var y = window.scrollY; route(); window.scrollTo(0, y); },
+      }),
+      h('span', { class: 'hint', text: done ? 'Marked as understood' : 'Click when you could explain this part to someone' })));
     return sec;
   }
 
@@ -326,7 +394,7 @@
   function explain(u) {
     var key = 'book-explain-' + u.id, saved = load(key, {});
     return h('div', null,
-      h('small', { text: 'Write it as if teaching a Class 10 student, without looking. Then open the key points and tick the ones you said.' }),
+      h('p', { class: 'hint', text: 'Write it as if teaching a Class 10 student, without looking. Then open the key points and tick the ones you said.' }),
       u.explain.map(function (e, i) {
         var box = h('div', { class: 'box', hidden: true });
         var btn = h('button', { class: 'btn quiet', type: 'button', style: 'margin-top:8px' });
@@ -348,12 +416,12 @@
 
   function cards(u) {
     return h('div', { class: 'flash' },
-      h('small', { text: 'Say the answer out loud, then click to check. On the phone, one tap adds these to your revision deck.' }),
+      h('p', { class: 'hint', text: 'Say the answer out loud, then click to check. On the phone, one tap adds these to your revision deck.' }),
       u.cards.map(function (c, i) {
         var on = false;
         var body = rich('div', c.q);
         var tag = h('small', { text: 'click' });
-        var b = h('button', { type: 'button', 'aria-label': plain(c.q) }, h('div', { class: 'row' }, h('span', { class: 'label', text: 'Card ' + (i + 1) + (c.refresh ? ' · refresh with new data' : '') }), tag), body);
+        var b = h('button', { type: 'button', 'aria-label': plain(c.q) }, h('div', { class: 'row' }, h('span', { class: 'label', text: 'Card ' + (i + 1) + (c.refresh ? ', refresh with new data' : '') }), tag), body);
         b.addEventListener('click', function () {
           on = !on;
           var nb = rich('div', on ? c.a : c.q);
@@ -408,6 +476,11 @@
     if (p[0] === 'u' && p[1]) return unit(p[1], p[2]);
     return home();
   }
+
+  // ---------- contents drawer (phone and narrow screens) ----------
+  document.getElementById('navbtn').addEventListener('click', function () { document.body.classList.toggle('nav-open'); });
+  side.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) document.body.classList.remove('nav-open'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.body.classList.remove('nav-open'); });
 
   // ---------- theme ----------
   var th = load('web-theme', null);
