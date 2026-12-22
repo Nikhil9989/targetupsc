@@ -139,20 +139,23 @@
   function tree(body, root) {
     var wrap = el('div', 'tree');
     wrap.appendChild(el('div', 'root', root.k));
-    (root.kids || []).forEach(function (c) {
+    var kids = root.kids || [], grid = el('div', 'cols');
+    // Up to four branches side by side; more go into two rows, so no column gets too thin to read.
+    grid.style.gridTemplateColumns = 'repeat(' + (kids.length <= 4 ? kids.length : Math.ceil(kids.length / 2)) + ', minmax(0, 1fr))';
+    wrap.appendChild(grid);
+    kids.forEach(function (c) {
       var col = el('div', 'col');
       col.appendChild(label('k', c));
       (c.kids || []).forEach(function (g) {
         var n1 = el('div', 'n1'); n1.appendChild(label('k', g)); col.appendChild(n1);
         (g.kids || []).forEach(function (h) { var n2 = el('div', 'n2'); n2.appendChild(label('k', h)); col.appendChild(n2); });
       });
-      wrap.appendChild(col);
+      grid.appendChild(col);
     });
     body.appendChild(wrap);
-    var size = 1;
-    while ((full(body) || [].some.call(wrap.querySelectorAll('.col'), function (c) { return c.scrollHeight > c.clientHeight + 1; })) && size > 0.55) {
-      size -= 0.05; wrap.style.zoom = size; wrap.style.height = (100 / size) + '%';
-    }
+    var size = 25;
+    var over = function () { return full(body) || [].some.call(wrap.querySelectorAll('.col'), function (c) { return c.scrollHeight > c.clientHeight + 1; }); };
+    while (over() && size > 14) { size -= 1; wrap.style.fontSize = size + 'px'; }
   }
   function label(cls, n) {
     var d = el('div');
@@ -181,6 +184,8 @@
       bar.appendChild(fill);
       s.appendChild(bar);
     });
+    // Anything still cut off is reported by the renderer.
+    window.DECK_WARN = slides.map(function (s, i) { var b = s.querySelector('.body'); return b && full(b) ? i + 1 : 0; }).filter(Boolean);
     window.DECK_READY = true;
   });
 })();

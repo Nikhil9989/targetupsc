@@ -12,6 +12,7 @@ for (const pair of process.argv.slice(2)) {
   await page.waitForFunction(() => window.DECK_READY === true, null, { timeout: 60000 });
   const n = await page.evaluate(() => document.querySelectorAll('.slide').length);
   await page.pdf({ path: out, width: '1600px', height: '900px', printBackground: true, preferCSSPageSize: true });
-  console.log(`${out}: ${n} slides`);
+  const warn = await page.evaluate(() => window.DECK_WARN || []);
+  console.log(`${out}: ${n} slides` + (warn.length ? `, text cut off on slide ${warn.join(', ')}` : ''));
 }
 await browser.close();
