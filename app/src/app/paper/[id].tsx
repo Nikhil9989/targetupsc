@@ -2,7 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { Bar, Box, Button, Chip, LinkRow, Row, Screen, Section, T, Why } from '@/components/ui';
+import { Bar, Box, Button, Chip, LinkRow, Row, Screen, Section, T } from '@/components/ui';
 import { Tag } from '@/components/paper-role';
 import { getCov } from '@/core/coverage';
 import { useProfile } from '@/core/profile';
@@ -140,14 +140,6 @@ export default function PaperPage() {
         </Row>
       ) : null}
 
-      <Why
-        items={[
-          ['"What it really is" first', 'One sentence of purpose before the detail gives every fact a place to go (advance organiser).'],
-          ['Numbered steps', 'A short ordered list turns a big paper into the next thing to do (implementation intentions, chunking).'],
-          ['The trap in amber', 'One known mistake, named before you make it, is easier to avoid (pre-mortem). Amber, not red, to warn without alarm.'],
-          ['Topics folded by block', 'You open only the block you need (progressive disclosure, Hick’s law); the bar shows how close it is to done (goal-gradient).'],
-        ]}
-      />
     </Screen>
   );
 }

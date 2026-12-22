@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 
-import { Box, Button, Row, Screen, Section, T, Why } from '@/components/ui';
+import { Box, Button, Row, Screen, Section, T } from '@/components/ui';
 import { aiConfigured } from '@/ai/client';
 import { getSync } from '@/content/studio';
 import { space, usePalette } from '@/theme/tokens';
@@ -79,12 +79,6 @@ export default function Connect() {
         <Button kind="next" label="Open Settings to pair" onPress={() => router.push('/settings')} />
       </Row>
 
-      <Why
-        items={[
-          ['What you lose without it, said plainly', 'Knowing exactly what works now removes the worry about what doesn’t (uncertainty reduction).'],
-          ['Four numbered steps', 'A one-time job broken into small, concrete actions is easier to start (chunking, implementation intentions).'],
-        ]}
-      />
     </Screen>
   );
 }

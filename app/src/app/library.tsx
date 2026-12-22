@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, TextInput, View } from 'react-native';
 
-import { Box, Chip, LinkRow, Row, Screen, Section, T, Why } from '@/components/ui';
+import { Box, Chip, LinkRow, Row, Screen, Section, T } from '@/components/ui';
 import { getCov } from '@/core/coverage';
 import { SUBJECTS } from '@/content/books';
 import { getPacks, packsInOrder, type Pack } from '@/content/packs';
@@ -112,13 +112,6 @@ export default function Library() {
         )}
       </Section>
 
-      <Why
-        items={[
-          ['Organised like the syllabus', 'Every note sits under the paper and topic it serves, so finding it costs nothing (chunking, retrieval cues).'],
-          ['Your notes are searchable', 'Writing in your own words, then finding it fast, makes notes worth keeping (generation effect).'],
-          ['A dot for coverage', 'You always see where a topic stands (visible progress).'],
-        ]}
-      />
     </Screen>
   );
 }

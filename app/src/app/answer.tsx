@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, TextInput, View } from 'react-native';
 
 import { aiConfigured, noteAiCall, reviewAnswer, type AnswerReview } from '@/ai/client';
-import { Bar, Box, Button, Chip, Ring, Row, Screen, Section, Sheet, T, Why } from '@/components/ui';
+import { Bar, Box, Button, Chip, Ring, Row, Screen, Section, Sheet, T } from '@/components/ui';
 import { addCard, deckPaperOfTopic, getDeck } from '@/core/deck';
 import { dayNo, istDate } from '@/core/time';
 import { AW_KEY, countWords, DIRECTIVES, GROUPS, KINDS, marks, offlineReview, question, QUESTIONS, reviewed, RUBRIC, todaysQuestion, TRY, type AwQuestion, type AwRecord, type Kind } from '@/content/answers';
@@ -138,15 +138,6 @@ function Home({ onStart }: { onStart: (q: AwQuestion) => void }) {
           </Pressable>
         ))}
       </Section>
-
-      <Why
-        items={[
-          ['One answer a day', 'The theme’s closing answer, small and daily, beats a weekend marathon (spacing). The week count resets on Monday, so a missed day never wipes out a good week.'],
-          ['Paper first', 'Mains is handwritten. Writing on paper and photographing it trains the hand and the clock together (transfer-appropriate processing).'],
-          ['Guess before the marks', 'Predicting your own score first builds the judgement you need alone in the hall (calibration).'],
-          ['One fix at a time', 'A single focus row carries to the next answer, instead of a list of everything wrong (cognitive load).'],
-        ]}
-      />
 
       <Sheet open={group != null} onClose={() => setGroup(null)} title={group != null ? GROUPS[group].n : ''}>
         {group != null

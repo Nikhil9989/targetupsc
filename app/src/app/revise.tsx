@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { ScrollView, TextInput, View } from 'react-native';
 
-import { Bar, Box, Button, Chip, Ring, Row, Screen, Section, Sheet, T, Why } from '@/components/ui';
+import { Bar, Box, Button, Chip, Ring, Row, Screen, Section, Sheet, T } from '@/components/ui';
 import {
   DECK_KEY,
   SECS_PER_CARD,
@@ -137,9 +137,9 @@ export default function Revise() {
         <Box tone="soft" style={{ marginTop: space.lg }}>
           <T v="h2">Your deck starts empty</T>
           <T v="body" style={{ marginTop: space.sm }}>
-            Every card here will be one you made from your own study: closing a theme in Learn, a quiz question you missed, a news story, a gap in your explanation, or a lecture Studio processed.
+            Every card here will be one you made from your own study: a unit’s flashcards, a quiz question you missed, a news story, a gap in your explanation, or a lecture Studio processed.
           </T>
-          <Button kind="next" label="Start today’s theme" onPress={() => router.push('/learn')} style={{ marginTop: space.md }} />
+          <Button kind="next" label="Start today’s unit" onPress={() => router.push('/learn')} style={{ marginTop: space.md }} />
         </Box>
       ) : (
         <Box tone="done" style={{ marginTop: space.lg, alignItems: 'center' }}>
@@ -224,19 +224,6 @@ export default function Revise() {
           ))}
         </Section>
       ) : null}
-
-      <Why
-        items={[
-          ['Recall before you see the answer', 'Trying to remember strengthens memory far more than rereading (testing effect).'],
-          ['Each button shows when the card returns', 'You see the cost of “Easy” before you press it, which keeps ratings honest (metacognition).'],
-          ['Intervals that grow', 'Each card returns just before you’d forget it (spacing effect; FSRS models each card’s memory).'],
-          ['Papers mixed in the queue', 'Switching between subjects feels harder but sticks better (interleaving).'],
-          ['“Just 10” on a heavy day', 'A small start beats skipping (foot in the door, Zeigarnik).'],
-          ['Ten new cards a day at most', 'New cards make tomorrow’s reviews; a cap keeps the load steady (cognitive load).'],
-          ['Lecture cards wait in an inbox', 'You keep the ones worth it, three at a time (choice, chunking).'],
-          ['Stubborn cards in amber, with Rewrite', 'A card missed again and again is usually badly written. Your own words fix it (generation effect). No red.'],
-        ]}
-      />
 
       <Sheet open={!!edit} onClose={() => setEdit(null)} title="Rewrite in your own words">
         {edit ? <EditCard card={edit} onDone={() => setEdit(null)} /> : null}

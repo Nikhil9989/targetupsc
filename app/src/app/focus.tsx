@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { AppState, Linking, Pressable, TextInput, View } from 'react-native';
 
-import { Box, Button, Chip, Ring, Row, Screen, Section, Sheet, T, Why } from '@/components/ui';
+import { Box, Button, Chip, Ring, Row, Screen, Section, Sheet, T } from '@/components/ui';
 import { hrefOf } from '@/core/block-nav';
 import {
   activeLock,
@@ -308,24 +308,6 @@ export default function Focus() {
         </T>
         {urge.week ? <UrgeBars days={urge.days} /> : null}
       </Section>
-
-      <Why
-        items={[
-          ['Earned unlock', 'The phone opens when the block is done, so finishing is rewarded right away (Premack principle).'],
-          ['Locks set in advance', 'Choices made calmly hold when the urge comes. Loosening waits for a lock to end (precommitment, Ulysses contract).'],
-          ['A reason and a wait', 'Most urges pass within a minute. Writing why and waiting 60 seconds leaves real emergencies open and lets the rest fade (friction, cooling-off).'],
-          ['Breaks stay free', 'Rest between blocks keeps the lock fair, so it doesn’t get switched off (reactance).'],
-          ['Bedtime', 'Sleep is when the day’s learning settles (memory consolidation).'],
-          ['Light days soften it', 'On a hard day the study locks step back and bedtime stays: bending beats breaking (what-the-hell effect).'],
-          ['One saffron action', 'When locked, the only bright button is the task itself (salience).'],
-          ['Study debt', 'Skipped minutes stay on the books until paid back: lost time stings more than a missed goal, and an open debt keeps itself in mind (loss aversion, Zeigarnik effect).'],
-          ['Earned leisure', 'Fun that only opens after the work makes the work the way to it (Premack principle, temptation bundling).'],
-          ['Mock exam hours', 'Practising at the real paper times trains the mind to peak then (context-dependent memory).'],
-          ['Urge log', 'Seeing how often you reach for the phone, and the count falling week by week, weakens the habit (self-monitoring).'],
-          ['Wake-up cards', 'An alarm that needs recall can’t be snoozed half-asleep, and it rides on a habit you already have (habit stacking).'],
-          ['A partner', 'A promise someone else will hear about is kept far more often (social accountability).'],
-        ]}
-      />
 
       <AppPicker
         open={picker === 'allow'}

@@ -30,7 +30,7 @@ const variantStyle = (p: Palette, v: Variant): TextStyle =>
     body: { fontFamily: fonts.body, fontSize: ts.body, lineHeight: 24, color: p.ink },
     // Study reading: one step up and a 1.65 line, so a paragraph of lesson text never feels like a wall.
     read: { fontFamily: fonts.body, fontSize: ts.read, lineHeight: 28, color: p.ink },
-    small: { fontFamily: fonts.body, fontSize: ts.small, lineHeight: 20, color: p.mute },
+    small: { fontFamily: fonts.body, fontSize: ts.small, lineHeight: 21, color: p.mute },
     note: { fontFamily: fonts.body, fontSize: ts.note, lineHeight: 22, color: p.mute },
     // Labels stay in sentence case: quieter than the heading they sit near, never shouting.
     label: { fontFamily: fonts.bodyBold, fontSize: ts.label, lineHeight: 18, color: p.mute },
@@ -258,30 +258,6 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
         </ScrollView>
       </View>
     </Modal>
-  );
-}
-
-/** "Why it looks like this": the psychology behind the screen, folded away. */
-export function Why({ items }: { items: [string, string][] }) {
-  const [open, setOpen] = useState(false);
-  const p = usePalette();
-  return (
-    <View style={{ marginTop: space.xxl }}>
-      <Pressable onPress={() => setOpen(!open)} accessibilityRole="button" accessibilityState={{ expanded: open }}>
-        <T v="h3" color={p.band}>
-          {open ? '▾' : '▸'} Why it looks like this
-        </T>
-      </Pressable>
-      {open &&
-        items.map(([h, b]) => (
-          <T key={h} v="small" style={{ marginTop: space.sm }}>
-            <T v="small" style={{ fontFamily: fonts.bodyBold, color: p.ink }}>
-              {h}.{' '}
-            </T>
-            {b}
-          </T>
-        ))}
-    </View>
   );
 }
 

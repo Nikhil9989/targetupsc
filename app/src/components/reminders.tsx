@@ -17,7 +17,7 @@ import { decline, enable, permission, setKind } from '@/data/notify';
 import { space } from '@/theme/tokens';
 
 const ROWS: { k: ReminderKind; t: string; d: string }[] = [
-  { k: 'morning', t: 'Morning plan', d: 'The first block and today’s theme' },
+  { k: 'morning', t: 'Morning plan', d: 'The first block and today’s unit' },
   { k: 'quiz', t: 'Evening quiz', d: 'Five questions; skipped if done' },
   { k: 'lights', t: 'Lights out', d: 'Eight hours before you wake' },
 ];

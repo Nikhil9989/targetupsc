@@ -2,11 +2,13 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { Bar, Box, LinkRow, Row, Screen, Section, T, Why } from '@/components/ui';
+import { Bar, LinkRow, Row, Screen, Section, T } from '@/components/ui';
 import { DeckRow } from '@/components/slides';
+import { BookHero } from '@/components/book-hero';
 import { useDecks } from '@/content/decks';
 import { READ_KEY, SUBJECTS, subjectOf, tocChapter, unitProgress, unitsForChapter, type Book, type ReadState, type TocRow } from '@/content/books';
 import { useLayerColors } from '@/components/unit-blocks';
+import { plural } from '@/core/time';
 import { useKV } from '@/data/kv';
 import { radius, space, usePalette } from '@/theme/tokens';
 
@@ -17,96 +19,58 @@ import { radius, space, usePalette } from '@/theme/tokens';
 export default function BookScreen() {
   const p = usePalette();
   const lc = useLayerColors();
-  const { subject: sid } = useLocalSearchParams<{ subject?: string }>();
+  const { subject: sid, chapter } = useLocalSearchParams<{ subject?: string; chapter?: string }>();
   const s = subjectOf(sid ?? '') ?? SUBJECTS[0];
   const [read] = useKV<ReadState>(READ_KEY, {});
-  const [last] = useKV<string | null>('book-last', null);
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<string | null>(chapter ?? null);
   const decks = useDecks();
   if (!s) return <Screen back="Back" title="Books"><T v="body" style={{ marginTop: space.lg }}>No books mapped yet.</T></Screen>;
   const b = s.books[0];
-  const lastUnit = s.units.find((u) => u.id === last);
   const done = s.units.filter((u) => unitProgress(u, read) >= 1).length;
   const deckCount = decks.filter((d) => d.subject === s.id).length;
 
   return (
     <Screen back="Back" title={s.title}>
-      <T v="label" style={{ marginTop: space.lg }}>
-        Ring {b.ring}: the standard book
+      <T v="h1" style={{ marginTop: space.lg }}>
+        {s.title}
       </T>
-      <T v="h1">{b.title}</T>
       <T v="small">
-        {b.publisher}, {b.edition} edition. The book’s own data is as of {b.dataAsOf}; units bring it up to date from official sources.
+        {b.title}, {b.publisher}
       </T>
 
-      <Box tone="soft" style={{ marginTop: space.lg }}>
-        <T v="h3">
-          {s.units.length} unit{s.units.length === 1 ? '' : 's'} ready, {done} finished
+      <View style={{ marginTop: space.lg }}>
+        <BookHero subject={s.id} />
+      </View>
+      <View style={{ marginTop: space.lg }}>
+        <Bar value={done / s.units.length} />
+        <T v="small" style={{ marginTop: 6 }}>
+          {done} of {s.units.length} units finished
         </T>
-        <T v="small">Each unit teaches a part of the book from zero, in four groups: Learn, See it, Go deeper, Test yourself.</T>
-        <T v="small" style={{ marginTop: 4 }}>
-          {s.unitCoverage.taught} of {s.unitCoverage.entries} book sections taught so far.
-        </T>
-        {lastUnit ? (
-          <Pressable accessibilityRole="link" onPress={() => router.push(`/unit/${lastUnit.id}`)} style={{ marginTop: space.md, backgroundColor: p.bandBg, borderRadius: radius.md, padding: space.md }}>
-            <T v="label" color={p.onBand}>
-              Continue
-            </T>
-            <T v="h3" color={p.onBand}>
-              {lastUnit.title}
-            </T>
-            <View style={{ marginTop: 6 }}>
-              <Bar value={unitProgress(lastUnit, read)} color={p.sun} track="rgba(255,255,255,0.25)" />
-            </View>
-          </Pressable>
-        ) : null}
-      </Box>
-
-      <View style={{ marginTop: space.md }}>
-        <LinkRow label="Slide decks" hint={deckCount ? `${deckCount} made from these units in NotebookLM. Read through or present.` : 'None yet. Make one in NotebookLM from a unit.'} href="/slides" right={deckCount ? String(deckCount) : undefined} />
       </View>
 
-      <Section title="Read it in three passes" hint="Read one layer across all chapters before going deeper: the big picture first.">
+      <View style={{ marginTop: space.md }}>
+        <LinkRow label="Slide decks" hint={deckCount ? undefined : 'None yet'} href="/slides" right={deckCount ? String(deckCount) : undefined} />
+      </View>
+
+      {/* The key to the dots in each chapter. What each pass is for is on the website. */}
+      <Row style={{ marginTop: space.lg, flexWrap: 'wrap' }} gap={space.md}>
         {Object.entries(s.layers).map(([k, l]) => (
-          <Row key={k} style={{ alignItems: 'flex-start', marginBottom: space.sm }}>
-            <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: lc[+k], marginTop: 6 }} />
-            <View style={{ flex: 1 }}>
-              <T v="h3">
-                {l.name} <T v="small">· {b.pagesByLayer[k] ?? 0} pages</T>
-              </T>
-              <T v="small">{l.what}</T>
-            </View>
+          <Row key={k} gap={6}>
+            <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: lc[+k] }} />
+            <T v="small">
+              Pass {k}: {l.name.toLowerCase().replace('india', 'India')}
+            </T>
           </Row>
         ))}
-      </Section>
+      </Row>
 
       {b.stages.map((st, i) => (
-        <Section key={st.name} title={`Stage ${i + 1}: ${st.name}`} hint={i === 0 ? 'Start here. Each stage builds on the one before.' : undefined}>
+        <Section key={st.name} title={`Stage ${i + 1}: ${st.name}`}>
           {st.chapters.map((c) => (
             <Chapter key={c.n} b={b} n={c.n} title={c.title} pages={c.pages} needs={c.needs} open={open === c.n} onToggle={() => setOpen(open === c.n ? null : c.n)} read={read} />
           ))}
         </Section>
       ))}
-
-      {s.thin.length ? (
-        <Section title="Where the book is thin" hint="Syllabus lines it covers lightly, and where the units fill them from.">
-          {s.thin.map((t) => (
-            <View key={t.topic + t.need} style={{ paddingVertical: space.sm, borderBottomWidth: 1, borderBottomColor: p.line }}>
-              <T v="h3">{t.need}</T>
-              <T v="small">Fill from: {t.fill}</T>
-            </View>
-          ))}
-        </Section>
-      ) : null}
-
-      <Why
-        items={[
-          ['Stages, core first', 'New ideas stick when they hang on ones you already have (advance organiser, schema building).'],
-          ['Chapters closed until tapped', 'One chapter at a time keeps the screen light (progressive disclosure, cognitive load).'],
-          ['A dot per section for its layer', 'You see at a glance what to read now and what to leave for a later pass (spiral curriculum).'],
-          ['Continue on top with a bar', 'Picking up where you stopped is one tap, and a part-filled bar pulls you to finish (Zeigarnik, goal-gradient).'],
-        ]}
-      />
     </Screen>
   );
 }
@@ -129,7 +93,7 @@ function Chapter({ b, n, title, pages, needs, open, onToggle, read }: { b: Book;
         <View style={{ flex: 1 }}>
           <T v="h3">{title}</T>
           <T v="small">
-            {pages} pages{needs.length ? ` · after Ch ${needs.join(', ')}` : ''} · {units.length ? `${units.length} unit${units.length === 1 ? '' : 's'} ready` : 'units coming'}
+            {units.length ? `${units.filter((u) => unitProgress(u, read) >= 1).length} of ${plural(units.length, 'unit')} done` : 'Units coming'}{needs.length ? `, after chapter ${needs.join(', ')}` : ''}
           </T>
         </View>
         <T v="h3" color={p.mute}>
@@ -145,9 +109,8 @@ function Chapter({ b, n, title, pages, needs, open, onToggle, read }: { b: Book;
             const pr = unitProgress(u, read);
             return (
               <Pressable key={u.id} accessibilityRole="link" onPress={() => router.push(`/unit/${u.id}`)} style={{ backgroundColor: p.soft, borderRadius: radius.md, padding: space.md, marginBottom: space.sm }}>
-                <T v="label">Unit · pages {u.pages}</T>
                 <T v="h3">{u.title}</T>
-                <T v="small">{pr >= 1 ? 'Finished' : pr > 0 ? `${Math.round(pr * 100)}% read` : `${u.sections.length} parts · ${u.cards.length} cards · ${u.mcqs.length} questions`}</T>
+                <T v="small">{pr >= 1 ? 'Finished' : pr > 0 ? `${Math.round(pr * 100)}% read` : `${u.cards.length} cards, ${u.mcqs.length} questions`}</T>
                 <View style={{ marginTop: 6 }}>
                   <Bar value={pr} color={p.done} />
                 </View>

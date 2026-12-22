@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { Presenter, SlidePager, useWidth } from '@/components/slides';
-import { Button, Row, Screen, T, Why } from '@/components/ui';
+import { Button, Row, Screen, T } from '@/components/ui';
 import { unitById } from '@/content/books';
 import { slideUrl, useDecks } from '@/content/decks';
 import { radius, space, usePalette } from '@/theme/tokens';
@@ -67,13 +67,6 @@ export default function DeckScreen() {
           </T>
         </Pressable>
       ) : null}
-      <Why
-        items={[
-          ['Swipe, or tap the right side', 'Moving on is one small action, so the slides keep pace with your thinking (low friction).'],
-          ['The whole deck in a strip', 'Seeing every slide at once tells you where you are and how much is left (orientation, goal-gradient).'],
-          ['Present turns the phone', 'Full screen on black leaves only the slide to look at (attention, cognitive load).'],
-        ]}
-      />
       {presenting ? (
         <Presenter
           d={d}

@@ -11,7 +11,8 @@
  * No streak threats or guilt: a missed day gets no extra message.
  */
 import type { Profile } from './profile';
-import { dayPlan, today as todayOf } from './schedule';
+import { nextStep } from './book-plan';
+import { dayPlan, shortTitle, today as todayOf } from './schedule';
 import { DAY, dayNo, fromMinutes, hm, IST, isoDay, now } from './time';
 
 export type ReminderKind = 'morning' | 'quiz' | 'lights';
@@ -52,13 +53,16 @@ export function upcoming(profile: Profile, prefs: ReminderPrefs, opts: { from?: 
   const first = dayNo(from);
   const out: Reminder[] = [];
   const times = reminderTimes(profile);
+  const step = nextStep();
+  // Only today and tomorrow can name the unit: further out it may be finished by then.
+  const studyOn = (dn: number, t: ReturnType<typeof todayOf>) => (t.kind === 'sweep' ? 'the Sunday gap sweep' : !step ? t.anchor.title : dn <= first + 1 ? shortTitle(step.unit.title) : 'your next book unit');
   for (let dn = first; dn < first + (opts.days ?? DAYS_AHEAD); dn++) {
     const ms = startOfDay(dn) + 12 * 3600000; // midday of that day, to read its plan
     const t = todayOf(ms);
     const plan = dayPlan(t, profile, isoDay(ms));
-    const theme = t.kind === 'sweep' ? 'the Sunday gap sweep' : t.anchor.title;
+    const theme = studyOn(dn, t);
     const tomorrow = todayOf(ms + DAY);
-    const nextTheme = tomorrow.kind === 'sweep' ? 'the Sunday gap sweep' : tomorrow.anchor.title;
+    const nextTheme = studyOn(dn + 1, tomorrow);
     const second = plan[2] ?? plan[1];
     if (prefs.on.morning)
       out.push({
@@ -66,7 +70,7 @@ export function upcoming(profile: Profile, prefs: ReminderPrefs, opts: { from?: 
         kind: 'morning',
         at: atMinute(dn, times.morning),
         title: `${plan[0].start} · ${plan[0].what} first`,
-        body: `${plan[0].detail}, ${minutes(plan[0])} minutes. Then ${theme}${second && second.act === 'learn' ? ` at ${second.start}` : ''}.`,
+        body: `${plan[0].detail}, ${minutes(plan[0])} minutes. Then ${theme}${second && (second.act === 'learn' || second.act === 'book') ? ` at ${second.start}` : ''}.`,
         url: '/revise',
       });
     if (prefs.on.quiz && !(dn === first && opts.quizDoneToday))
@@ -75,7 +79,7 @@ export function upcoming(profile: Profile, prefs: ReminderPrefs, opts: { from?: 
         kind: 'quiz',
         at: atMinute(dn, times.quiz),
         title: 'Five questions, about five minutes',
-        body: `A quick quiz on what you met today${t.kind === 'anchor' ? ` (${t.anchor.title})` : ''}. Pulling it back out is what makes it stay.`,
+        body: `A quick quiz on what you met today${t.kind === 'anchor' && dn <= first + 1 ? ` (${theme})` : ''}. Pulling it back out is what makes it stay.`,
         url: '/quiz',
       });
     if (prefs.on.lights)

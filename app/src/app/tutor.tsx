@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { ActivityIndicator, Pressable, TextInput, View } from 'react-native';
 
 import { aiConfigured, noteAiCall, tutor, type TutorReply } from '@/ai/client';
-import { Box, Button, Chip, LinkRow, Row, Screen, Section, T, Why } from '@/components/ui';
+import { Box, Button, Chip, LinkRow, Row, Screen, Section, T } from '@/components/ui';
+import { stepOn } from '@/core/book-plan';
 import { addCard, deckPaperOfTopic } from '@/core/deck';
 import { ncertChapter, paperShort, topic, TOPICS } from '@/content/syllabus';
 import { today as todayInfo } from '@/core/schedule';
@@ -77,10 +78,10 @@ export default function TeachMeBetter() {
         {!q ? (
           <>
             <T v="label" style={{ marginTop: space.lg }}>
-              From today’s theme
+              From today’s unit
             </T>
-            {todayInfo()
-              .anchor.topics.slice(0, 3)
+            {(stepOn()?.unit.syllabus ?? todayInfo().anchor.topics)
+              .slice(0, 3)
               .map((id) => topic(id))
               .filter((t): t is NonNullable<typeof t> => !!t)
               .map((t) => (
@@ -232,15 +233,6 @@ export default function TeachMeBetter() {
         </>
       )}
 
-      <Why
-        items={[
-          ['Break it down, skip what you know', 'Working memory holds a few new elements at once; extra explanation of known material slows you down (cognitive load, expertise reversal).'],
-          ['Analogies from your world', 'New ideas attach to what you already know (schema theory, analogical transfer).'],
-          ['One quick check before moving on', 'Feeling you understood is not proof (illusion of competence, testing effect).'],
-          ['Simpler or deeper in one tap', 'Start just above what you know (zone of proximal development).'],
-          ['You can see and change everything', 'A visible reason for each choice keeps you in control (autonomy).'],
-        ]}
-      />
     </Screen>
   );
 }

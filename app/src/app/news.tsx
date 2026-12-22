@@ -3,8 +3,9 @@ import { useMemo, useState } from 'react';
 import { ActivityIndicator, Linking, Pressable, TextInput, View } from 'react-native';
 
 import { aiConfigured, fetchNews, noteAiCall } from '@/ai/client';
-import { Bar, Box, Button, Chip, Row, Screen, Section, Sheet, T, Why } from '@/components/ui';
+import { Bar, Box, Button, Chip, Row, Screen, Section, Sheet, T } from '@/components/ui';
 import { addCard, deckPaperOfTopic, getDeck } from '@/core/deck';
+import { stepOn } from '@/core/book-plan';
 import { useProfile } from '@/core/profile';
 import { today as todayPlan } from '@/core/schedule';
 import { dkey, isoDay } from '@/core/time';
@@ -27,6 +28,7 @@ export default function News() {
   const p = usePalette();
   const [profile] = useProfile();
   const plan = todayPlan();
+  const unitTopics = stepOn()?.unit.syllabus ?? [];
   const [live, setLive] = useKV<Story[] | null>('ca-live-' + dkey(), null);
   const [ca, setCa] = useKV<{ read: string[]; card: string[] }>('hub-ca-' + dkey(), { read: [], card: [] });
   const [mainsQ, setMainsQ] = useKV<string[]>('ca-mains', []);
@@ -140,7 +142,7 @@ export default function News() {
                   <T v="label" color={read(s.id) ? p.done : p.mute}>
                     {read(s.id) ? '✓ Read, ' : i === nextIdx ? 'Next, ' : ''}
                     {fd(s.date)}, {s.papers.map((k) => PAPER_NAME[k] ?? k).join(', ')}
-                    {s.anchors.includes(plan.anchor.id) ? ', Today’s theme' : ''}
+                    {s.topics.some((x) => unitTopics.includes(x)) ? ', on today’s unit' : ''}
                   </T>
                   <T v="h3">{s.h}</T>
                 </Box>
@@ -158,14 +160,6 @@ export default function News() {
       ) : (
         <MonthView months={months} mi={mIdx} setMi={setMi} onTest={(it) => setQuiz({ it, i: 0, show: false, ok: 0 })} />
       )}
-
-      <Why
-        items={[
-          ['Five, then stop', 'A fixed small number ends the endless scroll and the guilt of not reading everything (bounded task).'],
-          ['News on static pegs', 'Each story names the syllabus topic and theme it belongs to, so it is stored where it will be needed (elaboration).'],
-          ['Your words on the card', 'Writing the back yourself makes it stick better than saving a summary (generation effect).'],
-        ]}
-      />
 
       <Sheet open={cur != null} onClose={() => setCur(null)}>
         {cur != null && stories[cur] ? (

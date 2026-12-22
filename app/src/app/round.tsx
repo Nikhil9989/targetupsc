@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 
 import { QuestionBody } from '@/components/question';
-import { Bar, Box, Button, Chip, LinkRow, Row, Screen, Section, T, Why } from '@/components/ui';
+import { Bar, Box, Button, Chip, LinkRow, Row, Screen, Section, T } from '@/components/ui';
 import type { QType } from '@/core/attempts';
 import {
   autoTick,
@@ -92,7 +92,7 @@ function Home({ onStart, busy }: { onStart: (s: RoundSlot) => void; busy: boolea
           </T>
           {preview.topics.length ? (
             <T v="small" color="#c9d0ff" numberOfLines={2} style={{ marginTop: 6 }}>
-              {preview.fallback ? 'From today’s theme: ' : `${preview.topics.length} topics: `}
+              {preview.fallback ? 'From today’s unit: ' : `${preview.topics.length} topics: `}
               {preview.topics.slice(0, 4).map(topicTitle).join(', ')}
             </T>
           ) : null}
@@ -147,15 +147,6 @@ function Home({ onStart, busy }: { onStart: (s: RoundSlot) => void; busy: boolea
 
       <LinkRow label="Where marks are lost" hint="Prelims and Mains review, with drills" href="/review" />
 
-      <Why
-        items={[
-          ['Rounds that widen', 'Daily, then monthly, quarterly and yearly: each fact is tested again just as it starts to fade (spacing effect, cumulative review).'],
-          ['Questions first, then cards, then an outline', 'Recognition, recall and production are three different strengths; a round trains all three (testing effect, generation effect).'],
-          ['Past misses weigh more', 'A question you got wrong is drawn about four times as often as a new one (error correction).'],
-          ['Two repair questions each evening', 'Your weakest topics from the review are mixed in, so weak spots get daily contact (interleaving).'],
-          ['One round on top', 'The app picks the widest round that is due, so there is nothing to decide (default effect, Hick’s law).'],
-        ]}
-      />
     </Screen>
   );
 }

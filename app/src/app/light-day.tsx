@@ -2,13 +2,14 @@ import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 
-import { Box, Button, Chip, Ring, Row, Screen, Section, Sheet, T, Why } from '@/components/ui';
+import { Box, Button, Chip, Ring, Row, Screen, Section, Sheet, T } from '@/components/ui';
 import { addCard, getDeck, intervalText, queue, rate } from '@/core/deck';
 import { FOCUS_KEY, getFocus, startSession } from '@/core/focus';
 import { logDay, recentLight, week, weekCount, yesterday } from '@/core/days';
 import { preview } from '@/core/fsrs';
 import { useProfile } from '@/core/profile';
-import { dayPlan, today as todayOf } from '@/core/schedule';
+import { stepOn } from '@/core/book-plan';
+import { dayPlan, shortTitle, today as todayOf } from '@/core/schedule';
 import { DAY, dayNo, dkey, fmt, isoDay, now } from '@/core/time';
 import { lessonFor } from '@/content/lessons';
 import { latestStories, type Story } from '@/content/news';
@@ -49,6 +50,9 @@ export default function LightDay() {
   const [profile] = useProfile();
   const t = todayOf();
   const L = lessonFor(t.anchor.id);
+  // The light day keeps the thread of the book: its NCERT chapter, one card and one explain-back from today's unit.
+  const unit = stepOn()?.unit;
+  const plain = (s: string) => s.replace(/\*\*/g, '');
   const [S, setS] = useKV<LightState>('light-' + dkey(), fresh());
   const [focusKV] = useKV<{ on?: boolean }>(FOCUS_KEY, {});
   const focusOn = !!focusKV.on;
@@ -62,15 +66,17 @@ export default function LightDay() {
   const set = (patch: Partial<LightState>) => setS({ ...S, ...patch });
 
   const revQ = S.q.length ? S.q : queue(getDeck()).slice(0, 10).map((c) => c.id);
-  const ncert = L.ncert[0];
-  const recall = L.facts[0];
+  const lessonNcert = L.ncert[0];
+  const ncert = unit ? (unit.ring1[0] ?? shortTitle(unit.title)) : lessonNcert ? `${lessonNcert.t}, Class ${lessonNcert.cl}` : t.anchor.title;
+  const recall = unit ? { q: plain(unit.cards[0].q), a: plain(unit.cards[0].a) } : L.facts[0];
   // Today's five if fetched, else the last day you fetched; no sample story stands in.
   const pool = live ?? latestStories();
   const story: Story | undefined = pool.find((s) => !ca.read.includes(s.id)) ?? pool[0];
-  const teach = L.teach;
+  const teach = unit?.explain[0] ? { prompt: plain(unit.explain[0].prompt), model: unit.explain[0].keys.map(plain).join(' ') } : L.teach;
+  const later = unit ? 'Your place in the book is kept.' : `${t.anchor.title} moves to Sunday’s gap sweep.`;
   const TASKS: { id: TaskId; m: number; w: string; d: string }[] = [
     { id: 'rev', m: 12, w: 'Revise due cards', d: revQ.length ? `${revQ.length} cards, the ones due today` : 'No cards due: a quick look at the deck' },
-    { id: 'ncert', m: 10, w: 'One NCERT section', d: ncert ? `${ncert.t}, Class ${ncert.cl}` : t.anchor.title },
+    { id: 'ncert', m: 10, w: 'One NCERT section', d: ncert },
     { id: 'news', m: 5, w: 'One news story', d: story ? story.h : 'One article from today’s paper' },
     { id: 'words', m: 3, w: 'Say it in your own words', d: 'Three lines, to a friend' },
   ];
@@ -114,7 +120,7 @@ export default function LightDay() {
         <Week />
         <Box tone="soft" style={{ marginTop: space.lg }}>
           <T v="label">Tomorrow, {fmt(tomorrow.ms, { weekday: 'short', day: 'numeric', month: 'short' })}</T>
-          <T v="body">A light day first (30 minutes) if you need it, then the full plan from the day after. Nothing piles up: {t.anchor.title} moves to Sunday’s sweep.</T>
+          <T v="body">A light day first (30 minutes) if you need it, then the full plan from the day after. Nothing piles up. {later}</T>
         </Box>
         <Button kind="quiet" label="Feeling better? Make it a light day instead" onPress={() => (set({ rest: false }), logDay(null))} style={{ marginTop: space.lg }} />
       </Screen>
@@ -145,7 +151,7 @@ export default function LightDay() {
           </T>
           <Button small kind={S.commit ? 'done' : 'primary'} label={S.commit ? `✓ Set: ${tomorrow.first?.start} tomorrow` : `I’ll start at ${tomorrow.first?.start}`} onPress={() => set({ commit: !S.commit })} style={{ marginTop: space.sm }} />
         </Box>
-        <Button kind="quiet" label="Feel like more? Open today’s theme (optional)" onPress={() => router.push('/learn')} style={{ marginTop: space.lg }} />
+        <Button kind="quiet" label="Feel like more? Open today’s unit (optional)" onPress={() => (unit ? router.push(`/unit/${unit.id}`) : router.push('/theme'))} style={{ marginTop: space.lg }} />
       </Screen>
     );
   }
@@ -186,7 +192,7 @@ export default function LightDay() {
           );
         })}
         <T v="small" style={{ marginTop: space.md }}>
-          Today’s full plan is paused, not missed. {t.anchor.title} moves to Sunday’s gap sweep.
+          Today’s full plan is paused, not missed. {later}
           {focusOn ? ' Focus lock: the phone stays locked for these 30 minutes, the other study locks are off today, and bedtime stays.' : ''}
         </T>
         <Button
@@ -205,7 +211,7 @@ export default function LightDay() {
           <MiniRevise ids={revQ} onDone={() => complete('rev')} />
         </Sheet>
         <Sheet open={open === 'ncert'} onClose={() => setOpen(null)} title="One NCERT section">
-          <NcertTask src={ncert ? `NCERT, ${ncert.b} (${ncert.cl}), ${ncert.t}` : t.anchor.title} focus={L.written && L.map[0] ? `${L.map[0].k}: ${L.map[0].a}` : undefined} q={recall?.q} a={recall?.a} onDone={() => complete('ncert')} />
+          <NcertTask src={unit ? `NCERT ${ncert}` : lessonNcert ? `NCERT, ${lessonNcert.b} (${lessonNcert.cl}), ${lessonNcert.t}` : t.anchor.title} focus={!unit && L.written && L.map[0] ? `${L.map[0].k}: ${L.map[0].a}` : undefined} q={recall?.q} a={recall?.a} onDone={() => complete('ncert')} />
         </Sheet>
         <Sheet open={open === 'news'} onClose={() => setOpen(null)} title="One news story">
           {story ? (
@@ -298,13 +304,6 @@ export default function LightDay() {
         />
         <Button kind="quiet" label="Unwell? Rest today" onPress={() => (set({ rest: true, on: true }), logDay('rest'))} />
       </View>
-      <Why
-        items={[
-          ['It still counts', 'A small day kept is worth more than a perfect day missed; breaking the chain is what makes people quit (what-the-hell effect).'],
-          ['No judgement in the name', '“Light day”, not “bad day”: the label decides how the day feels afterwards (self-compassion).'],
-          ['Nothing piles up', 'Today’s theme moves to Sunday’s gap sweep, so there is no debt waiting tomorrow.'],
-        ]}
-      />
     </Screen>
   );
 }
@@ -368,7 +367,7 @@ function NcertTask({ src, focus, q, a, onDone }: { src: string; focus?: string; 
     <>
       <T v="small">{src}</T>
       <T v="body" style={{ marginTop: space.sm }}>
-        Read one section of this chapter, about four pages. {focus ? `The one on ${focus.charAt(0).toLowerCase() + focus.slice(1)}.` : 'Pick the section closest to today’s theme.'} Then one quick recall, book closed.
+        Read one section of this chapter, about four pages. {focus ? `The one on ${focus.charAt(0).toLowerCase() + focus.slice(1)}.` : 'Pick the section closest to today’s unit.'} Then one quick recall, book closed.
       </T>
       {q ? (
         <Box tone="soft" style={{ marginTop: space.md }}>

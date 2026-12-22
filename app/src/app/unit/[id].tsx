@@ -1,14 +1,16 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Pressable, TextInput, View } from 'react-native';
+import { Linking, Pressable, TextInput, View } from 'react-native';
 
 import { MindMap } from '@/components/lesson-visuals';
 import { DeckRow } from '@/components/slides';
 import { Blocks, Rich } from '@/components/unit-blocks';
-import { Bar, Box, Button, Row, Screen, Section, T, Why } from '@/components/ui';
+import { Bar, Box, Button, Row, Screen, Section, T } from '@/components/ui';
 import { cardId, GROUPS, READ_KEY, sectionsIn, unitById, unitProgress, type GroupId, type ReadState, type Unit, type UnitSection } from '@/content/books';
 import { useDecks } from '@/content/decks';
-import { topic } from '@/content/syllabus';
+import { ncertChapter, topic } from '@/content/syllabus';
+import { markPart, nextGroup, PATH, placeOf } from '@/core/book-plan';
+import { shortTitle } from '@/core/schedule';
 import { addCard, deckPaperOfTopic, DECK_KEY, type Card } from '@/core/deck';
 import { useKV } from '@/data/kv';
 import { fonts, radius, space, usePalette } from '@/theme/tokens';
@@ -19,12 +21,18 @@ import { fonts, radius, space, usePalette } from '@/theme/tokens';
  * live data, traps, links) › Test yourself (explain back, cards, questions).
  */
 export default function UnitScreen() {
+  const { id, g } = useLocalSearchParams<{ id: string; g?: string }>();
+  // Keyed by unit, so "Next unit" starts on that unit's own open step.
+  return <UnitBody key={String(id)} id={String(id)} want={g} />;
+}
+
+function UnitBody({ id, want }: { id: string; want?: string }) {
   const p = usePalette();
-  const { id } = useLocalSearchParams<{ id: string }>();
   const u = unitById(String(id));
-  const [read, setRead] = useKV<ReadState>(READ_KEY, {});
+  const [read] = useKV<ReadState>(READ_KEY, {});
   const [, setLast] = useKV<string | null>('book-last', null);
-  const [g, setG] = useState<GroupId>('learn');
+  const [g, setG] = useState<GroupId>(() => GROUPS.find((x) => x.id === want)?.id ?? (u ? nextGroup(u) : 'learn'));
+  const [facts, setFacts] = useState(false);
   const decks = useDecks().filter((d) => d.unit === String(id));
   useEffect(() => {
     if (u) setLast(u.id);
@@ -40,54 +48,79 @@ export default function UnitScreen() {
     );
 
   const mine = read[u.id] ?? [];
-  const mark = (sid: string, on: boolean) => setRead((r) => ({ ...r, [u.id]: on ? [...new Set([...(r[u.id] ?? []), sid])] : (r[u.id] ?? []).filter((x) => x !== sid) }));
+  const mark = (sid: string, on: boolean) => markPart(u, sid, on);
+  const place = placeOf(u.id);
+  const after = PATH[PATH.findIndex((x) => x.unit.id === u.id) + 1]?.unit;
   const gi = GROUPS.findIndex((x) => x.id === g);
   const next = GROUPS[gi + 1];
 
   return (
-    <Screen back="Book" title={`Pages ${u.pages}`}>
-      <T v="label" style={{ marginTop: space.lg }}>
-        Book sections {u.bookSections[0]} to {u.bookSections[u.bookSections.length - 1]}
-      </T>
+    <Screen back="Back" title={place?.subject.title}>
+      {place ? (
+        <T v="label" style={{ marginTop: space.lg }}>
+          Chapter {place.chapter}, {place.chapterTitle}
+        </T>
+      ) : null}
       <T v="h1">{u.title}</T>
-      <T v="note" style={{ marginTop: space.xs }}>
-        {u.time}
-      </T>
       {/* Slides made from this unit, when there are any: read through or present (dual coding). */}
       {decks.map((d) => (
         <DeckRow key={d.id} d={d} />
       ))}
-      {/* Reference facts as labelled rows, so the eye can skip them and land on the lesson (cognitive load). */}
-      <View style={{ marginTop: space.md, gap: space.sm }}>
-        <Fact k="Syllabus">
-          {u.syllabus.map((t) => (
-            <Pressable key={t} accessibilityRole="link" onPress={() => router.push(`/topic/${t}`)} style={{ paddingVertical: 2 }}>
-              <T v="note" color={p.band}>
-                {topic(t)?.title ?? t}
-              </T>
-            </Pressable>
-          ))}
-        </Fact>
-        {u.ring1.length ? (
-          <Fact k="Read first">
-            <T v="note" color={p.ink}>NCERT {u.ring1.join('; ')}</T>
-          </Fact>
-        ) : null}
-        {u.buildsOn.length ? (
-          <Fact k="Builds on">
-            <T v="note" color={p.ink}>{u.buildsOn.join(', ')}</T>
-          </Fact>
-        ) : null}
-        <Fact k="Facts checked">
-          <T v="note" color={p.ink}>{u.checked}</T>
-        </Fact>
-      </View>
-      <View style={{ marginTop: space.lg }}>
+      <View style={{ marginTop: space.md }}>
         <Bar value={unitProgress(u, read)} color={p.done} />
         <T v="note" style={{ marginTop: 6 }}>
           {mine.length} of {u.sections.length} parts done
         </T>
       </View>
+      {u.ring1.length ? (
+        <View style={{ marginTop: space.md }}>
+          <T v="label">Read first, NCERT</T>
+          {u.ring1.map((r) => {
+            const n = ncertChapter(ncertRef(r));
+            return n.url ? (
+              <Pressable key={r} accessibilityRole="link" onPress={() => Linking.openURL(n.url!)} style={{ paddingVertical: 4 }}>
+                <T v="body" color={p.band}>
+                  {n.chapter}
+                </T>
+              </Pressable>
+            ) : (
+              <T key={r} v="body" style={{ paddingVertical: 4 }}>
+                {n.chapter}
+              </T>
+            );
+          })}
+        </View>
+      ) : null}
+      {/* Reference facts stay closed, so the lesson starts on the first screen (cognitive load). */}
+      <Pressable accessibilityRole="button" accessibilityState={{ expanded: facts }} onPress={() => setFacts(!facts)} style={{ paddingVertical: space.sm }}>
+        <T v="note" color={p.band}>
+          {facts ? 'Hide unit details' : 'About this unit'}
+        </T>
+      </Pressable>
+      {facts ? (
+        <View style={{ gap: space.sm }}>
+          <Fact k="Time">
+            <T v="note" color={p.ink}>{u.time}</T>
+          </Fact>
+          <Fact k="Syllabus">
+            {u.syllabus.map((t) => (
+              <Pressable key={t} accessibilityRole="link" onPress={() => router.push(`/topic/${t}`)} style={{ paddingVertical: 2 }}>
+                <T v="note" color={p.band}>
+                  {topic(t)?.title ?? t}
+                </T>
+              </Pressable>
+            ))}
+          </Fact>
+          <Fact k="In the book">
+            <T v="note" color={p.ink}>
+              Sections {u.bookSections[0]} to {u.bookSections[u.bookSections.length - 1]}, pages {u.pages}
+            </T>
+          </Fact>
+          <Fact k="Facts checked">
+            <T v="note" color={p.ink}>{u.checked}</T>
+          </Fact>
+        </View>
+      ) : null}
 
       {/* Four groups in reading order: numbered, a tick once every part in it is done. */}
       <Row style={{ marginTop: space.lg, alignItems: 'stretch' }} gap={4}>
@@ -120,20 +153,14 @@ export default function UnitScreen() {
         <Part key={s.id} u={u} s={s} done={mine.includes(s.id)} onDone={(on) => mark(s.id, on)} />
       ))}
 
-      {next ? <Button style={{ marginTop: space.xl }} kind="next" label={`Next: ${next.title}`} onPress={() => setG(next.id)} /> : <Button style={{ marginTop: space.xl }} kind="ghost" label="Back to the book" onPress={() => router.back()} />}
+      {next ? <Button style={{ marginTop: space.xl }} kind="next" label={`Next: ${next.title}`} onPress={() => setG(next.id)} /> : after ? <Button style={{ marginTop: space.xl }} kind="next" label={`Next unit: ${shortTitle(after.title)}`} onPress={() => router.replace(`/unit/${after.id}`)} /> : null}
 
-      <Why
-        items={[
-          ['Four groups, one on screen', 'Fifteen parts at once is a wall; four steps are startable (chunking, cognitive load).'],
-          ['Words and a story before definitions', 'A plain picture first gives the exact terms something to attach to (advance organiser, concrete before abstract).'],
-          ['Tree and board beside the text', 'Words plus a picture are remembered better than words alone (dual coding).'],
-          ['Explain it back before the answers', 'Producing it shows what you really know (Feynman technique, generation effect).'],
-          ['Cards join your deck, questions answer instantly', 'Spaced retrieval keeps it; quick feedback fixes errors while fresh (testing effect, FSRS).'],
-        ]}
-      />
     </Screen>
   );
 }
+
+/** Units write "E10: Money and Credit" or "E12 Macroeconomics: Money and Banking"; the catalogue wants "E12:Money and Banking". */
+const ncertRef = (r: string) => r.replace(/^(\w+)[^:]*:\s*/, '$1:');
 
 /** One labelled reference row: the label on its own line in the muted ink, the value under it. */
 function Fact({ k, children }: { k: string; children: ReactNode }) {

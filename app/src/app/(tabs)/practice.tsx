@@ -1,7 +1,7 @@
 import { router, type Href } from 'expo-router';
 import { Pressable, View } from 'react-native';
 
-import { LinkRow, Row, Screen, T, Why } from '@/components/ui';
+import { LinkRow, Row, Screen, T } from '@/components/ui';
 import { getDeck, queue, DECK_KEY } from '@/core/deck';
 import { MOCK_DATES } from '@/core/mocks';
 import { recommended, ROUND_LABEL } from '@/core/rounds';
@@ -27,7 +27,7 @@ export default function Practice() {
   else {
     // the widest revision round that is due (month end, quarter end…), else tonight's end-of-day quiz
     const r = recommended();
-    pick = r.w.kind !== 'daily' && r.state === 'due' ? { t: `${ROUND_LABEL[r.w.kind]} round is due`, s: `Everything from ${r.w.label}. Misses go back into revision.`, href: '/round' } : r.state === 'done' ? { t: 'Today’s quiz set', s: 'On today’s theme, about 10 min', href: '/quiz' } : { t: 'End-of-day quiz', s: 'What you studied today, Prelims and Mains, about 12 min', href: '/round' };
+    pick = r.w.kind !== 'daily' && r.state === 'due' ? { t: `${ROUND_LABEL[r.w.kind]} round is due`, s: `Everything from ${r.w.label}. Misses go back into revision.`, href: '/round' } : r.state === 'done' ? { t: 'Today’s quiz set', s: 'On today’s unit, about 10 min', href: '/quiz' } : { t: 'End-of-day quiz', s: 'What you studied today, Prelims and Mains, about 12 min', href: '/round' };
   }
 
   const doors: { t: string; s: string; n: string; href: Href }[] = [
@@ -42,7 +42,6 @@ export default function Practice() {
       <T v="h1" style={{ marginTop: space.lg }}>
         Practice
       </T>
-      <T v="small">Recall it, test it, write it.</T>
 
       <Pressable
         onPress={() => router.push(pick.href)}
@@ -75,9 +74,9 @@ export default function Practice() {
       </T>
       <View style={{ marginTop: space.xs }}>
         <LinkRow label="Revision rounds" hint="Daily to yearly, and where marks are lost" href="/round" />
-        {allPapers().length ? <LinkRow label="Past papers" hint="Every real Prelims and Mains question, by year, paper and topic" href="/pyq" /> : null}
-        <LinkRow label="Maps" hint="Rivers, passes, parks, ports, straits: tap where it is" href="/maps" />
-        <LinkRow label="Ethics case drills" hint="GS IV cases: stakeholders, values, options, your course of action" href="/ethics" />
+        {allPapers().length ? <LinkRow label="Past papers" hint="By year, paper and topic" href="/pyq" /> : null}
+        <LinkRow label="Maps" hint="Tap where it is" href="/maps" />
+        <LinkRow label="Ethics case drills" hint="GS IV" href="/ethics" />
       </View>
 
       {now() >= milestone('pres').t ? (
@@ -89,14 +88,6 @@ export default function Practice() {
         </Pressable>
       ) : null}
 
-      <Why
-        items={[
-          ['One pick on top', 'The app chooses the practice that matters most right now (due cards first, since they decay), so starting costs no decision (default effect, Hick’s law).'],
-          ['Four doors, never more', 'Recall, Prelims, Mains, full mocks: each a different exam skill, one tap away. The drills sit apart below, so the main choice stays at four (chunking).'],
-          ['A number on each door', 'Due cards and the next mock date make each choice concrete and finite (goal-gradient).'],
-          ['Only what is ready', 'Interview prep appears after the Prelims result, and past papers once the bank has them, so nothing on the list is a dead end (cognitive load).'],
-        ]}
-      />
     </Screen>
   );
 }

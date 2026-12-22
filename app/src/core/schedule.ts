@@ -6,6 +6,7 @@ import { ANCHORS, ROUNDS, type Anchor, type Round, GAP_SWEEP, DEPTH_QUEUE, topic
 
 import { load } from '@/data/kv';
 
+import { nextStep, stepOn } from './book-plan';
 import { mixBlock, repairTopic } from './mix';
 import { getProfile, planStartIso, type Profile } from './profile';
 import { dayNo, dayNoOfIso, fromMinutes, hm, isoDay, now } from './time';
@@ -72,8 +73,12 @@ export interface Block {
   what: string;
   detail: string;
   kind: 'rec' | 'anc' | 'gs' | 'psir' | 'stat';
+  /** The book unit this block belongs to, when the day follows the book. */
+  unit?: string;
+  /** The depth slot's syllabus topic. */
+  topic?: string;
   /** Where Start goes. */
-  act?: 'revise' | 'ncert' | 'learn' | 'news' | 'quiz' | 'depth' | 'sweep' | 'optional' | 'prepare' | 'close';
+  act?: 'book' | 'ahead' | 'topic' | 'revise' | 'ncert' | 'learn' | 'news' | 'quiz' | 'depth' | 'sweep' | 'optional' | 'prepare' | 'close';
 }
 
 /** Ring 1 is the first time through the NCERT base: it is read properly, not skimmed. */
@@ -89,12 +94,19 @@ const GS_TEMPLATE = 455;
  * The day starts 30 minutes after waking. The Optionals keep their 150 minutes; every other block is scaled
  * so the day adds up to the study hours set in Settings (10 hours is the template). Breaks stay as they are.
  * Ring 1 gives NCERT a real first read (60 minutes) out of the theme block.
+ *
+ * The main block, its NCERT reading and its close follow the book (core/book-plan.ts). The block lengths and their
+ * order never depend on it, so ticks, focus locks and study debt keep pointing at the same blocks. Sundays stay the
+ * gap sweep, and once the book is finished the anchor themes take over again.
  */
 export function dayPlan(t: Today, profile: Profile = getProfile(), iso = isoDay()): Block[] {
   const opts = iso <= profile.lockIn || !profile.chosenOptional ? profile.optionals : [profile.chosenOptional];
   const depth = topic(t.depthTopic);
   const sweep = t.kind === 'sweep';
-  const theme = sweep ? 'Sunday gap sweep' : t.anchor.title;
+  const step = sweep ? null : dayNoOfIso(iso) > dayNo() ? nextStep() : stepOn(dayNoOfIso(iso));
+  const unit = step?.unit;
+  const onBook = !!(step ?? nextStep());
+  const theme = sweep ? 'Sunday gap sweep' : unit ? shortTitle(unit.title) : t.anchor.title;
   const first = firstRead(t);
   const studio = !!load<{ link?: string }>('tmb-sync', {}).link;
   const optEach = opts.length ? OPT_MIN / opts.length : 0;
@@ -105,18 +117,23 @@ export function dayPlan(t: Today, profile: Profile = getProfile(), iso = isoDay(
   const rows: [number, number, Omit<Block, 'start' | 'end' | 'id'>][] = [
     [sc(45), 5, { what: 'Revision', detail: 'Spaced-repetition cards', kind: 'rec', act: 'revise' }],
     first
-      ? [sc(60), 5, { what: 'NCERT first read', detail: 'Read today’s chapters properly, make fact cards', kind: 'rec', act: 'ncert' }]
-      : [sc(20), 5, { what: 'NCERT reread', detail: 'Skim the chapters behind today’s theme', kind: 'rec', act: 'ncert' }],
-    [sc(first ? 95 : 135), 30, { what: theme, detail: sweep ? 'Six topics no anchor reached' : 'Today’s theme, across every paper', kind: 'anc', act: sweep ? 'sweep' : 'learn' }],
+      ? [sc(60), 5, { what: 'NCERT first read', detail: unit ? unit.ring1.map(ncertName).join(', ') || 'The chapters behind today’s unit' : 'Read today’s chapters properly, make fact cards', kind: 'rec', act: 'ncert', unit: unit?.id }]
+      : [sc(20), 5, { what: 'NCERT reread', detail: unit ? unit.ring1.map(ncertName).join(', ') || 'Skim the chapters behind today’s unit' : 'Skim the chapters behind today’s theme', kind: 'rec', act: 'ncert', unit: unit?.id }],
+    [sc(first ? 95 : 135), 30, { what: theme, detail: sweep ? 'Six topics not reached yet' : step ? `${step.subject.title}, chapter ${step.chapter}` : 'Today’s theme, across every paper', kind: 'anc', act: sweep ? 'sweep' : unit ? 'book' : 'learn', unit: unit?.id }],
     ...(opts.includes('PSIR') ? [[optEach, 15, { what: 'PSIR', detail: `Optional, ${optEach} minutes`, kind: 'psir', act: 'optional' }] as [number, number, Omit<Block, 'start' | 'end' | 'id'>]] : []),
     ...(opts.includes('Statistics') ? [[optEach, 75, { what: 'Statistics', detail: `Optional, ${optEach} minutes`, kind: 'stat', act: 'optional' }] as [number, number, Omit<Block, 'start' | 'end' | 'id'>]] : []),
-    [sc(60), 30, { what: 'News', detail: 'Five stories, linked to the theme', kind: 'gs', act: 'news' }],
-    [sc(90), 15, { what: 'Depth: ' + (depth?.title ?? 'one topic'), detail: 'One topic, no switching', kind: 'gs', act: 'depth' }],
-    [sc(45), 120, { what: 'Close the theme', detail: 'Mind map, cards, one answer', kind: 'gs', act: sweep ? 'sweep' : 'close' }],
+    [sc(60), 30, { what: 'News', detail: 'Five stories, tied to the syllabus', kind: 'gs', act: 'news' }],
+    [sc(90), 15, { what: 'Depth: ' + (depth?.title ?? 'one topic'), detail: 'One topic, no switching', kind: 'gs', act: onBook ? 'topic' : 'depth', topic: t.depthTopic }],
+    [sc(45), 120, sweep
+      ? { what: 'Close the sweep', detail: 'Cards and one answer on what you found', kind: 'gs', act: 'sweep' }
+      : unit
+        ? { what: 'Test yourself', detail: 'Explain it back, cards, questions', kind: 'gs', act: 'close', unit: unit.id }
+        : { what: 'Close the theme', detail: 'Mind map, cards, one answer', kind: 'gs', act: 'close' }],
     [sc(30), 0, { what: 'Quiz', detail: 'Five questions', kind: 'gs', act: 'quiz' }],
-    // The daily material loop: get tomorrow's theme ready in Studio (gaps filled, lesson written), then sync.
+    // On the book, tomorrow's unit is already written: a look at what comes next is enough.
+    // On the themes, the daily material loop: get tomorrow's theme ready in Studio (gaps filled, lesson written), then sync.
     // Without Studio paired, the same slot previews tomorrow in the app instead of pointing at a missing desktop app.
-    [sc(30), 0, studio ? { what: 'Prepare tomorrow', detail: 'Material for tomorrow’s theme, in Studio', kind: 'anc', act: 'prepare' } : { what: 'Look at tomorrow', detail: 'Tomorrow’s question and NCERT chapters', kind: 'anc', act: 'prepare' }],
+    [sc(30), 0, onBook ? { what: 'Look ahead', detail: 'What comes next in the book', kind: 'anc', act: 'ahead' } : studio ? { what: 'Prepare tomorrow', detail: 'Material for tomorrow’s theme, in Studio', kind: 'anc', act: 'prepare' } : { what: 'Look at tomorrow', detail: 'Tomorrow’s question and NCERT chapters', kind: 'anc', act: 'prepare' }],
   ];
   // the Optional pair keeps the template's 15-minute break between them; a lone Optional takes the lunch break after it
   if (opts.length === 1) {
@@ -133,11 +150,16 @@ export function dayPlan(t: Today, profile: Profile = getProfile(), iso = isoDay(
     .map(mixBlock(t, iso, profile));
 }
 
+/** "Money: how it evolved, from barter…" → "Money": enough to name a block. */
+export const shortTitle = (s: string) => s.split(':')[0];
+/** "E10: Money and Credit" → "Money and Credit". */
+const ncertName = (s: string) => s.replace(/^[^:]*:\s*/, '');
+
 const span = (b?: Block) => (b ? (hm(b.end) - hm(b.start) + 24 * 60) % (24 * 60) : 0);
 
 /** Minutes for each Learn step, taken from the day plan so the two never disagree. */
 export function stepMinutes(plan: Block[]) {
-  const theme = span(plan.find((b) => b.act === 'learn'));
+  const theme = span(plan.find((b) => b.act === 'learn' || b.act === 'book'));
   const ask = theme ? 5 : 0;
   const explain = theme ? Math.min(20, Math.round(theme / 6 / 5) * 5) : 0;
   return {
@@ -145,7 +167,7 @@ export function stepMinutes(plan: Block[]) {
     papers: Math.max(10, theme - ask - explain),
     ncert: span(plan.find((b) => b.act === 'ncert')),
     explain,
-    depth: span(plan.find((b) => b.act === 'depth')),
+    depth: span(plan.find((b) => b.act === 'depth' || b.act === 'topic')),
     close: span(plan.find((b) => b.act === 'close')),
   };
 }

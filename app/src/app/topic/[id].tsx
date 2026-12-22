@@ -73,7 +73,7 @@ export default function TopicPage() {
 
       <Row style={{ marginTop: space.lg, flexWrap: 'wrap' }}>
         <Button small kind="next" label="Break it down" onPress={() => router.push({ pathname: '/tutor', params: { topic: t.id, from: 'topic' } })} />
-        {t.anchors[0] ? <Button small kind="ghost" label="Learn its theme" onPress={() => router.push({ pathname: '/learn', params: { anchor: t.anchors[0] } })} /> : null}
+        {t.anchors[0] ? <Button small kind="ghost" label="Learn its theme" onPress={() => router.push({ pathname: '/theme', params: { anchor: t.anchors[0] } })} /> : null}
       </Row>
 
       <PastQuestions id={t.id} />
@@ -155,7 +155,7 @@ export default function TopicPage() {
       {t.anchors.length ? (
         <Section title="Themes that reach it">
           {t.anchors.map((a) => (
-            <LinkRow key={a} label={anchor(a)?.title ?? a} hint={anchor(a)?.question} onPress={() => router.push({ pathname: '/learn', params: { anchor: a } })} />
+            <LinkRow key={a} label={anchor(a)?.title ?? a} hint={anchor(a)?.question} onPress={() => router.push({ pathname: '/theme', params: { anchor: a } })} />
           ))}
         </Section>
       ) : null}

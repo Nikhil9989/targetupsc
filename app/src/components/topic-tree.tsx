@@ -19,7 +19,7 @@ const kindColor = (p: Palette, k: TreeSource['kind']) => ({ lecture: p.band, vid
 /** Open a source where it teaches this: a lecture or video at the minute, an article in the reader, a lesson in Learn. */
 export function openSource(s: TreeSource, t?: number) {
   const note = s.noteId ? getNotes()[s.noteId] : undefined;
-  if (s.kind === 'lesson' && s.anchorId) return router.push({ pathname: '/learn', params: { anchor: s.anchorId } });
+  if (s.kind === 'lesson' && s.anchorId) return router.push({ pathname: '/theme', params: { anchor: s.anchorId } });
   if (s.kind === 'article' && s.url) return router.push({ pathname: '/reader', params: { url: s.url, title: s.title } });
   if ((s.kind === 'video' || s.kind === 'lecture') && s.url && t !== undefined && t > 0) return Linking.openURL(watchUrl(s.url, t));
   if (note) return router.push({ pathname: '/note/[id]', params: { id: note.id } });

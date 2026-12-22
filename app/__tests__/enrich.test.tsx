@@ -4,7 +4,7 @@
  */
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
-import Learn from '@/app/(tabs)/learn';
+import Learn from '@/app/theme';
 import TopicPage from '@/app/topic/[id]';
 import { checkEnrich, ENRICH_KEY, getEnrich, researchedAgo, teacherCards, teacherPoints, teacherPointsForTopic, unverified, type EnrichPack } from '@/content/enrich';
 import { setLink, syncStudio } from '@/content/studio';

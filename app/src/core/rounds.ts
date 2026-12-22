@@ -15,6 +15,7 @@ import { attemptsOf, getAttempts, logAttempts, qType, type AttemptSrc, type QTyp
 import { getCov } from './coverage';
 import { addCard, deckPaperOfTopic, getDeck, rate, type Card } from './deck';
 import { OUTLINE_KEY, getOutlines } from './gaps';
+import { startedQuestions, stepOn, unitQuestions, unitsIn } from './book-plan';
 import { weeklyMix } from './mix';
 import { planStartIso } from './profile';
 import { today as todayOf } from './schedule';
@@ -120,7 +121,7 @@ export interface Studied {
   topics: string[];
   anchors: string[];
   cards: Card[];
-  fallback: boolean; // nothing logged yet: today's theme stands in
+  fallback: boolean; // nothing logged yet: today's book unit (or theme) stands in
 }
 
 export function studied(w: Pick<Window, 'from' | 'to' | 'kind'>, dn = dayNo(), fallbackOk = w.kind === 'daily'): Studied {
@@ -133,6 +134,7 @@ export function studied(w: Pick<Window, 'from' | 'to' | 'kind'>, dn = dayNo(), f
     .filter(([, d]) => inW(d))
     .map(([id]) => id);
   for (const a of anchors) for (const t of anchor(a)?.topics ?? []) topics.add(t);
+  for (const u of unitsIn(w.from, w.to)) for (const t of u.syllabus) topics.add(t);
   for (const a of getAttempts()) if (inW(a.d)) a.t.forEach((t) => topics.add(t));
   const cards = getDeck().filter((c) => !c.sus && (inW(c.born) || inW(c.from?.at != null ? dayNo(c.from.at) : undefined) || (w.kind === 'yearly' && c.born == null)));
   for (const c of cards) c.topics?.forEach((t) => topics.add(t));
@@ -140,9 +142,13 @@ export function studied(w: Pick<Window, 'from' | 'to' | 'kind'>, dn = dayNo(), f
   if (!topics.size && !cards.length) {
     fallback = true;
     if (!fallbackOk) return { topics: [], anchors, cards, fallback };
-    const t = todayOf(dn * DAY + 12 * 3600e3);
-    t.anchor.topics.forEach((x) => topics.add(x));
-    anchors.push(t.anchor.id);
+    const unit = stepOn(dn)?.unit;
+    if (unit) unit.syllabus.forEach((x) => topics.add(x));
+    else {
+      const t = todayOf(dn * DAY + 12 * 3600e3);
+      t.anchor.topics.forEach((x) => topics.add(x));
+      anchors.push(t.anchor.id);
+    }
   }
   return { topics: [...topics], anchors, cards, fallback };
 }
@@ -188,7 +194,8 @@ export interface BankedQ extends Question {
 }
 export const ROUND_BANK = 'round-bank';
 export const getRoundBank = () => load<BankedQ[]>(ROUND_BANK, []);
-export const allQuestions = (): Question[] => [...BANK, ...getRoundBank()];
+/** The PYQ and practice bank, Claude's kept questions, and the questions of every book unit you have started. */
+export const allQuestions = (): Question[] => [...BANK, ...getRoundBank(), ...startedQuestions()];
 
 /** Mains prompts: written questions on the window's topics, then each closed theme's own question. */
 function mainsPool(topics: Set<string>, anchors: string[]): Extract<Item, { k: 'mains' }>[] {
@@ -214,9 +221,11 @@ export function buildRound(w: Window, dn = dayNo()): Round {
     if (a.res !== 'right') missedEver.add(a.qid);
   }
   const pool = allQuestions().filter((q) => q.t.some((t) => topics.has(t)));
+  // questions written for the units worked on in this window come first: they test exactly what was read
+  const onUnits = new Set(unitsIn(w.from, w.to).flatMap((u) => unitQuestions(u).map((q) => q.id)));
   const weightQ = (q: Question) => {
     const l = last.get(q.id);
-    return l === undefined ? 2 : l !== 'right' ? 4 : missedEver.has(q.id) ? 2 : 1;
+    return (l === undefined ? 2 : l !== 'right' ? 4 : missedEver.has(q.id) ? 2 : 1) * (onUnits.has(q.id) ? 4 : 1);
   };
   const picked = draw(pool, weightQ, size.mcq, rand);
   // short of questions on the window's topics: earlier questions come round again (missed ones most),

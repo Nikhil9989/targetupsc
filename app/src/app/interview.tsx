@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ActivityIndicator, Pressable, TextInput, View } from 'react-native';
 
 import { aiConfigured, interviewFeedback, noteAiCall } from '@/ai/client';
-import { Bar, Box, Button, Chip, Ring, Row, Screen, Section, T, Why } from '@/components/ui';
+import { Bar, Box, Button, Chip, Ring, Row, Screen, Section, T } from '@/components/ui';
 import { addCard } from '@/core/deck';
 import { useProfile } from '@/core/profile';
 import { DAY, now } from '@/core/time';
@@ -145,13 +145,6 @@ export default function Interview() {
         <MockBoard opt={opt} daf={daf} bank={bank} mocks={mocks} setMocks={setMocks} />
       )}
 
-      <Why
-        items={[
-          ['Three points, not a script', 'Bullet points stay flexible when the board rephrases; a memorised script breaks (retrieval over rereading).'],
-          ['The other side first', 'Writing the strongest opposing view before your own trains balance of judgement, which the board scores.'],
-          ['Weak seats ask first', 'The mock board starts where you are least ready (desirable difficulty).'],
-        ]}
-      />
     </Screen>
   );
 }
