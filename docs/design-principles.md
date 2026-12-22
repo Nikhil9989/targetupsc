@@ -28,7 +28,7 @@ The idea is the answer script. UPSC is decided in ink on ruled paper, so the app
 | Amber | #b26b00 | Mistakes (never red) |
 | Soft | #f4f5fa | Tiles |
 
-Type: Archivo for headings and numerals, Source Sans 3 for text. One scale on a 16 px base, about a minor third apart: label 13, small 14, body 16 (line 24), h3 17, h2 20, h1 28, numbers 24, hero 64. Numerals are heavy and tabular so counts don't jitter.
+Type: Archivo for headings and numerals, Source Sans 3 for text. One scale on a 16 px base, about a minor third apart: label 13, small 15, body 16 (line 24), h3 17, h2 20, h1 28, numbers 24, hero 64. Numerals are heavy and tabular so counts don't jitter.
 
 | Rule | Why |
 | --- | --- |
@@ -39,6 +39,23 @@ Type: Archivo for headings and numerals, Source Sans 3 for text. One scale on a 
 | No arrows or glyphs inside button text; a button says what happens ("Start", "Next paper") | Clear calls to action |
 | Numbers only where the content is a real sequence (Learn's six steps, the four rings) | Structure is information |
 | No new ambient motion. Motion only answers a tap | Attention is the scarce resource |
+
+## Today and Learn, led by the book (2026-12-22)
+
+Nikhil (2026-12-22): Today still opened on a dated theme (the monsoon, then pollution) after the study plan had moved to the book; make home follow the book, keep current affairs, make the layout more readable and cut only unnecessary words. Logic: `app/src/core/book-plan.ts`. This replaces the theme web, tomorrow, coverage bars and first-week fold described under Screen 2 below; the ring stays.
+
+| Rule | Principle | Reasoning |
+| --- | --- | --- |
+| The next unit is the one cover on Today, Learn and the book page, with one saffron button naming the step it opens | One focal point, implementation intention | "What do I do now?" has the same answer everywhere. |
+| The unit changes when it is finished, never because a date passed. A half-done unit stays on top | Zeigarnik, autonomy | A missed day leaves you where you were, not behind. |
+| Four bars for the unit's four steps | Goal-gradient | The end of the unit is always in sight. |
+| Order on Today: study, due counts, current affairs, the day ring, then commitments | Visual hierarchy | Learning first; settings-like rows last. |
+| Up to three unread headlines, then the sources | Stopping cues | The news is a short list with an end. |
+| The evening quiz uses questions from units you have started, never an unread one | Testing effect | It tests what was read. |
+| No "Why it looks like this" on screens; the notes are in [screen-reasons.md](screen-reasons.md). Reference facts on a unit sit behind "About this unit" | Cognitive load | The app holds the study text; background goes to the docs and the website. |
+| Small text is 15 px, up from 14 | Legibility | Hints were the hardest thing to read on the phone. |
+
+Themes are not deleted: "One theme across papers" is a row in Learn, Sundays stay the gap sweep, and themes lead the day again once every unit is finished.
 
 ## Screen 2: Today hub
 

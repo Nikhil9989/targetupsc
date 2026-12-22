@@ -51,9 +51,9 @@ test('the plan dates Studio relies on', () => {
   }
 });
 
-test('the day ends with a 30-minute Prepare tomorrow block after the quiz', () => {
+test('the day ends with a 30-minute look-ahead block after the quiz', () => {
   const plan = dayPlan(today(at(2026, 12, 15, 9)));
-  const i = plan.findIndex((b) => b.act === 'prepare');
+  const i = plan.findIndex((b) => b.act === 'ahead');
   expect(i).toBe(plan.length - 1);
   expect(plan[i - 1].act).toBe('quiz');
   expect(plan[i].start).toBe(plan[i - 1].end);

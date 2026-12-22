@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Linking, Pressable, View } from 'react-native';
 
-import { Bar, Box, Button, Row, Screen, Section, T, Why } from '@/components/ui';
+import { Bar, Box, Button, Row, Screen, Section, T } from '@/components/ui';
 import { getCov } from '@/core/coverage';
 import { useProfile } from '@/core/profile';
 import { feedCoverage, ROLE_LABEL, roleColor, Tag } from '@/components/paper-role';
@@ -192,17 +192,6 @@ export default function ExamStructure() {
         </T>
       </Pressable>
 
-      <Why
-        items={[
-          ['3 · 11 · 1 first', 'The whole exam in three numbers before any detail: a mental model first, then the parts (advance organiser, chunking).'],
-          ['Gate, cut-off, rank', 'Three labels sort 11 papers into three kinds, so effort goes where marks count (schema, cognitive load).'],
-          ['One bar for 2,025 marks', 'Proportion is seen, not read: GS is over half the rank (visual hierarchy, pre-attentive processing).'],
-          ['The funnel', 'Shows each stage as its own exam and makes the stakes concrete without alarm colours (salience, Yerkes–Dodson).'],
-          ['Topics reached on every paper', 'Each paper shows how much of its syllabus you have touched, which pulls you to close the gap (goal-gradient, Zeigarnik).'],
-          ['Check yourself', 'Five quick recall questions fix the structure in memory (testing effect).'],
-          ['Details one tap away', 'Each paper opens its own page: what it is, what it tests, how to prepare (progressive disclosure).'],
-        ]}
-      />
     </Screen>
   );
 }

@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { View } from 'react-native';
 
-import { Box, Button, Row, Screen, T, Why } from '@/components/ui';
+import { Box, Button, Row, Screen, T } from '@/components/ui';
 import { getDeck, queue, rate, type Card } from '@/core/deck';
 import { logWake, WAKE_CARDS } from '@/core/focus';
 import { BANK, type Question } from '@/content/quiz';
@@ -121,13 +121,6 @@ export default function Wake() {
         </>
       )}
 
-      <Why
-        items={[
-          ['Recall before anything else', 'Pulling an answer out of memory needs the mind fully on, so the alarm can’t be silenced half-asleep (testing effect, arousal).'],
-          ['Built on what you already do', 'Waking is a daily habit; the cards ride on it (habit stacking).'],
-          ['Three, not ten', 'Small enough to never feel like a punishment, so you keep it on.'],
-        ]}
-      />
     </Screen>
   );
 }

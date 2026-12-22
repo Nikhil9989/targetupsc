@@ -3,7 +3,8 @@ import { useMemo, useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 
 import { GapCard } from '@/components/gap-card';
-import { Bar, Box, Button, Chip, LinkRow, Row, Screen, Section, Sheet, T, Why } from '@/components/ui';
+import { Bar, Box, Button, Chip, LinkRow, Row, Screen, Section, Sheet, T } from '@/components/ui';
+import { finishedCount, finishedIn, nextStep, PATH } from '@/core/book-plan';
 import { coverageByPaper, getCov, markLinked } from '@/core/coverage';
 import { sweepFor, sweepRank } from '@/core/radar';
 import { PRELIMS } from '@/core/exam';
@@ -56,6 +57,10 @@ export default function Progress() {
   const closed = Object.keys(load<Record<string, number>>('themes-closed', {})).length;
   const planned = t.round ? Math.min(ANCHORS.length, Math.max(0, Math.round(((dayNo() - dayNoOfIso(t.round.start)) / 7) * 6))) : 0;
   const behind = planned - closed;
+  // The book sets the pace now: units finished, this week and in all. The themes' own pace shows only once the book is done.
+  const onBook = !!nextStep();
+  const unitsDone = finishedCount();
+  const unitsWeek = finishedIn(mon, mon + 6);
   const lockDays = dayNoOfIso(profile.lockIn) - dayNo();
   const preDays = Math.round((PRELIMS - now()) / DAY);
   const low = byPaper.filter((b) => b.total).sort((a, b) => a.linked / a.total - b.linked / b.total)[0];
@@ -64,7 +69,7 @@ export default function Progress() {
   const mains = useMemo(() => mainsReview(), []);
   const topGaps = [pre.gaps.find((g) => !g.early), mains.gaps.find((g) => !g.early)].filter((g): g is NonNullable<typeof g> => !!g);
   const FOCUS: [string, string, string][] = [
-    ['catch', behind > 0 ? `Catch up ${behind} theme${behind === 1 ? '' : 's'}` : 'Keep the theme pace', behind > 0 ? 'Add one theme on Saturdays until you are back on plan' : 'One theme a day, Monday to Saturday'],
+    onBook ? ['catch', 'Finish three book units', 'Two sittings each: learn and see it, then go deeper and test yourself'] : ['catch', behind > 0 ? `Catch up ${behind} theme${behind === 1 ? '' : 's'}` : 'Keep the theme pace', behind > 0 ? 'Add one theme on Saturdays until you are back on plan' : 'One theme a day, Monday to Saturday'],
     topGaps[0]
       ? ['gap', `Fix: ${topGaps[0].label}`, topGaps[0].why]
       : ['gap', `Close ${low ? paperShort(low.paper.id) : 'paper'} gaps`, low ? `Lowest coverage: ${Math.round((low.linked / low.total) * 100)}%` : ''],
@@ -117,7 +122,7 @@ export default function Progress() {
       <Row style={{ marginTop: space.lg }}>
         {[
           [`${cur.days} of 7`, 'study days'],
-          [String(cur.themes), 'themes closed'],
+          onBook ? [String(unitsWeek), unitsWeek === 1 ? 'unit finished' : 'units finished'] : [String(cur.themes), 'themes closed'],
           [cur.ret != null ? `${cur.ret}%` : '–', 'cards recalled'],
         ].map(([v, l]) => (
           <Box key={l} style={{ flex: 1, alignItems: 'center', padding: space.md }}>
@@ -148,6 +153,17 @@ export default function Progress() {
         </T>
       </Section>
 
+      {onBook ? (
+        <Box style={{ marginTop: space.lg }}>
+          <T v="h3">
+            {unitsDone} of {PATH.length} book units finished
+          </T>
+          <View style={{ marginVertical: space.sm }}>
+            <Bar value={unitsDone / PATH.length} track={p.line} />
+          </View>
+          <T v="small">{preDays} days to Prelims.</T>
+        </Box>
+      ) : (
       <Box tone={behind > 0 ? 'amber' : 'done'} style={{ marginTop: space.lg }}>
         <T v="h3">{t.round ? (behind > 0 ? `${behind} theme${behind === 1 ? '' : 's'} behind plan` : 'On pace') : 'Round 1 starts Mon 14 Dec'}</T>
         <T v="body">
@@ -155,6 +171,7 @@ export default function Progress() {
           {` ${preDays} days to Prelims.`}
         </T>
       </Box>
+      )}
 
       <Trend title="Study days" vals={W.map((w) => w.days)} max={7} fmt={(v) => String(v)} hint="Light days count. Aim for six." />
       <Trend title="Quiz and mock accuracy" vals={W.map((w) => w.quiz)} max={100} fmt={(v) => `${v}%`} hint="Share of marks, negatives included." />
@@ -184,7 +201,7 @@ export default function Progress() {
       ) : null}
 
       {/* SWEEP */}
-      <Section title="Gap sweep" hint="Topics no theme has reached yet. Skim each for ten minutes; tick it and it counts as reached.">
+      <Section title="Gap sweep" hint="Topics nothing has reached yet. Ten minutes each, then tick.">
         {sweep.map((id) => {
           const tp = topic(id);
           const done = st.sw.includes(id) || cov[id]?.l != null;
@@ -304,15 +321,6 @@ export default function Progress() {
           </>
         )}
       </Section>
-
-      <Why
-        items={[
-          ['Day counts, not streaks', 'A missed day never resets anything, so one bad day can’t undo a good week (abstinence-violation effect).'],
-          ['One focus', 'Picking one thing for the week beats a list of five (goal shielding).'],
-          ['If-then plans', '“If X, then I do Y” roughly doubles follow-through on hard days (implementation intentions).'],
-          ['Your own trend', 'You are compared only with your past weeks, never with other people.'],
-        ]}
-      />
 
       <Sheet open={!!paperSheet} onClose={() => setPaperSheet(null)} title={paperSheet ? paperShort(paperSheet) : ''}>
         {paperSheet

@@ -27,16 +27,19 @@ beforeEach(() => {
   ensureDeck();
 });
 
-test('Today hub shows the day, the counters and the theme', async () => {
-  // The hub shows the block that is on now, so pin the clock: 10 Dec 2026, 08:30 IST, setup week, during the theme's block.
+test('Today hub shows the day, the counters and the next book unit', async () => {
+  // The hub shows the block that is on now, so pin the clock: 10 Dec 2026, 08:30 IST, setup week, during the book's block.
   setClock(() => at(2026, 12, 10, 8, 30));
   await render(<Today />);
   expect(screen.getByText('Your day')).toBeTruthy();
   expect(screen.getByText('Cards to revise')).toBeTruthy();
   // The paper and PIB are one tap from Today, not hidden behind the news counter.
-  expect(screen.getByText('📰 Indian Express')).toBeTruthy();
-  expect(screen.getByText('🏛 PIB and govt sources')).toBeTruthy();
-  expect(screen.getAllByText('The monsoon').length).toBeGreaterThan(0); // today's theme, and tomorrow's too during the setup week
+  expect(screen.getByText('Indian Express')).toBeTruthy();
+  expect(screen.getByText('PIB and government sources')).toBeTruthy();
+  // The book leads; the dated theme does not show.
+  expect(screen.getByText('What economics is: choices, systems and sectors')).toBeTruthy();
+  expect(screen.getByText('Start this unit')).toBeTruthy();
+  expect(screen.queryByText('The monsoon')).toBeNull();
 });
 
 test('Countdown shows days to Prelims and the cycle', async () => {

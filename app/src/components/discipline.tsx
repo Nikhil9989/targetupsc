@@ -40,7 +40,6 @@ export function IfThenCard({ tick }: { tick: number }) {
   const choices = OBSTACLES.filter(([k]) => k !== 'Nothing');
   return (
     <Box tone="soft" style={{ marginTop: space.md }}>
-      <T v="label">Before you start</T>
       <T v="h3">What could derail today?</T>
       <Row style={{ flexWrap: 'wrap', marginTop: 6 }}>
         {choices.map(([k, i, t], j) => (
@@ -70,7 +69,7 @@ export function IfThenCard({ tick }: { tick: number }) {
         </>
       ) : (
         <T v="small" style={{ marginTop: 4 }}>
-          Pick one and say what you’ll do when it happens. It shows on the lock screen all day.
+          Pick one, then say what you’ll do about it.
         </T>
       )}
     </Box>

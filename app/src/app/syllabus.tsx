@@ -2,7 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { Box, Chip, LinkRow, Row, Screen, Section, T, Why } from '@/components/ui';
+import { Box, Chip, LinkRow, Row, Screen, Section, T } from '@/components/ui';
 import { coverageByPaper, getCov } from '@/core/coverage';
 import { sweepRank } from '@/core/radar';
 import { useProfile } from '@/core/profile';
@@ -144,20 +144,12 @@ export default function SyllabusMap() {
           <Box style={{ marginTop: space.sm }}>
             {ANCHORS.filter((a) => a.cluster === cluster).map((a) => {
               const done = a.topics.every((id) => cov[id]?.l != null);
-              return <LinkRow key={a.id} label={(done ? '✓ ' : '') + a.title} hint={a.question} onPress={() => router.push({ pathname: '/learn', params: { anchor: a.id } })} />;
+              return <LinkRow key={a.id} label={(done ? '✓ ' : '') + a.title} hint={a.question} onPress={() => router.push({ pathname: '/theme', params: { anchor: a.id } })} />;
             })}
           </Box>
         ) : null}
       </Section>
 
-      <Why
-        items={[
-          ['Topics grouped by section', 'Thirty-seven named groups are easier to hold than 314 squares; tap one to list its topics (chunking, hierarchy before network).'],
-          ['Every topic a square', 'Empty space is a gap you can see, which pulls you to close it (Zeigarnik effect, visible progress).'],
-          ['Anchors light up several papers at once', 'One theme reaches many papers: concentric learning made visible (schema building).'],
-          ['A fixed weekly sweep', 'Gaps between anchors close on a schedule, so nothing is left unturned (closure).'],
-        ]}
-      />
     </Screen>
   );
 }

@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Linking, Pressable, TextInput, View } from 'react-native';
 
 import { Bullets, Ladder } from '@/components/lesson-visuals';
-import { Bar, Box, Button, Chip, LinkRow, Row, Screen, Section, Sheet, T, Why } from '@/components/ui';
+import { Bar, Box, Button, Chip, LinkRow, Row, Screen, Section, Sheet, T } from '@/components/ui';
 import { countWords } from '@/core/explain';
 import { finishOptTopic, getOptStudy, OPT_KEY, optToday, optTopics, sectionName, type Opt, type OptEntry } from '@/core/optional';
 import { useProfile } from '@/core/profile';
@@ -146,14 +146,6 @@ export default function OptionalScreen() {
           </Section>
         </>
       )}
-
-      <Why
-        items={[
-          ['One topic a day, in order', 'A long syllabus becomes one small, finishable task, and the bar shows the end coming (chunking, goal-gradient).'],
-          ['Read, then recall with the book shut', 'Pulling it from memory is what makes it stay (testing effect, generation effect).'],
-          ['Own screen, own colour', 'The Optional is 500 marks of the rank; it gets its own place instead of borrowing the GS theme (salience).'],
-        ]}
-      />
 
       <Sheet open={listOpen} onClose={() => setListOpen(false)} title={`${o}: all topics`}>
         {ts.map((t, i) => (

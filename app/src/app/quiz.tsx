@@ -2,10 +2,11 @@ import { useMemo, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { QuestionBody } from '@/components/question';
-import { Bar, Box, Button, Chip, Row, Screen, Section, T, Why } from '@/components/ui';
+import { Bar, Box, Button, Chip, Row, Screen, Section, T } from '@/components/ui';
 import { attemptsOf, logAttempts } from '@/core/attempts';
 import { addCard, deckPaperOfTopic } from '@/core/deck';
-import { today } from '@/core/schedule';
+import { stepOn, unitSet } from '@/core/book-plan';
+import { shortTitle, today } from '@/core/schedule';
 import { dkey, now } from '@/core/time';
 import { BANK, isPyq, MARKING, questionCard, score, themeSet, years, type Answer, type Confidence, type Question } from '@/content/quiz';
 import { topic } from '@/content/syllabus';
@@ -20,13 +21,17 @@ export default function Quiz() {
   const p = usePalette();
   const t = today();
   const [mode, setMode] = useState<Mode | null>(null);
+  // Today's set: the unit's own questions, then PYQs on its topics. Off the book: today's theme.
+  const unit = stepOn()?.unit;
+  const set = useMemo(() => (unit ? unitSet(unit) : themeSet(t.anchor.id, t.anchor.topics)), [unit, t.anchor.id, t.anchor.topics]);
+  const setName = unit ? shortTitle(unit.title) : t.anchor.title;
   const qs = useMemo<Question[]>(() => {
     if (!mode) return [];
-    if (mode.k === 'theme') return themeSet(t.anchor.id, t.anchor.topics);
+    if (mode.k === 'theme') return set;
     if (mode.k === 'year') return BANK.filter((q) => q.src === mode.y);
     if (mode.k === 'csat') return BANK.filter((q) => q.p === 'CSAT');
     return [...BANK].sort(() => Math.random() - 0.5).slice(0, 10);
-  }, [mode, t.anchor.id, t.anchor.topics]);
+  }, [mode, set]);
   const [i, setIdx] = useState(0);
   const [ans, setAns] = useState<Record<string, Answer>>({});
   // seconds on each question, for the review's pace check
@@ -68,10 +73,10 @@ export default function Quiz() {
               Today’s set
             </T>
             <T v="h1" color="#fff">
-              {t.anchor.title}
+              {setName}
             </T>
             <T v="small" color="#c9d0ff">
-              {themeSet(t.anchor.id, t.anchor.topics).length} questions, about 10 min
+              {set.length} questions, about 10 min
             </T>
           </View>
         </Pressable>
@@ -132,7 +137,7 @@ export default function Quiz() {
       weak[id] = { n: w.n + 1, miss: w.miss + (ans[x.id]?.pick === x.a ? 0 : 1) };
     }
     save('quiz-weak', weak);
-    const label = mode.k === 'theme' ? 'Theme, ' + t.anchor.title : mode.k === 'year' ? 'PYQ ' + mode.y : mode.k === 'csat' ? 'CSAT' : 'Mixed';
+    const label = mode.k === 'theme' ? (unit ? 'Unit, ' : 'Theme, ') + setName : mode.k === 'year' ? 'PYQ ' + mode.y : mode.k === 'csat' ? 'CSAT' : 'Mixed';
     save('quiz-history', [...load<unknown[]>('quiz-history', []), { at: now(), mode: label, marks: s.marks, max: s.max }]);
     if (mode.k === 'theme') save('hub-qday-' + dkey(), Math.max(load('hub-qday-' + dkey(), 0), qs.length));
     setDone(true);
@@ -258,14 +263,6 @@ function Results({ qs, ans, onAgain, onBack }: { qs: Question[]; ans: Record<str
         <Button kind="ghost" label="Try again" onPress={onAgain} />
         <Button label="Other sets" onPress={onBack} />
       </Row>
-      <Why
-        items={[
-          ['Negative marking shown up front', 'Knowing the cost of a wrong answer keeps guessing deliberate (loss aversion, informed choice).'],
-          ['Strike out, then choose', 'Ruling options out is the real Prelims skill; the results show when it paid off (metacognition).'],
-          ['Sure, 50:50, Guess', 'Rating confidence trains calibration, so you know when to leave a question blank.'],
-          ['Misses become cards', 'A corrected mistake is remembered better than an easy right answer (hypercorrection). Amber, never red.'],
-        ]}
-      />
     </Screen>
   );
 }

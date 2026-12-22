@@ -12,7 +12,7 @@ import { useState } from 'react';
 import { ActivityIndicator, Pressable, TextInput, View } from 'react-native';
 
 import { aiConfigured, ethicsBreakdown, noteAiCall } from '@/ai/client';
-import { Bar, Box, Button, Chip, Row, Screen, Section, T, Why } from '@/components/ui';
+import { Bar, Box, Button, Chip, Row, Screen, Section, T } from '@/components/ui';
 import { CASES, VALUE_BANK, type EthCase } from '@/content/ethics';
 import { allPapers } from '@/content/pyq';
 import { addCard } from '@/core/deck';
@@ -127,13 +127,6 @@ export default function Ethics() {
         ))}
       </Section>
 
-      <Why
-        items={[
-          ['Write, then compare', 'Producing your own list before seeing the model makes the gaps visible and memorable (generation effect).'],
-          ['Tick what you had', 'Marking your own answer against the model is active comparison, not passive reading.'],
-          ['Quick, then full', 'Short drills of the moves build fluency; the full answer tests them under time.'],
-        ]}
-      />
     </Screen>
   );
 }

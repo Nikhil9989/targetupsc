@@ -11,7 +11,7 @@ import { useMemo, useRef, useState } from 'react';
 import { Platform, Pressable, View, type GestureResponderEvent } from 'react-native';
 import Svg, { Circle, G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
 
-import { Box, Button, Chip, Row, Screen, T, Why } from '@/components/ui';
+import { Box, Button, Chip, Row, Screen, T } from '@/components/ui';
 import { RIVER_FACTS, SETS, type Place } from '@/content/maps/places';
 import { addCard } from '@/core/deck';
 import { INDIA, WORLD, getStats, judge, mapOf, mastery, ordered, place, record, river, round, toLatLon, toXY, type Proj, type Q, type Topic } from '@/core/maps';
@@ -67,13 +67,6 @@ export default function Maps() {
             </Pressable>
           );
         })}
-        <Why
-          items={[
-            ['Tap, don’t pick', 'Finding a place yourself builds a stronger memory than recognising it among options (generation effect).'],
-            ['See how far off', 'The distance and both spots on the map correct the picture in your head at once.'],
-            ['Weakest first', 'Each round starts with what you miss most; what you know well comes back less often.'],
-          ]}
-        />
       </Screen>
     );
   }

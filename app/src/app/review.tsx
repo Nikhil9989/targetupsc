@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { View } from 'react-native';
 
 import { GapCard } from '@/components/gap-card';
-import { Bar, Box, Button, Chip, Row, Screen, Section, T, Why } from '@/components/ui';
+import { Bar, Box, Button, Chip, Row, Screen, Section, T } from '@/components/ui';
 import { ATTEMPTS_KEY } from '@/core/attempts';
 import { mainsReview, prelimsReview } from '@/core/gaps';
 import { weeklyMix } from '@/core/mix';
@@ -174,15 +174,6 @@ export default function Review() {
         </Box>
       </Section>
 
-      <Why
-        items={[
-          ['Marks left, not marks scored', 'Framing the gap as marks you are leaving behind makes it feel worth closing (loss aversion).'],
-          ['Three fixes, not thirty', 'Only the biggest three are shown, each with one obvious next step (Hick’s law, implementation intentions).'],
-          ['Against your own average', 'Each gap is compared with your own level, never with other people, and small samples are marked early signals (certainty, growth framing).'],
-          ['Skills, not just topics', 'Elimination, calibration and pace decide Prelims as much as facts do (metacognition).'],
-          ['The plan moves with you', 'Weak topics get depth-slot time and evening questions; the weaker Optional gets a little more time, changed only on Mondays (dynamic composition, fresh-start effect).'],
-        ]}
-      />
     </Screen>
   );
 }

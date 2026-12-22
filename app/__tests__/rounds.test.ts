@@ -1,3 +1,4 @@
+import { stepOn } from '@/core/book-plan';
 import { attemptsOf, getAttempts, logAttempts, qType, type Attempt } from '@/core/attempts';
 import { getDeck, addCard } from '@/core/deck';
 import { mainsReview, prelimsReview, weakTopics } from '@/core/gaps';
@@ -71,10 +72,10 @@ describe('what a round covers', () => {
     expect(y.topics).toContain('GS1.MOD.08');
   });
 
-  test('with nothing logged, today’s theme stands in', () => {
+  test('with nothing logged, today’s book unit stands in', () => {
     const s = studied(windowOf('daily', D), D);
     expect(s.fallback).toBe(true);
-    expect(s.topics).toEqual(today(TUE).anchor.topics);
+    expect(s.topics).toEqual(stepOn(D)!.unit.syllabus);
     // the evening quiz is never empty, even on day one
     const r = buildRound(windowOf('daily', D), D);
     expect(r.items.filter((i) => i.k === 'mcq')).toHaveLength(5);
@@ -234,7 +235,7 @@ describe('dynamic subject composition', () => {
     expect(repairTopic(D - 1)).toBeNull(); // Monday
     const t = today(TUE);
     expect(t.depthTopic).toBe(weeklyMix(D).repair[0]);
-    expect(dayPlan(t).find((b) => b.act === 'depth')!.what).toMatch(/^Repair: /);
+    expect(dayPlan(t).find((b) => b.act === 'topic')!.what).toMatch(/^Repair: /);
   });
 
   test('this week’s answers do not move this week’s plan (fixed until Monday)', () => {

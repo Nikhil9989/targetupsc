@@ -96,7 +96,7 @@ export function mixBlock(t: Today, iso = isoDay(), profile: Profile = getProfile
   return (b: Block): Block => {
     if (b.kind === 'psir' && d) return { ...b, end: move(b.end, d), detail: `Optional, ${OPT_DAILY / 2 + d} minutes${d > 0 ? ' · more this week' : ''}` };
     if (b.kind === 'stat' && d) return { ...b, start: move(b.start, d), detail: `Optional, ${OPT_DAILY / 2 - d} minutes${d < 0 ? ' · more this week' : ''}` };
-    if (b.act === 'depth' && repairing) return { ...b, what: b.what.replace(/^Depth: /, 'Repair: '), detail: 'Weak spot from your review · one topic, no switching' };
+    if ((b.act === 'depth' || b.act === 'topic') && repairing) return { ...b, what: b.what.replace(/^Depth: /, 'Repair: '), detail: 'Weak spot from your review · one topic, no switching' };
     return b;
   };
 }

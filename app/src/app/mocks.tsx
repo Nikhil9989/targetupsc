@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { QuestionBody } from '@/components/question';
-import { Bar, Box, Button, Chip, Ring, Row, Screen, Section, Sheet, T, Why } from '@/components/ui';
+import { Bar, Box, Button, Chip, Ring, Row, Screen, Section, Sheet, T } from '@/components/ui';
 import { logAttempts, qType } from '@/core/attempts';
 import { addCard, deckPaperOfTopic } from '@/core/deck';
 import {
@@ -181,13 +181,6 @@ function Home({ onPaper, onMains }: { onPaper: (p: PaperId) => void; onMains: ()
         {upcoming.length > 6 ? <Button kind="quiet" small label={all ? 'Show fewer' : `Show all ${upcoming.length}`} onPress={() => setAll(!all)} style={{ marginTop: space.sm }} /> : null}
       </Section>
 
-      <Why
-        items={[
-          ['Same hall every time', 'Real timings, an OMR sheet and bells make exam day familiar, so stress has less to grab on to (context-dependent recall).'],
-          ['A band, not a fake rank', 'The app has no thousands of test-takers, so it reads your score against known cutoffs and qualifier counts, 8 marks either side.'],
-          ['Misses become cards', 'Every wrong, blank or lucky-guess answer goes to tomorrow’s revision (hypercorrection).'],
-        ]}
-      />
     </Screen>
   );
 }

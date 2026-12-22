@@ -6,7 +6,7 @@ import { aiConfigured } from '@/ai/client';
 import { writeLesson } from '@/content/lesson-writer';
 import { ncertChapter } from '@/content/syllabus';
 
-import { Box, Button, LinkRow, Row, Screen, Section, T, Why } from '@/components/ui';
+import { Box, Button, LinkRow, Row, Screen, Section, T } from '@/components/ui';
 import { dayReady, readyLine, type DayReady } from '@/core/prepare';
 import { fmt, now } from '@/core/time';
 import { getSync, syncStudio } from '@/content/studio';
@@ -170,7 +170,7 @@ export default function Prepare() {
         </Box>
         <Row style={{ marginTop: space.md }}>
           {linked ? <Button label={busy ? 'Syncing…' : 'Sync now'} disabled={busy} onPress={sync} /> : <Button label="Pair Studio in Settings" onPress={() => router.push('/settings')} />}
-          {d.t.kind !== 'sweep' ? <Button kind="ghost" label="Preview the lesson" onPress={() => router.push({ pathname: '/learn', params: { anchor: d.t.anchor.id } })} /> : null}
+          {d.t.kind !== 'sweep' ? <Button kind="ghost" label="Preview the lesson" onPress={() => router.push({ pathname: '/theme', params: { anchor: d.t.anchor.id } })} /> : null}
         </Row>
         {msg ? (
           <T v="small" style={{ marginTop: space.sm }}>
@@ -186,18 +186,11 @@ export default function Prepare() {
             label={`${fmt(Date.parse(x.iso + 'T00:00:00+05:30'), { weekday: 'short', day: 'numeric', month: 'short' })}, ${x.t.kind === 'sweep' ? 'Gap sweep' : x.t.anchor.title}`}
             hint={`${x.topics.length - x.gaps} of ${x.topics.length} topics have material${x.lesson ? `, ${LESSON_TEXT[x.lesson].toLowerCase()}` : ''}`}
             right={x.ready ? '✓' : undefined}
-            onPress={x.t.kind === 'sweep' ? undefined : () => router.push({ pathname: '/learn', params: { anchor: x.t.anchor.id } })}
+            onPress={x.t.kind === 'sweep' ? undefined : () => router.push({ pathname: '/theme', params: { anchor: x.t.anchor.id } })}
           />
         ))}
       </Section>
 
-      <Why
-        items={[
-          ['Why the evening?', 'Material gathered the night before means tomorrow starts with learning, not searching. Deciding what to read now saves willpower for the morning.'],
-          ['Why from your own material?', 'A lesson built from the class you sat through links new ideas to memories you already have, so it sticks faster.'],
-          ['Gaps are normal', 'Not every topic needs a class. The outline and NCERT carry a topic until you find something better.'],
-        ]}
-      />
     </Screen>
   );
 }

@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 
-import { Bar, Box, Row, Screen, Section, T, Why } from '@/components/ui';
+import { Bar, Box, Row, Screen, Section, T } from '@/components/ui';
 import { dateCols, GOALS, milestones, type Goal } from '@/core/exam';
 import { planStartIso, useProfile } from '@/core/profile';
 import { DAY, dayNo, fmt, now, plural } from '@/core/time';
@@ -236,18 +236,6 @@ export default function Countdown() {
         </T>
       </Section>
 
-      <Why
-        items={[
-          ['Blue ground, saffron accent', 'Deep blue reads as calm and steady. Saffron is kept for exam days and the next step. No red: alarm colours raise stress, and too much stress hurts recall (Yerkes–Dodson).'],
-          ['One big number', 'Days to the exam is the biggest thing on screen; the rest is secondary (visual hierarchy, cognitive load).'],
-          ['Three choices only', 'Prelims, Mains or Final result (Hick’s law).'],
-          ['Weeks, not days', 'Fewer than 80 squares can be taken in at a glance, and each week is a fresh start (fresh-start effect).'],
-          ['Two milestones already ticked', 'Locking the target and starting count as progress (endowed progress, goal-gradient).'],
-          ['Study hours left', 'Time shown as a resource that runs out (loss aversion).'],
-          ['Know the exam, right after the number', 'The date gives urgency; the next card gives the map of what is being tested, so urgency turns into a plan (advance organiser).'],
-          ['Your reason, in your words', 'A written commitment, seen daily, keeps behaviour consistent with it (commitment and consistency).'],
-        ]}
-      />
     </Screen>
   );
 }

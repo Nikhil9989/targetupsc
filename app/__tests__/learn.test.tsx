@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
-import Learn from '@/app/(tabs)/learn';
+import Learn from '@/app/theme';
 import SyllabusMap from '@/app/syllabus';
 import Library from '@/app/library';
 import { evaluateOffline } from '@/core/explain';

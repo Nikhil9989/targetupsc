@@ -1,9 +1,10 @@
 /** The fixes from the first-time-user audit: plan start, hours, one minutes table, lessons, Optional, NCERT links. */
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
-import Learn from '@/app/(tabs)/learn';
+import Learn from '@/app/theme';
 import OptionalScreen from '@/app/optional';
 import { setAiServer } from '@/ai/client';
+import { READ_KEY, UNITS } from '@/content/books';
 import { getWritten, problems, requestFor, toStorage, writeLesson } from '@/content/lesson-writer';
 import { lessonFor, lessonSource } from '@/content/lessons';
 import { anchor, ncertChapter, ncertRow } from '@/content/syllabus';
@@ -29,6 +30,9 @@ jest.mock('react-native-safe-area-context', () => {
 
 beforeEach(() => setBackend(memoryBackend()));
 afterEach(() => setClock(() => Date.now()));
+
+/** Every unit read: the themes lead the day again. */
+const finishBook = () => save(READ_KEY, Object.fromEntries(UNITS.map((u) => [u.id, u.sections.map((s) => s.id)])));
 
 const span = (b: { start: string; end: string }) => {
   const m = (s: string) => +s.slice(0, 2) * 60 + +s.slice(3);
@@ -66,23 +70,29 @@ describe('the day fits the hours you set', () => {
   test('Learn shows the same minutes as Today', () => {
     const plan = dayPlan(t(), { ...DEFAULT_PROFILE, hoursPerDay: 8 }, '2026-12-15');
     const m = stepMinutes(plan);
-    expect(m.depth).toBe(span(plan.find((b) => b.act === 'depth')!));
+    expect(m.depth).toBe(span(plan.find((b) => b.act === 'topic')!));
     expect(m.ncert).toBe(span(plan.find((b) => b.act === 'ncert')!));
-    expect(m.ask + m.papers + m.explain).toBe(span(plan.find((b) => b.act === 'learn')!));
+    expect(m.ask + m.papers + m.explain).toBe(span(plan.find((b) => b.act === 'book')!));
   });
   test('ring 1 is a first read of NCERT; later rings skim', () => {
     expect(dayPlan(t()).find((b) => b.act === 'ncert')!.what).toBe('NCERT first read');
     expect(dayPlan(today(at(2027, 3, 16, 8))).find((b) => b.act === 'ncert')!.what).toBe('NCERT reread');
   });
-  test('without Studio, the evening block looks at tomorrow in the app', () => {
+  test('the evening block looks ahead in the book; off the book, at tomorrow’s theme, in Studio when paired', () => {
+    expect(dayPlan(t()).at(-1)!.what).toBe('Look ahead');
+    finishBook();
     expect(dayPlan(t()).at(-1)!.what).toBe('Look at tomorrow');
     save('tmb-sync', { link: 'http://pc/studio/phone/#k=x' });
     expect(dayPlan(t()).at(-1)!.what).toBe('Prepare tomorrow');
   });
-  test('each block opens its own place: Optionals their subject, Depth and NCERT their Learn step', () => {
+  test('each block opens its own place: Optionals their subject, the book its unit, Depth its topic', () => {
     const plan = dayPlan(t());
     expect(hrefOf(plan.find((b) => b.kind === 'stat')!)).toEqual({ pathname: '/optional', params: { o: 'Statistics' } });
-    expect(hrefOf(plan.find((b) => b.act === 'depth')!)).toEqual({ pathname: '/learn', params: { step: 'depth' } });
+    expect(hrefOf(plan.find((b) => b.act === 'book')!)).toEqual({ pathname: '/unit/[id]', params: { id: 'eco-01a' } });
+    expect(hrefOf(plan.find((b) => b.act === 'close')!)).toEqual({ pathname: '/unit/[id]', params: { id: 'eco-01a', g: 'test' } });
+    expect(hrefOf(plan.find((b) => b.act === 'topic')!)).toEqual({ pathname: '/topic/[id]', params: { id: t().depthTopic } });
+    finishBook();
+    expect(hrefOf(dayPlan(t()).find((b) => b.act === 'depth')!)).toEqual({ pathname: '/theme', params: { step: 'depth' } });
   });
 });
 

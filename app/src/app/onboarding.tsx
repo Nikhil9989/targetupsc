@@ -7,7 +7,6 @@ import { Box, Button, Chip, Row, Screen, T } from '@/components/ui';
 import { GUIDES, TOTALS } from '@/content/exam-structure';
 import { PRELIMS } from '@/core/exam';
 import { useProfile, type Profile } from '@/core/profile';
-import { firstRoundStart, today } from '@/core/schedule';
 import { DAY, fmt, fromMinutes, hm, isoDay, now } from '@/core/time';
 import { save } from '@/data/kv';
 import { fonts, radius, space, usePalette } from '@/theme/tokens';
@@ -217,7 +216,7 @@ export default function Onboarding() {
             ✓
           </T>
           <T v="h1">Your plan is set.</T>
-          <T v="body">{daysToPre.toLocaleString('en-IN')} days to Prelims. {today().kind === 'setup' ? `Today is day 1. Until round 1 starts on ${fmt(Date.parse(firstRoundStart() + 'T00:00:00+05:30'), { weekday: 'short', day: 'numeric', month: 'short' })}, the setup days get you used to the day on one theme.` : 'Today is day 1 and starts with today’s theme.'}</T>
+          <T v="body">{daysToPre.toLocaleString('en-IN')} days to Prelims. Today is day 1, and it starts with the first unit of the book.</T>
           <Summary
             rows={[
               ['Target', `${d.target}, one attempt`],
