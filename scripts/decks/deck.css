@@ -1,0 +1,64 @@
+/* 16:9 slides at 1600 x 900, in the app's colours and fonts (app/src/theme/tokens.ts). */
+@font-face { font-family: 'Archivo'; font-weight: 700; src: url(FONTS/Archivo_700Bold.ttf); }
+@font-face { font-family: 'Archivo'; font-weight: 800; src: url(FONTS/Archivo_800ExtraBold.ttf); }
+@font-face { font-family: 'Source Sans 3'; font-weight: 400; src: url(FONTS/SourceSans3_400Regular.ttf); }
+@font-face { font-family: 'Source Sans 3'; font-weight: 600; src: url(FONTS/SourceSans3_600SemiBold.ttf); }
+@page { size: 1600px 900px; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { --ink: #171b3d; --mute: #5a6080; --line: #e3e5ef; --soft: #f4f5fa; --band: #1b2a8c; --sun: #ff8a1f; --done: #1f9d6b;
+  font: 400 31px/1.42 'Source Sans 3', sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.slide { position: relative; width: 1600px; height: 900px; overflow: hidden; background: #fff; page-break-after: always; break-after: page; display: flex; flex-direction: column; padding: 64px 96px 0; }
+.slide::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: var(--band); }
+.kicker { font: 600 24px/1.2 'Source Sans 3', sans-serif; color: var(--band); margin: 0 0 10px; }
+h1 { font: 800 54px/1.12 'Archivo', sans-serif; margin: 0 0 30px; letter-spacing: -0.5px; }
+h1 .cont { font: 600 26px 'Source Sans 3', sans-serif; color: var(--mute); letter-spacing: 0; margin-left: 12px; }
+.body { flex: 1; min-height: 0; overflow: hidden; }
+.body > * + * { margin-top: 16px; }
+p { margin: 0; }
+b { font-weight: 600; }
+h3 { font: 700 32px/1.25 'Archivo', sans-serif; margin: 24px 0 4px; color: var(--band); }
+.body > h3:first-child { margin-top: 0; }
+.li { position: relative; padding-left: 40px; }
+.li::before { content: ''; position: absolute; left: 6px; top: 17px; width: 12px; height: 12px; border-radius: 50%; background: var(--sun); }
+.li.num { padding-left: 54px; }
+.li.num::before { content: attr(data-n); width: auto; height: auto; border-radius: 0; background: none; top: 0; left: 0; font: 700 31px/1.42 'Archivo', sans-serif; color: var(--band); }
+.li.d1 { margin-left: 44px; font-size: 28px; }
+.li.d1::before { background: none; border: 3px solid var(--sun); width: 10px; height: 10px; top: 15px; }
+.li.d2 { margin-left: 88px; font-size: 26px; }
+.li.more::before { display: none; }
+blockquote { margin: 0; padding: 20px 28px; background: var(--soft); border-radius: 14px; font: 600 33px/1.35 'Source Sans 3', sans-serif; }
+table { border-collapse: collapse; width: 100%; font-size: 25px; line-height: 1.32; }
+th { text-align: left; font: 700 22px/1.25 'Archivo', sans-serif; color: var(--mute); padding: 10px 14px; border-bottom: 3px solid var(--band); }
+td { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:nth-child(even) td { background: #fafbfd; }
+td:first-child { font-weight: 600; }
+pre { margin: 0; padding: 22px 26px; background: #0f1530; color: #e8ebff; border-radius: 14px; font: 22px/1.3 'DejaVu Sans Mono', monospace; white-space: pre; overflow: hidden; }
+.src { font-size: 19px; line-height: 1.35; color: var(--mute); }
+.foot { height: 72px; flex: none; display: flex; align-items: center; justify-content: space-between; font-size: 20px; color: var(--mute); border-top: 1px solid var(--line); margin-top: 18px; }
+.foot .n { font: 700 20px 'Archivo', sans-serif; }
+.bar { position: absolute; left: 14px; right: 0; bottom: 0; height: 6px; background: var(--soft); }
+.bar i { display: block; height: 100%; background: var(--sun); }
+
+/* Cover and dividers: one idea, big, in the chakra blue. */
+.slide.cover, .slide.divider { background: var(--band); color: #fff; justify-content: center; padding: 0 120px; }
+.slide.cover::before, .slide.divider::before { background: var(--sun); }
+.cover .kicker, .divider .kicker { color: #ffd2a8; font-size: 30px; }
+.cover h1 { font-size: 80px; margin-bottom: 36px; max-width: 1300px; }
+.divider h1 { font-size: 64px; max-width: 1300px; }
+.cover .sub { font-size: 30px; opacity: 0.88; }
+.cover .checked { margin-top: 18px; font-size: 26px; opacity: 0.75; }
+.cover .bar, .divider .bar { background: rgba(255, 255, 255, 0.15); }
+
+/* Mind map: the root, then one tile per branch (two rows when there are more than four). Sizes in em, so the whole
+   map can shrink together to fit. */
+.tree { display: flex; gap: 20px; height: 100%; font-size: 25px; line-height: 1.28; }
+.tree .root { flex: none; width: 240px; background: var(--band); color: #fff; border-radius: 16px; padding: 22px; font: 800 30px/1.2 'Archivo', sans-serif; display: flex; align-items: center; }
+.tree .cols { flex: 1; min-width: 0; display: grid; gap: 16px; grid-auto-rows: minmax(0, 1fr); }
+.tree .col { min-width: 0; min-height: 0; overflow: hidden; background: var(--soft); border-radius: 16px; padding: 0.7em 0.8em; }
+.tree .k { font-family: 'Archivo', sans-serif; font-weight: 700; color: var(--band); }
+.tree .a { color: var(--mute); }
+.tree .col > div:first-child { font-size: 1.12em; margin-bottom: 0.35em; }
+.tree .n1 { margin-top: 0.4em; font-size: 0.92em; }
+.tree .n2 { margin: 0.15em 0 0 0.8em; font-size: 0.84em; }
+.tree .n2 .k { color: var(--ink); }

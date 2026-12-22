@@ -25,3 +25,17 @@ and no redeploy. Replacing a deck: export again under the same name and rerun. R
 `python scripts/build_decks.py --remove eco-11a`.
 
 No PC at hand? Send the PDF in the project thread and Claude adds it.
+
+## Decks made straight from the units
+
+Until a NotebookLM deck exists, a unit can get a deck made from its own text, so every figure is exactly the
+unit's:
+
+```
+python scripts/decks/make_unit_decks.py --chapter 11      # the chapter's unit decks + its big-picture deck (ch11)
+python scripts/build_decks.py
+```
+
+It needs Node and Playwright (`npm i -g playwright && npx playwright install chromium`). It never writes over a PDF
+you saved yourself; it only remakes the ones it made (listed in `decks/<subject>/.made`). After a unit's figures are
+refreshed, run both commands again for that chapter.
