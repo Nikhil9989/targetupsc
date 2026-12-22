@@ -2,3 +2,4 @@
 __pycache__/
 decks/**/*.pdf
 decks/**/*.pptx
+decks/**/.made
