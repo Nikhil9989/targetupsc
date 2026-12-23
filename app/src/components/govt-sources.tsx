@@ -15,6 +15,7 @@ import { aiConfigured, fetchGovtFeed, mapGovtDoc, noteAiCall, type ArticleMap, t
 import { ArticleMapView } from '@/components/article-map';
 import { Box, Button, Chip, Row, Section, Sheet, T } from '@/components/ui';
 import { ARC, BUDGET, GOVT_LABEL, PIB_HOME, SURVEY, YOJANA_HOME, yojanaUrl, type GovtDoc, type GovtKind } from '@/content/govt';
+import { localFeed } from '@/content/feed-local';
 import { anchorsForAi, noteByUrl, optionalsNow, saveArticle, syllabusForAi } from '@/content/reading';
 import { topic } from '@/content/syllabus';
 import { today as todayPlan } from '@/core/schedule';
@@ -211,11 +212,12 @@ function PibFeed() {
     setBusy(true);
     setErr('');
     try {
-      const r = await fetchGovtFeed({
-        syllabus: syllabusForAi(),
-        optionals: optionalsNow(),
-      });
-      noteAiCall('pib-feed');
+      const r = aiConfigured()
+        ? await fetchGovtFeed({ syllabus: syllabusForAi(), optionals: optionalsNow() }).then(
+            (x) => (noteAiCall('pib-feed'), x),
+            () => localFeed('pib'),
+          )
+        : await localFeed('pib');
       setFeed({ day: isoDay(), items: r.items, tagger: r.tagger });
     } catch (e) {
       setErr(e instanceof Error ? e.message : 'Could not load PIB.');
@@ -234,7 +236,7 @@ function PibFeed() {
       hint="Cabinet decisions, schemes, MoUs, reports and data, tagged to your syllabus. Courtesy releases are left out."
     >
       <Row style={{ flexWrap: 'wrap' }}>
-        {aiConfigured() ? busy ? <ActivityIndicator color={p.band} /> : <Button small label={fresh ? 'Refresh' : 'Get today’s releases'} kind={fresh ? 'quiet' : 'primary'} onPress={get} /> : null}
+        {busy ? <ActivityIndicator color={p.band} /> : <Button small label={fresh ? 'Refresh' : 'Get today’s releases'} kind={fresh ? 'quiet' : 'primary'} onPress={get} />}
         <Button small kind="ghost" label="Open PIB" onPress={() => router.push({ pathname: '/reader', params: { url: PIB_HOME } })} />
       </Row>
       {err ? (

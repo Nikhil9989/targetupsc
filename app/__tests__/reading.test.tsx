@@ -5,7 +5,7 @@ import News from '@/app/news';
 import Reader from '@/app/reader';
 import { getDeck, rate } from '@/core/deck';
 import { dayNo, isoDay } from '@/core/time';
-import { canon, cardsOf, coverage, drillCard, getNotes, isArticle, isIndianExpress, noteByUrl, notesForTopic, notesIn, reviewSet, saveArticle } from '@/content/reading';
+import { canon, cardsOf, coverage, drillCard, getNotes, isArticle, isIndianExpress, noteByUrl, notesForTopic, notesIn, reviewSet, saveArticle, saveTagged } from '@/content/reading';
 import { TOPICS } from '@/content/syllabus';
 import { memoryBackend, save, setBackend } from '@/data/kv';
 
@@ -141,4 +141,64 @@ test('current affairs has the Indian Express feed and the revise views', async (
   await fireEvent.press(screen.getByText('This month'));
   expect(screen.getByText('Test this month, 1 card')).toBeTruthy();
   expect(screen.getByText(/Examine inflation targeting in India/)).toBeTruthy();
+});
+
+test('without a PC: the reader files the article under topics found on the phone, with your own line as a card', async () => {
+  save('ai-server', { url: '', key: '' });
+  global.fetch = jest.fn() as unknown as typeof fetch;
+  await render(<Reader />);
+  await fireEvent.press(screen.getByText('Check and save'));
+  await waitFor(() => expect(screen.getByText('Where this fits')).toBeTruthy());
+  expect(screen.getByLabelText('Money, banking and monetary policy')).toBeTruthy();
+  await fireEvent.changeText(screen.getByLabelText('Add a syllabus topic'), 'statutory');
+  await fireEvent.press(screen.getByLabelText('Add Statutory, regulatory and quasi-judicial bodies'));
+  await fireEvent.changeText(screen.getByLabelText('Your link in one line'), 'Inflation targeting at work');
+  await fireEvent.press(screen.getByText(/^Save under \d topics$/));
+  const n = noteByUrl('https://indianexpress.com/article/explained/rbi-repo-rate-1234/')!;
+  expect(n.topics).toEqual(expect.arrayContaining(['GS3.ECO.05', 'GS2.STR.10']));
+  expect(n).toMatchObject({ mine: 'Inflation targeting at work', cardIds: [n.id + '-m'] });
+  expect(JSON.stringify(n)).not.toContain('Paragraph of the article');
+  expect(getDeck().find((c) => c.id === n.id + '-m')?.a).toContain('Inflation targeting at work');
+  expect(global.fetch).not.toHaveBeenCalled();
+  expect(screen.getByText('✓ Saved under')).toBeTruthy();
+  expect(screen.getByText('Edit topics')).toBeTruthy();
+});
+
+test('full notes added later keep your topics, line and card', () => {
+  const url = 'https://indianexpress.com/article/a/';
+  const t = saveTagged({ url, title: 'A', topics: ['GS2.CON.06'], mine: 'My link' });
+  const n = saveArticle({ url, title: 'A', map: MAP, keepCards: [0], keepDrills: [] });
+  expect(n.topics).toEqual(['GS2.CON.06', ECO, POL]);
+  expect(n.mine).toBe('My link');
+  expect(n.cardIds).toEqual([t.id + '-m', t.id + '-c0']);
+});
+
+test('without a PC: the reader files the article under topics found on the phone, with your own line as a card', async () => {
+  save('ai-server', { url: '', key: '' });
+  global.fetch = jest.fn() as unknown as typeof fetch;
+  await render(<Reader />);
+  await fireEvent.press(screen.getByText('Check and save'));
+  await waitFor(() => expect(screen.getByText('Where this fits')).toBeTruthy());
+  expect(screen.getByLabelText('Money, banking and monetary policy')).toBeTruthy();
+  await fireEvent.changeText(screen.getByLabelText('Add a syllabus topic'), 'statutory');
+  await fireEvent.press(screen.getByLabelText('Add Statutory, regulatory and quasi-judicial bodies'));
+  await fireEvent.changeText(screen.getByLabelText('Your link in one line'), 'Inflation targeting at work');
+  await fireEvent.press(screen.getByText(/^Save under \d topics$/));
+  const n = noteByUrl('https://indianexpress.com/article/explained/rbi-repo-rate-1234/')!;
+  expect(n.topics).toEqual(expect.arrayContaining(['GS3.ECO.05', 'GS2.STR.10']));
+  expect(n).toMatchObject({ mine: 'Inflation targeting at work', cardIds: [n.id + '-m'] });
+  expect(JSON.stringify(n)).not.toContain('Paragraph of the article');
+  expect(getDeck().find((c) => c.id === n.id + '-m')?.a).toContain('Inflation targeting at work');
+  expect(global.fetch).not.toHaveBeenCalled();
+  expect(screen.getByText('✓ Saved under')).toBeTruthy();
+  expect(screen.getByText('Edit topics')).toBeTruthy();
+});
+
+test('full notes added later keep your topics, line and card', () => {
+  const url = 'https://indianexpress.com/article/a/';
+  const t = saveTagged({ url, title: 'A', topics: ['GS2.CON.06'], mine: 'My link' });
+  const n = saveArticle({ url, title: 'A', map: MAP, keepCards: [0], keepDrills: [] });
+  expect(n.topics).toEqual(['GS2.CON.06', ECO, POL]);
+  expect(n.mine).toBe('My link');
+  expect(n.cardIds).toEqual([t.id + '-m', t.id + '-c0']);
 });

@@ -10,12 +10,13 @@ const WITH: [string, string][] = [
   ['Lessons', 'Claude writes the lesson for a theme that has only an outline.'],
   ['Answer review', 'Photos of a handwritten answer, marked on the UPSC rubric.'],
   ['Tutor', 'Any topic broken down at your level.'],
-  ['News', 'Today’s stories, tied to syllabus topics.'],
+  ['News', 'Full notes on an article: static concept, Prelims drills, Mains questions and cards.'],
   ['Revision rounds', 'Fresh questions on what you studied this week.'],
 ];
 const WITHOUT: [string, string][] = [
   ['Day plan, revision cards, quizzes, mocks, maps', 'Work fully offline.'],
   ['Explain and answer writing', 'An offline check looks for the key ideas, and you mark your own answer.'],
+  ['News', 'The app itself loads Indian Express and PIB, finds each story’s syllabus topics and files it under them.'],
   ['Learn', 'The monsoon has a full lesson; other themes show the syllabus outline and each topic’s reading list.'],
 ];
 

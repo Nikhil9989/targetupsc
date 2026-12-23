@@ -120,6 +120,8 @@ export function NewsRevise({ todayAnchor }: { todayAnchor?: string }) {
                 </T>
                 <T v="h3">{n.title}</T>
                 {n.map?.chain.find((c) => c.step === 'Syllabus') ? <T v="small">{n.map.chain.find((c) => c.step === 'Syllabus')!.text}</T> : null}
+                {!n.map && n.topics.length ? <T v="small">{n.topics.map((t) => topic(t)?.title ?? t).join('; ')}</T> : null}
+                {n.mine ? <T v="small">Your link: {n.mine}</T> : null}
               </Box>
             </Pressable>
           ))}

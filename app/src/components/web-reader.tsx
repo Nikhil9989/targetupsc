@@ -43,7 +43,16 @@ var h=document.querySelector('h1');
 window.ReactNativeWebView.postMessage(JSON.stringify({type:'article',url:location.href,title:(h&&h.innerText||document.title||'').trim(),text:out.join('\\n').slice(0,60000)}));
 }catch(e){window.ReactNativeWebView.postMessage(JSON.stringify({type:'article',url:location.href,title:document.title,text:''}));}})();true;`;
 
-export const WebReader = forwardRef<ReaderHandle, { url: string; onNav: (n: Nav) => void }>(function WebReader({ url, onNav }, ref) {
+/**
+ * Newspapers are written for white paper, and Indian Express leaves its page background unset: over the app's dark
+ * background its black text vanished. The page is held to its light design here; a site's own background still wins.
+ */
+export const LIGHT_JS = `(function(){try{
+var add=function(){var s=document.createElement('style');s.textContent=':root{color-scheme:light only !important}';var r=document.head||document.documentElement;if(r)r.insertBefore(s,r.firstChild);};
+if(document.documentElement)add();else document.addEventListener('DOMContentLoaded',add);
+}catch(e){}})();true;`;
+
+export const WebReader = forwardRef<ReaderHandle, { url: string; onNav: (n: Nav) => void; onLoaded?: () => void; zoom?: number }>(function WebReader({ url, onNav, onLoaded, zoom }, ref) {
   const p = usePalette();
   const web = useRef<Web>(null);
   const waiting = useRef<((e: Extracted) => void) | null>(null);
@@ -81,7 +90,10 @@ export const WebReader = forwardRef<ReaderHandle, { url: string; onNav: (n: Nav)
     <WebView<{}>
       ref={web}
       source={{ uri: url }}
-      style={{ flex: 1, backgroundColor: p.bg }}
+      style={{ flex: 1, backgroundColor: '#ffffff' }}
+      injectedJavaScriptBeforeContentLoaded={LIGHT_JS}
+      // Left out at the normal size, so the phone's own font size setting still applies.
+      {...(zoom ? { textZoom: zoom } : {})}
       sharedCookiesEnabled
       thirdPartyCookiesEnabled
       domStorageEnabled
@@ -90,11 +102,12 @@ export const WebReader = forwardRef<ReaderHandle, { url: string; onNav: (n: Nav)
       allowsBackForwardNavigationGestures
       startInLoadingState
       renderLoading={() => (
-        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-          <ActivityIndicator color={p.band} />
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#ffffff' }}>
+          <ActivityIndicator color={p.bandBg} />
         </View>
       )}
       onMessage={onMessage}
+      onLoadEnd={onLoaded}
       onNavigationStateChange={(s: WebViewNavigation) => onNav({ url: s.url, title: s.title, canGoBack: s.canGoBack })}
     />
   );

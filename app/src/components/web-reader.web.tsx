@@ -13,7 +13,7 @@ import type { Extracted, Nav, ReaderHandle } from './web-reader';
 export const EXTRACT_JS = '';
 export type { Extracted, Nav, ReaderHandle };
 
-export const WebReader = forwardRef<ReaderHandle, { url: string; onNav: (n: Nav) => void }>(function WebReader({ url, onNav }, ref) {
+export const WebReader = forwardRef<ReaderHandle, { url: string; onNav: (n: Nav) => void; onLoaded?: () => void; zoom?: number }>(function WebReader({ url, onNav }, ref) {
   const p = usePalette();
   const [text, setText] = useState('');
   const [cur, setCur] = useState(url);
