@@ -106,8 +106,10 @@ test('Today opens the unit on its step, and shows only unread headlines', async 
   save('ca-live-2026-12-22', [story('a', 'Repo rate held'), story('b', 'New crop data')]);
   save('hub-ca-2026-12-22', { read: ['a'], card: [] });
   await render(<Today />);
+  await fireEvent.press(screen.getByLabelText('1 Current affairs'));
   expect(screen.getByText('New crop data')).toBeTruthy();
   expect(screen.queryByText('Repo rate held')).toBeNull();
+  await fireEvent.press(screen.getByLabelText('Close panel'));
   await fireEvent.press(screen.getByText('Start this unit'));
   expect(router.push).toHaveBeenCalledWith({ pathname: '/unit/[id]', params: { id: PATH[0].unit.id, g: 'learn' } });
 });
@@ -115,8 +117,10 @@ test('Today opens the unit on its step, and shows only unread headlines', async 
 test('Learn leads with the unit and its stage; the theme is one row, not the headline', async () => {
   await render(<Learn />);
   expect(screen.getByText(PATH[0].unit.title)).toBeTruthy();
-  expect(screen.getByText('Stage 1: Core')).toBeTruthy();
+  await fireEvent.press(screen.getByText('Stage 1: Core'));
   expect(screen.getByText('National Income')).toBeTruthy();
+  await fireEvent.press(screen.getByLabelText('Close panel'));
+  await fireEvent.press(screen.getByText('More to learn from'));
   expect(screen.getByText('One theme across papers')).toBeTruthy();
   expect(load(LAST_KEY, null)).toBeNull();
 });

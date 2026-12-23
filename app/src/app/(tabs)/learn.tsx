@@ -1,16 +1,18 @@
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { View } from 'react-native';
 
 import { BookHero } from '@/components/book-hero';
-import { Bar, LinkRow, Screen, Section, T } from '@/components/ui';
+import { LinkRow, Screen, Sheet, T } from '@/components/ui';
 import { READ_KEY, type ReadState } from '@/content/books';
 import { useDecks } from '@/content/decks';
 import { finished, finishedCount, LAST_KEY, nextStep, PATH } from '@/core/book-plan';
 import { today } from '@/core/schedule';
+import { plural } from '@/core/time';
 import { useKV } from '@/data/kv';
 import { space } from '@/theme/tokens';
 
-/** Learn: the book leads. The next unit, the stage it belongs to chapter by chapter, then the other ways in. */
+/** Learn: the book leads. The next unit, then four rows; the stage's chapters and the other ways in open as sheets. */
 export default function Learn() {
   const [read] = useKV<ReadState>(READ_KEY, {});
   const [last] = useKV<string | null>(LAST_KEY, null);
@@ -23,7 +25,13 @@ export default function Learn() {
     const units = stage.filter((s) => s.chapter === n);
     return { n, title: units[0].chapterTitle, total: units.length, done: units.filter((s) => finished(s.unit, read)).length };
   });
-  const openBook = (chapter?: string) => router.push({ pathname: '/book', params: { subject: (step ?? PATH[0]).subject.id, ...(chapter ? { chapter } : {}) } });
+  const stageDone = chapters.reduce((n, c) => n + c.done, 0);
+  const [sheet, show] = useState<'stage' | 'more' | null>(null);
+  const hide = () => show(null);
+  const openBook = (chapter?: string) => {
+    hide();
+    router.push({ pathname: '/book', params: { subject: (step ?? PATH[0]).subject.id, ...(chapter ? { chapter } : {}) } });
+  };
 
   return (
     <Screen>
@@ -34,28 +42,25 @@ export default function Learn() {
         <BookHero />
       </View>
 
-      {step ? (
-        <Section title={`Stage ${step.stage}: ${step.stageName.split(':')[0]}`}>
-          {chapters.map((c) => (
-            <LinkRow key={c.n} label={c.title} hint={`Chapter ${c.n}`} right={c.done === c.total ? 'Done' : `${c.done} of ${c.total}`} onPress={() => openBook(c.n)} />
-          ))}
-        </Section>
-      ) : null}
-
-      <Section title="The whole book" right={<T v="note">{`${done} of ${PATH.length} units`}</T>}>
-        <Bar value={PATH.length ? done / PATH.length : 0} />
-        <View style={{ marginTop: space.sm }}>
-          <LinkRow label="All chapters" onPress={() => openBook()} />
-          {decks.length ? <LinkRow label="Slides" right={String(decks.length)} href="/slides" /> : null}
-        </View>
-      </Section>
-
-      <Section title="More to learn from">
+      <View style={{ marginTop: space.lg }}>
+        {step ? <LinkRow label={`Stage ${step.stage}: ${step.stageName.split(':')[0]}`} hint={plural(chapters.length, 'chapter')} right={`${stageDone} of ${plural(stage.length, 'unit')}`} onPress={() => show('stage')} /> : null}
+        <LinkRow label="The whole book" right={`${done} of ${plural(PATH.length, 'unit')}`} onPress={() => openBook()} />
         <LinkRow label="Your Optional" hint="PSIR and Statistics" href="/optional" />
-        {t.kind !== 'sweep' ? <LinkRow label="One theme across papers" hint={t.anchor.title} href="/theme" /> : null}
+        <LinkRow label="More to learn from" hint={decks.length ? 'Slides, library, syllabus map' : 'Library, syllabus map'} onPress={() => show('more')} />
+      </View>
+
+      <Sheet open={sheet === 'stage'} onClose={hide} title={step ? `Stage ${step.stage}: ${step.stageName.split(':')[0]}` : undefined}>
+        {chapters.map((c) => (
+          <LinkRow key={c.n} label={c.title} hint={`Chapter ${c.n}`} right={c.done === c.total ? 'Done' : `${c.done} of ${c.total}`} onPress={() => openBook(c.n)} />
+        ))}
+      </Sheet>
+
+      <Sheet open={sheet === 'more'} onClose={hide} title="More to learn from">
+        {decks.length ? <LinkRow label="Slides" right={String(decks.length)} href="/slides" /> : null}
         <LinkRow label="Library and notes" href="/library" />
         <LinkRow label="Syllabus map" href="/syllabus" />
-      </Section>
+        {t.kind !== 'sweep' ? <LinkRow label="One theme across papers" hint={t.anchor.title} href="/theme" /> : null}
+      </Sheet>
     </Screen>
   );
 }

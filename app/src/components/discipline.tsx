@@ -6,7 +6,7 @@ import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Linking, TextInput, View } from 'react-native';
 
-import { Box, Button, Chip, LinkRow, Row, T } from '@/components/ui';
+import { Box, Button, Chip, LinkRow, Row, T, useSheetClose } from '@/components/ui';
 import { debtWeek, fmtMin, REPAYS_KEY } from '@/core/debt';
 import { FOCUS_KEY, ifThenKey, type FocusPrefs, type IfThen } from '@/core/focus';
 import { markSent, reportDue, reportWeek, SENT_KEY, smsUrl, weekReport, whatsappUrl } from '@/core/partner';
@@ -76,6 +76,25 @@ export function IfThenCard({ tick }: { tick: number }) {
   );
 }
 
+/**
+ * The closed Commitments row on Today: what it says, and what is due in it. Something waiting for you is named on
+ * the row itself, never only inside the sheet (out of sight, out of mind).
+ */
+export function usePromises(tick: number, focusLine?: string): { hint: string; due?: string } {
+  const [plan] = useKV<IfThen | null>(ifThenKey(tick), null);
+  const [repays] = useKV(REPAYS_KEY, []);
+  const [days] = useKV('study-days', {});
+  const [prefs] = useKV<Partial<FocusPrefs>>(FOCUS_KEY, {});
+  const [sent] = useKV(SENT_KEY, {});
+  const debt = useMemo(() => debtWeek(tick), [tick, repays, days]); // eslint-disable-line react-hooks/exhaustive-deps
+  const report = useMemo(() => reportDue(tick), [tick, prefs, sent]); // eslint-disable-line react-hooks/exhaustive-deps
+  const hint = focusLine ?? (plan ? `If ${plan.if}, then ${plan.then}` : 'What could derail today?');
+  if (report && prefs.partner) return { hint, due: `Send your week to ${prefs.partner.name}` };
+  if (debt.paying || debt.left) return { hint, due: `${fmtMin(debt.left)} to repay` };
+  if (!plan) return { hint, due: 'Not set today' };
+  return { hint };
+}
+
 /** Study debt on the hub, only while there is some (loss aversion, Zeigarnik effect). */
 export function DebtRow({ tick }: { tick: number }) {
   const [repays] = useKV(REPAYS_KEY, []);
@@ -98,6 +117,7 @@ export function DebtRow({ tick }: { tick: number }) {
 export function PartnerCard({ tick }: { tick: number }) {
   const [prefs] = useKV<Partial<FocusPrefs>>(FOCUS_KEY, {});
   const [sent] = useKV(SENT_KEY, {});
+  const closeSheet = useSheetClose();
   const due = useMemo(() => reportDue(tick), [tick, prefs, sent]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!due || !prefs.partner) return null;
   const mon = reportWeek(tick);
@@ -117,7 +137,7 @@ export function PartnerCard({ tick }: { tick: number }) {
       <Row style={{ marginTop: space.sm }}>
         <Button small kind="next" label="WhatsApp" onPress={() => go(whatsappUrl(partner.phone, weekReport(mon, tick)))} />
         <Button small kind="quiet" label="SMS" onPress={() => go(smsUrl(partner.phone, weekReport(mon, tick)))} />
-        <Button small kind="quiet" label="See it" onPress={() => router.push('/focus')} />
+        <Button small kind="quiet" label="See it" onPress={() => (closeSheet(), router.push('/focus'))} />
       </Row>
     </Box>
   );

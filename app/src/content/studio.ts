@@ -24,7 +24,8 @@ export interface SyncState {
 }
 export const SYNC_KEY = 'tmb-sync';
 export const OUTBOX_KEY = 'tmb-outbox';
-export const getSync = () => load<SyncState>(SYNC_KEY, { link: '', last: '', at: 0, packs: 0, err: '' });
+/** Filled over whatever is stored: other readers load this key with a smaller default, which the store may hand back here. */
+export const getSync = (): SyncState => ({ link: '', last: '', at: 0, packs: 0, err: '', ...load<Partial<SyncState>>(SYNC_KEY, {}) });
 
 /** The base keeps a path in front of /phone (…/studio behind Tailscale Funnel); a plain home link is just the origin. */
 export function parseLink(t: string): { base: string; key: string } | null {

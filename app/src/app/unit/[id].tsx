@@ -5,7 +5,7 @@ import { Linking, Pressable, TextInput, View } from 'react-native';
 import { MindMap } from '@/components/lesson-visuals';
 import { DeckRow } from '@/components/slides';
 import { Blocks, Rich } from '@/components/unit-blocks';
-import { Bar, Box, Button, Row, Screen, Section, T } from '@/components/ui';
+import { Bar, Box, Button, Row, Screen, Section, Sheet, T } from '@/components/ui';
 import { cardId, GROUPS, READ_KEY, sectionsIn, unitById, unitProgress, type GroupId, type ReadState, type Unit, type UnitSection } from '@/content/books';
 import { useDecks } from '@/content/decks';
 import { ncertChapter, topic } from '@/content/syllabus';
@@ -32,7 +32,8 @@ function UnitBody({ id, want }: { id: string; want?: string }) {
   const [read] = useKV<ReadState>(READ_KEY, {});
   const [, setLast] = useKV<string | null>('book-last', null);
   const [g, setG] = useState<GroupId>(() => GROUPS.find((x) => x.id === want)?.id ?? (u ? nextGroup(u) : 'learn'));
-  const [facts, setFacts] = useState(false);
+  const [sheet, show] = useState<'slides' | 'ncert' | 'about' | null>(null);
+  const hide = () => show(null);
   const decks = useDecks().filter((d) => d.unit === String(id));
   useEffect(() => {
     if (u) setLast(u.id);
@@ -62,49 +63,47 @@ function UnitBody({ id, want }: { id: string; want?: string }) {
         </T>
       ) : null}
       <T v="h1">{u.title}</T>
-      {/* Slides made from this unit, when there are any: read through or present (dual coding). */}
-      {decks.map((d) => (
-        <DeckRow key={d.id} d={d} />
-      ))}
       <View style={{ marginTop: space.md }}>
         <Bar value={unitProgress(u, read)} color={p.done} />
         <T v="note" style={{ marginTop: 6 }}>
           {mine.length} of {u.sections.length} parts done
         </T>
       </View>
-      {u.ring1.length ? (
-        <View style={{ marginTop: space.md }}>
-          <T v="label">Read first, NCERT</T>
-          {u.ring1.map((r) => {
-            const n = ncertChapter(ncertRef(r));
-            return n.url ? (
-              <Pressable key={r} accessibilityRole="link" onPress={() => Linking.openURL(n.url!)} style={{ paddingVertical: 4 }}>
-                <T v="body" color={p.band}>
-                  {n.chapter}
-                </T>
-              </Pressable>
-            ) : (
-              <T key={r} v="body" style={{ paddingVertical: 4 }}>
+      {/* Everything around the lesson is one tap away, so the lesson itself starts on the first screen (cognitive load). */}
+      <Row style={{ marginTop: space.sm, flexWrap: 'wrap' }}>
+        {decks.length ? <Button small kind="quiet" label="Slides" onPress={() => (decks.length === 1 ? router.push(`/slides/${decks[0].id}`) : show('slides'))} /> : null}
+        {u.ring1.length ? <Button small kind="quiet" label={`NCERT first (${u.ring1.length})`} onPress={() => show('ncert')} /> : null}
+        <Button small kind="quiet" label="About" accessibilityLabel="About this unit" onPress={() => show('about')} />
+      </Row>
+      <Sheet open={sheet === 'slides'} onClose={hide} title="Slides">
+        {decks.map((d) => (
+          <DeckRow key={d.id} d={d} />
+        ))}
+      </Sheet>
+      <Sheet open={sheet === 'ncert'} onClose={hide} title="Read first, NCERT">
+        {u.ring1.map((r) => {
+          const n = ncertChapter(ncertRef(r));
+          return n.url ? (
+            <Pressable key={r} accessibilityRole="link" onPress={() => Linking.openURL(n.url!)} style={{ paddingVertical: 4 }}>
+              <T v="body" color={p.band}>
                 {n.chapter}
               </T>
-            );
-          })}
-        </View>
-      ) : null}
-      {/* Reference facts stay closed, so the lesson starts on the first screen (cognitive load). */}
-      <Pressable accessibilityRole="button" accessibilityState={{ expanded: facts }} onPress={() => setFacts(!facts)} style={{ paddingVertical: space.sm }}>
-        <T v="note" color={p.band}>
-          {facts ? 'Hide unit details' : 'About this unit'}
-        </T>
-      </Pressable>
-      {facts ? (
+            </Pressable>
+          ) : (
+            <T key={r} v="body" style={{ paddingVertical: 4 }}>
+              {n.chapter}
+            </T>
+          );
+        })}
+      </Sheet>
+      <Sheet open={sheet === 'about'} onClose={hide} title="About this unit">
         <View style={{ gap: space.sm }}>
           <Fact k="Time">
             <T v="note" color={p.ink}>{u.time}</T>
           </Fact>
           <Fact k="Syllabus">
             {u.syllabus.map((t) => (
-              <Pressable key={t} accessibilityRole="link" onPress={() => router.push(`/topic/${t}`)} style={{ paddingVertical: 2 }}>
+              <Pressable key={t} accessibilityRole="link" onPress={() => (hide(), router.push(`/topic/${t}`))} style={{ paddingVertical: 2 }}>
                 <T v="note" color={p.band}>
                   {topic(t)?.title ?? t}
                 </T>
@@ -120,7 +119,7 @@ function UnitBody({ id, want }: { id: string; want?: string }) {
             <T v="note" color={p.ink}>{u.checked}</T>
           </Fact>
         </View>
-      ) : null}
+      </Sheet>
 
       {/* Four groups in reading order: numbered, a tick once every part in it is done. */}
       <Row style={{ marginTop: space.lg, alignItems: 'stretch' }} gap={4}>

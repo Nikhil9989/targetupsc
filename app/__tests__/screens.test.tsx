@@ -1,9 +1,12 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
+import { router } from 'expo-router';
+
 import Countdown from '@/app/(tabs)/countdown';
 import Today from '@/app/(tabs)/index';
 import Practice from '@/app/(tabs)/practice';
 import Revise from '@/app/revise';
+import Settings from '@/app/settings';
 import TopicPage from '@/app/topic/[id]';
 import { linkedTopics, topic, treePlace } from '@/content/syllabus';
 import { addCard, ensureDeck, getDeck } from '@/core/deck';
@@ -31,9 +34,17 @@ test('Today hub shows the day, the counters and the next book unit', async () =>
   // The hub shows the block that is on now, so pin the clock: 10 Dec 2026, 08:30 IST, setup week, during the book's block.
   setClock(() => at(2026, 12, 10, 8, 30));
   await render(<Today />);
-  expect(screen.getByText('Your day')).toBeTruthy();
   expect(screen.getByText('Cards to revise')).toBeTruthy();
-  // The paper and PIB are one tap from Today, not hidden behind the news counter.
+  // The main screen stays clear: the ring, the news list and commitments are closed until asked for.
+  expect(screen.queryByText('Indian Express')).toBeNull();
+  expect(screen.queryByText('Focus lock')).toBeNull();
+  // A closed row still says what waits inside it.
+  expect(screen.getByText('Not set today')).toBeTruthy();
+  await fireEvent.press(screen.getByLabelText(/^Your day, 0 of \d+ done$/));
+  await fireEvent.press(screen.getAllByLabelText(/^Done: /)[0]);
+  await fireEvent.press(screen.getByLabelText('Close panel'));
+  expect(screen.getByLabelText(/^Your day, 1 of \d+ done$/)).toBeTruthy();
+  await fireEvent.press(screen.getByLabelText('Current affairs'));
   expect(screen.getByText('Indian Express')).toBeTruthy();
   expect(screen.getByText('PIB and government sources')).toBeTruthy();
   // The book leads; the dated theme does not show.
@@ -42,9 +53,19 @@ test('Today hub shows the day, the counters and the next book unit', async () =>
   expect(screen.queryByText('The monsoon')).toBeNull();
 });
 
-test('Countdown shows days to Prelims and the cycle', async () => {
+test('a link inside a sheet closes the sheet before it opens the next screen', async () => {
+  await render(<Today />);
+  await fireEvent.press(screen.getByLabelText('Current affairs'));
+  await fireEvent.press(screen.getByText('Indian Express'));
+  expect(router.push).toHaveBeenCalledWith({ pathname: '/news', params: { view: 'ie' } });
+  expect(screen.queryByText('Indian Express')).toBeNull();
+});
+
+test('Countdown shows days to Prelims; the cycle opens from the next date', async () => {
   await render(<Countdown />);
   expect(screen.getByText('Prelims 2028')).toBeTruthy();
+  expect(screen.queryByText('The whole CSE 2028 cycle')).toBeNull();
+  await fireEvent.press(screen.getByText(/^Next: /));
   expect(screen.getByText('The whole CSE 2028 cycle')).toBeTruthy();
 });
 
@@ -101,4 +122,11 @@ test('Linked topics come through shared themes, strongest first, labelled by the
     const papers = links.map((l) => l.id.split('.')[0]);
     papers.forEach((pp) => expect(papers.filter((x) => x === pp).length).toBeLessThanOrEqual(2));
   }
+});
+
+test('Settings opens after Today when Studio was never linked', async () => {
+  const view = await render(<Today />);
+  await view.unmount();
+  await render(<Settings />);
+  expect(screen.getByText('Sync now')).toBeTruthy();
 });

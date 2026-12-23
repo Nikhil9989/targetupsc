@@ -14,7 +14,7 @@ import { FOCUS_KEY, UNLOCKS_KEY, unlocksInWeek, URGES_KEY, urgeStats, WAKE_LOG, 
 import { useProfile } from '@/core/profile';
 import { COMMIT_KEY, deckHealth, mondayOf, OBSTACLES, optionalEvidence, weekStats, type Commit } from '@/core/progress';
 import { today as todayOf } from '@/core/schedule';
-import { DAY, dayNo, dayNoOfIso, fmt, isoDay, now } from '@/core/time';
+import { DAY, dayNo, dayNoOfIso, fmt, isoDay, now, plural } from '@/core/time';
 import { ANCHORS, paperShort, topic } from '@/content/syllabus';
 import { load, save, useKV } from '@/data/kv';
 import { fonts, radius, space, usePalette } from '@/theme/tokens';
@@ -33,7 +33,10 @@ interface ReviewState {
   edited?: boolean;
 }
 
-/** Progress and the Sunday review: Look, Sweep, Reflect, Commit. Every number is from your own use. */
+/**
+ * Progress and the Sunday review. The week's three numbers and the biggest gap stay on screen; each trend and each
+ * review step (Sweep, Reflect, Commit) opens as a sheet from a row that shows where it stands.
+ */
 export default function Progress() {
   const p = usePalette();
   const [profile] = useProfile();
@@ -41,6 +44,11 @@ export default function Progress() {
   const [st, setSt] = useKV<ReviewState>('review-' + mon, { sw: [], win: '', obs: [], int: {}, days: [1, 1, 1, 1, 1, 1, 0], focus: null, if1: '', if2: '' });
   const [commit, setCommit] = useKV<Commit | null>(COMMIT_KEY, null);
   const [paperSheet, setPaperSheet] = useState<string | null>(null);
+  const [sheet, show] = useState<'syllabus' | 'trends' | 'optional' | 'focus' | 'sweep' | 'reflect' | 'commit' | null>(null);
+  const hide = () => {
+    show(null);
+    setPaperSheet(null);
+  };
   const set = (patch: Partial<ReviewState>) => setSt({ ...st, ...patch });
 
   const W = useMemo(() => weekStats(8), []);
@@ -62,7 +70,7 @@ export default function Progress() {
   const unitsDone = finishedCount();
   const unitsWeek = finishedIn(mon, mon + 6);
   const lockDays = dayNoOfIso(profile.lockIn) - dayNo();
-  const preDays = Math.round((PRELIMS - now()) / DAY);
+  const preDays = Math.max(0, Math.floor((PRELIMS - now()) / DAY)); // same count as Today and Countdown
   const low = byPaper.filter((b) => b.total).sort((a, b) => a.linked / a.total - b.linked / b.total)[0];
   // the review's biggest gap in each exam stage feeds the Look step and the weekly focus
   const pre = useMemo(() => prelimsReview(), []);
@@ -75,7 +83,8 @@ export default function Progress() {
       : ['gap', `Close ${low ? paperShort(low.paper.id) : 'paper'} gaps`, low ? `Lowest coverage: ${Math.round((low.linked / low.total) * 100)}%` : ''],
     ['ans', 'Seven answers, one a day', 'The habit that moves Mains marks most'],
   ];
-  const steps = { look: true, sweep: sweep.every((id) => st.sw.includes(id) || cov[id]?.l != null), reflect: !!(st.win.trim() && st.obs.length && (opts.length < 2 || (st.int.psir && st.int.stat))), commit: commit?.week === mon + 7 };
+  const swept = sweep.filter((id) => st.sw.includes(id) || cov[id]?.l != null).length;
+  const steps = { sweep: swept === sweep.length, reflect: !!(st.win.trim() && st.obs.length && (opts.length < 2 || (st.int.psir && st.int.stat))), commit: commit?.week === mon + 7 };
   const canSign = !!(st.focus && st.if1.trim() && st.if2.trim() && st.days.some(Boolean));
 
   const sign = () => {
@@ -112,12 +121,6 @@ export default function Progress() {
         {t.round ? `, ${t.round.name}` : ', before Round 1'}
       </T>
       <T v="h1">{new Date(now() + 330 * 60e3).getUTCDay() === 0 ? 'Sunday review' : 'This week so far'}</T>
-      <Row style={{ marginTop: space.sm, flexWrap: 'wrap' }}>
-        {(['look', 'sweep', 'reflect', 'commit'] as const).map((k, i) => (
-          <Chip key={k} label={`${steps[k] ? '✓' : i + 1} ${k[0].toUpperCase() + k.slice(1)}`} selected={steps[k]} color={steps[k] ? p.done : undefined} />
-        ))}
-      </Row>
-
       {/* LOOK */}
       <Row style={{ marginTop: space.lg }}>
         {[
@@ -131,27 +134,6 @@ export default function Progress() {
           </Box>
         ))}
       </Row>
-
-      <Section title="Syllabus reached" hint={`${linked} of ${total} topics at Ring ${t.ring}, tap a paper for what’s left`}>
-        {byPaper.map((b) => (
-          <Pressable key={b.paper.id} onPress={() => setPaperSheet(b.paper.id)} accessibilityRole="button" accessibilityLabel={`${b.paper.name}: ${b.linked} of ${b.total} topics`}>
-            <Row style={{ marginTop: 6, alignItems: 'center' }}>
-              <T v="small" style={{ width: 78 }}>
-                {paperShort(b.paper.id)}
-              </T>
-              <View style={{ flex: 1 }}>
-                <Bar value={b.total ? b.linked / b.total : 0} color={b.paper.id.startsWith('PSIR') ? p.psir : b.paper.id.startsWith('STAT') ? p.stat : p.band} />
-              </View>
-              <T v="h3" style={{ width: 48, textAlign: 'right' }}>
-                {b.total ? Math.floor((b.linked / b.total) * 100) : 0}%
-              </T>
-            </Row>
-          </Pressable>
-        ))}
-        <T v="small" style={{ marginTop: space.sm }}>
-          A paper opens its next ring at 70%.
-        </T>
-      </Section>
 
       {onBook ? (
         <Box style={{ marginTop: space.lg }}>
@@ -173,18 +155,37 @@ export default function Progress() {
       </Box>
       )}
 
-      <Trend title="Study days" vals={W.map((w) => w.days)} max={7} fmt={(v) => String(v)} hint="Light days count. Aim for six." />
-      <Trend title="Quiz and mock accuracy" vals={W.map((w) => w.quiz)} max={100} fmt={(v) => `${v}%`} hint="Share of marks, negatives included." />
       <Section title="Where marks are lost" hint="From every quiz, round, mock and reviewed answer.">
         {topGaps.length ? topGaps.map((g) => <GapCard key={g.id} g={g} />) : <T v="body">No clear gap yet. The evening rounds build the picture.</T>}
         <LinkRow label="Prelims and Mains review" hint="Subjects, question types, skills, pace, this week’s plan mix" href="/review" />
       </Section>
 
+      {/* The numbers behind the week, one tap away, each row carrying its headline. */}
+      <Section title="The numbers">
+        <LinkRow label="Syllabus reached" right={`${linked} of ${plural(total, 'topic')}`} onPress={() => show('syllabus')} />
+        <LinkRow label="Week by week" hint="Study days, accuracy, answers, cards" onPress={() => show('trends')} />
+        {opts.length > 1 ? <LinkRow label="PSIR or Statistics?" right={`${plural(lockDays, 'day')} to choose`} onPress={() => show('optional')} /> : null}
+        <LinkRow label="Focus lock" hint="Unlocks, apps tried, study debt" onPress={() => show('focus')} />
+      </Section>
+
+      <Section title="Weekly review">
+        <LinkRow label="1. Sweep the gaps" hint="Topics nothing has reached yet" right={steps.sweep ? 'Done' : `${swept} of ${sweep.length}`} onPress={() => show('sweep')} />
+        <LinkRow label="2. Reflect" hint="One win, and what got in the way" right={steps.reflect ? 'Done' : 'To do'} onPress={() => show('reflect')} />
+        <LinkRow label="3. Commit to next week" hint={`Week of ${fdn(mon + 7)}`} right={steps.commit ? 'Signed' : 'To do'} onPress={() => show('commit')} />
+      </Section>
+
+      <Sheet open={sheet === 'trends'} onClose={hide} title="Week by week">
+      <Trend title="Study days" vals={W.map((w) => w.days)} max={7} fmt={(v) => String(v)} hint="Light days count. Aim for six." />
+      <Trend title="Quiz and mock accuracy" vals={W.map((w) => w.quiz)} max={100} fmt={(v) => `${v}%`} hint="Share of marks, negatives included." />
       <Trend title="Answers" vals={W.map((w) => (w.ans != null ? +w.ans.toFixed(1) : null))} max={7} fmt={(v) => v.toFixed(1)} hint={`Rubric marks out of 10; toppers’ band 4.5 to 5.5, ${cur.ansN} this week`} />
       <Trend title="Cards recalled on time" vals={W.map((w) => w.ret)} max={100} fmt={(v) => `${v}%`} hint={`${deck.size} cards, ${deck.leeches} stubborn, ${deck.dueTomorrow} due by tomorrow`} />
 
-      {opts.length > 1 ? (
-        <Section title="PSIR or Statistics?" hint={`Lock-in in ${lockDays} days (25 Jan 2028). Evidence builds each week.`}>
+      </Sheet>
+
+      <Sheet open={sheet === 'optional'} onClose={hide} title="PSIR or Statistics?">
+        <T v="note" style={{ marginBottom: space.md }}>
+          Lock-in in {lockDays} days (25 Jan 2028). Evidence builds each week.
+        </T>
           <Row>
             {(['psir', 'stat'] as const).map((k) => (
               <Box key={k} style={{ flex: 1 }}>
@@ -197,17 +198,22 @@ export default function Progress() {
               </Box>
             ))}
           </Row>
-        </Section>
-      ) : null}
+      </Sheet>
 
-      {/* SWEEP */}
-      <Section title="Gap sweep" hint="Topics nothing has reached yet. Ten minutes each, then tick.">
+      <Sheet open={sheet === 'focus'} onClose={hide}>
+        <FocusWeek mon={mon} />
+      </Sheet>
+
+      <Sheet open={sheet === 'sweep'} onClose={hide} title="Gap sweep">
+        <T v="note" style={{ marginBottom: space.md }}>
+          Topics nothing has reached yet. Ten minutes each, then tick.
+        </T>
         {sweep.map((id) => {
           const tp = topic(id);
           const done = st.sw.includes(id) || cov[id]?.l != null;
           return (
             <Row key={id} style={{ marginTop: space.sm, alignItems: 'center' }}>
-              <Pressable style={{ flex: 1 }} onPress={() => router.push({ pathname: '/topic/[id]', params: { id } })} accessibilityRole="link">
+              <Pressable style={{ flex: 1 }} onPress={() => (hide(), router.push({ pathname: '/topic/[id]', params: { id } }))} accessibilityRole="link">
                 <T v="h3">{tp?.title}</T>
                 <T v="small">
                   {paperShort(tp?.paper ?? '')}, {id}
@@ -227,12 +233,9 @@ export default function Progress() {
             </Row>
           );
         })}
-      </Section>
+      </Sheet>
 
-      <FocusWeek mon={mon} />
-
-      {/* REFLECT */}
-      <Section title="Reflect">
+      <Sheet open={sheet === 'reflect'} onClose={hide} title="Reflect">
         <T v="label">One win this week</T>
         <TextInput value={st.win} onChangeText={(win) => set({ win })} placeholder="Something that went right, however small" placeholderTextColor={p.mute} accessibilityLabel="One win this week" style={inputStyle(p)} />
         <T v="label" style={{ marginTop: space.md }}>
@@ -272,10 +275,9 @@ export default function Progress() {
             ))}
           </>
         ) : null}
-      </Section>
+      </Sheet>
 
-      {/* COMMIT */}
-      <Section title={`Commit, week of ${fdn(mon + 7)}`}>
+      <Sheet open={sheet === 'commit'} onClose={hide} title={`Commit, week of ${fdn(mon + 7)}`}>
         {commit?.week === mon + 7 ? (
           <Box tone="done">
             <T v="label">This week closed</T>
@@ -320,21 +322,22 @@ export default function Progress() {
             <Button kind="next" label={canSign ? 'Sign next week' : 'Pick a focus and an if-then to sign'} disabled={!canSign} onPress={sign} style={{ marginTop: space.lg }} />
           </>
         )}
-      </Section>
+      </Sheet>
 
-      <Sheet open={!!paperSheet} onClose={() => setPaperSheet(null)} title={paperSheet ? paperShort(paperSheet) : ''}>
+      <Sheet open={sheet === 'syllabus'} onClose={hide} title={paperSheet ? paperShort(paperSheet) : 'Syllabus reached'}>
         {paperSheet
           ? (() => {
               const b = byPaper.find((x) => x.paper.id === paperSheet)!;
               const left = b.ids.filter((id) => cov[id]?.l == null);
               return (
                 <>
+                  <Button small kind="quiet" label="All papers" onPress={() => setPaperSheet(null)} style={{ alignSelf: 'flex-start', marginBottom: space.sm }} />
                   <T v="small">{b.paper.name}</T>
                   <T v="label" style={{ marginTop: space.md }}>
                     Not yet, {left.length}
                   </T>
                   {left.map((id) => (
-                    <Pressable key={id} onPress={() => (setPaperSheet(null), router.push({ pathname: '/topic/[id]', params: { id } }))}>
+                    <Pressable key={id} onPress={() => (hide(), router.push({ pathname: '/topic/[id]', params: { id } }))}>
                       <Row style={{ marginTop: 6, justifyContent: 'space-between' }}>
                         <T v="body" style={{ flex: 1 }}>
                           {topic(id)?.title}
@@ -347,7 +350,31 @@ export default function Progress() {
                 </>
               );
             })()
-          : null}
+          : (
+            <>
+        <T v="note" style={{ marginBottom: space.md }}>
+          {linked} of {total} topics at Ring {t.ring}. Tap a paper for what’s left.
+        </T>
+        {byPaper.map((b) => (
+          <Pressable key={b.paper.id} onPress={() => setPaperSheet(b.paper.id)} accessibilityRole="button" accessibilityLabel={`${b.paper.name}: ${b.linked} of ${b.total} topics`}>
+            <Row style={{ marginTop: 6, alignItems: 'center' }}>
+              <T v="small" style={{ width: 78 }}>
+                {paperShort(b.paper.id)}
+              </T>
+              <View style={{ flex: 1 }}>
+                <Bar value={b.total ? b.linked / b.total : 0} color={b.paper.id.startsWith('PSIR') ? p.psir : b.paper.id.startsWith('STAT') ? p.stat : p.band} />
+              </View>
+              <T v="h3" style={{ width: 48, textAlign: 'right' }}>
+                {b.total ? Math.floor((b.linked / b.total) * 100) : 0}%
+              </T>
+            </Row>
+          </Pressable>
+        ))}
+        <T v="small" style={{ marginTop: space.sm }}>
+          A paper opens its next ring at 70%.
+        </T>
+            </>
+          )}
       </Sheet>
     </Screen>
   );

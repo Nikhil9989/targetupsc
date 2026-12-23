@@ -5,7 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
 import { FlatList, Modal, Platform, Pressable, View, useWindowDimensions, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 
-import { T } from '@/components/ui';
+import { T, useSheetClose } from '@/components/ui';
 import { slideUrl, type Deck } from '@/content/decks';
 import { fonts, radius, space, usePalette } from '@/theme/tokens';
 
@@ -126,9 +126,10 @@ function Ctl({ label, a11y, onPress, wide }: { label: string; a11y: string; onPr
 export function DeckRow({ d, title }: { d: Deck; title?: string }) {
   const p = usePalette();
   const [presenting, setPresenting] = useState(false);
+  const closeSheet = useSheetClose();
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.md, backgroundColor: p.soft, borderRadius: radius.md, padding: space.sm, paddingRight: space.md, marginTop: space.sm }}>
-      <Pressable accessibilityRole="link" accessibilityLabel={`Open the slides: ${title ?? d.title}`} onPress={() => router.push(`/slides/${d.id}`)} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.md }}>
+      <Pressable accessibilityRole="link" accessibilityLabel={`Open the slides: ${title ?? d.title}`} onPress={() => (closeSheet(), router.push(`/slides/${d.id}`))} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.md }}>
         <Image source={{ uri: slideUrl(d, 0) }} style={{ width: 88, aspectRatio: d.w / d.h, borderRadius: radius.sm, backgroundColor: p.line }} contentFit="cover" cachePolicy="disk" />
         <View style={{ flex: 1 }}>
           <T v="h3" numberOfLines={2}>
