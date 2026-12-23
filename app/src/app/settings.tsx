@@ -185,7 +185,7 @@ function StudioSection() {
   const p = usePalette();
   const [st] = useKV<SyncState>('tmb-sync', getSync());
   const [outbox] = useKV<unknown[]>(OUTBOX_KEY, []);
-  const [link, setL] = useState(st.link);
+  const [link, setL] = useState(getSync().link);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
   const sync = async () => {

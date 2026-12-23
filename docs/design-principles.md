@@ -49,13 +49,26 @@ Nikhil (2026-12-22): Today still opened on a dated theme (the monsoon, then poll
 | The next unit is the one cover on Today, Learn and the book page, with one saffron button naming the step it opens | One focal point, implementation intention | "What do I do now?" has the same answer everywhere. |
 | The unit changes when it is finished, never because a date passed. A half-done unit stays on top | Zeigarnik, autonomy | A missed day leaves you where you were, not behind. |
 | Four bars for the unit's four steps | Goal-gradient | The end of the unit is always in sight. |
-| Order on Today: study, due counts, current affairs, the day ring, then commitments | Visual hierarchy | Learning first; settings-like rows last. |
+| Order on Today: study, the block that is on, three counts (cards, quiz, news), then commitments. Details open in sheets, see below | Visual hierarchy | Learning first; settings-like rows last. |
 | Up to three unread headlines, then the sources | Stopping cues | The news is a short list with an end. |
 | The evening quiz uses questions from units you have started, never an unread one | Testing effect | It tests what was read. |
 | No "Why it looks like this" on screens; the notes are in [screen-reasons.md](screen-reasons.md). Reference facts on a unit sit behind "About this unit" | Cognitive load | The app holds the study text; background goes to the docs and the website. |
 | Small text is 15 px, up from 14 | Legibility | Hints were the hardest thing to read on the phone. |
 
 Themes are not deleted: "One theme across papers" is a row in Learn, Sundays stay the gap sweep, and themes lead the day again once every unit is finished.
+
+## On-demand sheets (2026-12-23)
+
+Nikhil (2026-12-23): don't show everything on the screen; open details on demand so the main screen stays clean and there is no information overload. Built on Today, Learn, Countdown, Progress and the top of a unit. The shared piece is `Sheet` in `app/src/components/ui.tsx`: a panel from the bottom, closed by the ✕, a tap outside, a pull down or Android's back.
+
+| Rule | Principle | Reasoning |
+| --- | --- | --- |
+| The screen keeps the one next action and the counts that change what you do now. Lists, settings and reference open as sheets | Cognitive load, Hick's law | Today went from 22 things to tap to 9, and fits one phone screen without scrolling. |
+| A closed row says its own state ("0 of 11 units", "Not set today"), and anything due is named on the row in amber | Out of sight, out of mind; Zeigarnik | Hiding something must never mean forgetting it. |
+| Study text never goes into a sheet | Reading flow, split attention | A lesson is the main screen's job. A panel over it breaks the thread and shortens the page. |
+| One sheet at a time; a link inside it closes it first (`useSheetClose`) | Orientation | Back always lands on a clean screen, never on a stack of panels. |
+| Sheets, not centred dialogs. A dialog is only for a choice that can't be undone | Reach, interruption cost | The bottom of a phone is where the thumb is, and a dialog reads as a warning. |
+| "Make it a light day" stays on Today | Self-compassion | On a bad day one extra step is too many. |
 
 ## Screen 2: Today hub
 

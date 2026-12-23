@@ -120,6 +120,7 @@ test('progress shows where marks are lost and offers the gap as the week’s foc
   weakGeo();
   await render(<Progress />);
   expect(screen.getByText('Where marks are lost')).toBeTruthy();
+  await fireEvent.press(screen.getByText('3. Commit to next week'));
   expect(screen.getAllByText(/Fix: /).length).toBeGreaterThan(0);
 });
 

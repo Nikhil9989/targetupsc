@@ -14,7 +14,7 @@ import { radius, space, usePalette } from '@/theme/tokens';
  * so the end of the unit is always in sight (goal-gradient); the button names the step it opens (implementation
  * intention). Same cover on Today, Learn and the book page, so "where was I?" has one answer everywhere.
  */
-export function BookHero({ subject }: { subject?: string }) {
+export function BookHero({ subject, slides = true }: { subject?: string; /** The unit's slide decks under the cover. Today leaves them to the unit page. */ slides?: boolean }) {
   const p = usePalette();
   const [read] = useKV<ReadState>(READ_KEY, {});
   const [last] = useKV<string | null>(LAST_KEY, null);
@@ -61,7 +61,7 @@ export function BookHero({ subject }: { subject?: string }) {
         </T>
       </View>
       {decks
-        .filter((d) => d.unit === u.id)
+        .filter((d) => slides && d.unit === u.id)
         .map((d) => (
           <DeckRow key={d.id} d={d} />
         ))}
