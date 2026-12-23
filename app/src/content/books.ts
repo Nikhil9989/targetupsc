@@ -86,6 +86,17 @@ export const UNITS: Unit[] = SUBJECTS.flatMap((s) => s.units);
 
 export const subjectOf = (id: string) => SUBJECTS.find((s) => s.id === id);
 export const unitById = (id: string) => UNITS.find((u) => u.id === id);
+/** Book units to read beside a news story: they share a topic with it, and their title names something in it. */
+export function unitsForStory(topics: string[], text: string, max = 2): Unit[] {
+  const stem = (s: string) => s.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !COMMON.has(w)).map((w) => w.replace(/s$/, ''));
+  const have = new Set(stem(text));
+  return UNITS.map((u) => ({ u, n: u.syllabus.some((t) => topics.includes(t)) ? new Set(stem(u.title).filter((w) => have.has(w))).size : 0 }))
+    .filter((x) => x.n > 0)
+    .sort((a, b) => b.n - a.n)
+    .slice(0, max)
+    .map((x) => x.u);
+}
+const COMMON = new Set('the and for how why what who with from into its india indian world new gets get matter does work works where that this are has have one two three four five first last behind own real runs run every really slowly story policy country government committee committees scheme schemes law laws bank banks money rich reports big'.split(' '));
 export const unitsForTopic = (topicId: string) => UNITS.filter((u) => u.syllabus.includes(topicId));
 
 /** Units for a chapter of a book, in the order of their first TOC section. */

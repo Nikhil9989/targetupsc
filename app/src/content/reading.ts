@@ -30,6 +30,8 @@ export interface NewsNote {
   papers: string[];
   anchors: string[];
   map?: ArticleMap;
+  /** Your own one-line link from the story to its topics (mapped on the phone); also a revision card. */
+  mine?: string;
   cardIds: string[];
   savedAt: number;
   /** When it happened (ms): a lecture's recording start, else when Studio first made the note. Orders the day's material. */
@@ -131,7 +133,10 @@ export function drillCard(d: ArticleMap['prelimsDrills'][number]) {
  */
 export function saveArticle(a: { url: string; title: string; map: ArticleMap; keepCards: number[]; keepDrills: number[]; src?: string }, today = dayNo()): NewsNote {
   const id = 'ie-' + hashUrl(canon(a.url));
-  const topics = [...new Set(a.map.mapping.map((m) => m.topicId).filter((t) => t && topic(t)))].slice(0, 5);
+  const old = getNotes()[id];
+  // Topics you filed it under yourself stay first when fuller notes arrive.
+  const own = old && !old.map ? old.topics : [];
+  const topics = [...new Set([...own, ...a.map.mapping.map((m) => m.topicId).filter((t) => t && topic(t))])].slice(0, 5);
   const papers = [...new Set([...a.map.mapping.map((m) => m.paper.toUpperCase()), ...topics.map(paperKey)])];
   const anchors = [...new Set([...a.map.anchorIds, ...topics.flatMap((t) => topic(t)?.anchors ?? [])])].slice(0, 3);
   const date = isoDay();
@@ -145,7 +150,6 @@ export function saveArticle(a: { url: string; title: string; map: ArticleMap; ke
     const d = a.map.prelimsDrills[i];
     if (d && addCard({ ...base, id: `${id}-d${i}`, ...drillCard(d) }, today)) cardIds.push(`${id}-d${i}`);
   });
-  const old = getNotes()[id];
   const note: NewsNote = {
     id,
     date: old?.date ?? date,
@@ -156,8 +160,45 @@ export function saveArticle(a: { url: string; title: string; map: ArticleMap; ke
     papers,
     anchors,
     map: a.map,
+    ...(old?.mine ? { mine: old.mine } : {}),
     cardIds: [...new Set([...(old?.cardIds ?? []), ...cardIds])],
     savedAt: old?.savedAt ?? Date.now(), // a re-import (renamed in Studio) keeps its place
+  };
+  save(NOTES_KEY, { ...getNotes(), [id]: note });
+  return note;
+}
+
+/**
+ * File a story under syllabus topics worked out on the phone (core/article-tag.ts), with no Claude notes. Your one
+ * line becomes a card due today. Saving again replaces the topics and the line; full notes can be added later.
+ */
+export function saveTagged(a: { url: string; title: string; topics: string[]; mine?: string; src?: string }, today = dayNo()): NewsNote {
+  const id = 'ie-' + hashUrl(canon(a.url));
+  const old = getNotes()[id];
+  const topics = [...new Set(a.topics.filter((t) => topic(t)))].slice(0, 5);
+  const mine = a.mine?.trim() ?? '';
+  const cid = `${id}-m`;
+  const card = { q: `${a.title}\nWhich syllabus topic does this show, and how?`, a: `${topics.map((t) => topic(t)!.title).join('; ')}. ${mine}`, topics, paper: deckPaperOfTopic(topics[0]) };
+  let cardIds = (old?.cardIds ?? []).filter((c) => c !== cid);
+  if (mine) {
+    if (getDeck().some((c) => c.id === cid)) updateCard(cid, card);
+    else addCard({ ...card, id: cid, src: 'news', sj: 'News · ' + a.title.slice(0, 60) }, today);
+    cardIds = [...cardIds, cid];
+  } else removeCard(cid);
+  const { mine: _was, ...kept } = old ?? ({} as Partial<NewsNote>);
+  const note: NewsNote = {
+    ...kept,
+    id,
+    date: old?.date ?? isoDay(),
+    title: a.title,
+    url: canon(a.url),
+    src: a.src ?? (isIndianExpress(a.url) ? 'Indian Express' : 'News'),
+    topics,
+    papers: [...new Set(topics.map(paperKey))],
+    anchors: [...new Set(topics.flatMap((t) => topic(t)?.anchors ?? []))].slice(0, 3),
+    ...(mine ? { mine } : {}),
+    cardIds,
+    savedAt: old?.savedAt ?? Date.now(),
   };
   save(NOTES_KEY, { ...getNotes(), [id]: note });
   return note;
@@ -305,8 +346,11 @@ export function dropStudioNote(id: string) {
   const n = notes[id];
   if (!n || n.studio === undefined) return;
   const { [id]: _gone, ...rest } = notes;
-  save(NOTES_KEY, rest);
-  const ids = new Set(n.cardIds);
+  const { map: _m, studio: _s, tree: _t, ...yours } = n;
+  const own = `${id}-m`;
+  // The line you wrote yourself, its card and its topics stay.
+  save(NOTES_KEY, n.mine ? { ...rest, [id]: { ...yours, cardIds: n.cardIds.filter((c) => c === own) } } : rest);
+  const ids = new Set(n.cardIds.filter((c) => !n.mine || c !== own));
   for (const c of getDeck()) if (ids.has(c.id) && !c.reps) removeCard(c.id);
 }
 
@@ -402,7 +446,7 @@ export function coverage(notes: NewsNote[]) {
 export const getFeed = () => load<{ day: string; items: FeedItem[]; tagger: string; fetchedAt: string } | null>(FEED_KEY, null);
 export const setFeed = (f: { day: string; items: FeedItem[]; tagger: string; fetchedAt: string }) => save(FEED_KEY, f);
 
-function hashUrl(s: string) {
+export function hashUrl(s: string) {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
   return (h >>> 0).toString(36);

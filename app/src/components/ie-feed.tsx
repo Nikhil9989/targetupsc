@@ -8,6 +8,7 @@ import { ActivityIndicator, Pressable, View } from 'react-native';
 
 import { aiConfigured, fetchIeFeed, noteAiCall } from '@/ai/client';
 import { Box, Button, Chip, Row, Section, T } from '@/components/ui';
+import { localFeed } from '@/content/feed-local';
 import { getFeed, IE_HOME, noteByUrl, optionalsNow, setFeed, syllabusForAi } from '@/content/reading';
 import { topic } from '@/content/syllabus';
 import { fmt, isoDay } from '@/core/time';
@@ -32,8 +33,13 @@ export function IeFeed() {
     setBusy(true);
     setErr('');
     try {
-      const r = await fetchIeFeed({ syllabus: syllabusForAi(), optionals: optionalsNow() });
-      noteAiCall('ie-feed');
+      // The PC's list is chosen by Claude; without it, or when it does not answer, the phone reads and tags the feeds itself.
+      const r = aiConfigured()
+        ? await fetchIeFeed({ syllabus: syllabusForAi(), optionals: optionalsNow() }).then(
+            (x) => (noteAiCall('ie-feed'), x),
+            () => localFeed('ie'),
+          )
+        : await localFeed('ie');
       setFeed({ day: isoDay(), items: r.items, tagger: r.tagger, fetchedAt: r.fetchedAt });
     } catch (e) {
       setErr(e instanceof Error ? e.message : 'Could not load the feed.');
@@ -55,14 +61,9 @@ export function IeFeed() {
       </Row>
 
       <Row style={{ marginTop: space.md, flexWrap: 'wrap' }}>
-        {aiConfigured() ? busy ? <ActivityIndicator color={p.band} /> : <Button small label={fresh ? 'Refresh' : 'Get today’s stories'} kind={fresh ? 'quiet' : 'primary'} onPress={load} /> : null}
+        {busy ? <ActivityIndicator color={p.band} /> : <Button small label={fresh ? 'Refresh' : 'Get today’s stories'} kind={fresh ? 'quiet' : 'primary'} onPress={load} />}
         <Button small kind="ghost" label="Open the paper" onPress={() => open(IE_HOME)} />
       </Row>
-      {!aiConfigured() ? (
-        <Box tone="amber" style={{ marginTop: space.md }}>
-          <T v="small">Set up the Claude server in Settings to get the filtered, tagged feed. You can still open the paper and read signed in.</T>
-        </Box>
-      ) : null}
       {err ? (
         <T v="small" color={p.amber} style={{ marginTop: 6 }}>
           {err}
@@ -71,6 +72,11 @@ export function IeFeed() {
       {feed && !fresh ? (
         <T v="small" style={{ marginTop: 6 }}>
           From {feed.day}. Get today’s for the latest.
+        </T>
+      ) : null}
+      {feed?.tagger === 'phone' && items.length ? (
+        <T v="small" style={{ marginTop: 6 }}>
+          Tagged on your phone from each headline. Open a story to check its topics against the full text.
         </T>
       ) : null}
       {feed?.tagger === 'keywords' ? (

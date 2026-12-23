@@ -210,7 +210,7 @@ export default function TopicPage() {
               <LinkRow
                 key={n.id}
                 label={n.title}
-                hint={`${n.date}, ${n.src}${m ? ', ' + m.how : ''}`}
+                hint={`${n.date}, ${n.src}${m ? ', ' + m.how : n.mine ? ', ' + n.mine : ''}`}
                 onPress={() => (n.url ? router.push({ pathname: '/reader', params: { url: n.url, title: n.title } }) : undefined)}
               />
             );
