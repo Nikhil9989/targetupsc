@@ -248,7 +248,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
         <View style={{ alignItems: 'center', paddingTop: 10 }}>
           <View style={{ width: 40, height: 4, borderRadius: 4, backgroundColor: p.line }} />
         </View>
-        <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: space.lg, maxWidth: 560, width: '100%', alignSelf: 'center' }}>
+        <ScrollView contentContainerStyle={{ padding: space.lg, maxWidth: 560, width: '100%', alignSelf: 'center' }}>
           {title ? (
             <T v="h2" style={{ marginBottom: space.md }}>
               {title}
