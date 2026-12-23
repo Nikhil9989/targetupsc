@@ -3,10 +3,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { BookHero } from '@/components/book-hero';
-import { DebtRow, IfThenCard, PartnerCard } from '@/components/discipline';
+import { DebtRow, IfThenCard, PartnerCard, usePromises } from '@/components/discipline';
 import { Orbit } from '@/components/orbit';
 import { RemindersOffer } from '@/components/reminders';
-import { Box, Button, LinkRow, Row, Screen, Section, Sheet, T } from '@/components/ui';
+import { Box, Button, LinkRow, Row, Screen, Sheet, T } from '@/components/ui';
 import { READ_KEY } from '@/content/books';
 import { PAPER_NAME, type Story } from '@/content/news';
 import { materialCards, materialOn } from '@/content/reading';
@@ -23,7 +23,10 @@ import { DAY, dkey, fmt, hm, now, nowMinutes, dayNo, isoDay, plural } from '@/co
 import { useKV } from '@/data/kv';
 import { fonts, radius, space, usePalette } from '@/theme/tokens';
 
-/** Today: the next book unit first, then what is due, current affairs, and the day as a ring. */
+/**
+ * Today: one unit to start, the block that is on, three counts. Everything else (the day ring, the news list,
+ * commitments) opens as a sheet from a row that says its own state, so closed never means forgotten.
+ */
 export default function Today() {
   const p = usePalette();
   const [profile] = useProfile();
@@ -60,15 +63,19 @@ export default function Today() {
     const nx = nextLock(tick, ws);
     return nx ? `Next lock at ${hhmm(nx.start)}: ${nx.label}` : 'No lock ahead';
   }, [focusKV, unlockKV, tick, done, qDone, days]); // eslint-disable-line react-hooks/exhaustive-deps
-  const unread = (live ?? []).filter((x) => !caState.read.includes(x.id)).slice(0, 3);
+  const toRead = (live ?? []).filter((x) => !caState.read.includes(x.id));
   const [sel, setSel] = useState(-1);
-  const [listOpen, setListOpen] = useState(false);
+  const [sheet, show] = useState<'day' | 'news' | 'promises' | null>(null);
+  const hide = () => show(null);
 
   const m = nowMinutes(tick);
   let ni = plan.findIndex((b, j) => !done.includes(j) && hm(b.end) > m);
   if (ni < 0) ni = plan.findIndex((_, j) => !done.includes(j));
   const i = sel >= 0 ? sel : ni;
   const b = i >= 0 ? plan[i] : null;
+  const cur = ni >= 0 ? plan[ni] : null;
+  const focus = commit && dayNo(tick) >= commit.week && dayNo(tick) < commit.week + 7 ? commit : null;
+  const promise = usePromises(tick, focusLine);
   const due = queue(deck, dayNo(tick)).length;
   const daysToPre = Math.max(0, Math.floor((PRELIMS - tick) / DAY));
 
@@ -108,28 +115,48 @@ export default function Today() {
       ) : null}
 
       <View style={{ marginTop: space.lg }}>
-        <BookHero />
+        <BookHero slides={false} />
       </View>
 
-      <Row style={{ marginTop: space.md }} gap={space.md}>
+      {/* The day in one row: the block that is on now. The whole ring and list are one tap away. */}
+      <Pressable
+        onPress={() => show('day')}
+        accessibilityRole="button"
+        accessibilityLabel={`Your day, ${done.length} of ${plan.length} done`}
+        style={({ pressed }) => ({ marginTop: space.md, backgroundColor: p.soft, borderRadius: radius.md, padding: space.lg, opacity: pressed ? 0.8 : 1 })}>
+        <Row gap={space.md}>
+          <View style={{ flex: 1 }}>
+            <T v="note">{cur ? `${hm(cur.start) <= m ? 'Now' : 'Next'}, ${cur.start}–${cur.end}` : 'Day complete'}</T>
+            <T v="h3" numberOfLines={1}>
+              {cur ? cur.what : 'Rest well'}
+            </T>
+          </View>
+          <T v="note">
+            {done.length} of {plan.length} done
+          </T>
+          <T v="h3" color={p.mute}>
+            ›
+          </T>
+        </Row>
+      </Pressable>
+
+      <Row style={{ marginTop: space.md, alignItems: 'stretch' }} gap={space.sm}>
         <Counter n={due} label="Cards to revise" onPress={() => router.push('/revise')} />
         <Counter n={Math.max(0, 5 - qDone)} label="Quiz questions" onPress={() => router.push('/round')} />
+        <Counter n={live ? toRead.length : null} label="Current affairs" onPress={() => show('news')} />
       </Row>
 
-      <Section title="Current affairs" right={live ? <T v="note">{caState.read.length} of {live.length} read</T> : undefined}>
-        {unread.map((x) => (
-          <LinkRow key={x.id} label={x.h} hint={x.papers.map((k) => PAPER_NAME[k] ?? k).join(', ')} href={{ pathname: '/news', params: { view: 'day' } }} />
-        ))}
-        {!unread.length ? <LinkRow label="Today’s five" hint={live ? 'All read' : 'Not fetched yet'} href={{ pathname: '/news', params: { view: 'day' } }} /> : null}
-        <LinkRow label="Indian Express" href={{ pathname: '/news', params: { view: 'ie' } }} />
-        <LinkRow label="PIB and government sources" href={{ pathname: '/news', params: { view: 'govt' } }} />
-        {mat.length || parseLink(studioSync.link) ? (
-          <LinkRow label="Today’s material" hint={mat.length ? `From your lessons and channels, ${plural(matCards.length, 'card')}` : 'Nothing in yet'} right={mat.length ? String(mat.length) : undefined} href="/material" />
-        ) : null}
-        <LinkRow label="Revise the news" href={{ pathname: '/news', params: { view: 'revise' } }} />
-      </Section>
+      <View style={{ marginTop: space.md }}>
+        <LinkRow label="Commitments" hint={promise.hint} right={promise.due} due onPress={() => show('promises')} />
+      </View>
+      <Pressable onPress={() => router.push('/light-day')} accessibilityRole="link" style={{ paddingVertical: space.md }}>
+        <T v="note" color={p.band}>
+          Make it a light day
+        </T>
+      </Pressable>
+      {profile.why ? <T v="note">“{profile.why}”</T> : null}
 
-      <Section title="Your day" right={<T v="note">{done.length} of {plan.length} done</T>}>
+      <Sheet open={sheet === 'day'} onClose={hide} title="Your day">
         <Orbit plan={plan} done={done} nowIdx={ni} sel={sel} minutes={m} dayStart={hm(profile.wake)} onSelect={(k) => setSel(k === sel ? -1 : k)}>
           {b ? (
             <>
@@ -143,7 +170,7 @@ export default function Today() {
                 {b.detail}
               </T>
               <Row style={{ marginTop: space.sm }}>
-                <Button small label="Start" onPress={() => b.act && router.push(hrefOf(b))} />
+                <Button small label="Start" onPress={() => b.act && (hide(), router.push(hrefOf(b)))} />
                 <Button small kind={done.includes(i) ? 'done' : 'quiet'} label="✓" accessibilityLabel={done.includes(i) ? 'Mark not done' : 'Mark done'} onPress={() => toggleDone(i)} />
               </Row>
             </>
@@ -161,44 +188,6 @@ export default function Today() {
             </>
           )}
         </Orbit>
-        <Row style={{ marginTop: space.md, justifyContent: 'space-between' }}>
-          <Pressable onPress={() => router.push('/light-day')} accessibilityRole="link">
-            <T v="small" color={p.band} style={{ fontFamily: fonts.bodyBold }}>
-              Make it a light day
-            </T>
-          </Pressable>
-          <Pressable onPress={() => setListOpen(true)} accessibilityRole="button">
-            <T v="small" color={p.band} style={{ fontFamily: fonts.bodyBold }}>
-              See as a list
-            </T>
-          </Pressable>
-        </Row>
-      </Section>
-
-      <View style={{ marginTop: space.lg }}>
-        <IfThenCard tick={tick} />
-        {commit && dayNo(tick) >= commit.week && dayNo(tick) < commit.week + 7 ? (
-          <Pressable onPress={() => router.push('/progress')} accessibilityRole="link">
-            <Box tone="soft" style={{ marginTop: space.md, padding: space.md }}>
-              <T v="label">This week’s focus</T>
-              <T v="h3">{commit.focus}</T>
-              <T v="small">
-                If {commit.ifThen[0]}, then {commit.ifThen[1]}.
-              </T>
-            </Box>
-          </Pressable>
-        ) : null}
-        <PartnerCard tick={tick} />
-        <DebtRow tick={tick} />
-        <LinkRow label="Focus lock" hint={focusLine} right={focusKV.on ? 'On' : 'Off'} href="/focus" />
-      </View>
-      {profile.why ? (
-        <T v="note" style={{ marginTop: space.xl }}>
-          “{profile.why}”
-        </T>
-      ) : null}
-
-      <Sheet open={listOpen} onClose={() => setListOpen(false)} title="Today as a list">
         {plan.map((x, j) => (
           <Row key={x.id} style={{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: p.line }}>
             <T v="small" style={{ width: 48, fontFamily: fonts.head }}>
@@ -215,26 +204,56 @@ export default function Today() {
           </Row>
         ))}
       </Sheet>
+
+      <Sheet open={sheet === 'news'} onClose={hide} title="Current affairs">
+        {toRead.slice(0, 3).map((x) => (
+          <LinkRow key={x.id} label={x.h} hint={x.papers.map((k) => PAPER_NAME[k] ?? k).join(', ')} href={{ pathname: '/news', params: { view: 'day' } }} />
+        ))}
+        {!toRead.length ? <LinkRow label="Today’s five" hint={live ? 'All read' : 'Not fetched yet'} href={{ pathname: '/news', params: { view: 'day' } }} /> : null}
+        <LinkRow label="Indian Express" href={{ pathname: '/news', params: { view: 'ie' } }} />
+        <LinkRow label="PIB and government sources" href={{ pathname: '/news', params: { view: 'govt' } }} />
+        {mat.length || parseLink(studioSync.link) ? (
+          <LinkRow label="Today’s material" hint={mat.length ? `From your lessons and channels, ${plural(matCards.length, 'card')}` : 'Nothing in yet'} right={mat.length ? String(mat.length) : undefined} href="/material" />
+        ) : null}
+        <LinkRow label="Revise the news" href={{ pathname: '/news', params: { view: 'revise' } }} />
+      </Sheet>
+
+      <Sheet open={sheet === 'promises'} onClose={hide} title="Commitments">
+        <PartnerCard tick={tick} />
+        <IfThenCard tick={tick} />
+        {focus ? (
+          <Pressable onPress={() => (hide(), router.push('/progress'))} accessibilityRole="link">
+            <Box tone="soft" style={{ marginTop: space.md, padding: space.md }}>
+              <T v="label">This week’s focus</T>
+              <T v="h3">{focus.focus}</T>
+              <T v="small">
+                If {focus.ifThen[0]}, then {focus.ifThen[1]}.
+              </T>
+            </Box>
+          </Pressable>
+        ) : null}
+        <DebtRow tick={tick} />
+        <LinkRow label="Focus lock" hint={focusLine} right={focusKV.on ? 'On' : 'Off'} href="/focus" />
+      </Sheet>
       <RemindersOffer />
     </Screen>
   );
 }
 
-function Counter({ n, label, onPress }: { n: number; label: string; onPress: () => void }) {
+/** One count that opens its work. `n` null: nothing fetched yet, so no number is claimed. */
+function Counter({ n, label, onPress }: { n: number | null; label: string; onPress: () => void }) {
   const p = usePalette();
   const finished = n === 0;
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${n} ${label}`}
-      style={({ pressed }) => ({ flex: 1, borderRadius: radius.md, padding: space.lg, backgroundColor: finished ? p.doneSoft : p.soft, opacity: pressed ? 0.8 : 1 })}>
+      accessibilityLabel={n == null ? label : `${n} ${label}`}
+      style={({ pressed }) => ({ flex: 1, borderRadius: radius.md, padding: space.md, backgroundColor: finished ? p.doneSoft : p.soft, opacity: pressed ? 0.8 : 1 })}>
       <T v="num" color={finished ? p.done : p.ink}>
-        {finished ? '✓' : n}
+        {n == null ? '–' : finished ? '✓' : n}
       </T>
-      <T v="note">
-        {label}
-      </T>
+      <T v="small">{label}</T>
     </Pressable>
   );
 }

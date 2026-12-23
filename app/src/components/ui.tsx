@@ -1,8 +1,10 @@
 /** Shared building blocks. Labels, not paragraphs; one hint per section; details one tap away. */
 import { router, type Href } from 'expo-router';
-import { useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import {
+  KeyboardAvoidingView,
   Modal,
+  PanResponder,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -239,24 +241,55 @@ export function Ring({ value, size = 120, stroke = 12, color, children }: { valu
   );
 }
 
+/** Closes the sheet a row or button sits in, so a new screen never opens underneath it. No-op outside a sheet. */
+const SheetClose = createContext<() => void>(() => {});
+export const useSheetClose = () => useContext(SheetClose);
+
+/**
+ * On-demand detail: slides up over the screen it belongs to. Closes on the ✕, a tap outside, a pull down on the
+ * top edge, or Android's back. The title stays put while the content scrolls.
+ */
 export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title?: string; children: ReactNode }) {
   const p = usePalette();
+  const close = useRef(onClose);
+  useEffect(() => {
+    close.current = onClose;
+  });
+  const [pull] = useState(() =>
+    PanResponder.create({
+      onMoveShouldSetPanResponder: (_, g) => g.dy > 8 && g.dy > Math.abs(g.dx),
+      onPanResponderRelease: (_, g) => {
+        if (g.dy > 40) close.current();
+      },
+    }),
+  );
   return (
     <Modal visible={open} transparent animationType="slide" onRequestClose={onClose}>
-      <Pressable style={{ flex: 1, backgroundColor: 'rgba(23,27,61,0.45)' }} onPress={onClose} accessibilityLabel="Close" />
-      <View style={{ backgroundColor: p.bg, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, maxHeight: '85%', paddingBottom: 24 }}>
-        <View style={{ alignItems: 'center', paddingTop: 10 }}>
-          <View style={{ width: 40, height: 4, borderRadius: 4, backgroundColor: p.line }} />
-        </View>
-        <ScrollView contentContainerStyle={{ padding: space.lg, maxWidth: 560, width: '100%', alignSelf: 'center' }}>
-          {title ? (
-            <T v="h2" style={{ marginBottom: space.md }}>
-              {title}
-            </T>
-          ) : null}
-          {children}
-        </ScrollView>
-      </View>
+      <SheetClose.Provider value={onClose}>
+        <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
+          <Pressable style={{ flex: 1, backgroundColor: 'rgba(23,27,61,0.45)' }} onPress={onClose} accessibilityLabel="Close" />
+          <View style={{ backgroundColor: p.bg, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, maxHeight: '85%', paddingBottom: 24 }}>
+            <View {...pull.panHandlers}>
+              <View style={{ alignItems: 'center', paddingTop: 10 }}>
+                <View style={{ width: 40, height: 4, borderRadius: 4, backgroundColor: p.line }} />
+              </View>
+              <View style={{ flexDirection: 'row', alignItems: 'center', paddingLeft: space.lg, paddingRight: space.sm, maxWidth: 560, width: '100%', alignSelf: 'center' }}>
+                <T v="h2" style={{ flex: 1 }}>
+                  {title}
+                </T>
+                <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="Close panel" style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
+                  <T v="h3" color={p.mute}>
+                    ✕
+                  </T>
+                </Pressable>
+              </View>
+            </View>
+            <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: space.lg, paddingTop: space.sm, maxWidth: 560, width: '100%', alignSelf: 'center' }}>
+              {children}
+            </ScrollView>
+          </View>
+        </KeyboardAvoidingView>
+      </SheetClose.Provider>
     </Modal>
   );
 }
@@ -265,13 +298,18 @@ export function Row({ children, style, gap = space.sm }: { children: ReactNode; 
   return <View style={[{ flexDirection: 'row', alignItems: 'center', gap }, style]}>{children}</View>;
 }
 
-/** A tappable row that goes somewhere. */
-export function LinkRow({ label, hint, href, right, onPress }: { label: string; hint?: string; href?: Href; right?: string; onPress?: () => void }) {
+/** A tappable row that goes somewhere, or opens a sheet. `due` marks the right-hand word when it needs you. */
+export function LinkRow({ label, hint, href, right, due, onPress }: { label: string; hint?: string; href?: Href; right?: string; due?: boolean; onPress?: () => void }) {
   const p = usePalette();
+  const closeSheet = useSheetClose();
   return (
     <Pressable
-      accessibilityRole="link"
-      onPress={onPress ?? (() => href && router.push(href))}
+      accessibilityRole={href ? 'link' : 'button'}
+      onPress={() => {
+        if (onPress) return onPress();
+        closeSheet();
+        if (href) router.push(href);
+      }}
       style={({ pressed }) => ({
         flexDirection: 'row',
         alignItems: 'center',
@@ -285,7 +323,11 @@ export function LinkRow({ label, hint, href, right, onPress }: { label: string; 
         <T v="h3">{label}</T>
         {hint ? <T v="small">{hint}</T> : null}
       </View>
-      {right ? <T v="small" style={{ marginRight: 8 }}>{right}</T> : null}
+      {right ? (
+        <T v="small" color={due ? p.amber : undefined} style={{ marginRight: 8, maxWidth: 130, textAlign: 'right', ...(due ? { fontFamily: fonts.bodyBold } : null) }}>
+          {right}
+        </T>
+      ) : null}
       <T v="h3" color={p.mute}>
         ›
       </T>

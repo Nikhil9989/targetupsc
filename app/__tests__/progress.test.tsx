@@ -52,7 +52,10 @@ test('optional evidence splits PSIR and Statistics', () => {
 test('sign next week: obstacle fills the if-then, commitment is saved', async () => {
   await render(<Progress />);
   expect(screen.getByText('Sunday review')).toBeTruthy();
+  await fireEvent.press(screen.getByText('2. Reflect'));
   await fireEvent.press(screen.getByText('Phone'));
+  await fireEvent.press(screen.getByLabelText('Close panel'));
+  await fireEvent.press(screen.getByText('3. Commit to next week'));
   await fireEvent.press(screen.getByText('Seven answers, one a day'));
   await fireEvent.press(screen.getByText('Sign next week'));
   const c = load<Commit | null>(COMMIT_KEY, null)!;

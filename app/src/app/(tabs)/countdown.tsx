@@ -1,8 +1,7 @@
-import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 
-import { Bar, Box, Row, Screen, Section, T } from '@/components/ui';
+import { Bar, Box, LinkRow, Row, Screen, Sheet, T } from '@/components/ui';
 import { dateCols, GOALS, milestones, type Goal } from '@/core/exam';
 import { planStartIso, useProfile } from '@/core/profile';
 import { DAY, dayNo, fmt, now, plural } from '@/core/time';
@@ -11,7 +10,7 @@ import { fonts, radius, space, usePalette } from '@/theme/tokens';
 
 const GOAL_ID: Record<Goal, string> = { pre: 'pre', mains: 'mains', final: 'final' };
 
-/** Screen 1: one big number, the whole cycle in weeks, and your reason in your own words. */
+/** Screen 1: one big number, then four rows. The dates, the weeks and your reason open as sheets. */
 export default function Countdown() {
   const p = usePalette();
   const [goal, setGoal] = useKV<Goal>('upsc-goal-2028', 'pre');
@@ -52,6 +51,9 @@ export default function Countdown() {
   for (let k = t0 + 1; k < t1; k++) if (new Date(k * DAY).getUTCDay() === 0) sundays++;
 
   const done = MILESTONES.filter((x) => x.done || dayNo(x.t) < t0 || (x.id === 'start' && dayNo(x.t) <= t0)).length;
+  const upNext = MILESTONES.find((x) => !x.done && x.id !== 'start' && dayNo(x.t) >= t0);
+  const [sheet, show] = useState<'weeks' | 'cycle' | 'why' | null>(null);
+  const hide = () => show(null);
   let nextSet = false;
   let phase = '';
 
@@ -107,26 +109,17 @@ export default function Countdown() {
         </View>
       </View>
 
-      <Pressable
-        accessibilityRole="link"
-        accessibilityLabel="Know the exam: 3 stages, 11 papers, 1 rank"
-        onPress={() => router.push('/exam')}
-        style={({ pressed }) => ({ marginTop: space.md, borderRadius: radius.md, borderWidth: 1.5, borderColor: p.sun, padding: space.lg, opacity: pressed ? 0.7 : 1 })}>
-        <T v="label" color={p.sun}>
-          Next: know the exam
-        </T>
-        <Row style={{ marginTop: 4, justifyContent: 'space-between' }}>
-          <T v="h2" style={{ flex: 1 }}>
-            3 stages · 11 papers · 1 rank
-          </T>
-          <T v="h2" color={p.sun}>
-            ›
-          </T>
-        </Row>
-        <T v="small">What each paper is, what it tests, how to prepare, and its topics.</T>
-      </Pressable>
+      <View style={{ marginTop: space.lg }}>
+        <LinkRow label="Know the exam" hint="3 stages, 11 papers, 1 rank" href="/exam" />
+        {upNext ? <LinkRow label={`Next: ${upNext.name}`} hint={`${upNext.date ?? fmt(upNext.t, { day: 'numeric', month: 'short', year: 'numeric' })}${upNext.official || upNext.mine ? '' : ' (estimate)'}`} right={plural(dayNo(upNext.t) - t0, 'day')} onPress={() => show('cycle')} /> : null}
+        <LinkRow label="Weeks left" hint={`${(left * profile.hoursPerDay).toLocaleString('en-IN')} study hours, at ${profile.hoursPerDay} a day`} right={String(Math.floor(left / 7))} onPress={() => show('weeks')} />
+        <LinkRow label="Why I’m doing this" hint={why.trim() || 'Write the reason you’ll read on a hard day'} onPress={() => show('why')} />
+      </View>
 
-      <Section title="Road to the merit list" hint="Every square is one week. Make this one count.">
+      <Sheet open={sheet === 'weeks'} onClose={hide} title="Road to the merit list">
+        <T v="note" style={{ marginBottom: space.md }}>
+          Every square is one week. Make this one count.
+        </T>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 4 }} accessibilityLabel={`${weeks} weeks to ${GOALS[goal].title}`}>
           {Array.from({ length: weeks }, (_, w) => (
             <View
@@ -151,9 +144,12 @@ export default function Countdown() {
           <Stat n={sundays} l="Sundays left" />
           <Stat n={left * profile.hoursPerDay} l={`study hours, at ${profile.hoursPerDay} a day`} />
         </Row>
-      </Section>
+      </Sheet>
 
-      <Section title="The whole CSE 2028 cycle" hint="2028 dates are estimates from the last three cycles until UPSC publishes the calendar.">
+      <Sheet open={sheet === 'cycle'} onClose={hide} title="The whole CSE 2028 cycle">
+        <T v="note" style={{ marginBottom: space.md }}>
+          2028 dates are estimates from the last three cycles until UPSC publishes the calendar.
+        </T>
         <T v="small" style={{ marginBottom: 6 }}>
           {done} of {MILESTONES.length} milestones done
         </T>
@@ -215,9 +211,12 @@ export default function Countdown() {
             );
           })}
         </View>
-      </Section>
+      </Sheet>
 
-      <Section title="Why I'm doing this" hint="In your own words. The hub shows it every morning.">
+      <Sheet open={sheet === 'why'} onClose={hide} title="Why I’m doing this">
+        <T v="note" style={{ marginBottom: space.md }}>
+          In your own words. Today shows it every morning.
+        </T>
         <Box tone="soft">
           <TextInput
             multiline
@@ -234,8 +233,7 @@ export default function Countdown() {
         <T v="small" style={{ marginTop: 4 }}>
           Saved on this phone.
         </T>
-      </Section>
-
+      </Sheet>
     </Screen>
   );
 }
