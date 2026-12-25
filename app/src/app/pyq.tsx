@@ -197,7 +197,7 @@ export function QRow({ paper, q, from, open, onToggle }: { paper: PyqPaper; q: P
               {pick != null ? (
                 <>
                   <T v="h3" style={{ marginTop: space.sm }}>
-                    {q.a == null ? 'No answer on record' : pick === q.a ? 'Right' : `Answer: (${LET[q.a]})`}
+                    {q.ans?.dropped ? 'Not marked in the exam' : q.a == null ? 'No answer on record' : pick === q.a ? 'Right' : `Answer: (${LET[q.a]})`}
                   </T>
                   {q.x ? <T v="body">{q.x}</T> : null}
                   <T v="small" style={{ marginTop: 4 }}>

@@ -9,7 +9,7 @@
   "publisher": "UPSC",
   "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
  },
- "answers": "claude",
+ "answers": "official",
  "questions": [
   {
    "id": "P2019-GS1-1",
@@ -28,8 +28,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Jagirs were given in place of salary and were transferred often, while zamindari rights passed from parent to child.",
    "t": [
@@ -52,8 +52,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Early ceiling laws were often on individual holdings, with many exemptions.",
    "t": [
@@ -77,8 +77,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "It ranks countries on how productive their economies are.",
    "t": [
@@ -107,8 +107,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Company revenues were still handled by the Company and its Board of Control.",
    "t": [
@@ -137,8 +137,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The Council was set up in 1906 to give national education.",
    "t": [
@@ -167,8 +167,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The League was set up in 1932 and later became the Harijan Sevak Sangh.",
    "t": [
@@ -192,8 +192,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Sohgaura in Uttar Pradesh is known for a Mauryan copper plate.",
    "t": [
@@ -216,8 +216,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "This Buddhist site is in Karnataka.",
    "t": [
@@ -247,8 +247,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The older schools saw the Buddha mainly as a teacher.",
    "t": [
@@ -271,8 +271,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "It appears often in the land grants of the time.",
    "t": [
@@ -295,8 +295,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "These pillared halls were used for the wedding rites of the deity.",
    "t": [
@@ -326,8 +326,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Iqta came with the Turks, and the Mir Bakshi was a Mughal officer.",
    "t": [
@@ -355,8 +355,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Nimbarka lived centuries before Akbar, and Sirhindi lived after Kabir.",
    "t": [
@@ -385,8 +385,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Gandhi did support recruitment at the Delhi conference of 1918.",
    "t": [
@@ -415,8 +415,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Joshi led the party from 1935 to 1947.",
    "t": [
@@ -440,8 +440,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The name is said to have come from Raja Vikramjit of Gwalior.",
    "t": [
@@ -464,8 +464,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Jahangir prized single portraits and pictures of birds and animals.",
    "t": [
@@ -488,8 +488,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "It lies high up in Chamoli district of Uttarakhand.",
    "t": [
@@ -513,8 +513,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "It runs Atal Tinkering Labs in schools.",
    "t": [
@@ -538,8 +538,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "It is the summer solstice, when the North Pole leans toward the Sun.",
    "t": [
@@ -562,8 +562,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "All three came from the Americas.",
    "t": [
@@ -593,8 +593,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Double-humped camels also live in Central Asia, and one-horned rhinos also live in Nepal.",
    "t": [
@@ -623,8 +623,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Hampi stands on the Tungabhadra.",
    "t": [
@@ -647,8 +647,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The same basket costs more in some States.",
    "t": [
@@ -672,8 +672,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Both are ideas to cool the planet by changing how much heat it holds.",
    "t": [
@@ -696,8 +696,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "High heat turns waste into gas that can be used as fuel.",
    "t": [
@@ -721,8 +721,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "It lies at the southern end of the Western Ghats in Kerala and Tamil Nadu.",
    "t": [
@@ -752,8 +752,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Green turtles and sea cows eat plants, and some snakes give birth to live young.",
    "t": [
@@ -782,8 +782,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The Irrawaddy dolphin is found in Chilika, not in the Chambal.",
    "t": [
@@ -806,8 +806,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "These tiny plastic beads from cosmetics are eaten by sea animals.",
    "t": [
@@ -830,8 +830,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Its stem gives a strong fibre for cloth.",
    "t": [
@@ -861,8 +861,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Different wavelengths show plant health, gases and heat.",
    "t": [
@@ -893,8 +893,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The figures were about 16%, 25%, 33% and 41%.",
    "t": [
@@ -924,8 +924,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The gas is locked in ice-like crystals by cold and pressure.",
    "t": [
@@ -956,8 +956,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Smoke carries these gases, and ozone forms from them in sunlight.",
    "t": [
@@ -988,8 +988,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Croatia is on the Adriatic, and Syria is on the Mediterranean.",
    "t": [
@@ -1012,8 +1012,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "India exports both basmati and other rice.",
    "t": [
@@ -1045,8 +1045,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Milam feeds the Goriganga and Zemu feeds the Teesta.",
    "t": [
@@ -1069,8 +1069,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "They are poisonous to people and wildlife.",
    "t": [
@@ -1100,8 +1100,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The Convention covers listed sites, not every wetland.",
    "t": [
@@ -1131,8 +1131,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Fertiliser and animal waste are major sources.",
    "t": [
@@ -1155,8 +1155,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "They are in Tamil Nadu, Maharashtra and West Bengal.",
    "t": [
@@ -1186,8 +1186,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "It cuts carbon monoxide but does not remove it fully, and it costs more.",
    "t": [
@@ -1210,8 +1210,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The ground stays warm, so the air near it does not cool enough.",
    "t": [
@@ -1239,8 +1239,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "It was the 39th Amendment that shielded the Prime Minister’s election; the 99th created the NJAC.",
    "t": [
@@ -1271,8 +1271,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The Speaker may refuse to admit the motion, and the Constitution does not define misbehaviour.",
    "t": [
@@ -1295,8 +1295,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "It came with the First Amendment in 1951 to protect land reform laws.",
    "t": [
@@ -1326,8 +1326,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Blocks are given by auction, and India still imports coal.",
    "t": [
@@ -1357,8 +1357,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The term is left undefined.",
    "t": [
@@ -1382,8 +1382,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The Samatha judgment of 1997 rested on this Schedule.",
    "t": [
@@ -1413,8 +1413,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "There are 75 such groups.",
    "t": [
@@ -1437,8 +1437,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The Court can pass any order needed for complete justice.",
    "t": [
@@ -1466,8 +1466,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The Governor’s address is under Article 176.",
    "t": [
@@ -1497,8 +1497,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The migrant protocol belongs to UNTOC, and the asset return chapter belongs to UNCAC.",
    "t": [
@@ -1528,8 +1528,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The 2017 change was for bamboo grown outside forests.",
    "t": [
@@ -1553,8 +1553,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The Supreme Court said so in the Hadiya case in 2018.",
    "t": [
@@ -1583,8 +1583,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Plant varieties are protected by a separate law of 2001; the Appellate Board existed then and was abolished in 2021.",
    "t": [
@@ -1612,8 +1612,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Public participation comes from rules made later on impact assessment.",
    "t": [
@@ -1637,8 +1637,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Waste is to be split into three types: wet, dry and hazardous household waste.",
    "t": [
@@ -1667,8 +1667,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Workers on fixed terms can be let go when the term ends.",
    "t": [
@@ -1692,8 +1692,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Each rural branch was given a group of villages to serve.",
    "t": [
@@ -1722,8 +1722,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The power to make rules on minor minerals is with the States.",
    "t": [
@@ -1752,8 +1752,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Private firms owe most of it, and part of it is in rupees and other currencies.",
    "t": [
@@ -1776,8 +1776,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Deposits are money that the bank owes to its customers.",
    "t": [
@@ -1806,8 +1806,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Both bring in foreign exchange.",
    "t": [
@@ -1830,8 +1830,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The commission studied relations between the Centre and the States.",
    "t": [
@@ -1855,8 +1855,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "These are often called P-Notes.",
    "t": [
@@ -1884,8 +1884,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The 2016 Act does not make public participation compulsory.",
    "t": [
@@ -1916,8 +1916,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Regulators answer to Parliament through its committees.",
    "t": [
@@ -1947,8 +1947,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The financial sector became a part of the plan later.",
    "t": [
@@ -1977,8 +1977,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "China is the largest shareholder, and members come from every continent.",
    "t": [
@@ -2002,8 +2002,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "It was signed in 2018 under Project Sashakt.",
    "t": [
@@ -2026,8 +2026,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The Bureau recommended names to the Government; it was replaced in 2022.",
    "t": [
@@ -2056,8 +2056,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Regulators such as SEBI and TRAI came earlier.",
    "t": [
@@ -2086,8 +2086,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "LTE is sold as 4G, and VoLTE carries both voice and data.",
    "t": [
@@ -2116,8 +2116,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Leave is 26 weeks, with at most 8 weeks before delivery, and four crèche visits a day are allowed.",
    "t": [
@@ -2141,8 +2141,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "It looked only at rules for doing business.",
    "t": [
@@ -2165,8 +2165,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Makers of electronic goods must take care of them after use.",
    "t": [
@@ -2190,8 +2190,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Distribution cost includes freight, storage and interest.",
    "t": [
@@ -2215,8 +2215,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Trust lets people work together with ease.",
    "t": [
@@ -2245,8 +2245,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "High Courts can strike down central laws, and amendments are tested against the basic structure.",
    "t": [
@@ -2275,8 +2275,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "India is third by this measure.",
    "t": [
@@ -2307,8 +2307,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Oilseeds cover far more land than jowar.",
    "t": [
@@ -2332,8 +2332,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Palm, soybean and sunflower oils lead India’s farm imports.",
    "t": [
@@ -2357,8 +2357,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "This is the positive idea of liberty.",
    "t": [
@@ -2381,8 +2381,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Lower interest rates can push foreign money out.",
    "t": [
@@ -2412,8 +2412,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The audit had to be done by an approved auditor and sent to the RBI.",
    "t": [
@@ -2437,8 +2437,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "It gives people strong rights over their data.",
    "t": [
@@ -2462,8 +2462,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "It was signed in October 2018 during President Putin’s visit.",
    "t": [
@@ -2487,8 +2487,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "More deposits let banks create more credit.",
    "t": [
@@ -2518,8 +2518,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The first two statements swap the two technologies.",
    "t": [
@@ -2542,8 +2542,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Their remains were first found in a cave in Siberia.",
    "t": [
@@ -2566,8 +2566,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "low"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "As of 2019 this had not been achieved, though synthetic pieces of DNA had.",
    "t": [
@@ -2596,8 +2596,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "The first two describe a digital certificate.",
    "t": [
@@ -2627,8 +2627,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Smart watches and smart hearing aids do these jobs.",
    "t": [
@@ -2658,8 +2658,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "It stops a gene from making its protein.",
    "t": [
@@ -2682,8 +2682,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "LIGO first heard them in 2015.",
    "t": [
@@ -2714,8 +2714,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "Misuse lets the toughest germs survive and spread.",
    "t": [
@@ -2739,8 +2739,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "It works with a guide RNA in the CRISPR system.",
    "t": [
@@ -2763,8 +2763,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2019 GS I, Series A"
    },
    "x": "There is a vaccine for Hepatitis B but not for Hepatitis C.",
    "t": [

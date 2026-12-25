@@ -9,7 +9,7 @@
   "publisher": "UPSC",
   "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
  },
- "answers": "claude",
+ "answers": "official",
  "questions": [
   {
    "id": "P2023-GS1-1",
@@ -27,12 +27,13 @@
     "All three",
     "None"
    ],
-   "a": 1,
+   "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A",
+    "claudeDisagreed": "b"
    },
-   "x": "Kolleru is fed mainly by the Budameru and Tammileru; Kanwar is an oxbow lake left by the Burhi Gandak.",
+   "x": "Only the Jhelum and Wular pair is right. Kolleru is fed mainly by the Budameru and Tammileru, and Kanwar is an oxbow lake left by the Burhi Gandak, not the Gandak.",
    "t": [
     "GS1.GEO.09"
    ],
@@ -59,8 +60,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "The largest container port is Jawaharlal Nehru Port near Mumbai.",
    "t": [
@@ -90,8 +91,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Jackfruit is evergreen; mahua and teak shed their leaves in the dry season.",
    "t": [
@@ -121,8 +122,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "India has more arable land, but China irrigates a larger share of its land and gets higher yields.",
    "t": [
@@ -146,8 +147,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "The Rann was once an arm of the sea that was cut off and turned into salt marsh.",
    "t": [
@@ -171,8 +172,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Both are titanium ores found in beach sands.",
    "t": [
@@ -195,8 +196,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "The DR Congo dominates world cobalt mining.",
    "t": [
@@ -219,8 +220,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Cameroon is the only one of these within the Congo Basin group of countries.",
    "t": [
@@ -249,8 +250,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Amarkantak is where the Vindhya and Satpura meet; the other two hills belong to the Eastern Ghats side.",
    "t": [
@@ -279,8 +280,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "The right ends are Silchar and Porbandar, Moreh and Mae Sot, and Kolkata and Kunming.",
    "t": [
@@ -309,8 +310,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Power reactors use uranium enriched to about 3 to 5%, or natural uranium.",
    "t": [
@@ -339,8 +340,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Marsupials live in many habitats, including deserts and forests, in Australia and the Americas.",
    "t": [
@@ -364,8 +365,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "It is a specialist group of the IUCN Species Survival Commission.",
    "t": [
@@ -393,12 +394,13 @@
     "All three",
     "None"
    ],
-   "a": 1,
+   "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A",
+    "claudeDisagreed": "b"
    },
-   "x": "The lion-tailed macaque is active by day; the civet and the sambar are active mostly at night.",
+   "x": "UPSC counts only one. The Malabar civet is nocturnal and the lion-tailed macaque is active by day; the sambar, often active at dusk and night, is evidently not counted.",
    "t": [
     "PRE.ENV.01"
    ],
@@ -419,8 +421,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Karl von Frisch showed that honeybees share direction and distance this way.",
    "t": [
@@ -450,8 +452,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "All four kinds of mushrooms are known.",
    "t": [
@@ -480,8 +482,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Indian squirrels nest in trees but bury nuts, and they also eat eggs and insects.",
    "t": [
@@ -510,8 +512,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "These are heat-loving, cold-loving and acid-loving microbes.",
    "t": [
@@ -534,8 +536,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Orangutans are known tool users in the wild.",
    "t": [
@@ -563,12 +565,13 @@
     "Only three",
     "All four"
    ],
-   "a": 3,
+   "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A",
+    "claudeDisagreed": "d"
    },
-   "x": "HFCs are used in all four as well as in cooling.",
+   "x": "UPSC counts three. HFCs are well known in aerosols, foams and fire retardants; lubricants are the likely odd one out.",
    "t": [
     "GS3.ENV.03",
     "PRE.SCI.02"
@@ -595,8 +598,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Interest passed on by an InvIT is taxable in the investor’s hands.",
    "t": [
@@ -625,8 +628,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Rate hikes were made because central banks believe monetary policy can bring prices down.",
    "t": [
@@ -653,12 +656,13 @@
     "Statement I is correct but Statement II is incorrect",
     "Statement I is incorrect but Statement II is correct"
    ],
-   "a": 2,
+   "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A",
+    "claudeDisagreed": "c"
    },
-   "x": "Carbon markets move money mostly between private parties, not from them to the State.",
+   "x": "UPSC accepts both, but the second does not explain the first: carbon markets are widespread because they make cutting emissions cheaper.",
    "t": [
     "GS3.ENV.04"
    ],
@@ -679,8 +683,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Selling or buying bonds offsets the effect of foreign exchange operations on money supply.",
    "t": [
@@ -710,8 +714,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Call money and Treasury Bills are short-term, so they belong to the money market.",
    "t": [
@@ -734,8 +738,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Farmers keep their own land but act together to gain the benefits of scale.",
    "t": [
@@ -765,8 +769,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Niger is a kharif oilseed with an MSP and is used by tribal communities.",
    "t": [
@@ -797,8 +801,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Inventory is a physical asset; the other three are intangible.",
    "t": [
@@ -829,8 +833,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "It used demographic performance, forest and ecology, and tax and fiscal effort.",
    "t": [
@@ -861,8 +865,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "The S3i initiative works on affordable housing, health and renewable energy.",
    "t": [
@@ -884,12 +888,13 @@
     "Fair application of law",
     "Equality before law"
    ],
-   "a": 2,
+   "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A",
+    "claudeDisagreed": "c"
    },
-   "x": "It asks whether the law and its use are fair, not merely whether a procedure was followed.",
+   "x": "UPSC equates it with natural justice: the law itself must be fair, not merely followed.",
    "t": [
     "GS2.CON.03",
     "GS2.STR.05"
@@ -916,8 +921,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "The 1894 Act placed prisons under the provinces, which is why States run them.",
    "t": [
@@ -941,8 +946,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Limiting the powers of government is the central idea of constitutionalism.",
    "t": [
@@ -963,12 +968,12 @@
     "44th Amendment",
     "86th Amendment"
    ],
-   "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "dropped": true,
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
-   "x": "The First Amendment of 1951 answered rulings on free speech, land reform and reservation.",
+   "x": "UPSC dropped the question. The 1st Amendment (1951) answered court rulings on free speech, land reform and reservation.",
    "t": [
     "GS2.CON.05",
     "GS2.CON.03"
@@ -997,8 +1002,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Only the National Commission for Backward Classes is constitutional, under Article 338B since 2018.",
    "t": [
@@ -1028,8 +1033,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Acts done before the decision stay valid, the poll cannot be delayed for that reason, and no time limit is set for assent.",
    "t": [
@@ -1058,8 +1063,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "A joint sitting is possible for a Finance Bill but is not a must.",
    "t": [
@@ -1087,12 +1092,13 @@
     "Only three",
     "All four"
    ],
-   "a": 2,
+   "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A",
+    "claudeDisagreed": "c"
    },
-   "x": "A management committee, not the Chief Wildlife Warden, runs a community reserve.",
+   "x": "UPSC counts only two and gives no reasons. Statement 1 is wrong for certain: a management committee runs a community reserve, and hunting is banned there.",
    "t": [
     "GS3.ENV.02",
     "GS3.ENV.06"
@@ -1120,8 +1126,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "It is the Governor who reports, and to the President.",
    "t": [
@@ -1149,8 +1155,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Article 335 uses the phrase but does not define it.",
    "t": [
@@ -1174,8 +1180,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Dhanyakataka is near Amaravati in Andhra.",
    "t": [
@@ -1205,8 +1211,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Stupas as burial mounds are older than Buddhism.",
    "t": [
@@ -1229,8 +1235,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "These were Sangam age ports trading with Rome and others.",
    "t": [
@@ -1253,8 +1259,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "The defeated king sat facing north and fasted to death.",
    "t": [
@@ -1285,8 +1291,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "All four dynasties rose between about the tenth and twelfth centuries.",
    "t": [
@@ -1316,8 +1322,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Devichandragupta is by Vishakhadatta, and Nagarjuna did not write the Milinda-panha.",
    "t": [
@@ -1340,8 +1346,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Jainism holds that even stones and water carry souls.",
    "t": [
@@ -1364,8 +1370,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Devaraya I built the dam and channel in the early fifteenth century.",
    "t": [
@@ -1388,8 +1394,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Bahadur Shah let the Portuguese into Diu in 1535 when threatened by Humayun.",
    "t": [
@@ -1413,8 +1419,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "William Bentinck was the first to hold the title.",
    "t": [
@@ -1444,8 +1450,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "It is a National Health Mission scheme; care of sick infants up to one year is under another programme.",
    "t": [
@@ -1476,8 +1482,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "The strategy gives iron and folic acid, not calcium.",
    "t": [
@@ -1506,8 +1512,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Carbon fibre can be recovered and recycled.",
    "t": [
@@ -1537,8 +1543,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "An accelerometer senses sudden slowing, free fall and tilt.",
    "t": [
@@ -1566,12 +1572,13 @@
     "All three",
     "None"
    ],
-   "a": 0,
+   "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "low"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A",
+    "claudeDisagreed": "a"
    },
-   "x": "The core job is turning ammonia into nitrate; solid feed is removed by mechanical filters.",
+   "x": "UPSC counts two. The core job is turning ammonia into nitrate, and it accepts waste treatment as well. Biofilters do not add phosphorus.",
    "t": [
     "GS3.SCI.05",
     "GS3.AGR.07"
@@ -1599,8 +1606,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "The descriptions of Cepheids and nebulae are swapped.",
    "t": [
@@ -1623,8 +1630,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Japan runs the Quasi-Zenith Satellite System.",
    "t": [
@@ -1652,8 +1659,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Agni-V is a ballistic missile and BrahMos is a supersonic cruise missile.",
    "t": [
@@ -1680,12 +1687,13 @@
     "All three",
     "None"
    ],
-   "a": 2,
+   "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A",
+    "claudeDisagreed": "c"
    },
-   "x": "Small-scale gold mining and coal burning are the largest human sources of mercury.",
+   "x": "Gold mining and coal burning are both large sources of mercury. UPSC rejects 3: health agencies do publish limits for safe exposure.",
    "t": [
     "GS3.ENV.03"
    ],
@@ -1712,8 +1720,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "It can be burnt, blended with gas or used in fuel cells.",
    "t": [
@@ -1745,8 +1753,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Only Hungary and Romania from this list border Ukraine.",
    "t": [
@@ -1769,8 +1777,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Water vapour near the surface absorbs infrared radiation.",
    "t": [
@@ -1798,8 +1806,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Quick decay and heavy rain leave these soils poor in nutrients.",
    "t": [
@@ -1825,12 +1833,13 @@
     "Statement I is correct but Statement II is incorrect",
     "Statement I is incorrect but Statement II is correct"
    ],
-   "a": 0,
+   "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A",
+    "claudeDisagreed": "a"
    },
-   "x": "Land heats and cools faster than water, which widens the contrast in summer.",
+   "x": "UPSC holds that the contrast is greater in winter, when continents cool far below the oceans. Water’s higher specific heat is why oceans change slowly.",
    "t": [
     "GS1.GEO.04"
    ],
@@ -1856,8 +1865,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "P waves are faster and push and pull; S waves shake at right angles.",
    "t": [
@@ -1887,8 +1896,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Plants such as Mundra are private and use seawater, and several stand in water-stressed districts.",
    "t": [
@@ -1911,8 +1920,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Mosquitoes carrying this bacterium pass on fewer viruses such as dengue.",
    "t": [
@@ -1942,8 +1951,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "These are enhanced weathering, ocean liming and mineral storage of carbon.",
    "t": [
@@ -1966,8 +1975,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "DNA filtered from the air shows which animals live in a place.",
    "t": [
@@ -1990,8 +1999,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "These short repeats vary between individuals and species, so they show how closely they are related.",
    "t": [
@@ -2019,8 +2028,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Medium enterprises then meant investment up to ₹50 crore; bank loans to MSMEs count as priority sector.",
    "t": [
@@ -2049,8 +2058,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Digital currencies can bypass SWIFT and can be programmed with an expiry date.",
    "t": [
@@ -2073,8 +2082,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "A beta above 1 means the stock moves more than the market.",
    "t": [
@@ -2103,8 +2112,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "The programme was started by NABARD in 1992.",
    "t": [
@@ -2133,8 +2142,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Both are true, but State responsibility does not explain the focus on curative care.",
    "t": [
@@ -2162,8 +2171,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Most of the groundwater is drawn for irrigation, not for drinking and sanitation.",
    "t": [
@@ -2193,8 +2202,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Under that Act a confession to a senior police officer could be used as evidence.",
    "t": [
@@ -2218,8 +2227,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Long conflict and failed rains brought Somalia close to famine in 2022.",
    "t": [
@@ -2247,8 +2256,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Both come from the Biological Diversity Act, 2002.",
    "t": [
@@ -2279,8 +2288,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Nominated members do not vote, and vote value rises with population per seat.",
    "t": [
@@ -2304,8 +2313,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "All were surveyors and archaeologists in British India.",
    "t": [
@@ -2335,8 +2344,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Besnagar is known for the Heliodorus pillar, linked with Vaishnavism.",
    "t": [
@@ -2364,8 +2373,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "The day was chosen to mark the launch of Swadeshi on 7 August 1905.",
    "t": [
@@ -2394,8 +2403,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "600 × 400 mm is not one of the nine standard sizes.",
    "t": [
@@ -2423,8 +2432,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "The Drafting Committee was set up on 29 August 1947; the Constitution was adopted on 26 November 1949.",
    "t": [
@@ -2452,8 +2461,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "The United States holds the most gold, followed by Germany.",
    "t": [
@@ -2481,8 +2490,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "The Council coordinates policy; it does not claim to control technology and productivity.",
    "t": [
@@ -2510,8 +2519,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "India’s share of world goods exports is below 2%.",
    "t": [
@@ -2541,8 +2550,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "The pact limits budget deficits to 3% of GDP and says nothing about sharing assets.",
    "t": [
@@ -2572,8 +2581,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Some countries stayed out, it is not binding, and it covers only international migration.",
    "t": [
@@ -2603,8 +2612,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Home Guards are raised under State laws.",
    "t": [
@@ -2633,8 +2642,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Misleading an officer near a prohibited place falls under the Official Secrets Act, not the Evidence Act.",
    "t": [
@@ -2664,8 +2673,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "They lie in the DR Congo, between Armenia and Azerbaijan, and in Ukraine.",
    "t": [
@@ -2693,8 +2702,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "The Arab Peace Initiative was adopted by the Arab League in 2002; Israel did not sign it.",
    "t": [
@@ -2724,8 +2733,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Arjuna rewards good performance over four years, and the Protsahan Puraskar goes to bodies that promote sport.",
    "t": [
@@ -2755,8 +2764,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "The two trophies are swapped.",
    "t": [
@@ -2785,8 +2794,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "They are in Ukraine, Myanmar and Ethiopia.",
    "t": [
@@ -2809,8 +2818,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "All four saw military takeovers in 2020–21.",
    "t": [
@@ -2839,8 +2848,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "Hydrogen is an input or a clean fuel in all three.",
    "t": [
@@ -2869,8 +2878,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2023 GS I, Series A"
    },
    "x": "The G-20 began in 1999 as a meeting of finance ministers and central bank governors.",
    "t": [

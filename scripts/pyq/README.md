@@ -24,6 +24,10 @@ the text against the page images, tagged the topics and answered the Prelims que
 question's words that Tesseract found on the same page.
 
 - In: Prelims GS I 2016 and 2018–2026 (100 questions each), Mains GS I–IV, Essay and PSIR I–II 2016–2026.
+- Answers: Prelims 2016 and 2018–2025 come from UPSC's own final keys (Series A, read off scans; links in `keys.json`).
+  Claude's answers differed on 33 of the 892 questions UPSC scored, and those explanations were rewritten. UPSC dropped the
+  other 8, so they are shown but never quizzed. 2026 still has Claude's answers: only a provisional key was out.
+  UPSC publishes letters, not reasons, so where an explanation says "UPSC accepts" or "UPSC counts", the reason is a reading of the key.
 - Not in: Statistics I–II. Tesseract can't read the formulas, so those papers need to be typed from the page images.
 - The first topic ID on a question is its main one. It decides the subject on the Past papers screen
   (`app/src/content/pyq-subjects.ts`), so each question counts once.

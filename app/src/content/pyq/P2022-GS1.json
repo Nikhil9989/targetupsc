@@ -9,7 +9,7 @@
   "publisher": "UPSC",
   "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
  },
- "answers": "claude",
+ "answers": "official",
  "questions": [
   {
    "id": "P2022-GS1-1",
@@ -23,8 +23,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Both are quick loans the IMF gives to countries with urgent balance of payments needs.",
    "t": [
@@ -54,8 +54,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "A higher REER means exports lose competitiveness.",
    "t": [
@@ -84,8 +84,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "With high inflation the RBI would sell securities to pull money out, not buy them.",
    "t": [
@@ -114,8 +114,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "It was agreed in 2020 to restructure debt of poor countries case by case.",
    "t": [
@@ -145,8 +145,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Interest and capital gains on these bonds are taxable.",
    "t": [
@@ -173,12 +173,13 @@
     "Both 1 and 2",
     "Neither 1 nor 2"
    ],
-   "a": 1,
+   "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A",
+    "claudeDisagreed": "b"
    },
-   "x": "Foreign-owned firms may run a marketplace but not sell their own stock.",
+   "x": "UPSC marks both wrong. Foreign-owned firms may run a marketplace but not sell their own stock, and UPSC does not accept 2 as a correct account of the ownership rule.",
    "t": [
     "GS3.ECO.10",
     "GS3.ECO.09"
@@ -207,8 +208,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "The real sector makes goods and services; loans and bonds belong to the financial sector.",
    "t": [
@@ -231,8 +232,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "The Vodafone case made this kind of transfer well known.",
    "t": [
@@ -260,8 +261,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Raising debt or equity is financing, not a type of expenditure.",
    "t": [
@@ -290,8 +291,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Households’ savings reach the government through banks, insurers and small savings.",
    "t": [
@@ -321,8 +322,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Articles 129 and 215 give the power, but the definitions are in the 1971 Act, not the Constitution.",
    "t": [
@@ -350,8 +351,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "The Advocates Act allows Bar Councils to set norms for legal education.",
    "t": [
@@ -381,8 +382,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "No prior recommendation is needed, and the 24th Amendment made assent compulsory.",
    "t": [
@@ -410,8 +411,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "The ranks are convention; the 15% limit came with the 91st Amendment.",
    "t": [
@@ -440,8 +441,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "The Council of Ministers is answerable only to the Lok Sabha.",
    "t": [
@@ -469,8 +470,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "A nominated member may join a party within six months, and the law sets no deadline for the presiding officer.",
    "t": [
@@ -499,8 +500,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Ministers also take part, and the Constitution does not require the Attorney General to resign.",
    "t": [
@@ -528,12 +529,13 @@
     "1 and 3 only",
     "1, 2 and 3"
    ],
-   "a": 2,
+   "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A",
+    "claudeDisagreed": "c"
    },
-   "x": "A government company can be ordered to do its public duty.",
+   "x": "UPSC accepts all three. Statement 2 is loosely worded: in practice, courts can order a government company to do a public duty.",
    "t": [
     "GS2.STR.05",
     "GS2.CON.03"
@@ -561,8 +563,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Joining the digital health mission is voluntary.",
    "t": [
@@ -593,8 +595,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Nothing says which party the Deputy Speaker comes from, and any member may move the motion.",
    "t": [
@@ -617,8 +619,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Flooded fields give off methane and fertiliser gives off nitrous oxide.",
    "t": [
@@ -648,8 +650,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Fewer seeds, less standing water and less pumping are its main gains.",
    "t": [
@@ -673,8 +675,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Lake Faguibine in Mali dried up after droughts in the 1970s and 80s.",
    "t": [
@@ -697,8 +699,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "It is in Kadapa district of Andhra Pradesh.",
    "t": [
@@ -728,8 +730,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Namcha Barwa is in Tibet at the eastern end of the Himalaya, and Nokrek is in the Garo Hills.",
    "t": [
@@ -752,8 +754,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "It covers Syria, Lebanon, Israel, Jordan and nearby areas.",
    "t": [
@@ -785,8 +787,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Afghanistan touches Turkmenistan, Uzbekistan and Tajikistan in the north.",
    "t": [
@@ -816,8 +818,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Monazite is found in only some coastal sands, such as those of Kerala, Odisha and Tamil Nadu.",
    "t": [
@@ -841,8 +843,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "The summer solstice falls around 21 June.",
    "t": [
@@ -872,8 +874,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Hokera is in Jammu and Kashmir, and Sasthamkotta is in Kerala.",
    "t": [
@@ -904,8 +906,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "All four are part of India’s open digital public platforms.",
    "t": [
@@ -935,8 +937,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Web 3.0 rests on blockchain, which spreads control among users.",
    "t": [
@@ -965,8 +967,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Software is used over the internet instead of being installed.",
    "t": [
@@ -989,8 +991,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "The missile stays in orbit briefly and can come down from an unexpected direction.",
    "t": [
@@ -1013,8 +1015,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "A qubit can hold a mix of 0 and 1 at the same time.",
    "t": [
@@ -1043,8 +1045,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "All three work over a limited distance.",
    "t": [
@@ -1073,8 +1075,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "A film of microbes sticks to surfaces and shields itself from drugs.",
    "t": [
@@ -1104,8 +1106,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Many probiotic organisms also live naturally in our gut.",
    "t": [
@@ -1135,8 +1137,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Covishield uses a chimpanzee adenovirus vector, not mRNA.",
    "t": [
@@ -1170,8 +1172,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Solar storms do not cause tsunamis or forest fires.",
    "t": [
@@ -1195,8 +1197,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "It is run by independent research groups such as Climate Analytics.",
    "t": [
@@ -1228,8 +1230,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "The Climate Group set up EP100 and is the secretariat of the Under2 Coalition, not the IEA.",
    "t": [
@@ -1253,8 +1255,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Kidneys filter waste from blood just as wetland plants filter water.",
    "t": [
@@ -1285,8 +1287,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Ozone peaks in sunny weather, and it is PM2.5 that reaches the blood.",
    "t": [
@@ -1315,8 +1317,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Gucchi is the morel mushroom, gathered from the wild in the north-western Himalaya.",
    "t": [
@@ -1347,8 +1349,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Spirits can react with it over time, and burning it releases carbon dioxide.",
    "t": [
@@ -1372,8 +1374,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Golden Mahseer is a freshwater fish.",
    "t": [
@@ -1405,8 +1407,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "All three are legumes with nitrogen-fixing bacteria in their roots.",
    "t": [
@@ -1430,8 +1432,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "A weak electric current builds limestone on a steel frame on which corals grow.",
    "t": [
@@ -1454,8 +1456,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Native saplings are planted very close together so that they grow fast.",
    "t": [
@@ -1485,8 +1487,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Local self-government was a transferred subject under Indian ministers.",
    "t": [
@@ -1509,8 +1511,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "They were small gold coins of the south.",
    "t": [
@@ -1540,8 +1542,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Rash Behari Bose led the Ghadar rising of 1915.",
    "t": [
@@ -1569,8 +1571,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Princes would nominate their members, but provincial members were to be elected by the lower houses.",
    "t": [
@@ -1601,8 +1603,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "The Nettipakarana and the Avadanashataka are Buddhist.",
    "t": [
@@ -1632,8 +1634,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Aryadeva was a Buddhist, a pupil of Nagarjuna.",
    "t": [
@@ -1662,8 +1664,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Mongols came as early as Iltutmish’s reign, and Targhi besieged Delhi in Ala-ud-din’s time.",
    "t": [
@@ -1686,8 +1688,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "The name refers to the caps worn by Sayyids.",
    "t": [
@@ -1716,8 +1718,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Lands were not granted by the Gajapatis; their rule had ended before the Dutch arrived.",
    "t": [
@@ -1744,12 +1746,13 @@
     "1 and 3 only",
     "1, 2 and 3"
    ],
-   "a": 3,
+   "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A",
+    "claudeDisagreed": "d"
    },
-   "x": "Kautilya lists several legal protections for slaves.",
+   "x": "UPSC accepts 2 and 3 and rejects 1, slavery as a judicial punishment.",
    "t": [
     "PRE.AHM.03"
    ],
@@ -1774,12 +1777,12 @@
     "1 and 3 only",
     "1, 2 and 3"
    ],
-   "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "dropped": true,
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
-   "x": "A weaker rupee raises, not lowers, the cost of repaying foreign loans.",
+   "x": "UPSC dropped the question. A weaker rupee raises, not lowers, the cost of repaying foreign loans.",
    "t": [
     "GS3.ECO.05",
     "GS3.ECO.09"
@@ -1806,12 +1809,13 @@
     "Only three States",
     "All four States"
    ],
-   "a": 2,
+   "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A",
+    "claudeDisagreed": "c"
    },
-   "x": "Kerala, Himachal Pradesh and Tripura grow tea.",
+   "x": "UPSC counts all four, Andhra Pradesh included, though it grows far less tea than the others are known for.",
    "t": [
     "GS1.GEO.14"
    ],
@@ -1838,8 +1842,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Credit rating agencies are regulated by SEBI.",
    "t": [
@@ -1868,8 +1872,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "The Bureau was headed by a separate chairman, not the RBI Governor.",
    "t": [
@@ -1897,8 +1901,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "The chance of a share price gain allows lower interest and some cover against rising prices.",
    "t": [
@@ -1927,8 +1931,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "India joined the MTCR in 2016 and the SCO in 2017.",
    "t": [
@@ -1960,8 +1964,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Vietnam is a one-party state.",
    "t": [
@@ -1985,8 +1989,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "The RBI targets 4% inflation, within a band of 2 to 6%.",
    "t": [
@@ -2016,8 +2020,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Each token is unique, so one cannot simply be swapped for another.",
    "t": [
@@ -2047,8 +2051,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Ghataprabha is in Karnataka, Indira Sagar is in Madhya Pradesh and Maithon is in Jharkhand.",
    "t": [
@@ -2071,8 +2075,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "The Labour Bureau is under the Ministry of Labour and Employment.",
    "t": [
@@ -2102,8 +2106,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Timely delivery to users is not its job.",
    "t": [
@@ -2127,8 +2131,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "The Governor can make rules to stop such land transfers.",
    "t": [
@@ -2156,8 +2160,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "The Coalition was set up by FICCI, and the Institute is an autonomous body.",
    "t": [
@@ -2181,8 +2185,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "It was formed in 1997 to regulate ground water after a Supreme Court order.",
    "t": [
@@ -2211,8 +2215,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "The General Assembly appoints it at the start of each session.",
    "t": [
@@ -2235,8 +2239,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "The International Maritime Organization brought it into force in 2017.",
    "t": [
@@ -2266,8 +2270,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Palestine and the Holy See have such missions.",
    "t": [
@@ -2297,8 +2301,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "It is under the Commerce Ministry, with its head office in Kolkata.",
    "t": [
@@ -2322,8 +2326,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Firms do this to win customers without changing much.",
    "t": [
@@ -2351,8 +2355,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "It is the other way round: low thick clouds cool and high thin clouds warm.",
    "t": [
@@ -2381,8 +2385,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Bidibidi is in Uganda.",
    "t": [
@@ -2413,8 +2417,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "The other full members are Kazakhstan, Kyrgyzstan and Türkiye.",
    "t": [
@@ -2444,8 +2448,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Bhadla in Rajasthan was the largest solar park; Kochi airport runs fully on solar power.",
    "t": [
@@ -2474,8 +2478,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "These are the basic zones of the law of the sea.",
    "t": [
@@ -2499,8 +2503,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Japan controls them and China calls them Diaoyu.",
    "t": [
@@ -2531,8 +2535,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Chad was in the news for the death of its President and army rule, not a Chinese base.",
    "t": [
@@ -2562,8 +2566,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Cabo Delgado is in Mozambique and Catalonia is in Spain.",
    "t": [
@@ -2591,12 +2595,13 @@
     "1 and 3",
     "3 only"
    ],
-   "a": 0,
+   "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "low"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A",
+    "claudeDisagreed": "a"
    },
-   "x": "The Act protects listed animals wherever they are; fear of danger alone is not enough to kill or capture them.",
+   "x": "The Act protects listed animals wherever they are. Wild animals are not the government’s ‘sole property’, and fear of danger alone is not enough to kill or capture them.",
    "t": [
     "GS3.ENV.06"
    ],
@@ -2617,8 +2622,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Leafcutter ants grow fungus on chewed leaves.",
    "t": [
@@ -2648,8 +2653,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Jaugada is in Odisha and Kalsi is in Uttarakhand.",
    "t": [
@@ -2679,8 +2684,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Jayashakti was a Chandela, and the famous Bhojas were Pratihara and Paramara kings.",
    "t": [
@@ -2703,8 +2708,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "The Tolkappiyam mentions the four varnas.",
    "t": [
@@ -2728,8 +2733,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "It was done for Prince Salim in Akbar’s reign.",
    "t": [
@@ -2753,8 +2758,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "He taught loving devotion to Vishnu as the way to be saved.",
    "t": [
@@ -2784,8 +2789,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "The installation was done by President Rajendra Prasad in 1951.",
    "t": [
@@ -2809,8 +2814,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "B cells make antibodies and T cells kill infected cells.",
    "t": [
@@ -2839,8 +2844,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "Volcanic ash and sea spray contain natural nanoparticles.",
    "t": [
@@ -2869,8 +2874,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "It reads a short standard piece of DNA to tell species apart.",
    "t": [
@@ -2900,8 +2905,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2022 GS I, Series A"
    },
    "x": "They form nitric and sulphuric acids in the air.",
    "t": [

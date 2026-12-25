@@ -9,7 +9,7 @@
   "publisher": "UPSC",
   "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
  },
- "answers": "claude",
+ "answers": "official",
  "questions": [
   {
    "id": "P2025-GS1-1",
@@ -30,8 +30,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "SEBI’s AIF rules cover pooled vehicles such as venture capital funds (Category I) and hedge funds (Category III); bonds and stocks are conventional assets.",
    "t": [
@@ -62,8 +62,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "The RBI earns from government securities and foreign currency assets; it does not manage pensions or lend to private companies, and printing notes is a cost.",
    "t": [
@@ -90,12 +90,13 @@
     "All the three",
     "None"
    ],
-   "a": 1,
+   "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A",
+    "claudeDisagreed": "b"
    },
-   "x": "The ED enforces the Fugitive Economic Offenders Act but works under the Department of Revenue, not the Home Ministry; the other two rows are right.",
+   "x": "UPSC counts one, the Directorate of Revenue Intelligence. The ED works under the Department of Revenue, not the Home Ministry; UPSC also rejects row 3.",
    "t": [
     "GS3.ECO.08",
     "GS3.SEC.05"
@@ -122,8 +123,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "BRSR is mandated by SEBI, for the top listed companies by market value, and its disclosures are mostly non-financial.",
    "t": [
@@ -151,8 +152,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Poultry and wool income is not agricultural income, so it is taxable; rural agricultural land is outside the definition of a capital asset.",
    "t": [
@@ -182,8 +183,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "India joined the Minerals Security Partnership in 2023 and the MMDR Act was amended that year; India imports many of the 30 critical minerals it listed.",
    "t": [
@@ -213,8 +214,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Bondholders are lenders and are repaid before owners, and both facts explain why they carry less risk.",
    "t": [
@@ -243,8 +244,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "India leads the world in equity options volume and passed Hong Kong in market value in 2024; SEBI does regulate and warn about options trading.",
    "t": [
@@ -273,8 +274,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Using fewer raw materials and cutting waste are both reasons why a circular economy lowers emissions.",
    "t": [
@@ -304,8 +305,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Interest received is a revenue receipt; it neither creates a liability nor reduces assets.",
    "t": [
@@ -333,8 +334,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Roy respected Eastern philosophy and also pressed for reason, science, human dignity and equality.",
    "t": [
@@ -364,8 +365,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Titles and honours were to be surrendered, not kept; the other three were part of the programme.",
    "t": [
@@ -388,8 +389,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "The araghatta was a wheel with earthen pots fixed to its rim or spokes, an early form of the Persian wheel.",
    "t": [
@@ -413,8 +414,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "These were titles of the Pallava king Mahendravarman I, who wrote the Mattavilasa Prahasana.",
    "t": [
@@ -437,8 +438,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Fa-hien was in India around 399 to 414 CE, in the reign of Chandragupta II.",
    "t": [
@@ -461,8 +462,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Rajendra Chola I sent a naval expedition against Srivijaya around 1025 CE.",
    "t": [
@@ -492,8 +493,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Asmaka lay on the Godavari and Kosala on the Sarayu; Kamboja was in the far north-west and Avanti around Ujjain on the Shipra.",
    "t": [
@@ -516,8 +517,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Paluskar opened the Gandharva Mahavidyalaya in Lahore in 1901.",
    "t": [
@@ -540,8 +541,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "The pradeshika, rajuka and yukta handled revenue, justice and records in the districts.",
    "t": [
@@ -569,8 +570,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "The 1920 Nagpur session set the goal of Swaraj by legitimate and peaceful means and planned the movement in stages.",
    "t": [
@@ -602,8 +603,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Bulgaria, Croatia, North Macedonia and Sweden are NATO members; Austria and Serbia are not.",
    "t": [
@@ -636,8 +637,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "The Andes run through Bolivia, Colombia, Ecuador and Venezuela in this list, not Brazil or Paraguay.",
    "t": [
@@ -666,8 +667,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Tanganyika lies south of the equator, Tonlé Sap north of it, and Patos Lagoon is in southern Brazil.",
    "t": [
@@ -696,8 +697,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "India grows about three-quarters of the world’s turmeric, in more than 30 varieties, led by these four States.",
    "t": [
@@ -727,8 +728,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Matching rocks, the Ghana gold placers and the Gondwana sediments are all standard evidence for drift.",
    "t": [
@@ -756,8 +757,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Dust is higher in subtropical and temperate areas because dry winds are common there.",
    "t": [
@@ -785,8 +786,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Oceans are warmer than land in January, which is why isotherms bend towards the pole over oceans and towards the equator over land.",
    "t": [
@@ -815,8 +816,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Chalk’s pores let water through; clay is in fact porous but its pores are too fine for water to pass easily.",
    "t": [
@@ -845,8 +846,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "The greenhouse effect keeps the average near 15°C; without it the average would be about minus 18°C.",
    "t": [
@@ -874,8 +875,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "The mission develops and conserves indigenous bovine breeds, most of which are kept by small farmers and landless labourers.",
    "t": [
@@ -904,8 +905,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Turning limestone into lime releases CO₂, which explains the emissions; mixing in clay does not.",
    "t": [
@@ -934,8 +935,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "The declaration was voluntary; India stayed out over worries that cutting emissions could weaken health services.",
    "t": [
@@ -964,8 +965,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Meltwater moving towards the equator shifts the axis and slows rotation; the solar flare statement is true but does not explain it.",
    "t": [
@@ -995,8 +996,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Article 6 covers both carbon markets (6.2, 6.4) and non-market approaches (6.8), which is why it is discussed so often.",
    "t": [
@@ -1019,8 +1020,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "The Asian Development Bank launched this hub at COP28.",
    "t": [
@@ -1050,8 +1051,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Captured CO₂ can be stored, used in food processing and plastics, or combined with hydrogen for synthetic fuel.",
    "t": [
@@ -1081,8 +1082,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "It is a tree-living spider, not a crustacean, found only in a few forest patches of the Eastern Ghats.",
    "t": [
@@ -1111,8 +1112,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "India emits about 2 tonnes of CO₂ per person, is second to China in the region, and power and heat are its largest source.",
    "t": [
@@ -1143,8 +1144,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Mint is a perennial herb and papaya is not a true woody shrub; the first three are right.",
    "t": [
@@ -1173,8 +1174,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Ocean phytoplankton and bacteria make about half the oxygen; air holds far more oxygen than water does.",
    "t": [
@@ -1203,8 +1204,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "All three replace the ordinary internal combustion engine as the source of drive.",
    "t": [
@@ -1234,8 +1235,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Fixed-wing UAVs cannot hover or land vertically, and many UAVs run on fuel engines.",
    "t": [
@@ -1266,8 +1267,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Graphite is the usual anode; cobalt, lithium and nickel are cathode materials.",
    "t": [
@@ -1297,8 +1298,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Filters are cellulose acetate, lenses are often polycarbonate, and tyres contain synthetic rubber.",
    "t": [
@@ -1326,12 +1327,13 @@
     "All the three",
     "None"
    ],
-   "a": 2,
+   "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A",
+    "claudeDisagreed": "c"
    },
-   "x": "Syngas gives ammonia, methanol and ethanol; ammonia leads to urea and to the nitric acid used for nitroglycerine.",
+   "x": "UPSC counts two. Syngas from coal gives ethanol, and ammonia for urea; nitroglycerine is the likely one left out.",
    "t": [
     "GS3.ENV.07",
     "PRE.SCI.02"
@@ -1353,8 +1355,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "CL-20, HMX and LLM-105 are high-energy explosives used in warheads.",
    "t": [
@@ -1383,8 +1385,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Majorana 1 was announced by Microsoft in 2025, not by Amazon.",
    "t": [
@@ -1413,8 +1415,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "They are lab-made proteins that bind one target; one such antibody has been used against Nipah.",
    "t": [
@@ -1443,8 +1445,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Viruses are abundant in the sea, bacteriophages infect bacteria, and many viruses alter host transcription.",
    "t": [
@@ -1473,8 +1475,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "High surface area explains why it cleans well, and cheap raw material explains why it is attractive.",
    "t": [
@@ -1503,8 +1505,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "An ordinance has the force of an Act and may be retrospective, but it cannot take away a Fundamental Right.",
    "t": [
@@ -1532,12 +1534,13 @@
     "All the three",
     "None"
    ],
-   "a": 1,
+   "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A",
+    "claudeDisagreed": "b"
    },
-   "x": "Nagaland was created by the State of Nagaland Act, 1962, an ordinary law; the other two pairs are right.",
+   "x": "All three are right. Itanagar is named after the Ita Fort, and the 13th Amendment (1962) came with Nagaland’s statehood.",
    "t": [
     "GS1.POST.01",
     "GS2.CON.09"
@@ -1565,8 +1568,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Only the Inter-State Council comes from the Constitution (Article 263); Zonal Councils come from the 1956 Act.",
    "t": [
@@ -1595,8 +1598,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Article 163 gives the Governor discretion; the President can act only on a bill the Governor reserves.",
    "t": [
@@ -1625,8 +1628,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "These are Article 50, Article 51A(f) and Article 24.",
    "t": [
@@ -1655,8 +1658,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "The Union can give directions about Scheduled Areas, but the State keeps its executive power there.",
    "t": [
@@ -1685,8 +1688,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "The right ministries are Heavy Industries, MSME, and Commerce and Industry, in that order.",
    "t": [
@@ -1715,8 +1718,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Article 368 needs State ratification for the Seventh Schedule lists and Article 162, not for the Governor’s conditions of office.",
    "t": [
@@ -1745,8 +1748,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Article 361 protects the Governor and Article 194 protects what members say in the House.",
    "t": [
@@ -1777,8 +1780,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "The Board regulates the downstream side; crude oil and natural gas production are outside its remit.",
    "t": [
@@ -1808,8 +1811,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "80,000 minus 60,000 is 20,000; borrowing of 10,000 is the fiscal deficit; less interest of 6,000 leaves 4,000.",
    "t": [
@@ -1832,8 +1835,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "The INSTC links India to Central Asia, Russia and Europe through Iran.",
    "t": [
@@ -1862,8 +1865,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "The United States makes more ethanol than Brazil, mostly from corn.",
    "t": [
@@ -1890,12 +1893,13 @@
     "Both I and II",
     "Neither I nor II"
    ],
-   "a": 1,
+   "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A",
+    "claudeDisagreed": "b"
    },
-   "x": "At a wet-bulb temperature near 35°C sweat stops cooling the body, which can kill.",
+   "x": "UPSC accepts both. Near a wet-bulb temperature of 35°C sweat stops cooling the body, which can kill; it reads 1 as part of the same warning.",
    "t": [
     "GS3.ENV.04",
     "GS1.GEO.15"
@@ -1917,8 +1921,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Primary deficit is fiscal deficit minus interest: 50,000 minus 1,500.",
    "t": [
@@ -1948,8 +1952,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "The Commission recommended a 41% share for States, not 45%.",
    "t": [
@@ -1979,8 +1983,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "IBRD lends to middle-income countries and began with rebuilding Europe; it works with many partners.",
    "t": [
@@ -2009,8 +2013,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Inward RTGS credits are free, and RTGS now runs round the clock every day.",
    "t": [
@@ -2041,8 +2045,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "At the time of the exam UPI merchant payments worked in the UAE, France and Singapore from this list.",
    "t": [
@@ -2072,8 +2076,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "The scheme targets one crore homes and more than three lakh skilled workers.",
    "t": [
@@ -2097,8 +2101,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Gandhi said this in 1930 around the breaking of the salt law at Dandi.",
    "t": [
@@ -2121,8 +2125,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "It is a bronze figure made by the lost-wax method.",
    "t": [
@@ -2145,8 +2149,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Malaviya’s defence in the High Court saved most of the accused from hanging.",
    "t": [
@@ -2169,8 +2173,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "After the Poona Pact of 1932 Gandhi founded the Harijan Sevak Sangh.",
    "t": [
@@ -2199,8 +2203,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "The Portuguese brought papaya, pineapple and guava from the Americas.",
    "t": [
@@ -2232,8 +2236,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "With overseas territories the UK, Denmark, New Zealand and Australia have more than four; Brazil has four.",
    "t": [
@@ -2261,8 +2265,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "The date line runs between them, so Anadyr is a day ahead: Monday there is Sunday in Nome.",
    "t": [
@@ -2285,8 +2289,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Periyar began the Self-Respect Movement in Tamil Nadu in 1925.",
    "t": [
@@ -2315,8 +2319,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "All three are leading holders of these resources.",
    "t": [
@@ -2345,8 +2349,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Mallorca is in Spain, Normandy in France and Sardinia in Italy.",
    "t": [
@@ -2374,8 +2378,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Europium, terbium and yttrium glow when excited, which is why they are used in screens.",
    "t": [
@@ -2405,8 +2409,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "The rail plan aims at 2030 and Kavach was developed in India; the RFID tags are a real part of it.",
    "t": [
@@ -2433,12 +2437,13 @@
     "All the three",
     "None"
    ],
-   "a": 2,
+   "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "low"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A",
+    "claudeDisagreed": "c"
    },
-   "x": "Axiom-4 and Gaganyaan plainly do; SpaDeX is counted because its launch also carried an orbital experiment platform.",
+   "x": "UPSC counts two. Axiom-4 and Gaganyaan plainly support microgravity research; SpaDeX was a docking test.",
    "t": [
     "GS3.SCI.04"
    ],
@@ -2465,8 +2470,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "The IL-76 is a heavy transport aircraft, not a supersonic combat aircraft.",
    "t": [
@@ -2489,8 +2494,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Silver iodide and potassium iodide help water droplets or ice form in clouds.",
    "t": [
@@ -2519,8 +2524,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Courts can review pardons on narrow grounds, and the President acts on the advice of ministers.",
    "t": [
@@ -2550,8 +2555,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Articles 94(b) and (c) support the first and third; no rule makes the Speaker leave the party.",
    "t": [
@@ -2579,8 +2584,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "The Speaker decides Tenth Schedule cases, and that Schedule itself uses the words political party.",
    "t": [
@@ -2609,8 +2614,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Section 15 of the MMDR Act lets States make rules for minor minerals; the Centre notifies which minerals are minor.",
    "t": [
@@ -2634,8 +2639,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "The European Union adopted this law in 2024.",
    "t": [
@@ -2665,8 +2670,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "States below 20 lakh people may skip this tier, the age is 21, and the Governor sets up the commission.",
    "t": [
@@ -2696,8 +2701,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "BIMSTEC began with the 1997 Bangkok Declaration of Bangladesh, India, Sri Lanka and Thailand; Nepal joined later and led tourism.",
    "t": [
@@ -2727,8 +2732,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "The jury has the Prime Minister as chair, the Chief Justice, the Leader of the Opposition and two eminent persons.",
    "t": [
@@ -2757,8 +2762,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "GAGAN also helps shipping, railways, surveying and other transport.",
    "t": [
@@ -2786,8 +2791,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "India co-chaired the summit, but the US and the UK did not sign the declaration.",
    "t": [
@@ -2818,8 +2823,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "All four match the years set by the UN General Assembly.",
    "t": [
@@ -2848,8 +2853,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "The theme was strengthening multilateralism, not multiculturalism.",
    "t": [
@@ -2879,8 +2884,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "The law covers officials abroad, allows others besides a Chief Justice as chair, and can cover the PM with safeguards.",
    "t": [
@@ -2910,8 +2915,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "India won both titles, but the two scores are swapped in the statements.",
    "t": [
@@ -2939,8 +2944,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2025 GS I, Series A"
    },
    "x": "Gukesh became champion by beating Ding Liren in a title match, not at the Olympiad.",
    "t": [

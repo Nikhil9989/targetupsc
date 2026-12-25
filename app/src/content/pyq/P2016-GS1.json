@@ -9,7 +9,7 @@
   "publisher": "UPSC",
   "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
  },
- "answers": "claude",
+ "answers": "official",
  "questions": [
   {
    "id": "P2016-GS1-1",
@@ -28,8 +28,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Prorogation does not end a pending Bill, and a Bill that only the Rajya Sabha holds survives dissolution.",
    "t": [
@@ -58,8 +58,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "All three are used, along with child wasting.",
    "t": [
@@ -90,8 +90,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "New schemes raise spending and lower duty cuts revenue, so only 1 and 3 help.",
    "t": [
@@ -120,8 +120,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Payment banks may issue debit cards but not credit cards, and they cannot lend.",
    "t": [
@@ -150,8 +150,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "LiFi sends data through visible light and can be much faster than WiFi.",
    "t": [
@@ -174,8 +174,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "These were the climate plans countries gave before the Paris meeting of 2015.",
    "t": [
@@ -198,8 +198,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "UDAY stands for Ujwal DISCOM Assurance Yojana.",
    "t": [
@@ -228,8 +228,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "IFC is part of the World Bank Group, and masala bonds are sold abroad in rupees.",
    "t": [
@@ -258,8 +258,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Land was graded for tax, and workshops paid a tax on industry.",
    "t": [
@@ -282,8 +282,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Kalidasa’s play is about Agnimitra, the son of Pushyamitra Sunga.",
    "t": [
@@ -307,8 +307,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The WTO sorts farm subsidies into these boxes.",
    "t": [
@@ -338,8 +338,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "All three change the Government’s assets or liabilities.",
    "t": [
@@ -368,8 +368,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The special focus is on Africa, and the Secretariat does not allot the money.",
    "t": [
@@ -393,8 +393,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The Chinese renminbi joined the basket on 1 October 2016.",
    "t": [
@@ -423,8 +423,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The IMFC guides the IMF Board, and the World Bank is among its observers.",
    "t": [
@@ -448,8 +448,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The campaign helped people leave manual scavenging.",
    "t": [
@@ -478,8 +478,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Both groups went against ritual and caste.",
    "t": [
@@ -502,8 +502,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "It shows how long foreign reserves could pay for imports.",
    "t": [
@@ -532,8 +532,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Kurds live mainly in Turkey, Iraq, Iran and Syria.",
    "t": [
@@ -563,8 +563,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The OPCW is an independent body set up by the Chemical Weapons Convention.",
    "t": [
@@ -592,8 +592,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The premium is 2% for kharif, 1.5% for rabi and 5% for commercial crops.",
    "t": [
@@ -617,8 +617,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "It lives in wet evergreen forest, such as in the Western Ghats.",
    "t": [
@@ -648,8 +648,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The Prime Minister was its chairperson. The body was replaced in 2016.",
    "t": [
@@ -673,8 +673,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Slower release means that crops take up more of the nitrogen.",
    "t": [
@@ -703,8 +703,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The Chief Minister chooses the Chief Secretary, and the post has no fixed term.",
    "t": [
@@ -733,8 +733,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "It gives bank loans of ₹10 lakh to ₹1 crore, with SIDBI refinance.",
    "t": [
@@ -764,8 +764,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The aim is to protect traditional systems, not to modernise them.",
    "t": [
@@ -795,8 +795,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "All three join the Brahmaputra in the northeast.",
    "t": [
@@ -825,8 +825,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Core banking links all of a bank’s branches on one system.",
    "t": [
@@ -855,8 +855,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "All three terms belong to the UN climate treaties, not to the biodiversity protocols.",
    "t": [
@@ -880,8 +880,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The transcriptome is all the RNA copied from the genes that are switched on.",
    "t": [
@@ -905,8 +905,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "It began in December 2014 to reach children who had missed vaccines.",
    "t": [
@@ -936,8 +936,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "It is one of the missions under the National Action Plan on Climate Change.",
    "t": [
@@ -968,8 +968,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Medical recommendations are not on the required list.",
    "t": [
@@ -993,8 +993,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Google used high balloons to give internet access.",
    "t": [
@@ -1017,8 +1017,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Homes get credit for extra solar power that they send to the grid.",
    "t": [
@@ -1042,8 +1042,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The World Bank published it, and stopped it in 2021.",
    "t": [
@@ -1066,8 +1066,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "They carried grain and goods in large caravans.",
    "t": [
@@ -1091,8 +1091,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Prinsep read the Brahmi script in 1837.",
    "t": [
@@ -1120,8 +1120,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "These courts hear both civil and criminal cases.",
    "t": [
@@ -1149,8 +1149,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "It was a trade pact of 12 countries, and many Pacific Rim countries were not in it.",
    "t": [
@@ -1178,8 +1178,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The first summit was in 2008.",
    "t": [
@@ -1208,8 +1208,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "RBI gave both reasons when it announced the MCLR.",
    "t": [
@@ -1238,8 +1238,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Herders in Kutch keep this breed, so statement 3 is wrong.",
    "t": [
@@ -1263,8 +1263,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "It is Musa indandamanensis, from Little Andaman.",
    "t": [
@@ -1288,8 +1288,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "It was the first such vessel designed in India, and was commissioned in 2015.",
    "t": [
@@ -1312,8 +1312,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "It is a drone with ten electric motors that takes off like a helicopter.",
    "t": [
@@ -1343,8 +1343,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The scheme did not aim to move farmers away from commercial crops.",
    "t": [
@@ -1368,8 +1368,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The agitation began in 1905.",
    "t": [
@@ -1398,8 +1398,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The idea is central to Mahayana Buddhism.",
    "t": [
@@ -1422,8 +1422,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "It was started in France in 1971 and won the Nobel Peace Prize in 1999.",
    "t": [
@@ -1453,8 +1453,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "UNEP hosts it, without the IMF or the World Economic Forum.",
    "t": [
@@ -1483,8 +1483,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "It grows in the dry deciduous forests of the southern Eastern Ghats.",
    "t": [
@@ -1514,8 +1514,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Paying to keep forests standing can help all three.",
    "t": [
@@ -1538,8 +1538,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The World Resources Institute and WBCSD developed it.",
    "t": [
@@ -1568,8 +1568,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "It was set up under the Finance Ministry in 2010.",
    "t": [
@@ -1597,8 +1597,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "It came from the Rio Earth Summit of 1992.",
    "t": [
@@ -1622,8 +1622,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Jyotiba Phule founded it in 1873.",
    "t": [
@@ -1653,8 +1653,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Viruses can infect every kind of living thing.",
    "t": [
@@ -1677,8 +1677,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "It is an OECD and G20 project against moving profits to low-tax places.",
    "t": [
@@ -1702,8 +1702,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "It was planned in Prakasam district.",
    "t": [
@@ -1733,8 +1733,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "They are trusts that work for people and areas affected by mining.",
    "t": [
@@ -1758,8 +1758,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "It is a website with free online courses.",
    "t": [
@@ -1783,8 +1783,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "They led to the Government of India Act, 1919.",
    "t": [
@@ -1813,8 +1813,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Ajanta is Buddhist and mostly earlier, while Mahabalipuram is Hindu.",
    "t": [
@@ -1844,8 +1844,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "No central bank runs or tracks Bitcoin.",
    "t": [
@@ -1874,8 +1874,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The BRICS countries set it up.",
    "t": [
@@ -1898,8 +1898,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Both advised which parts of the Western Ghats to protect.",
    "t": [
@@ -1929,8 +1929,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Raja Rammohan Roy was behind the Unitarian Committee of the 1820s.",
    "t": [
@@ -1953,8 +1953,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The members are Saudi Arabia, UAE, Qatar, Kuwait, Oman and Bahrain.",
    "t": [
@@ -1983,8 +1983,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The schemes have nothing to do with FDI.",
    "t": [
@@ -2008,8 +2008,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "China announced it in 2013.",
    "t": [
@@ -2032,8 +2032,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "It gives loans to very small businesses outside farming.",
    "t": [
@@ -2063,8 +2063,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "All three basins hold shale gas.",
    "t": [
@@ -2087,8 +2087,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The IMF brings it out twice a year.",
    "t": [
@@ -2118,8 +2118,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "There is no limit of one member for each family.",
    "t": [
@@ -2143,8 +2143,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "RCEP is a trade pact between ASEAN and its partners.",
    "t": [
@@ -2174,8 +2174,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "All three were in the star label programme.",
    "t": [
@@ -2199,8 +2199,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "ITER is testing power from nuclear fusion.",
    "t": [
@@ -2229,8 +2229,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Villages given to Brahmins were called brahmadeya. A taniyur was a large separate village.",
    "t": [
@@ -2259,8 +2259,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "In 2015 it was meant for sunny countries between the tropics.",
    "t": [
@@ -2284,8 +2284,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "It was set up in 2012 after the eurozone debt crisis.",
    "t": [
@@ -2315,8 +2315,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Salt can build up at the edge of the wet zone, so salinity is not reduced.",
    "t": [
@@ -2344,8 +2344,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Documents are kept online and can be opened anywhere.",
    "t": [
@@ -2369,8 +2369,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Andhra Pradesh linked them in 2015 through the Pattiseema project.",
    "t": [
@@ -2402,8 +2402,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Carbon dioxide and methane are not among the eight pollutants in the index.",
    "t": [
@@ -2431,8 +2431,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Japan and Europe have also launched one, and Astrosat is about 1,515 kg at 650 km.",
    "t": [
@@ -2455,8 +2455,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "It was a wheel with pots that lifted water from a well.",
    "t": [
@@ -2480,8 +2480,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The Sutas and Magadhas were bards and keepers of chronicles.",
    "t": [
@@ -2505,8 +2505,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Maharashtra chose the Blue Mormon in 2015.",
    "t": [
@@ -2536,8 +2536,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The Soviet Union and Europe’s space agency had reached Mars orbit earlier.",
    "t": [
@@ -2560,8 +2560,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The two sides differed on methods and on how far to trust talks with the British.",
    "t": [
@@ -2584,8 +2584,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The offer of 1942 was Dominion status after the war.",
    "t": [
@@ -2617,8 +2617,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "Bodhgaya is in Magadh, and Shirdi and Nashik are in the north and west of Maharashtra.",
    "t": [
@@ -2642,8 +2642,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "This is Article 249.",
    "t": [
@@ -2667,8 +2667,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The port was planned at Jalore, with a channel from the Gulf of Kutch.",
    "t": [
@@ -2698,8 +2698,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The promise was $100 billion a year, and not every UN member had signed.",
    "t": [
@@ -2727,8 +2727,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The goals came out of the Rio+20 meeting of 2012.",
    "t": [
@@ -2752,8 +2752,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The mathematician worked with G. H. Hardy at Cambridge.",
    "t": [
@@ -2782,8 +2782,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
    },
    "x": "The minimum age is 21 years, under Article 243F.",
    "t": [

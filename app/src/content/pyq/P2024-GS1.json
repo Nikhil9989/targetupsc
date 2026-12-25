@@ -9,7 +9,7 @@
   "publisher": "UPSC",
   "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
  },
- "answers": "claude",
+ "answers": "official",
  "questions": [
   {
    "id": "P2024-GS1-1",
@@ -28,8 +28,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "The air is heated mostly from below by the Earth’s long-wave radiation, which greenhouse gases absorb.",
    "t": [
@@ -57,8 +57,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Strong convection carries heat high at the equator, so the troposphere is about 18 km thick there and 8 km at the poles.",
    "t": [
@@ -88,8 +88,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Eruptions throw out broken rock, ash and dust, and gases that include nitrogen and sulphur compounds.",
    "t": [
@@ -117,8 +117,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "The Gulf Stream and North Atlantic Drift are warm currents, so the second statement has it backwards.",
    "t": [
@@ -142,8 +142,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Côte d’Ivoire and Ghana together grow more than half of the world’s cocoa.",
    "t": [
@@ -166,8 +166,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "The order from west to east is Gomati, Ghaghara, Gandak, Kosi.",
    "t": [
@@ -196,8 +196,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Dissolved carbon dioxide causes carbonation and oxygen causes oxidation; both break down rock.",
    "t": [
@@ -227,8 +227,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Germany and Norway have North Sea coasts; Finland is on the Baltic, and Russia does not touch the North Sea.",
    "t": [
@@ -257,8 +257,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Gersoppa (Jog) is on the Sharavati, and Dhuandhar near Jabalpur lies outside the Malwa region.",
    "t": [
@@ -288,8 +288,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "The Vosges are block mountains in Europe and the Alps are fold mountains.",
    "t": [
@@ -319,8 +319,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Donyi Polo and Kushinagar are greenfield airports; Vijayawada is an older airport that was upgraded.",
    "t": [
@@ -348,8 +348,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Water vapour falls with height and also falls from the equator towards the poles.",
    "t": [
@@ -378,8 +378,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Small temperature range with rain all year is the mark of the marine west coast climate.",
    "t": [
@@ -407,8 +407,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "The Coriolis force grows with wind speed and latitude, from zero at the equator to its maximum at the poles.",
    "t": [
@@ -438,8 +438,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "On June 21 the northern latitudes have long days; the Arctic Circle has 24 hours of sunlight.",
    "t": [
@@ -462,8 +462,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "The Cuvette Centrale peatland in the Congo Basin stores about 30 billion tonnes of carbon.",
    "t": [
@@ -493,8 +493,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "PFAS are called forever chemicals because they last, spread widely and build up in bodies.",
    "t": [
@@ -525,8 +525,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Parasitoids are known among beetles, flies and wasps, not among centipedes or termites.",
    "t": [
@@ -555,8 +555,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "All three are legumes of the family Fabaceae.",
    "t": [
@@ -582,12 +582,12 @@
     "Statement I is correct but Statement II is incorrect",
     "Statement I is incorrect but Statement II is correct"
    ],
-   "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "dropped": true,
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
-   "x": "It is a fruit bat that feeds on fruit and nectar, not blood; it was once listed as vermin in Schedule V.",
+   "x": "UPSC dropped the question. The flying fox feeds on fruit and nectar, not blood, and was once listed as vermin in Schedule V.",
    "t": [
     "PRE.ENV.01",
     "GS3.ENV.06"
@@ -609,8 +609,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "All three are true bugs of the insect order Hemiptera.",
    "t": [
@@ -638,8 +638,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Synthetic gum base is a plastic polymer, which is why discarded gum pollutes.",
    "t": [
@@ -668,8 +668,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Indri live in Madagascar, elk in North America and east Asia, and bonobos in the DR Congo.",
    "t": [
@@ -698,8 +698,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "It is a non-profit started by Jack Sim in 2001, not a UN agency or a funding body.",
    "t": [
@@ -728,8 +728,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Male leopards also mark territory by scent.",
    "t": [
@@ -752,8 +752,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "It is a World Economic Forum platform for net-zero, nature-positive food systems.",
    "t": [
@@ -784,8 +784,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "All four are small power sources or stores placed close to where power is used.",
    "t": [
@@ -809,8 +809,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Each fig species depends on its own fig wasp for pollination.",
    "t": [
@@ -840,8 +840,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "The monarch butterfly, pufferfish and poison dart frogs are examples.",
    "t": [
@@ -870,8 +870,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Red sanders is native to the Eastern Ghats; cashew and papaya came from the Americas.",
    "t": [
@@ -901,8 +901,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "RTGs use the heat of radioactive decay, not fission.",
    "t": [
@@ -931,8 +931,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Giant stars burn their fuel much faster and so live for a shorter time.",
    "t": [
@@ -955,8 +955,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Nitric oxide relaxes the muscle in vessel walls and widens them.",
    "t": [
@@ -985,8 +985,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "low"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Weather radar tracks rain and birds or insects; detecting narcotics is not normally a radar use.",
    "t": [
@@ -1015,8 +1015,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Rafale and Tejas are around generation 4 to 4.5 and the MiG-29 is generation 4.",
    "t": [
@@ -1043,12 +1043,13 @@
     "2 and 3 only",
     "1, 2 and 3"
    ],
-   "a": 3,
+   "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A",
+    "claudeDisagreed": "d"
    },
-   "x": "Hydrogels hold water, so they serve in drug delivery, cooling and lubricants.",
+   "x": "UPSC accepts only drug delivery, the best known use: hydrogels hold water and can release a medicine slowly.",
    "t": [
     "PRE.SCI.02"
    ],
@@ -1069,8 +1070,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Hydrogen joins oxygen in the cell, so only water vapour comes out.",
    "t": [
@@ -1093,8 +1094,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Water is pumped up when power is spare and released later, storing energy for many hours.",
    "t": [
@@ -1117,8 +1118,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "They join biological treatment with membrane filtration to clean wastewater.",
    "t": [
@@ -1141,8 +1142,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "CBLO was a money market instrument run by the Clearing Corporation of India.",
    "t": [
@@ -1166,8 +1167,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "TFR is the average number of children a woman would bear over her child-bearing years.",
    "t": [
@@ -1194,12 +1195,13 @@
     "1, 2 and 3",
     "2 and 3 only"
    ],
-   "a": 3,
+   "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A",
+    "claudeDisagreed": "d"
    },
-   "x": "NBFCs cannot use the LAF window; foreign investors can hold G-Secs and exchanges run debt platforms.",
+   "x": "UPSC accepts all three, including NBFC access to the RBI’s LAF window. Foreign investors can hold G-Secs, and exchanges run debt platforms.",
    "t": [
     "GS3.ECO.05",
     "GS3.ECO.07"
@@ -1227,8 +1229,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "All three may trade; retail investors can also buy through RBI Retail Direct.",
    "t": [
@@ -1257,8 +1259,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "A motor vehicle is a physical asset, not a financial instrument.",
    "t": [
@@ -1286,12 +1288,13 @@
     "Only three",
     "All four"
    ],
-   "a": 2,
+   "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A",
+    "claudeDisagreed": "c"
    },
-   "x": "Storage is a service, so it belongs to the tertiary sector.",
+   "x": "Dairy farming is primary and weaving is secondary. Storage is a service, so it is tertiary, and UPSC does not count mineral exploration as tertiary.",
    "t": [
     "GS3.ECO.01"
    ],
@@ -1319,8 +1322,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "All four can be turned into aviation fuel by approved routes.",
    "t": [
@@ -1350,8 +1353,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "A plough is fixed capital and yarn is working capital; the other two pairs are right.",
    "t": [
@@ -1374,8 +1377,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "This describes the metaverse.",
    "t": [
@@ -1401,12 +1404,13 @@
     "Both 1 and 2",
     "Neither 1 nor 2"
    ],
-   "a": 1,
+   "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A",
+    "claudeDisagreed": "b"
    },
-   "x": "The RBI sets a minimum capital of ₹500 crore and wants at least half the directors to be Indian nationals.",
+   "x": "UPSC marks both wrong. The RBI does set a minimum capital (₹500 crore), and its rule on directors is not the flat ‘50% Indian nationals’ stated here.",
    "t": [
     "GS3.ECO.05"
    ],
@@ -1432,8 +1436,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "The law fixes a minimum of 2% of average net profit for companies above set limits.",
    "t": [
@@ -1460,12 +1464,13 @@
     "Statement I is correct but Statement II is incorrect",
     "Statement I is incorrect but Statement II is correct"
    ],
-   "a": 3,
+   "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "low"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A",
+    "claudeDisagreed": "d"
    },
-   "x": "The debt rests on the faith of the government; a default would not end the holders’ legal claim to be paid.",
+   "x": "UPSC accepts both, and the second explains the first: with no hard assets behind the debt, holders have nothing to claim against if the government defaults.",
    "t": [
     "GS3.ECO.09",
     "GS3.ECO.04"
@@ -1490,12 +1495,12 @@
     "Statement I is correct but Statement II is incorrect",
     "Statement I is incorrect but Statement II is correct"
    ],
-   "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "dropped": true,
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
-   "x": "A syndicated loan can also be given as a credit line.",
+   "x": "UPSC dropped the question. A syndicated loan can also be given as a credit line.",
    "t": [
     "GS3.ECO.05"
    ],
@@ -1523,8 +1528,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "The digital rupee is as open to inflation as cash is.",
    "t": [
@@ -1553,8 +1558,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Nayaputta (Nataputta) refers to Mahavira.",
    "t": [
@@ -1584,8 +1589,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Chandraketugarh is in West Bengal and Salihundam is known for its Buddhist stupas.",
    "t": [
@@ -1609,8 +1614,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Krishnadevaraya allowed Albuquerque to build the fort at Bhatkal in 1510.",
    "t": [
@@ -1636,12 +1641,12 @@
     "Both 1 and 2",
     "Neither 1 nor 2"
    ],
-   "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "dropped": true,
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
-   "x": "The Sunset Law took away the estate of a zamindar who paid late; ryotwari gave no such exemption.",
+   "x": "UPSC dropped the question. The Sunset Law took away the estate of a zamindar who paid late; ryotwari gave no such exemption.",
    "t": [
     "GS1.MOD.02"
    ],
@@ -1667,8 +1672,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "The Upanishads do contain parables, such as that of Satyakama Jabala, and are older than the Puranas.",
    "t": [
@@ -1696,8 +1701,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "India is a member, but membership is not needed to trade in grain.",
    "t": [
@@ -1720,8 +1725,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Garba of Gujarat was added in December 2023.",
    "t": [
@@ -1744,8 +1749,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "He was chosen as the oldest member on 9 December 1946.",
    "t": [
@@ -1773,8 +1778,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Defence and foreign affairs were reserved for the Governor-General.",
    "t": [
@@ -1797,8 +1802,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Madhyama-vyayoga is one of the plays credited to Bhasa.",
    "t": [
@@ -1821,8 +1826,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "He worked in China on a commentary on the Sarvastivada Vinaya.",
    "t": [
@@ -1853,8 +1858,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Santiniketan and the Hoysala temples were added in 2023.",
    "t": [
@@ -1883,8 +1888,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Article 368 speaks of addition, variation or repeal.",
    "t": [
@@ -1915,8 +1920,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Nigeria and South Africa have young, growing populations.",
    "t": [
@@ -1946,8 +1951,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "The Lok Sabha may accept or reject the Rajya Sabha’s suggestions.",
    "t": [
@@ -1977,8 +1982,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "A Brigadier matches a Commodore, a Major General a Rear Admiral, and a Lieutenant Colonel a Commander.",
    "t": [
@@ -2008,8 +2013,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "The 2002 law names Governors, Chief Ministers and three nominated members; the Home Minister is not in that list.",
    "t": [
@@ -2033,8 +2038,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Commissions were set up in 1952, 1963, 1973 and 2002.",
    "t": [
@@ -2064,8 +2069,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Maithili came later, through the 92nd Amendment of 2003.",
    "t": [
@@ -2095,8 +2100,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Rajagopalachari led the Swatantra Party and Narendra Dev led the socialists.",
    "t": [
@@ -2126,8 +2131,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "All three Part numbers are right.",
    "t": [
@@ -2150,8 +2155,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Inter-State quarantine is entry 81 of the Union List.",
    "t": [
@@ -2174,8 +2179,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "The Puttaswamy ruling of 2017 placed privacy within Article 21.",
    "t": [
@@ -2204,8 +2209,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "The CDS does not hold military command over the three Service Chiefs.",
    "t": [
@@ -2228,8 +2233,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Operation Sadbhavana is the Army’s goodwill work in places such as Jammu and Kashmir.",
    "t": [
@@ -2253,8 +2258,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "The Canada–USA border is about 8,890 km long.",
    "t": [
@@ -2283,8 +2288,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Any person can complain, though it must be sent through a member.",
    "t": [
@@ -2313,8 +2318,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "The quota begins only after the next census and delimitation, so not from the 18th Lok Sabha.",
    "t": [
@@ -2345,8 +2350,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Mitra Shakti is held with Sri Lanka.",
    "t": [
@@ -2370,8 +2375,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "It stops a lower court or tribunal from going beyond its powers.",
    "t": [
@@ -2399,8 +2404,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "The President notifies Scheduled Tribes under Article 342, State by State.",
    "t": [
@@ -2427,12 +2432,13 @@
     "Both 1 and 2",
     "Neither 1 nor 2"
    ],
-   "a": 1,
+   "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A",
+    "claudeDisagreed": "b"
    },
-   "x": "The budget is laid on behalf of the President, not the Prime Minister.",
+   "x": "UPSC accepts both. Note the text of Article 112, though: the President causes the budget to be laid. Article 113 requires the President’s recommendation for every demand for a grant.",
    "t": [
     "GS3.ECO.04",
     "GS2.STR.01"
@@ -2454,8 +2460,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Both books are by S. Jaishankar.",
    "t": [
@@ -2484,8 +2490,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Turkey has not left NATO.",
    "t": [
@@ -2513,8 +2519,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "The pipeline bypasses the Suez Canal by joining the two seas, which makes it strategic.",
    "t": [
@@ -2543,8 +2549,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "It is a dry region with no permanent river flowing into the sea.",
    "t": [
@@ -2567,8 +2573,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Burning fossil fuels in power plants is the largest source.",
    "t": [
@@ -2596,8 +2602,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Coups in Mali, Burkina Faso and Niger are part of why the region is unstable.",
    "t": [
@@ -2625,8 +2631,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "India does import American apples; GM food needs approval from the regulator.",
    "t": [
@@ -2656,8 +2662,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Article 96 lets the Speaker speak and vote in the first instance, but not preside.",
    "t": [
@@ -2686,8 +2692,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "A bill for which a joint sitting has been notified does not lapse.",
    "t": [
@@ -2716,8 +2722,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Prorogation is also done on the advice of ministers.",
    "t": [
@@ -2746,8 +2752,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "The EU’s target year for climate neutrality is 2050.",
    "t": [
@@ -2775,8 +2781,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Venezuela has the largest proven oil reserves but millions have left the country.",
    "t": [
@@ -2806,8 +2812,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "All three describe the programme, which has been fully centrally funded since 2016.",
    "t": [
@@ -2836,8 +2842,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "It covers antenatal care in the second and third trimesters; the six-month post-delivery care is not part of it.",
    "t": [
@@ -2868,8 +2874,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2024 GS I, Series A"
    },
    "x": "Entry is at 18 to 40 years and family pension goes only to the spouse.",
    "t": [

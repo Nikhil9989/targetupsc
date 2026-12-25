@@ -9,7 +9,7 @@
   "publisher": "UPSC",
   "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
  },
- "answers": "claude",
+ "answers": "official",
  "questions": [
   {
    "id": "P2020-GS1-1",
@@ -30,8 +30,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "In 2018 the Supreme Court cut the storage period to six months and stopped private use and compulsory insurance linking.",
    "t": [
@@ -55,8 +55,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Both Houses must pass a Constitution Amendment Bill by a special majority on their own.",
    "t": [
@@ -87,8 +87,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Unused MPLADS money can be carried forward.",
    "t": [
@@ -112,8 +112,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Article 17 is part of the Right to Equality.",
    "t": [
@@ -136,8 +136,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "It is in Article 50.",
    "t": [
@@ -161,8 +161,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "The Act of 2003 asks for this and other statements.",
    "t": [
@@ -185,8 +185,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Its power is limited by the constitution.",
    "t": [
@@ -215,8 +215,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "All three carry ideas of dignity, equality and duty found in the Declaration.",
    "t": [
@@ -247,8 +247,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Income limits apply to the general public, and being a senior citizen or OBC alone is not enough.",
    "t": [
@@ -279,8 +279,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "The Hague Convention is about the laws of war, and the Under2 Coalition is about climate.",
    "t": [
@@ -304,8 +304,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Ministers stay only as long as they have the confidence of the House.",
    "t": [
@@ -329,8 +329,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Article 38 asks the State to promote the welfare of the people.",
    "t": [
@@ -356,12 +356,13 @@
     "Both 1 and 2",
     "Neither 1 nor 2"
    ],
-   "a": 1,
+   "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A",
+    "claudeDisagreed": "b"
    },
-   "x": "The basic structure comes from court judgments, not the text.",
+   "x": "UPSC marks both wrong. The basic structure comes from court judgments, not the text, and the Constitution nowhere spells out judicial review in these words.",
    "t": [
     "GS2.CON.02",
     "GS2.STR.05"
@@ -383,8 +384,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Both looked to a future society without a State, though by very different paths.",
    "t": [
@@ -408,8 +409,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Civil servants carry out what elected governments decide.",
    "t": [
@@ -432,8 +433,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "It guides the reading of other parts but gives no power by itself.",
    "t": [
@@ -456,8 +457,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "It is the part of its quota that a member can draw at once.",
    "t": [
@@ -487,8 +488,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Article 37 says both these things.",
    "t": [
@@ -516,8 +517,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "A minister must be qualified to be a legislator, such as being 25, and the bar lasts six years after release.",
    "t": [
@@ -547,8 +548,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Only the gap between sessions is fixed: not more than six months.",
    "t": [
@@ -577,8 +578,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Aurang was a workshop or collection point for goods such as cloth.",
    "t": [
@@ -608,8 +609,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Sthaviravadins belong to the older, non-Mahayana tradition.",
    "t": [
@@ -633,8 +634,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Cheap machine-made British cloth took away the market of Indian weavers.",
    "t": [
@@ -665,8 +666,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "The rough dates are 600, 750, 836 and 907.",
    "t": [
@@ -689,8 +690,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "It let merchants send money without carrying coins.",
    "t": [
@@ -720,8 +721,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "For Deuskar, a Marathi speaker in Bengal, ‘desh’ meant the whole of India.",
    "t": [
@@ -749,12 +750,12 @@
     "3 only",
     "2, 3 and 4 only"
    ],
-   "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "dropped": true,
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
-   "x": "The Viceroy refused the enquiry into police excesses.",
+   "x": "The pact covered 1, 2 and 4; the Viceroy refused the enquiry into police excesses. UPSC dropped the question.",
    "t": [
     "GS1.MOD.08"
    ],
@@ -775,8 +776,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "It came out in 1888.",
    "t": [
@@ -800,8 +801,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "They measured land by the seed needed to sow it.",
    "t": [
@@ -824,8 +825,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "It is from his Major Rock Edict XII.",
    "t": [
@@ -848,8 +849,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "They include giving, patience and wisdom.",
    "t": [
@@ -878,8 +879,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "She refused to live with the man she had been married to as a child, and the debate led to the Age of Consent Act of 1891.",
    "t": [
@@ -903,8 +904,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Germany began to sell synthetic indigo from 1897.",
    "t": [
@@ -928,8 +929,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "The new officials needed to learn Indian languages and laws.",
    "t": [
@@ -952,8 +953,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "It was the revolt of the Mundas near Ranchi.",
    "t": [
@@ -983,8 +984,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Panini lived long before Pushyamitra, and Amarasimha is linked with Chandragupta II.",
    "t": [
@@ -1008,8 +1009,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "The parents’ genetic material is moved into an egg with healthy mitochondria.",
    "t": [
@@ -1040,8 +1041,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "low"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "As of 2020, AI could not write truly meaningful stories, and it does not send power through the air.",
    "t": [
@@ -1071,8 +1072,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "It is short-range because walls block light.",
    "t": [
@@ -1101,8 +1102,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Blockchain can hold land records, contracts and much else.",
    "t": [
@@ -1132,8 +1133,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Tubes of carbon can carry drugs, sense molecules and be broken down by some enzymes, and are too narrow for this kind of vessel.",
    "t": [
@@ -1162,8 +1163,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "All three have been done.",
    "t": [
@@ -1187,8 +1188,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "It is planned to catch gravitational waves.",
    "t": [
@@ -1217,8 +1218,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "All these have been done in laboratories.",
    "t": [
@@ -1247,8 +1248,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Every vaccine can have some side effects.",
    "t": [
@@ -1272,8 +1273,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "It uses pairs of keys to check identity and protect messages.",
    "t": [
@@ -1303,8 +1304,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Every living cell has a plasma membrane.",
    "t": [
@@ -1333,12 +1334,13 @@
     "1, 3 and 4 only",
     "1, 2, 3, 4 and 5"
    ],
-   "a": 3,
+   "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "low"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A",
+    "claudeDisagreed": "d"
    },
-   "x": "Benzene comes from fuel and smoke and is also found in some solvents and products.",
+   "x": "UPSC counts only exhaust, tobacco smoke and burning wood. It does not count varnished furniture or polyurethane products as sources.",
    "t": [
     "GS3.ENV.03",
     "PRE.SCI.02"
@@ -1366,8 +1368,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Hot money can leave quickly in a crisis.",
    "t": [
@@ -1390,8 +1392,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "The deposit falls and the cash with you rises by the same amount.",
    "t": [
@@ -1414,8 +1416,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "The investor buys ownership instead of giving a loan.",
    "t": [
@@ -1443,12 +1445,12 @@
     "3 only",
     "1, 3 and 4 only"
    ],
-   "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "dropped": true,
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
-   "x": "Imports of these goods were still large.",
+   "x": "UPSC dropped the question. India imports more goods than it exports, but exports more services than it imports.",
    "t": [
     "GS3.ECO.09"
    ],
@@ -1469,8 +1471,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "It is a light, sweet crude from the United States.",
    "t": [
@@ -1500,8 +1502,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "This is the debt of households, firms and the government, as opposed to that of banks and other lenders.",
    "t": [
@@ -1525,8 +1527,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Fuel bought from abroad comes with a promise of peaceful use.",
    "t": [
@@ -1555,8 +1557,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "The agreement covers only trade in goods.",
    "t": [
@@ -1586,8 +1588,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "A costlier emergency loan would make banks lend less.",
    "t": [
@@ -1617,8 +1619,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Rural productivity went up too, and the rural share of workers fell.",
    "t": [
@@ -1647,8 +1649,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Commercial banks lend the most to farmers.",
    "t": [
@@ -1679,8 +1681,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "A physical attack on the device is not covered.",
    "t": [
@@ -1713,8 +1715,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Price support, free power and loan waivers are subsidies or transfers, not investment.",
    "t": [
@@ -1744,8 +1746,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "A higher ratio means that the firm can pay interest more easily.",
    "t": [
@@ -1775,8 +1777,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "All four change either the supply or the demand for rice.",
    "t": [
@@ -1806,8 +1808,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Bangladesh, not Nepal, was India’s largest partner in the region.",
    "t": [
@@ -1831,8 +1833,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Malaysia, New Zealand, Iran, Vietnam and Singapore are not members.",
    "t": [
@@ -1863,8 +1865,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Tractors and houses need long-term loans.",
    "t": [
@@ -1893,8 +1895,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "The RBI uses CPI for its inflation target.",
    "t": [
@@ -1924,8 +1926,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "The Mekong ends in the South China Sea and the Thames in the North Sea.",
    "t": [
@@ -1953,8 +1955,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Procurement has limits for many crops, and market prices often go above the MSP.",
    "t": [
@@ -1984,8 +1986,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Certificates of Deposit are short-term and issued by banks, and Zero-Coupon Bonds pay no interest.",
    "t": [
@@ -2014,8 +2016,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Shramanas gave up worldly life and strove for truth.",
    "t": [
@@ -2045,8 +2047,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Elephants can give birth well beyond 40, and Karnataka has the most.",
    "t": [
@@ -2076,8 +2078,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Papikonda is in the Godavari basin.",
    "t": [
@@ -2101,8 +2103,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "All four are forest birds of South Asia.",
    "t": [
@@ -2125,8 +2127,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "The hard-ground Barasingha was saved from near extinction there.",
    "t": [
@@ -2155,8 +2157,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "It is rich in lime and silica.",
    "t": [
@@ -2187,8 +2189,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Musk deer live high in the Himalaya.",
    "t": [
@@ -2219,8 +2221,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Hot mix and cement use much more energy.",
    "t": [
@@ -2250,8 +2252,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Indian coal has about 30 to 45% ash.",
    "t": [
@@ -2281,8 +2283,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Its tiny pores hold water, air and microbes.",
    "t": [
@@ -2306,8 +2308,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Six plants, such as the pitcher plant, were listed there.",
    "t": [
@@ -2330,8 +2332,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Ghantasala and Kadura were on the Andhra coast and Chaul on the Konkan coast.",
    "t": [
@@ -2360,8 +2362,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Seeds go straight into unploughed soil.",
    "t": [
@@ -2394,8 +2396,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "The policy of 2018 allows sugar and starch crops and grain unfit for people to eat.",
    "t": [
@@ -2418,8 +2420,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "It helps to set a price on emissions.",
    "t": [
@@ -2448,8 +2450,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Gram is the leading pulse, and rabi pulses have grown too.",
    "t": [
@@ -2472,8 +2474,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "The long frost-free season points to cotton.",
    "t": [
@@ -2502,8 +2504,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Solar panels can drive all these types of pump.",
    "t": [
@@ -2534,8 +2536,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Setts with more buds have more food reserve and survive better.",
    "t": [
@@ -2563,12 +2565,13 @@
     "4 only",
     "1, 2, 3 and 4"
    ],
-   "a": 3,
+   "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A",
+    "claudeDisagreed": "d"
    },
-   "x": "A tensiometer shows when the soil needs water, so none is wasted.",
+   "x": "UPSC leaves out vertical farming. A tensiometer counts because it shows when the soil needs water, so none is wasted.",
    "t": [
     "PRE.ENV.03",
     "GS3.AGR.01"
@@ -2597,8 +2600,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Rock phosphate does not dissolve well in water.",
    "t": [
@@ -2629,8 +2632,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Bentonite was made a minor mineral in 2015.",
    "t": [
@@ -2658,8 +2661,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "The depth of the 26°C isotherm there is about 58 metres in those months.",
    "t": [
@@ -2689,8 +2692,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "The government fixes the price of urea.",
    "t": [
@@ -2720,8 +2723,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "It lies in Jaisalmer and Barmer, and people live in villages inside it.",
    "t": [
@@ -2744,8 +2747,8 @@
    ],
    "a": 3,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "The Nubra river starts from its snout.",
    "t": [
@@ -2775,8 +2778,8 @@
    ],
    "a": 0,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Dwarasamudra is Halebidu in Karnataka and Sthanesvara is Thanesar in Haryana.",
    "t": [
@@ -2805,8 +2808,8 @@
    ],
    "a": 1,
    "ans": {
-    "by": "claude",
-    "confidence": "medium"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "The share of such areas was much lower than 36%.",
    "t": [
@@ -2836,8 +2839,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Both hemispheres have jet streams, and the eye is warmer than the air around it.",
    "t": [
@@ -2861,8 +2864,8 @@
    ],
    "a": 2,
    "ans": {
-    "by": "claude",
-    "confidence": "high"
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2020 GS I, Series A"
    },
    "x": "Its core area is over 2,500 sq. km.",
    "t": [
