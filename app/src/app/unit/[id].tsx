@@ -9,7 +9,8 @@ import { Bar, Box, Button, Row, Screen, Section, Sheet, T } from '@/components/u
 import { cardId, GROUPS, READ_KEY, sectionsIn, unitById, unitProgress, type GroupId, type ReadState, type Unit, type UnitSection } from '@/content/books';
 import { useDecks } from '@/content/decks';
 import { ncertChapter, topic } from '@/content/syllabus';
-import { markPart, nextGroup, PATH, placeOf } from '@/core/book-plan';
+import { markPart, nextGroup, PATH, placeOf, unitQuestions } from '@/core/book-plan';
+import { addMiss, MISS_NOTE, type MissAdded } from '@/core/misses';
 import { shortTitle } from '@/core/schedule';
 import { addCard, deckPaperOfTopic, DECK_KEY, type Card } from '@/core/deck';
 import { useKV } from '@/data/kv';
@@ -290,6 +291,14 @@ function Cards({ u }: { u: Unit }) {
 function Mcqs({ u }: { u: Unit }) {
   const p = usePalette();
   const [pick, setPick] = useState<Record<number, number>>({});
+  const [miss, setMiss] = useState<Record<number, MissAdded>>({});
+  const choose = (i: number, j: number) => {
+    setPick((x) => ({ ...x, [i]: j }));
+    if (j !== u.mcqs[i].answer) {
+      const added = addMiss(unitQuestions(u)[i], 'Unit, ' + u.title);
+      setMiss((x) => ({ ...x, [i]: added }));
+    }
+  };
   const answered = Object.keys(pick).length;
   const right = u.mcqs.filter((m, i) => pick[i] === m.answer).length;
   return (
@@ -308,7 +317,7 @@ function Mcqs({ u }: { u: Unit }) {
                 accessibilityRole="radio"
                 accessibilityState={{ selected: chosen }}
                 disabled={shown}
-                onPress={() => setPick((x) => ({ ...x, [i]: j }))}
+                onPress={() => choose(i, j)}
                 style={{ borderWidth: 1, borderRadius: radius.sm, padding: space.md, borderColor: good ? p.done : chosen ? p.amber : p.line, backgroundColor: good ? p.doneSoft : chosen ? p.amberSoft : 'transparent' }}>
                 <T v="body">
                   ({'abcd'[j]}) {o}
@@ -322,6 +331,7 @@ function Mcqs({ u }: { u: Unit }) {
               <T v="body">{m.why}</T>
             </T>
           ) : null}
+          {pick[i] !== undefined && pick[i] !== m.answer && miss[i] ? <T v="small">{MISS_NOTE[miss[i]]}</T> : null}
         </View>
       ))}
       {answered === u.mcqs.length ? (

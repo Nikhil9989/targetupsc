@@ -62,32 +62,30 @@ export const paperLabel = (p: Pick<PyqPaper, 'stage' | 'paper' | 'year'>) => `${
 export const answerSource = (q: PyqQ) =>
   q.ans?.dropped ? 'UPSC dropped this question' : q.ans?.by === 'official' ? 'Answer from UPSC’s official key' : q.ans?.by === 'claude' ? `Answer worked out by Claude (${q.ans.confidence ?? 'medium'} confidence), not yet checked against UPSC’s key` : '';
 
-/** Prelims PYQs in the quiz's format. Dropped questions and those without a usable answer are left out. */
-export function prelimsQuestions(): (Question & { by: 'official' | 'claude'; srcNote: string })[] {
-  const out: (Question & { by: 'official' | 'claude'; srcNote: string })[] = [];
-  for (const p of papers) {
-    if (p.stage !== 'prelims') continue;
-    for (const q of p.questions) {
-      if (q.a == null || q.ans?.dropped || !q.o || q.o.length !== 4) continue;
-      out.push({
-        id: q.id,
-        src: String(p.year),
-        p: 'GS',
-        t: q.t ?? [],
-        q: q.q,
-        st: q.st,
-        tail: q.tail,
-        roman: q.st?.length && /\bI\b|\bII\b/.test(q.tail ?? '') ? 1 : undefined,
-        o: q.o,
-        a: q.a,
-        x: [q.x, answerSource(q)].filter(Boolean).join(' · '),
-        by: q.ans?.by ?? 'claude',
-        srcNote: `UPSC CSE Prelims ${p.year}, Q${q.n}`,
-      });
-    }
-  }
-  return out;
+export type PyqQuestion = Question & { by: 'official' | 'claude'; srcNote: string };
+
+/** One Prelims PYQ in the quiz's format; undefined when UPSC dropped it or there is no usable answer. */
+export function asQuizQuestion(p: PyqPaper, q: PyqQ): PyqQuestion | undefined {
+  if (p.stage !== 'prelims' || q.a == null || q.ans?.dropped || !q.o || q.o.length !== 4) return undefined;
+  return {
+    id: q.id,
+    src: String(p.year),
+    p: 'GS',
+    t: q.t ?? [],
+    q: q.q,
+    st: q.st,
+    tail: q.tail,
+    roman: q.st?.length && /\bI\b|\bII\b/.test(q.tail ?? '') ? 1 : undefined,
+    o: q.o,
+    a: q.a,
+    x: [q.x, answerSource(q)].filter(Boolean).join(' · '),
+    by: q.ans?.by ?? 'claude',
+    srcNote: `UPSC CSE Prelims ${p.year}, Q${q.n}`,
+  };
 }
+
+/** Every usable Prelims PYQ in the bank. */
+export const prelimsQuestions = (): PyqQuestion[] => papers.flatMap((p) => p.questions.map((q) => asQuizQuestion(p, q)).filter((q): q is PyqQuestion => !!q));
 
 const KIND: Record<string, Kind> = { GS1: 'gs', GS2: 'gs', GS3: 'gs', GS4: 'eth', ESSAY: 'essay', PSIR1: 'psir', PSIR2: 'psir', STAT1: 'stat', STAT2: 'stat' };
 

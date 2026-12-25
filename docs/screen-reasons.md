@@ -130,6 +130,10 @@ The app used to carry these notes in a "Why it looks like this" footer on every 
 - **The trap in amber**: One known mistake, named before you make it, is easier to avoid (pre-mortem). Amber, not red, to warn without alarm.
 - **Topics folded by block**: You open only the block you need (progressive disclosure, Hick’s law); the bar shows how close it is to done (goal-gradient).
 
+## Past papers
+
+- **A wrong pick becomes a card on the spot**: A corrected miss is remembered better than an easy hit, and there is no finish button to forget (hypercorrection, friction removed). The same goes for a book unit’s own questions.
+
 ## Prepare
 
 - **Why the evening?**: Material gathered the night before means tomorrow starts with learning, not searching. Deciding what to read now saves willpower for the morning.
@@ -160,6 +164,7 @@ The app used to carry these notes in a "Why it looks like this" footer on every 
 
 ## Revise
 
+- **Help inside the card**: Explain and Ask AI open under the ratings, so being stuck doesn’t end the session (low friction, split attention). Before the answer shows, it only hints (testing effect).
 - **Recall before you see the answer**: Trying to remember strengthens memory far more than rereading (testing effect).
 - **Each button shows when the card returns**: You see the cost of “Easy” before you press it, which keeps ratings honest (metacognition).
 - **Intervals that grow**: Each card returns just before you’d forget it (spacing effect; FSRS models each card’s memory).

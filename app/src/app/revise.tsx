@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { ScrollView, TextInput, View } from 'react-native';
 
+import { CardHelp } from '@/components/card-help';
 import { Bar, Box, Button, Chip, Ring, Row, Screen, Section, Sheet, T } from '@/components/ui';
 import {
   DECK_KEY,
@@ -132,6 +133,8 @@ export default function Revise() {
           ) : (
             <Button style={{ marginTop: space.xl }} kind="next" label="Show answer" onPress={() => setShown(true)} />
           )}
+          {/* Keyed by the answer count too: a card that comes back today must not open on its old explanation. */}
+          <CardHelp key={`${card.id}-${tally.n}`} card={card} shown={shown} />
         </Box>
       ) : !deck.length ? (
         <Box tone="soft" style={{ marginTop: space.lg }}>
