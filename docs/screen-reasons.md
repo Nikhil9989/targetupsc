@@ -105,6 +105,12 @@ The app used to carry these notes in a "Why it looks like this" footer on every 
 - **See how far off**: The distance and both spots on the map correct the picture in your head at once.
 - **Weakest first**: Each round starts with what you miss most; what you know well comes back less often.
 
+## Picture cards
+
+- **See it whole first**: The labelled drawing or map comes before the cards, so you are tested on what you have studied.
+- **One part missing**: Recalling one part on the picture itself is how a diagram is drawn in Mains and spotted in Prelims (dual coding, retrieval).
+- **Your own covers**: Choosing what to hide on your photo is already studying it (generation effect).
+
 ## Mock tests
 
 - **Same hall every time**: Real timings, an OMR sheet and bells make exam day familiar, so stress has less to grab on to (context-dependent recall).
@@ -129,6 +135,10 @@ The app used to carry these notes in a "Why it looks like this" footer on every 
 - **Numbered steps**: A short ordered list turns a big paper into the next thing to do (implementation intentions, chunking).
 - **The trap in amber**: One known mistake, named before you make it, is easier to avoid (pre-mortem). Amber, not red, to warn without alarm.
 - **Topics folded by block**: You open only the block you need (progressive disclosure, Hick’s law); the bar shows how close it is to done (goal-gradient).
+
+## Past papers
+
+- **A wrong pick becomes a card on the spot**: A corrected miss is remembered better than an easy hit, and there is no finish button to forget (hypercorrection, friction removed). The same goes for a book unit’s own questions.
 
 ## Prepare
 
@@ -167,6 +177,7 @@ The app used to carry these notes in a "Why it looks like this" footer on every 
 
 ## Revise
 
+- **Help inside the card**: Explain and Ask AI open under the ratings, so being stuck doesn’t end the session (low friction, split attention). Before the answer shows, it only hints (testing effect).
 - **Recall before you see the answer**: Trying to remember strengthens memory far more than rereading (testing effect).
 - **Each button shows when the card returns**: You see the cost of “Easy” before you press it, which keeps ratings honest (metacognition).
 - **Intervals that grow**: Each card returns just before you’d forget it (spacing effect; FSRS models each card’s memory).

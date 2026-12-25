@@ -10,9 +10,10 @@ import { useMemo, useState } from 'react';
 import { Linking, Pressable, View } from 'react-native';
 
 import { Box, Button, Chip, Row, Screen, Section, T } from '@/components/ui';
-import { allPapers, answerSource, isRoman, NUMERALS, PAPER_NAMES, paperLabel, stats, type PyqPaper, type PyqQ } from '@/content/pyq';
+import { allPapers, answerSource, asQuizQuestion, isRoman, NUMERALS, PAPER_NAMES, paperLabel, stats, type PyqPaper, type PyqQ } from '@/content/pyq';
 import { breakup, type Stage } from '@/content/pyq-subjects';
 import { topic } from '@/content/syllabus';
+import { addMiss, MISS_NOTE, type MissAdded } from '@/core/misses';
 import { fonts, radius, space, usePalette } from '@/theme/tokens';
 
 const LET = ['a', 'b', 'c', 'd'];
@@ -154,6 +155,12 @@ export function QRow({ paper, q, from, open, onToggle }: { paper: PyqPaper; q: P
   const p = usePalette();
   const [pick, setPick] = useState<number | null>(null);
   const roman = isRoman(q);
+  const [miss, setMiss] = useState<MissAdded | null>(null);
+  const choose = (k: number) => {
+    setPick(k);
+    const quizQ = asQuizQuestion(paper, q);
+    if (quizQ && k !== quizQ.a) setMiss(addMiss(quizQ, `Past paper, PYQ ${paper.year}`));
+  };
   const num = `${from ? `${from}, ` : ''}Q${q.n}${q.part ? ` (${q.part})` : ''}`;
   return (
     <View style={{ borderBottomWidth: 1, borderColor: p.line, paddingVertical: space.sm }}>
@@ -185,7 +192,7 @@ export function QRow({ paper, q, from, open, onToggle }: { paper: PyqPaper; q: P
                 const shown = pick != null;
                 const right = q.a === k;
                 return (
-                  <Pressable key={k} accessibilityRole="button" accessibilityLabel={`Option ${LET[k]}`} disabled={shown} onPress={() => setPick(k)}>
+                  <Pressable key={k} accessibilityRole="button" accessibilityLabel={`Option ${LET[k]}`} disabled={shown} onPress={() => choose(k)}>
                     <Box tone={shown && right ? 'done' : shown && pick === k ? 'amber' : 'soft'} style={{ marginTop: 6, padding: space.sm }}>
                       <T v="body">
                         ({LET[k]}) {o}
@@ -203,6 +210,11 @@ export function QRow({ paper, q, from, open, onToggle }: { paper: PyqPaper; q: P
                   <T v="small" style={{ marginTop: 4 }}>
                     {answerSource(q)}
                   </T>
+                  {miss ? (
+                    <T v="small" style={{ marginTop: 4 }}>
+                      {MISS_NOTE[miss]}
+                    </T>
+                  ) : null}
                 </>
               ) : (
                 <T v="small" style={{ marginTop: 6 }}>

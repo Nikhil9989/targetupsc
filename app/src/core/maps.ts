@@ -38,6 +38,7 @@ export function km(a: { lat: number; lon: number }, b: { lat: number; lon: numbe
 export const kmToRiver = (at: { lat: number; lon: number }, river: { pts: [number, number][] }) => Math.min(...river.pts.map(([lon, lat]) => km(at, { lat, lon })));
 
 export type Topic = MapSet | 'rivers';
+export const SET_ORDER: Topic[] = ['rivers', 'passes', 'peaks', 'parks', 'wetlands', 'ports', 'coast', 'harappan', 'heritage', 'straits', 'news'];
 export type Q =
   | { kind: 'find'; id: string; name: string; set: Topic }
   | { kind: 'name'; id: string; set: Topic; options: string[]; answer: number }

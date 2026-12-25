@@ -89,5 +89,7 @@ const LETTERS = ['a', 'b', 'c', 'd'];
 /** A missed question as a revision card (same id as the prototypes: pyq-<id>). */
 export function questionCard(x: Question, sj: string) {
   const st = (x.st ?? []).map((s, k) => `${x.roman ? NUMERALS[k] : k + 1}. ${s}`);
-  return { id: 'pyq-' + x.id, q: [x.q, ...st, x.tail ?? ''].filter(Boolean).join('\n'), a: `(${LETTERS[x.a]}) ${x.o[x.a]}. ${x.x}`, src: 'quiz' as const, topics: x.t, sj };
+  // "Which of the following…" with nothing listed can't be recalled without its options, so the card carries them.
+  const opts = !st.length && !x.tbl && /\bfollowing\b/i.test(x.q) && !/\(1\)/.test(x.q) ? x.o.map((o, k) => `(${LETTERS[k]}) ${o}`) : [];
+  return { id: 'pyq-' + x.id, q: [x.q, ...st, x.tail ?? '', ...opts].filter(Boolean).join('\n'), a: `(${LETTERS[x.a]}) ${x.o[x.a]}. ${x.x}`.trim(), src: 'quiz' as const, topics: x.t, sj };
 }

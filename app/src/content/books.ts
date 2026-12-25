@@ -123,3 +123,51 @@ export const cardId = (u: Unit, i: number) => `book-${u.id}-c${i + 1}`;
 export function spans(s: string): { s: string; b: boolean }[] {
   return s.split(/(\*\*[^*]+\*\*)/).filter(Boolean).map((x) => (x.startsWith('**') && x.endsWith('**') ? { s: x.slice(2, -2), b: true } : { s: x, b: false }));
 }
+
+/** The unit a revision card was made from: its flashcards (book-<unit>-c1), its tree (book-<unit>-t1) and its missed questions (pyq-book-<unit>-q1). */
+export const unitOfCard = (id: string): Unit | undefined => {
+  const m = /^(?:pyq-)?book-(.+)-[cqt]\d+$/.exec(id);
+  return m ? unitById(m[1]) : undefined;
+};
+
+export interface Passage {
+  section: string;
+  s: string;
+}
+const stems = (s: string) => new Set(s.toLowerCase().split(/[^a-z0-9]+/).filter((w) => (w.length > 2 || /\d/.test(w)) && !COMMON.has(w)).map((w) => w.replace(/s$/, '')));
+
+/**
+ * The lines of a unit that bear on a card, best first: those sharing the most telling words with it (a word found
+ * all over the unit counts little). They back "Explain" when Claude can't be reached, and go along when it can.
+ */
+export function passagesFor(u: Unit, text: string, max = 3): Passage[] {
+  const all: Passage[] = [];
+  for (const sec of u.sections) {
+    if (sec.group === 'test' || /^(Links to other|Refresh)/.test(sec.title)) continue;
+    const section = sec.title.replace(/\s*\(.*\)\s*$/, '');
+    for (const b of sec.blocks) {
+      if (b.t === 'table') {
+        const [head, ...rows] = b.rows;
+        // Two columns read as "term: meaning"; wider rows need the column names to make sense.
+        for (const r of rows) {
+          const cells = r.slice(1).map((c, i) => (c && c !== '-' ? (r.length > 2 && head[i + 1] ? `${head[i + 1]}: ${c}` : c) : '')).filter(Boolean);
+          all.push({ section, s: `${r[0]}${r.length > 2 ? '. ' : ': '}${cells.join('; ')}` });
+        }
+      } else if ((b.t === 'p' || b.t === 'li') && !/^Sources/.test(b.s)) all.push({ section, s: b.s });
+    }
+  }
+  const words = all.map((x) => stems(x.s));
+  const seenIn = new Map<string, number>();
+  words.forEach((ws) => ws.forEach((w) => seenIn.set(w, (seenIn.get(w) ?? 0) + 1)));
+  const want = stems(text);
+  return all
+    .map((x, i) => {
+      const hits = [...want].filter((w) => words[i].has(w));
+      return { x, hits: hits.length, score: hits.reduce((n, w) => n + Math.log(1 + all.length / seenIn.get(w)!), 0) / Math.sqrt(8 + words[i].size) };
+    })
+    .filter((r) => r.hits >= 2)
+    .sort((a, b) => b.score - a.score)
+    .filter((r, _, sorted) => r.score >= sorted[0].score * 0.6) // a weak second line distracts more than it explains
+    .slice(0, max)
+    .map((r) => r.x);
+}

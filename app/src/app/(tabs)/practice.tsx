@@ -76,6 +76,7 @@ export default function Practice() {
         <LinkRow label="Revision rounds" hint="Daily to yearly, and where marks are lost" href="/round" />
         {allPapers().length ? <LinkRow label="Past papers" hint="Real UPSC questions, by subject and by year" href="/pyq" /> : null}
         <LinkRow label="Maps" hint="Tap where it is" href="/maps" />
+        <LinkRow label="Picture cards" hint="Monuments, maps and your own photos" href="/pictures" />
         <LinkRow label="Ethics case drills" hint="GS IV" href="/ethics" />
       </View>
 

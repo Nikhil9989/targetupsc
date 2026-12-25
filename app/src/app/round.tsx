@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 
+import { CardPicture } from '@/components/card-picture';
 import { QuestionBody } from '@/components/question';
 import { Bar, Box, Button, Chip, LinkRow, Row, Screen, Section, T } from '@/components/ui';
 import type { QType } from '@/core/attempts';
@@ -25,6 +26,7 @@ import {
   type RoundRecord,
   type RoundSlot,
 } from '@/core/rounds';
+import { answerInPicture } from '@/core/pictures';
 import { dayNo, now } from '@/core/time';
 import type { Answer, Confidence } from '@/content/quiz';
 import { useKV } from '@/data/kv';
@@ -266,7 +268,8 @@ function Runner({ round, onExit }: { round: Round; onExit: () => void }) {
             <T v="h3" style={{ lineHeight: 23 }}>
               {it.card.q}
             </T>
-            {shownCard[it.card.id] ? (
+            <CardPicture key={it.card.id} card={it.card} shown={!!shownCard[it.card.id]} />
+            {shownCard[it.card.id] && !answerInPicture(it.card) ? (
               <T v="body" style={{ marginTop: space.md, paddingTop: space.md, borderTopWidth: 1, borderTopColor: p.line }}>
                 {it.card.a}
               </T>
