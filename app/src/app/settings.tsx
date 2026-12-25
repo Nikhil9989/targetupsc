@@ -138,7 +138,7 @@ export default function Settings() {
         </Pressable>
       </Section>
 
-      <Section title="Your data" hint="A plain copy you keep yourself, besides the cloud backup. Device settings and keys are left out.">
+      <Section title="Your data" hint="A plain copy you keep yourself, besides the cloud backup. Device settings, keys and photos are left out.">
         <Pressable accessibilityRole="button" onPress={() => Share.share({ message: JSON.stringify(exportAll()), title: 'UPSC Prepare backup' })}>
           <T v="h3" color={p.band}>
             Export a copy

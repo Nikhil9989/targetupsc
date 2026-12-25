@@ -15,9 +15,11 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Animated, View } from 'react-native';
 import Svg, { Circle, G, Path, Rect, Text as SvgText } from 'react-native-svg';
 
+import { AddCards } from '@/components/add-cards';
 import { FlowChain } from '@/components/lesson-visuals';
 import { Button, Row, T } from '@/components/ui';
 import { steps, structureOrder, type BoardItem, type Diagram } from '@/content/diagrams';
+import { boardCard } from '@/core/pictures';
 import { useKV } from '@/data/kv';
 import { fonts, radius, space, usePalette } from '@/theme/tokens';
 
@@ -86,6 +88,7 @@ export function Board({ d, color }: { d: Diagram; color?: string }) {
           Say what comes next before you tap.
         </T>
       ) : null}
+      {done && total > 1 ? <AddCards small cards={[boardCard(d)]} what="diagrams" /> : null}
       <T v="label" color={p.mute} style={{ marginTop: space.sm }}>
         {d.from?.length ? `Drawn from your material: ${d.from.join(', ')}` : 'Standard textbook knowledge'}
         {d.type === 'bars' && d.asOf ? `. Figures as of ${d.asOf}` : ''}

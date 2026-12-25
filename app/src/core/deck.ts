@@ -4,12 +4,24 @@
  * and every screen that reviews uses the same FSRS scheduler.
  */
 import { load, save } from '@/data/kv';
+import type { Diagram } from '@/content/diagrams';
 
 import * as FSRS from './fsrs';
 import { dayNo } from './time';
 
-export type Source = 'theme' | 'ncert' | 'quiz' | 'news' | 'lecture' | 'explain' | 'map';
+export type Source = 'theme' | 'ncert' | 'quiz' | 'news' | 'lecture' | 'explain' | 'map' | 'picture';
 export type DeckPaper = 'GS1' | 'GS2' | 'GS3' | 'GS4' | 'PSIR' | 'STAT' | 'PRE' | 'CSAT' | 'ESSAY';
+
+/**
+ * What a picture card shows. Drawings, maps and unit trees are drawn from data the app already has; a board carries
+ * its own spec because Studio may replace the lesson; a photo is looked up by id, with the covered box to recall.
+ */
+export type Pic =
+  | { k: 'map'; id: string }
+  | { k: 'art'; id: string; part?: string }
+  | { k: 'tree'; unit: string; branch: number }
+  | { k: 'board'; d: Diagram }
+  | { k: 'photo'; id: string; box?: number };
 
 export interface Card extends FSRS.Sched {
   id: string;
@@ -19,6 +31,7 @@ export interface Card extends FSRS.Sched {
   src?: Source;
   paper?: DeckPaper | string;
   topics?: string[];
+  pic?: Pic;
   key?: string; // lecture card key from a content pack
   sus?: boolean; // suspended
   from?: { source: string; at?: number };
@@ -37,7 +50,8 @@ export const SOURCES: Record<Source, string> = {
   news: 'News',
   lecture: 'Lecture',
   explain: 'Explain gap',
-  map: 'Map miss',
+  map: 'Map',
+  picture: 'Picture',
 };
 
 /** Topic paper (GS1, PSIR2, STAT1…) to the deck's coarser paper filter. */
@@ -110,11 +124,11 @@ export function ensureDeck(today = dayNo()) {
   return deck;
 }
 
-/** Add a card unless one with the same id (or the same question) is already in the deck. */
+/** Add a card unless one with the same id (or the same question) is already in the deck. Picture cards may share their words. */
 export function addCard(card: Omit<Card, 'due'> & { due?: number }, today = dayNo()): boolean {
   const deck = getDeck();
   const norm = (s: string) => s.trim().toLowerCase();
-  if (deck.some((d) => d.id === card.id || norm(d.q) === norm(card.q))) return false;
+  if (deck.some((d) => d.id === card.id || (!d.pic && !card.pic && norm(d.q) === norm(card.q)))) return false;
   saveDeck([...deck, { iv: 0, reps: 0, lapses: 0, seen: false, born: today, ...card, due: card.due ?? today }]);
   return true;
 }

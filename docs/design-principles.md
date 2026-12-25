@@ -218,6 +218,12 @@ Cards come from four sources, each with its own colour and shape: **Theme** (car
 | Before the answer shows, only Ask AI, and it may only hint | Testing effect, generation effect | Being told the answer skips the recall that builds the memory. A hint keeps the effort. |
 | "From your unit" shows at once, Claude's words join below, each labelled | Trust calibration, no waiting | Checked lines and an AI explanation are different kinds of evidence. The first also works with the PC off. |
 | Closed again whenever a card comes back | Testing effect | An open explanation would give the next recall away. |
+| Picture cards (2026-12-25): a map, a monument drawing, a unit's tree, a board or your own photo, with one part missing until "Show answer" | Dual coding, retrieval practice | Maps, monuments and diagrams are remembered as pictures, so they are recalled as pictures. |
+| The answer appears in the same spot of the same picture, green, with ? before and a tick after | Spatial contiguity, accessibility | The eye never matches a list to a drawing, and colour is not the only cue. |
+| On a photo every cover stays on until the answer | Cue control | The other labels would give the asked one away. |
+| A pin on the map is optional; the distance shows with the answer | Generation effect, low friction | Placing it yourself is stronger; on a tired day, picturing it still counts. |
+| Photos are covered by hand, never automatically | Generation effect | Deciding what to hide is already studying it. |
+| The picture is seen whole and labelled before its cards are added, and unseen cards can be taken out again | Autonomy, cognitive load | You test what you have studied, and a wrong tap costs nothing. |
 | End screen: tick, cards revised, first-try %, due tomorrow | Peak-end rule | Ending on a clear win makes the habit remembered well, and tomorrow's number sets up the next session. |
 | Each source has a shape as well as a colour | Accessibility | Colour is never the only cue. |
 

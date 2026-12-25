@@ -5,6 +5,7 @@
 import { passagesFor, unitOfCard } from '@/content/books';
 import { topic } from '@/content/syllabus';
 import type { Card } from '@/core/deck';
+import { pictureWords } from '@/core/pictures';
 import { load, save } from '@/data/kv';
 
 import { noteAiCall, tutor } from './client';
@@ -33,6 +34,7 @@ function cardMessage(c: Card, ask: string) {
   const notes = u ? passagesFor(u, textOf(c)).map((x) => '- ' + x.s).join('\n') : '';
   return [
     `I am revising this flashcard.\nQuestion: ${clip(c.q, 1100)}\nAnswer on the card: ${clip(c.a, 800)}`,
+    pictureWords(c),
     notes ? `From my checked study notes (${u!.checked}):\n${clip(notes, 900)}` : '',
     ask,
   ]

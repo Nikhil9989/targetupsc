@@ -18,7 +18,8 @@ import { gunzipSync, gzipSync, strFromU8, strToU8 } from 'fflate';
 
 import { AiError, getAiServer } from '@/ai/client';
 
-import { LOCAL_KEYS, MTIMES, getMtimes, keys, load, remove, save, setMtimes } from './kv';
+import { MTIMES, isLocal, getMtimes, keys, load, remove, save, setMtimes } from './kv';
+import { PICTURES_KEY, SENT_KEY, pictureData, savePictureData, type Picture } from './pictures';
 
 export const CFG_KEY = 'sync-cfg';
 export const STATE_KEY = 'sync-state';
@@ -123,7 +124,7 @@ export async function deriveKeys(code: string, onProgress?: (p: number) => void)
 
 const VERSION_BYTE = 1;
 
-export function seal(snapshot: Snapshot, key: Uint8Array): string {
+export function seal(snapshot: unknown, key: Uint8Array): string {
   const nonce = random(12);
   const ct = gcm(key, nonce).encrypt(gzipSync(strToU8(JSON.stringify(snapshot)), { level: 9 }));
   const out = new Uint8Array(1 + 12 + ct.length);
@@ -133,7 +134,7 @@ export function seal(snapshot: Snapshot, key: Uint8Array): string {
   return toB64(out);
 }
 
-export function open(blob: string, key: Uint8Array): Snapshot {
+export function open<T = Snapshot>(blob: string, key: Uint8Array): T {
   const raw = fromB64(blob);
   if (raw[0] !== VERSION_BYTE) throw new Error('This backup was made by a newer app version.');
   let plain: Uint8Array;
@@ -142,17 +143,17 @@ export function open(blob: string, key: Uint8Array): Snapshot {
   } catch {
     throw new Error('This backup does not open with this recovery code.');
   }
-  return JSON.parse(strFromU8(gunzipSync(plain))) as Snapshot;
+  return JSON.parse(strFromU8(gunzipSync(plain))) as T;
 }
 
 /* ---------- merge ---------- */
 
 export function snapshot(device: string): Snapshot {
   const data: Record<string, unknown> = {};
-  for (const k of keys()) if (!LOCAL_KEYS.has(k)) data[k] = load(k, null);
+  for (const k of keys()) if (!isLocal(k)) data[k] = load(k, null);
   const m = getMtimes();
   const mt: Record<string, number> = {};
-  for (const [k, t] of Object.entries(m)) if (!LOCAL_KEYS.has(k)) mt[k] = t;
+  for (const [k, t] of Object.entries(m)) if (!isLocal(k)) mt[k] = t;
   return { v: 1, savedAt: new Date().toISOString(), device, data, mtimes: mt };
 }
 
@@ -168,7 +169,7 @@ export function merge(remote: Snapshot, opts: { adopt?: boolean } = {}): number 
   let pulled = 0;
   const all = new Set([...Object.keys(remote.data), ...Object.keys(remote.mtimes)]);
   for (const k of all) {
-    if (LOCAL_KEYS.has(k)) continue;
+    if (isLocal(k)) continue;
     const rt = remote.mtimes[k] ?? 0;
     const lt = local[k] ?? 0;
     const remoteDeleted = rt < 0 || !(k in remote.data);
@@ -196,8 +197,8 @@ export function merge(remote: Snapshot, opts: { adopt?: boolean } = {}): number 
 /** Make this phone exactly the snapshot (restoring an older version). */
 export function replaceWith(s: Snapshot) {
   const now = Date.now();
-  for (const k of keys()) if (!LOCAL_KEYS.has(k) && !(k in s.data)) remove(k, now);
-  for (const [k, v] of Object.entries(s.data)) if (!LOCAL_KEYS.has(k)) save(k, v, now);
+  for (const k of keys()) if (!isLocal(k) && !(k in s.data)) remove(k, now);
+  for (const [k, v] of Object.entries(s.data)) if (!isLocal(k)) save(k, v, now);
 }
 
 /* ---------- server calls ---------- */
@@ -235,6 +236,40 @@ async function upload(cfg: SyncCfg, s: Snapshot) {
   return blob.length;
 }
 
+/* ---------- photos: one small vault each, uploaded once ---------- */
+
+const pictureVault = (cfg: SyncCfg, id: string) => hex(sha256(strToU8(`${cfg.vault}/picture/${id}`)));
+const sent = () => load<Record<string, true>>(SENT_KEY, {});
+
+/** Send the photos the cloud does not have yet. One that fails is tried again on the next sync. */
+async function uploadPictures(cfg: SyncCfg) {
+  for (const id of Object.keys(load<Record<string, Picture>>(PICTURES_KEY, {}))) {
+    const data = pictureData(id);
+    if (sent()[id] || !data) continue;
+    await post('/v1/backup/put', { vault: pictureVault(cfg, id), blob: seal(data, fromB64(cfg.key)), savedAt: new Date().toISOString(), device: cfg.device });
+    save(SENT_KEY, { ...sent(), [id]: true });
+  }
+}
+
+/** Bring one photo down on a phone that only has its cards. False when the cloud does not have it. */
+export async function fetchPicture(id: string): Promise<boolean> {
+  const cfg = getCfg();
+  if (!cfg) return false;
+  const got = await post<Got>('/v1/backup/get', { vault: pictureVault(cfg, id) });
+  if (!got.found) return false;
+  savePictureData(id, open<string>(got.blob, fromB64(cfg.key)));
+  save(SENT_KEY, { ...sent(), [id]: true });
+  return true;
+}
+
+export async function deleteCloudPicture(id: string) {
+  const cfg = getCfg();
+  if (!cfg || !sent()[id]) return;
+  await post('/v1/backup/delete', { vault: pictureVault(cfg, id) });
+  const { [id]: _, ...rest } = sent();
+  save(SENT_KEY, rest);
+}
+
 let running: Promise<SyncState> | null = null;
 
 /** Pull, merge, push. Safe to call often; concurrent calls share one run. */
@@ -248,6 +283,7 @@ export function syncNow(): Promise<SyncState> {
       const got = await post<Got>('/v1/backup/get', { vault: cfg.vault }, 90_000);
       const pulled = got.found ? merge(open(got.blob, key)) : 0;
       const bytes = await upload(cfg, snapshot(cfg.device));
+      await uploadPictures(cfg).catch(() => {}); // the cards are safe already; the picture screen shows which photos are not
       const st: SyncState = { lastAt: new Date().toISOString(), lastBytes: bytes, pulled };
       save(STATE_KEY, st);
       return st;
@@ -299,7 +335,11 @@ export async function restoreVersion(id: string) {
 /** Stop backing up from this phone. With `wipe`, the cloud copies are deleted too. */
 export async function unlink(wipe = false) {
   const cfg = getCfg();
-  if (cfg && wipe) await post('/v1/backup/delete', { vault: cfg.vault });
+  if (cfg && wipe) {
+    for (const id of Object.keys(load<Record<string, Picture>>(PICTURES_KEY, {}))) await post('/v1/backup/delete', { vault: pictureVault(cfg, id) });
+    await post('/v1/backup/delete', { vault: cfg.vault });
+  }
+  remove(SENT_KEY);
   remove(CFG_KEY);
   remove(STATE_KEY);
 }

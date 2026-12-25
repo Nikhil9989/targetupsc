@@ -105,6 +105,12 @@ The app used to carry these notes in a "Why it looks like this" footer on every 
 - **See how far off**: The distance and both spots on the map correct the picture in your head at once.
 - **Weakest first**: Each round starts with what you miss most; what you know well comes back less often.
 
+## Picture cards
+
+- **See it whole first**: The labelled drawing or map comes before the cards, so you are tested on what you have studied.
+- **One part missing**: Recalling one part on the picture itself is how a diagram is drawn in Mains and spotted in Prelims (dual coding, retrieval).
+- **Your own covers**: Choosing what to hide on your photo is already studying it (generation effect).
+
 ## Mock tests
 
 - **Same hall every time**: Real timings, an OMR sheet and bells make exam day familiar, so stress has less to grab on to (context-dependent recall).
