@@ -10,6 +10,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ensureDeck } from '@/core/deck';
 import { listen, reschedule } from '@/data/notify';
+import { wakeNarrator } from '@/data/narrator';
 import { autoSync } from '@/data/sync';
 import { startFocusSync } from '@/data/focus-sync';
 import { isRinging } from '@/data/focus-native';
@@ -30,6 +31,8 @@ export default function RootLayout() {
 
   useEffect(() => {
     ensureDeck();
+    // Listen mode: pick up a unit still being read, and the place it reached.
+    wakeNarrator();
     // Focus lock: the phone's lock schedule follows the plan and what's done.
     const stopFocus = startFocusSync();
     const t3 = setTimeout(() => isRinging() && router.push('/wake'), 500);

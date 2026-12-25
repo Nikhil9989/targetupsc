@@ -10,9 +10,11 @@ import { cardId, GROUPS, READ_KEY, sectionsIn, unitById, unitProgress, type Grou
 import { useDecks } from '@/content/decks';
 import { ncertChapter, topic } from '@/content/syllabus';
 import { markPart, nextGroup, PATH, placeOf } from '@/core/book-plan';
+import { minutesOf } from '@/core/listen';
 import { shortTitle } from '@/core/schedule';
 import { addCard, deckPaperOfTopic, DECK_KEY, type Card } from '@/core/deck';
 import { useKV } from '@/data/kv';
+import { canListen, listenTo } from '@/data/narrator';
 import { fonts, radius, space, usePalette } from '@/theme/tokens';
 
 /**
@@ -71,6 +73,7 @@ function UnitBody({ id, want }: { id: string; want?: string }) {
       </View>
       {/* Everything around the lesson is one tap away, so the lesson itself starts on the first screen (cognitive load). */}
       <Row style={{ marginTop: space.sm, flexWrap: 'wrap' }}>
+        {canListen() ? <Button small kind="quiet" label={`Listen, ${minutesOf(u)} min`} onPress={() => (listenTo(u.id), router.push({ pathname: '/listen', params: { unit: u.id } }))} /> : null}
         {decks.length ? <Button small kind="quiet" label="Slides" onPress={() => (decks.length === 1 ? router.push(`/slides/${decks[0].id}`) : show('slides'))} /> : null}
         {u.ring1.length ? <Button small kind="quiet" label={`NCERT first (${u.ring1.length})`} onPress={() => show('ncert')} /> : null}
         <Button small kind="quiet" label="About" accessibilityLabel="About this unit" onPress={() => show('about')} />

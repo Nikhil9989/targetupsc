@@ -565,3 +565,19 @@ Asked for as "features that turn an aspirant into a serious one". All live on th
 | Accountability partner | Focus, Today card Sunday evening and Monday | Social accountability, audience effect | One person gets a plain report (days, blocks, debt, unlocks with reasons, urges, wake-ups, next week's focus), sent by WhatsApp or SMS with one tap from the phone. Key `partner-sent`. |
 
 All the switches above follow the lock's precommitment rule: turning one off, removing a leisure app, raising leisure minutes or removing the partner waits until no lock is on.
+
+## Listen mode (2026-12-25)
+
+A book unit read aloud, for a commute or a walk. Script in `app/src/core/listen.ts`, written text to spoken words in `core/speech.ts`, the voice in `data/narrator.ts` and `modules/narrator`, the player at `/listen`. Keys `listen-place` (the one place listening stopped) and `listen-rate`.
+
+| Element | Principle | Reasoning |
+| --- | --- | --- |
+| "Listen instead" sits under the saffron button on the unit cover, in plain white | Hick's law, implementation intention | One tap away on a commute, without competing with the next step. |
+| One sentence large on screen, the one before it muted | Segmenting, cognitive load | A glance finds the place; nothing else asks to be read. |
+| Flashcards become quick recall: the question, five seconds of silence, the answer | Testing effect | Answering aloud makes listening active. The answer stays hidden until it is said. |
+| Common confusions are asked as "True or false?" | Illusory truth effect | A wrong belief heard as a plain statement tends to be remembered as true. |
+| Listening never marks a part done | Illusion of competence | Hearing something feels like knowing it. "Got it" stays his own call. |
+| Mind map, board and practice questions are left out, and the parts list says so | Dual coding | They only work on the eye. |
+| Play is the only saffron control; parts and speed open as sheets | Salience, on-demand detail | The hand finds it without looking. |
+
+The phone's own voice writes each line to a sound file a few lines ahead and a media service plays them, because Android 17 only lets a foreground media service play with the screen off. It works without internet once the voice is installed.
