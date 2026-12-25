@@ -124,9 +124,9 @@ export function spans(s: string): { s: string; b: boolean }[] {
   return s.split(/(\*\*[^*]+\*\*)/).filter(Boolean).map((x) => (x.startsWith('**') && x.endsWith('**') ? { s: x.slice(2, -2), b: true } : { s: x, b: false }));
 }
 
-/** The unit a revision card was made from: its flashcards (book-<unit>-c1) and its missed questions (pyq-book-<unit>-q1). */
+/** The unit a revision card was made from: its flashcards (book-<unit>-c1), its tree (book-<unit>-t1) and its missed questions (pyq-book-<unit>-q1). */
 export const unitOfCard = (id: string): Unit | undefined => {
-  const m = /^(?:pyq-)?book-(.+)-[cq]\d+$/.exec(id);
+  const m = /^(?:pyq-)?book-(.+)-[cqt]\d+$/.exec(id);
   return m ? unitById(m[1]) : undefined;
 };
 

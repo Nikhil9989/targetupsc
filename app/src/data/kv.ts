@@ -41,7 +41,10 @@ export function memoryBackend(seed: Record<string, unknown> = {}): Backend {
 /** Per-key last-change time in ms; negative = deleted at that time. Lives on this device only. */
 export const MTIMES = '__mtimes';
 /** Keys that describe this device and never leave it in a backup. */
-export const LOCAL_KEYS = new Set([MTIMES, 'sync-cfg', 'sync-state', 'ai-server', 'decks-cache']);
+export const LOCAL_KEYS = new Set([MTIMES, 'sync-cfg', 'sync-state', 'ai-server', 'decks-cache', 'pictures-sent']);
+/** Photo data stays out of the main backup (it would outgrow the upload limit); sync.ts sends each photo on its own. */
+export const PICTURE_DATA = 'picture-data:';
+export const isLocal = (k: string) => LOCAL_KEYS.has(k) || k.startsWith(PICTURE_DATA);
 let mtimes: Record<string, number> | null = null;
 
 export function getMtimes(): Record<string, number> {
@@ -55,7 +58,7 @@ export function getMtimes(): Record<string, number> {
   return mtimes!;
 }
 function stamp(key: string, t: number) {
-  if (LOCAL_KEYS.has(key)) return;
+  if (isLocal(key)) return;
   const m = getMtimes();
   m[key] = t;
   try {
@@ -93,6 +96,15 @@ export function save<T>(key: string, value: T, changedAt = Date.now()) {
   }
   listeners.get(key)?.forEach((l) => l());
 }
+
+/** True when the value reached the device's storage (save() keeps going in memory when storage is full). */
+export const isStored = (key: string) => {
+  try {
+    return backend.get(key) != null;
+  } catch {
+    return false;
+  }
+};
 
 export function remove(key: string, changedAt = Date.now()) {
   stamp(key, -changedAt);
@@ -135,7 +147,7 @@ export function useKV<T>(key: string, fallback: T): [T, (v: T | ((prev: T) => T)
 /** Export everything (backup to a file, or move to a new phone). */
 export function exportAll(): Record<string, unknown> {
   const out: Record<string, unknown> = {};
-  for (const k of backend.keys()) if (!LOCAL_KEYS.has(k)) out[k] = load(k, null);
+  for (const k of backend.keys()) if (!isLocal(k)) out[k] = load(k, null);
   return out;
 }
 

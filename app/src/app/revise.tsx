@@ -4,7 +4,8 @@ import { useMemo, useState } from 'react';
 import { ScrollView, TextInput, View } from 'react-native';
 
 import { CardHelp } from '@/components/card-help';
-import { Bar, Box, Button, Chip, Ring, Row, Screen, Section, Sheet, T } from '@/components/ui';
+import { CardPicture } from '@/components/card-picture';
+import { Bar, Box, Button, Chip, LinkRow, Ring, Row, Screen, Section, Sheet, T } from '@/components/ui';
 import {
   DECK_KEY,
   SECS_PER_CARD,
@@ -23,6 +24,7 @@ import {
   type DayTally,
   type Source,
 } from '@/core/deck';
+import { answerInPicture } from '@/core/pictures';
 import * as FSRS from '@/core/fsrs';
 import { dayNo } from '@/core/time';
 import { keepCard, pendingCards, skipCard } from '@/content/packs';
@@ -115,10 +117,11 @@ export default function Revise() {
           <T v="h2" style={{ marginTop: space.md }}>
             {card.q}
           </T>
+          <CardPicture key={`p-${card.id}-${tally.n}`} card={card} shown={shown} />
           {shown ? (
             <>
               <View style={{ height: 1, backgroundColor: p.line, marginVertical: space.lg }} />
-              <T v="body">{card.a}</T>
+              {answerInPicture(card) ? null : <T v="body">{card.a}</T>}
               <Row style={{ marginTop: space.xl }} gap={space.sm}>
                 {(['Again', 'Good', 'Easy'] as const).map((l, r) => (
                   <View key={l} style={{ flex: 1 }}>
@@ -153,6 +156,10 @@ export default function Revise() {
           {cap != null && q.length ? <Button small kind="ghost" style={{ marginTop: 8 }} label="Keep going" onPress={() => setCap(null)} /> : null}
         </Box>
       )}
+
+      <View style={{ marginTop: space.lg }}>
+        <LinkRow label="Picture cards" hint="Maps, monuments, diagrams, your own photos" href="/pictures" />
+      </View>
 
       {pend.length ? (
         <Section title="Inbox" hint="New cards from your lectures and books. Keep the ones worth remembering." right={<T v="label">{pend.length} waiting</T>}>

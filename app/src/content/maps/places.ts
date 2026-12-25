@@ -4,7 +4,7 @@
  * decimal degrees; r is how close a tap must land (km) to count, sized to the feature.
  * Rivers come from Natural Earth (india.json) and are practised by name.
  */
-export type MapSet = 'passes' | 'peaks' | 'parks' | 'wetlands' | 'ports' | 'coast' | 'straits' | 'news';
+export type MapSet = 'passes' | 'peaks' | 'parks' | 'wetlands' | 'ports' | 'coast' | 'harappan' | 'heritage' | 'straits' | 'news';
 export interface Place {
   id: string;
   name: string;
@@ -25,6 +25,8 @@ export const SETS: Record<MapSet | 'rivers', { t: string; map: 'india' | 'world'
   wetlands: { t: 'Lakes and Ramsar sites', map: 'india', topics: ['PRE.ENV.02', 'GS1.GEO.09'] },
   ports: { t: 'Ports', map: 'india', topics: ['GS3.ECO.11'] },
   coast: { t: 'Coasts and islands', map: 'india', topics: ['GS1.GEO.08'] },
+  harappan: { t: 'Harappan sites', map: 'india', topics: ['GS1.ART.01'] },
+  heritage: { t: 'Art and heritage sites', map: 'india', topics: ['GS1.ART.12', 'GS1.ART.03', 'GS1.ART.04'] },
   straits: { t: 'Straits and canals', map: 'world', topics: ['GS1.GEO.16'] },
   news: { t: 'World places in the news', map: 'world', topics: ['PRE.CUR.03', 'GS2.IR.02'] },
 };
@@ -36,6 +38,8 @@ const park = P('parks', 50);
 const wet = P('wetlands', 40);
 const port = P('ports', 40);
 const coast = P('coast', 60);
+const harappan = P('harappan', 50);
+const heritage = P('heritage', 50);
 const strait = P('straits', 500);
 const news = P('news', 600);
 
@@ -146,6 +150,42 @@ export const PLACES: Place[] = [
   coast('kavaratti', 'Kavaratti', 10.57, 72.64, 'Capital of Lakshadweep; coral atolls.', 'Lakshadweep'),
   coast('majuli', 'Majuli', 26.95, 94.17, 'One of the largest river islands, in the Brahmaputra; Vaishnavite satras.', 'Assam'),
   coast('sriharikota', 'Sriharikota', 13.72, 80.23, 'ISRO’s launch centre on a barrier island.', 'Andhra Pradesh'),
+
+  harappan('harappa', 'Harappa', 30.63, 72.87, 'On the Ravi; the first site excavated. Granaries and coffin burials.', 'Punjab, Pakistan'),
+  harappan('mohenjodaro', 'Mohenjo-daro', 27.33, 68.14, 'On the Indus; Great Bath, great granary, the bronze dancing girl and the Pashupati seal.', 'Sindh, Pakistan'),
+  harappan('chanhudaro', 'Chanhudaro', 26.17, 68.32, 'Bead-making centre on the Indus, known for having no citadel.', 'Sindh, Pakistan'),
+  harappan('dholavira', 'Dholavira', 23.89, 70.21, 'Reservoirs, stone building and a large signboard; on Khadir island in the Rann. World Heritage Site, 2021.', 'Gujarat'),
+  harappan('surkotada', 'Surkotada', 23.62, 70.84, 'Fortified site in Kachchh where horse bones are reported (debated).', 'Gujarat'),
+  harappan('lothal', 'Lothal', 22.52, 72.25, 'Brick dockyard, bead factory and a Persian Gulf seal, near the Gulf of Khambhat.', 'Gujarat'),
+  harappan('kalibangan', 'Kalibangan', 29.47, 74.13, 'On the Ghaggar; a ploughed field and a row of fire altars.', 'Rajasthan'),
+  harappan('banawali', 'Banawali', 29.6, 75.39, 'Terracotta model of a plough and good-quality barley.', 'Haryana'),
+  harappan('rakhigarhi', 'Rakhigarhi', 29.29, 76.11, 'The largest known Harappan site by the ASI’s count, in the Ghaggar plain.', 'Haryana'),
+  harappan('ropar', 'Ropar (Rupnagar)', 30.97, 76.53, 'On the Sutlej; the first Harappan site dug in independent India. A dog buried with a human.', 'Punjab'),
+  harappan('alamgirpur', 'Alamgirpur', 29.0, 77.48, 'The eastern limit of the civilisation, on the Hindon; cloth marks on a trough.', 'Uttar Pradesh'),
+  harappan('daimabad', 'Daimabad', 19.51, 74.7, 'The southern limit, in the Godavari basin; bronze chariot with a driver and two oxen.', 'Maharashtra'),
+
+  heritage('sanchi', 'Sanchi', 23.48, 77.74, 'Great Stupa with four carved toranas. World Heritage Site, 1989.', 'Madhya Pradesh'),
+  heritage('sarnath', 'Sarnath', 25.38, 83.02, 'The Buddha’s first sermon; Ashoka’s lion capital. India’s 45th World Heritage Site, 2026.', 'Uttar Pradesh'),
+  heritage('bodhgaya', 'Bodh Gaya', 24.7, 84.99, 'Mahabodhi temple, where the Buddha was enlightened. World Heritage Site, 2002.', 'Bihar'),
+  heritage('nalanda', 'Nalanda', 25.14, 85.44, 'Great Buddhist monastery and university from the 5th century. World Heritage Site, 2016.', 'Bihar'),
+  heritage('barabar', 'Barabar caves', 25.01, 85.06, 'Rock-cut Mauryan caves given to the Ajivikas; Lomas Rishi has the chaitya-arch front.', 'Bihar'),
+  heritage('amaravati', 'Amaravati', 16.57, 80.36, 'Great stupa that gives its name to the Amaravati school of sculpture.', 'Andhra Pradesh'),
+  heritage('ajanta', 'Ajanta', 20.55, 75.7, 'Buddhist caves with murals. World Heritage Site, 1983.', 'Maharashtra'),
+  heritage('ellora', 'Ellora', 20.03, 75.18, '34 Buddhist, Hindu and Jain caves, with the Kailasa temple cut from one rock. World Heritage Site, 1983.', 'Maharashtra'),
+  heritage('elephanta', 'Elephanta caves', 18.96, 72.93, 'Shiva caves on an island off Mumbai; the three-headed Shiva. World Heritage Site, 1987.', 'Maharashtra'),
+  heritage('bhimbetka', 'Bhimbetka', 22.94, 77.61, 'Rock shelters with paintings from the Mesolithic onwards. World Heritage Site, 2003.', 'Madhya Pradesh'),
+  heritage('khajuraho', 'Khajuraho', 24.85, 79.92, 'Hindu and Jain temples in the Nagara style, 10th to 11th century. World Heritage Site, 1986.', 'Madhya Pradesh'),
+  heritage('konark', 'Konark', 19.89, 86.09, 'Sun temple as a chariot with 24 wheels, 13th century. World Heritage Site, 1984.', 'Odisha'),
+  heritage('ranikivav', 'Rani ki Vav', 23.86, 72.1, 'Stepwell at Patan with seven levels, 11th century. World Heritage Site, 2014.', 'Gujarat'),
+  heritage('pattadakal', 'Pattadakal', 15.95, 75.82, 'Chalukya temples, Nagara and Dravida side by side. World Heritage Site, 1987.', 'Karnataka'),
+  heritage('hampi', 'Hampi', 15.34, 76.46, 'Vijayanagara capital until 1565. World Heritage Site, 1986.', 'Karnataka'),
+  heritage('halebidu', 'Halebidu', 13.21, 75.99, 'Hoysala temple; with Belur and Somanathapura a World Heritage Site, 2023.', 'Karnataka'),
+  heritage('mahabalipuram', 'Mahabalipuram', 12.62, 80.19, 'Pallava rathas and the Shore Temple, 7th to 8th century. World Heritage Site, 1984.', 'Tamil Nadu'),
+  heritage('thanjavur', 'Thanjavur', 10.78, 79.13, 'Brihadisvara temple, one of the Great Living Chola Temples. World Heritage Site, 1987.', 'Tamil Nadu'),
+  heritage('sittanavasal', 'Sittanavasal', 10.45, 78.72, 'Jain cave temple with ceiling murals, Pudukkottai district.', 'Tamil Nadu'),
+  heritage('ramappa', 'Ramappa temple', 18.26, 79.94, 'Kakatiya Shiva temple, 13th century. World Heritage Site, 2021.', 'Telangana'),
+  heritage('charaideo', 'Moidams, Charaideo', 26.94, 94.87, 'Burial mounds of the Ahom kings. World Heritage Site, 2024.', 'Assam'),
+  heritage('tajmahal', 'Taj Mahal', 27.17, 78.04, 'Marble tomb of Mumtaz Mahal built by Shah Jahan. World Heritage Site, 1983.', 'Uttar Pradesh'),
 
   strait('hormuz', 'Strait of Hormuz', 26.57, 56.25, 'Persian Gulf to the Gulf of Oman; about a fifth of the world’s oil passes.'),
   strait('babelmandeb', 'Bab-el-Mandeb', 12.6, 43.3, 'Red Sea to the Gulf of Aden; Houthi attacks on shipping.'),

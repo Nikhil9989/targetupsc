@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Linking, Pressable, TextInput, View } from 'react-native';
 
+import { AddCards } from '@/components/add-cards';
 import { MindMap } from '@/components/lesson-visuals';
 import { DeckRow } from '@/components/slides';
 import { Blocks, Rich } from '@/components/unit-blocks';
@@ -13,6 +14,7 @@ import { markPart, nextGroup, PATH, placeOf, unitQuestions } from '@/core/book-p
 import { addMiss, MISS_NOTE, type MissAdded } from '@/core/misses';
 import { shortTitle } from '@/core/schedule';
 import { addCard, deckPaperOfTopic, DECK_KEY, type Card } from '@/core/deck';
+import { treeCards } from '@/core/pictures';
 import { useKV } from '@/data/kv';
 import { fonts, radius, space, usePalette } from '@/theme/tokens';
 
@@ -179,6 +181,7 @@ function Part({ u, s, done, onDone }: { u: Unit; s: UnitSection; done: boolean; 
   return (
     <Section title={title} hint={sub ? sub[0].toUpperCase() + sub.slice(1) : undefined} right={done ? <T v="note" color={p.done}>Done</T> : undefined}>
       {s.special === 'tree' ? <MindMap center={u.tree.k} nodes={u.tree.kids ?? []} levels /> : null}
+      {s.special === 'tree' ? <AddCards small cards={treeCards(u)} what="branches" /> : null}
       {s.special === 'explain' ? <ExplainBack u={u} /> : null}
       {s.special === 'cards' ? <Cards u={u} /> : null}
       {s.special === 'mcqs' ? <Mcqs u={u} /> : null}

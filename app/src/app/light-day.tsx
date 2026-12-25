@@ -2,6 +2,8 @@ import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 
+import { CardPicture } from '@/components/card-picture';
+import { answerInPicture } from '@/core/pictures';
 import { Box, Button, Chip, Ring, Row, Screen, Section, Sheet, T } from '@/components/ui';
 import { addCard, getDeck, intervalText, queue, rate } from '@/core/deck';
 import { FOCUS_KEY, getFocus, startSession } from '@/core/focus';
@@ -330,11 +332,14 @@ function MiniRevise({ ids, onDone }: { ids: string[]; onDone: () => void }) {
       <T v="h3" style={{ marginTop: 6 }}>
         {c.q}
       </T>
+      <CardPicture key={`${c.id}-${q.length}`} card={c} shown={flip} />
       {flip ? (
         <>
-          <Box tone="soft" style={{ marginTop: space.md }}>
-            <T v="body">{c.a}</T>
-          </Box>
+          {answerInPicture(c) ? null : (
+            <Box tone="soft" style={{ marginTop: space.md }}>
+              <T v="body">{c.a}</T>
+            </Box>
+          )}
           <Row style={{ marginTop: space.md }}>
             {(['Again', 'Good', 'Easy'] as const).map((l, r) => (
               <View key={l} style={{ flex: 1 }}>
