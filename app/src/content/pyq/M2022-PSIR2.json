@@ -1,0 +1,469 @@
+{
+ "id": "M2022-PSIR2",
+ "stage": "mains",
+ "year": 2022,
+ "paper": "PSIR2",
+ "exam": "Civil Services (Main) Examination, 2022",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-ir-paper-ii-1-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2022-PSIR2-1a",
+   "n": 1,
+   "part": "a",
+   "section": "A",
+   "q": "Discuss the main limitations of the comparative method to the study of Political Science.",
+   "t": [
+    "PSIR2.A.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-1b",
+   "n": 1,
+   "part": "b",
+   "section": "A",
+   "q": "What are the main challenges faced by the developing countries in the era of globalisation?",
+   "t": [
+    "PSIR2.A.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-1c",
+   "n": 1,
+   "part": "c",
+   "section": "A",
+   "q": "Discuss the commonalities between the Marxist and Realist approach to the study of International Politics.",
+   "t": [
+    "PSIR2.A.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-1d",
+   "n": 1,
+   "part": "d",
+   "section": "A",
+   "q": "Bipolar structure of the world is more stable than the multipolar one. Comment.",
+   "t": [
+    "PSIR2.A.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-1e",
+   "n": 1,
+   "part": "e",
+   "section": "A",
+   "q": "National Interest is an essentially contested concept. Comment.",
+   "t": [
+    "PSIR2.A.06"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-2a",
+   "n": 2,
+   "part": "a",
+   "section": "A",
+   "q": "How has the electoral democracy augmented the participation of people in the democratic process?",
+   "t": [
+    "PSIR2.A.03"
+   ],
+   "marks": 20,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-2b",
+   "n": 2,
+   "part": "b",
+   "section": "A",
+   "q": "Discuss the role of social movements in strengthening the democratic processes in developing societies.",
+   "t": [
+    "PSIR2.A.03"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-2c",
+   "n": 2,
+   "part": "c",
+   "section": "A",
+   "q": "Describe the composition of the International Court of Justice (ICJ). Discuss its voluntary jurisdiction.",
+   "t": [
+    "PSIR2.A.11"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-3a",
+   "n": 3,
+   "part": "a",
+   "section": "A",
+   "q": "Critically examine the rise of People’s Republic of China (PRC) as a great power and its implications on Asian Political order.",
+   "t": [
+    "PSIR2.A.09",
+    "PSIR2.A.07"
+   ],
+   "marks": 20,
+   "directive": "Critically examine",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-3b",
+   "n": 3,
+   "part": "b",
+   "section": "A",
+   "q": "Discuss the conceptual dimensions of collective security.",
+   "t": [
+    "PSIR2.A.06"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-3c",
+   "n": 3,
+   "part": "c",
+   "section": "A",
+   "q": "Discuss the efficacy of global conventions to combat international terrorism.",
+   "t": [
+    "PSIR2.A.13"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-4a",
+   "n": 4,
+   "part": "a",
+   "section": "A",
+   "q": "Identify and evaluate the reasons for deadlock in the WTO negotiations on fisheries between the developing and developed countries.",
+   "t": [
+    "PSIR2.A.10"
+   ],
+   "marks": 20,
+   "directive": "Identify",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-4b",
+   "n": 4,
+   "part": "b",
+   "section": "A",
+   "q": "What is the realist prescription to the States to ensure their survival in an anarchical world?",
+   "t": [
+    "PSIR2.A.05"
+   ],
+   "marks": 15,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-4c",
+   "n": 4,
+   "part": "c",
+   "section": "A",
+   "q": "Russian-Ukraine crisis has cast a dark shadow on the energy needs of the member states of the European Union (EU). Comment.",
+   "t": [
+    "PSIR2.A.12"
+   ],
+   "marks": 15,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-5a",
+   "n": 5,
+   "part": "a",
+   "section": "B",
+   "q": "Peaceful co-existence remains the cornerstone of India’s foreign policy. Comment.",
+   "t": [
+    "PSIR2.B.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-5b",
+   "n": 5,
+   "part": "b",
+   "section": "B",
+   "q": "Discuss the ways and means to realise greater economic co-operation among the Member States of South Asia.",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-5c",
+   "n": 5,
+   "part": "c",
+   "section": "B",
+   "q": "Discuss the steps required to realise ‘hydro-co-operation’ between India and Bangladesh.",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-5d",
+   "n": 5,
+   "part": "d",
+   "section": "B",
+   "q": "Explain the significance of Basic Exchange and Co-operation Agreement (BECA) for Indo-US strategic relations.",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-5e",
+   "n": 5,
+   "part": "e",
+   "section": "B",
+   "q": "Discuss the role of public diplomacy in the enhancement of India’s global standing.",
+   "t": [
+    "PSIR2.B.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-6a",
+   "n": 6,
+   "part": "a",
+   "section": "B",
+   "q": "Discuss the relevance of the demand for New International Economic Order (NIEO) in the present era of globalisation.",
+   "t": [
+    "PSIR2.B.04",
+    "PSIR2.A.10"
+   ],
+   "marks": 20,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-6b",
+   "n": 6,
+   "part": "b",
+   "section": "B",
+   "q": "Critically examine the major factors responsible for a turnaround in the trajectory of India’s foreign policy in the post-cold war period.",
+   "t": [
+    "PSIR2.B.01"
+   ],
+   "marks": 15,
+   "directive": "Critically examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-6c",
+   "n": 6,
+   "part": "c",
+   "section": "B",
+   "q": "Discuss the reasons behind India’s refusal to sign the nuclear non-proliferation treaty (NPT).",
+   "t": [
+    "PSIR2.B.07"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-7a",
+   "n": 7,
+   "part": "a",
+   "section": "B",
+   "q": "What are the main drivers of India-Japan Strategic and Global Partnership?",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 20,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-7b",
+   "n": 7,
+   "part": "b",
+   "section": "B",
+   "q": "What are the implications of ‘Look-East’ Policy on the north-eastern region of India?",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 15,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-7c",
+   "n": 7,
+   "part": "c",
+   "section": "B",
+   "q": "Explain the factors which justify India’s claim for a permanent seat at the UN security council.",
+   "t": [
+    "PSIR2.B.06"
+   ],
+   "marks": 15,
+   "directive": "Explain",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-8a",
+   "n": 8,
+   "part": "a",
+   "section": "B",
+   "q": "How does India-Israel bilateral ties reflect the autonomy of India’s foreign policy choices?",
+   "t": [
+    "PSIR2.B.08"
+   ],
+   "marks": 20,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-8b",
+   "n": 8,
+   "part": "b",
+   "section": "B",
+   "q": "Discuss the Consequences of illegal cross-border migration in India’s north-eastern region.",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR2-8c",
+   "n": 8,
+   "part": "c",
+   "section": "B",
+   "q": "Discuss India’s vision of a New World order in the 21st century.",
+   "t": [
+    "PSIR2.B.08"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  }
+ ]
+}

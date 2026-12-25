@@ -1,0 +1,315 @@
+{
+ "id": "M2019-GS2",
+ "stage": "mains",
+ "year": 2019,
+ "paper": "GS2",
+ "exam": "Civil Services (Main) Examination, 2019",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-12-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2019-GS2-1",
+   "n": 1,
+   "q": "Do you think that Constitution of India does not accept principle of strict separation of powers rather it is based on the principle of ‘checks and balance’? Explain.",
+   "t": [
+    "GS2.STR.06"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS2-2",
+   "n": 2,
+   "q": "“The Central Administrative Tribunal which was established for redressal of grievances and complaints by or against central government employees, nowadays is exercising its powers as an independent judicial authority.” Explain.",
+   "t": [
+    "GS2.STR.06",
+    "GS2.STR.10"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 0.95
+  },
+  {
+   "id": "M2019-GS2-3",
+   "n": 3,
+   "q": "What are the methods used by the farmers’ organisations to influence the policymakers in India and how effective are these methods?",
+   "t": [
+    "GS2.STR.11"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 0.91
+  },
+  {
+   "id": "M2019-GS2-4",
+   "n": 4,
+   "q": "From the resolution of contentious issues regarding distribution of legislative powers by the courts, ‘Principle of Federal Supremacy’ and ‘Harmonious Construction’ have emerged. Explain.",
+   "t": [
+    "GS2.CON.06",
+    "GS2.STR.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS2-5",
+   "n": 5,
+   "q": "What can France learn from the Indian Constitution’s approach to secularism?",
+   "t": [
+    "GS2.CON.08",
+    "GS1.SOC.10"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS2-6",
+   "n": 6,
+   "q": "Despite Consistent experience of high growth, India still goes with the lowest indicators of human development. Examine the issues that make balanced and inclusive development elusive.",
+   "t": [
+    "GS2.GOV.07",
+    "GS3.ECO.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Examine",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS2-7",
+   "n": 7,
+   "q": "There is a growing divergence in the relationship between poverty and hunger in India. The shrinking of social expenditure by the government is forcing the poor to spend more on non-food essential items squeezing their food-budget. — Elucidate.",
+   "t": [
+    "GS2.GOV.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Elucidate",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS2-8",
+   "n": 8,
+   "q": "Implementation of Information and Communication Technology (ICT) based Projects/Programmes usually suffers in terms of certain vital factors. Identify these factors, and suggest measures for their effective implementation.",
+   "t": [
+    "GS2.GOV.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Identify",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS2-9",
+   "n": 9,
+   "q": "‘The time has come for India and Japan to build a strong contemporary relationship, one involving global and strategic partnership that will have a great significance for Asia and the world as a whole.” Comment.",
+   "t": [
+    "GS2.IR.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS2-10",
+   "n": 10,
+   "q": "‘Too little cash, too much politics, leaves UNESCO fighting for life.’ Discuss the statement in the light of US’ withdrawal and its accusation of the cultural body as being ‘anti-Israel bias’.",
+   "t": [
+    "GS2.IR.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS2-11",
+   "n": 11,
+   "q": "On what grounds a people’s representative can be disqualified under the Representation of Peoples Act, 1951? Also mention the remedies available to such person against his disqualification.",
+   "t": [
+    "GS2.STR.08"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 0.94
+  },
+  {
+   "id": "M2019-GS2-12",
+   "n": 12,
+   "q": "“Parliament’s power to amend the Constitution is a limited power and it cannot be enlarged into absolute power.” In the light of this statement explain whether Parliament under Article 368 of the Constitution can destroy the Basic Structure of the Constitution by expanding its amending power?",
+   "t": [
+    "GS2.CON.05",
+    "GS2.CON.02"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS2-13",
+   "n": 13,
+   "q": "“The reservation of seats for women in the institutions of local self-government has had a limited impact on the patriarchal character of the Indian Political Process.” Comment.",
+   "t": [
+    "GS2.STR.07"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS2-14",
+   "n": 14,
+   "q": "“The Attorney-General is the chief legal adviser and lawyer of the Government of India.” Discuss.",
+   "t": [
+    "GS2.STR.09"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS2-15",
+   "n": 15,
+   "q": "Individual Parliamentarian’s role as the national law maker is on a decline, which in turn, has adversely impacted the quality of debates and their outcome. Discuss.",
+   "t": [
+    "GS2.STR.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS2-16",
+   "n": 16,
+   "q": "‘In the context of neo-liberal paradigm of development planning, multi-level planning is expected to make operations cost-effective and remove many implementation blockages.’ — Discuss.",
+   "t": [
+    "GS2.GOV.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS2-17",
+   "n": 17,
+   "q": "The need for cooperation among various service sectors has been an inherent component of development discourse. Partnership bridges the gap among the sectors. It also sets in motion a culture of ‘collaboration’ and ‘team spirit’. In the light of statements above examine India’s development process.",
+   "t": [
+    "GS2.GOV.02"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS2-18",
+   "n": 18,
+   "q": "Performance of welfare schemes that are implemented for vulnerable sections is not so effective due to absence of their awareness and active involvement at all stages of policy process. — Discuss.",
+   "t": [
+    "GS2.GOV.03"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS2-19",
+   "n": 19,
+   "q": "‘The long-sustained image of India as a leader of the oppressed and marginalised nations has disappeared on account of its new found role in the emerging global order.’ Elaborate.",
+   "t": [
+    "GS2.IR.02"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Elaborate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS2-20",
+   "n": 20,
+   "q": "“What introduces friction into the ties between India and the United States is that Washington is still unable to find for India a position in its global strategy, which would satisfy India’s national self-esteem and ambitions.’ Explain with suitable examples.",
+   "t": [
+    "GS2.IR.02"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Explain",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

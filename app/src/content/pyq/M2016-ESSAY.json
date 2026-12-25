@@ -1,0 +1,137 @@
+{
+ "id": "M2016-ESSAY",
+ "stage": "mains",
+ "year": 2016,
+ "paper": "ESSAY",
+ "exam": "Civil Services (Main) Examination, 2016",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/essay-compulsory-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2016-ESSAY-1",
+   "n": 1,
+   "section": "A",
+   "q": "If development is not engendered, it is endangered",
+   "t": [
+    "ESSAY.TH.03"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-ESSAY-2",
+   "n": 2,
+   "section": "A",
+   "q": "Need brings greed, if greed increases it spoils breed",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-ESSAY-3",
+   "n": 3,
+   "section": "A",
+   "q": "Water disputes between States in federal India",
+   "t": [
+    "ESSAY.TH.04"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-ESSAY-4",
+   "n": 4,
+   "section": "A",
+   "q": "Innovation is the key determinant of economic growth and social welfare",
+   "t": [
+    "ESSAY.TH.05",
+    "ESSAY.TH.06"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-ESSAY-5",
+   "n": 5,
+   "section": "B",
+   "q": "Cooperative federalism: Myth or reality",
+   "t": [
+    "ESSAY.TH.04"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-ESSAY-6",
+   "n": 6,
+   "section": "B",
+   "q": "Cyberspace and Internet: Blessing or curse to the human civilization in the long run",
+   "t": [
+    "ESSAY.TH.06"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-ESSAY-7",
+   "n": 7,
+   "section": "B",
+   "q": "Near jobless growth in India: An anomaly or an outcome of economic reforms",
+   "t": [
+    "ESSAY.TH.05"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-ESSAY-8",
+   "n": 8,
+   "section": "B",
+   "q": "Digital economy: A leveller or a source of economic inequality",
+   "t": [
+    "ESSAY.TH.05",
+    "ESSAY.TH.06"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

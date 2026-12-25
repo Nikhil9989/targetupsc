@@ -1,0 +1,472 @@
+{
+ "id": "M2022-PSIR1",
+ "stage": "mains",
+ "year": 2022,
+ "paper": "PSIR1",
+ "exam": "Civil Services (Main) Examination, 2022",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-ir-paper-i-1-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2022-PSIR1-1a",
+   "n": 1,
+   "part": "a",
+   "section": "A",
+   "q": "Systems Approach",
+   "t": [
+    "PSIR1.A.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-1b",
+   "n": 1,
+   "part": "b",
+   "section": "A",
+   "q": "Cultural Relativism",
+   "t": [
+    "PSIR1.A.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-1c",
+   "n": 1,
+   "part": "c",
+   "section": "A",
+   "q": "“Revolution in Permanence”",
+   "t": [
+    "PSIR1.A.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-1d",
+   "n": 1,
+   "part": "d",
+   "section": "A",
+   "q": "Bases of Power",
+   "t": [
+    "PSIR1.A.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-1e",
+   "n": 1,
+   "part": "e",
+   "section": "A",
+   "q": "Locke’s Social Contract",
+   "t": [
+    "PSIR1.A.11"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-2a",
+   "n": 2,
+   "part": "a",
+   "section": "A",
+   "q": "Factors like community, culture and nation weaken the hegemony of neo-liberalism today. Discuss.",
+   "t": [
+    "PSIR1.A.08",
+    "PSIR1.A.02"
+   ],
+   "marks": 20,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-2b",
+   "n": 2,
+   "part": "b",
+   "section": "A",
+   "q": "“Equality of estates caused equality of power, and equality of power is liberty.” Comment.",
+   "t": [
+    "PSIR1.A.04"
+   ],
+   "marks": 15,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-2c",
+   "n": 2,
+   "part": "c",
+   "section": "A",
+   "q": "Elitist theory of democracy denies the possibility of democracy as ‘rule of the people’. Elucidate.",
+   "t": [
+    "PSIR1.A.06"
+   ],
+   "marks": 15,
+   "directive": "Elucidate",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-3a",
+   "n": 3,
+   "part": "a",
+   "section": "A",
+   "q": "Examine the liberal theory of State in contemporary politics.",
+   "t": [
+    "PSIR1.A.02"
+   ],
+   "marks": 20,
+   "directive": "Examine",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-3b",
+   "n": 3,
+   "part": "b",
+   "section": "A",
+   "q": "Human Rights are complex and contested social practice that organises relations between individuals, society and the State. Comment.",
+   "t": [
+    "PSIR1.A.05"
+   ],
+   "marks": 15,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-3c",
+   "n": 3,
+   "part": "c",
+   "section": "A",
+   "q": "Individualism is inherent in Hobbes’ absolutist ideology. Comment.",
+   "t": [
+    "PSIR1.A.11"
+   ],
+   "marks": 15,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-4a",
+   "n": 4,
+   "part": "a",
+   "section": "A",
+   "q": "Dr. Ambedkar’s idea of social justice leads to ‘egalitarian justice’ as compared to Rawls’ ‘justice as fairness’ which aims at the notion of ‘pure procedural justice’. Comment.",
+   "t": [
+    "PSIR1.A.03",
+    "PSIR1.A.10"
+   ],
+   "marks": 20,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-4b",
+   "n": 4,
+   "part": "b",
+   "section": "A",
+   "q": "“The Panchayats with Gram Sabhas should be so organised as to identify the resources locally available for the development in agricultural and industrial sectors.” Examine the statement in the context of Gram Swaraj.",
+   "t": [
+    "PSIR1.A.10"
+   ],
+   "marks": 15,
+   "directive": "Examine",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-4c",
+   "n": 4,
+   "part": "c",
+   "section": "A",
+   "q": "Examine the entitlement theory of justice.",
+   "t": [
+    "PSIR1.A.03"
+   ],
+   "marks": 15,
+   "directive": "Examine",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-5a",
+   "n": 5,
+   "part": "a",
+   "section": "B",
+   "q": "Analyse the workers’ movement in India in the pre-Independence period.",
+   "t": [
+    "PSIR1.B.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Analyse",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-5b",
+   "n": 5,
+   "part": "b",
+   "section": "B",
+   "q": "The Preamble of the Indian Constitution reflects itself as a ‘social contract’. Elucidate.",
+   "t": [
+    "PSIR1.B.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Elucidate",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-5c",
+   "n": 5,
+   "part": "c",
+   "section": "B",
+   "q": "Legislative Council is a house without any effective powers. Comment.",
+   "t": [
+    "PSIR1.B.06"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-5d",
+   "n": 5,
+   "part": "d",
+   "section": "B",
+   "q": "How far is the National Commission for Backward Classes an empowered body? Assess its role in the context of rising demand for backwardness among dominant communities.",
+   "t": [
+    "PSIR1.B.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Assess",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-5e",
+   "n": 5,
+   "part": "e",
+   "section": "B",
+   "q": "High concentration of economic activities and consumption patterns in post-liberalisation period has led to the failure of environmental movements in India. Elucidate.",
+   "t": [
+    "PSIR1.B.13"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Elucidate",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-6a",
+   "n": 6,
+   "part": "a",
+   "section": "B",
+   "q": "Electoral behaviour of voters is governed more by the social and economic factors than the political factors. Explain.",
+   "t": [
+    "PSIR1.B.12"
+   ],
+   "marks": 20,
+   "directive": "Explain",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-6b",
+   "n": 6,
+   "part": "b",
+   "section": "B",
+   "q": "The Doctrine of Basic Structure of the Constitution has enhanced the power of judicial review of the Supreme Court. Examine.",
+   "t": [
+    "PSIR1.B.04"
+   ],
+   "marks": 15,
+   "directive": "Examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-6c",
+   "n": 6,
+   "part": "c",
+   "section": "B",
+   "q": "Discuss the composition and functions of the Inter-State Council. To what extent has this body been successful in achieving its objectives?",
+   "t": [
+    "PSIR1.B.09"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-7a",
+   "n": 7,
+   "part": "a",
+   "section": "B",
+   "q": "Examine the unique features of the 73rd Constitutional Amendment. Do you think this Amendment would contribute in achieving the goal of empowerment of marginalised sections of the society?",
+   "t": [
+    "PSIR1.B.07"
+   ],
+   "marks": 20,
+   "directive": "Examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-7b",
+   "n": 7,
+   "part": "b",
+   "section": "B",
+   "q": "The Speaker represents the freedom and dignity of the House. Examine.",
+   "t": [
+    "PSIR1.B.05"
+   ],
+   "marks": 15,
+   "directive": "Examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-7c",
+   "n": 7,
+   "part": "c",
+   "section": "B",
+   "q": "Discuss the policy initiatives of the Fourteenth Finance Commission aimed towards promoting and strengthening agricultural development in India.",
+   "t": [
+    "PSIR1.B.08",
+    "PSIR1.B.10"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-8a",
+   "n": 8,
+   "part": "a",
+   "section": "B",
+   "q": "Ethnicity is the underlying cause which poses a great challenge in the resolution of the problems in the North-East region of India. Comment.",
+   "t": [
+    "PSIR1.B.11"
+   ],
+   "marks": 20,
+   "directive": "Comment",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-8b",
+   "n": 8,
+   "part": "b",
+   "section": "B",
+   "q": "The making of the Indian Constitution is described as an attempt towards ‘social revolution’. Comment.",
+   "t": [
+    "PSIR1.B.03"
+   ],
+   "marks": 15,
+   "directive": "Comment",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2022-PSIR1-8c",
+   "n": 8,
+   "part": "c",
+   "section": "B",
+   "q": "How far is it correct that the regional parties have strengthened Indian democracy and federal system? Substantiate your answer with suitable examples.",
+   "t": [
+    "PSIR1.B.12",
+    "PSIR1.B.09"
+   ],
+   "marks": 15,
+   "directive": "Substantiate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  }
+ ]
+}

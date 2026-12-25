@@ -1,0 +1,462 @@
+{
+ "id": "M2024-PSIR1",
+ "stage": "mains",
+ "year": 2024,
+ "paper": "PSIR1",
+ "exam": "Civil Services(Main) Examination, 2024",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-international-relations-paper-i-2.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2024-PSIR1-1a",
+   "n": 1,
+   "part": "a",
+   "section": "A",
+   "q": "Behavioural approach to Political Science",
+   "t": [
+    "PSIR1.A.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-1b",
+   "n": 1,
+   "part": "b",
+   "section": "A",
+   "q": "Pluralist theory of State",
+   "t": [
+    "PSIR1.A.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-1c",
+   "n": 1,
+   "part": "c",
+   "section": "A",
+   "q": "Locke’s views on Revolution",
+   "t": [
+    "PSIR1.A.11"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-1d",
+   "n": 1,
+   "part": "d",
+   "section": "A",
+   "q": "Decline of Liberalism",
+   "t": [
+    "PSIR1.A.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-1e",
+   "n": 1,
+   "part": "e",
+   "section": "A",
+   "q": "Linkage between Power and Hegemony",
+   "t": [
+    "PSIR1.A.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-2a",
+   "n": 2,
+   "part": "a",
+   "section": "A",
+   "q": "Elucidate the meanings inherent in the term ‘political’ with appropriate illustrations.",
+   "t": [
+    "PSIR1.A.01"
+   ],
+   "marks": 20,
+   "directive": "Elucidate",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-2b",
+   "n": 2,
+   "part": "b",
+   "section": "A",
+   "q": "Marxism is a political theory of action demanding strict compliance with its core principles. Comment.",
+   "t": [
+    "PSIR1.A.08"
+   ],
+   "marks": 15,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-2c",
+   "n": 2,
+   "part": "c",
+   "section": "A",
+   "q": "The nature of relationship between equality of democratic citizenship and liberty of citizens is influenced by economic equality. Comment.",
+   "t": [
+    "PSIR1.A.04"
+   ],
+   "marks": 15,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-3a",
+   "n": 3,
+   "part": "a",
+   "section": "A",
+   "q": "The debate on human rights is caught between the limitations of both universalism and cultural relativism. Comment.",
+   "t": [
+    "PSIR1.A.05"
+   ],
+   "marks": 20,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-3b",
+   "n": 3,
+   "part": "b",
+   "section": "A",
+   "q": "Deliberative democracy seeks to promote democratic decision making about public issues among the citizens. Discuss.",
+   "t": [
+    "PSIR1.A.06"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-3c",
+   "n": 3,
+   "part": "c",
+   "section": "A",
+   "q": "Dharmashastra presents a duty-centric worldview for individuals and communities. Comment.",
+   "t": [
+    "PSIR1.A.09"
+   ],
+   "marks": 15,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-4a",
+   "n": 4,
+   "part": "a",
+   "section": "A",
+   "q": "Legitimacy adds positive value to political authority and obligation. Discuss.",
+   "t": [
+    "PSIR1.A.07"
+   ],
+   "marks": 20,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-4b",
+   "n": 4,
+   "part": "b",
+   "section": "A",
+   "q": "Critically examine Plato’s theory of Forms.",
+   "t": [
+    "PSIR1.A.11"
+   ],
+   "marks": 15,
+   "directive": "Critically examine",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-4c",
+   "n": 4,
+   "part": "c",
+   "section": "A",
+   "q": "Manabendra Nath Roy’s political thought highlighted the humanistic aspects of Marxism. Discuss.",
+   "t": [
+    "PSIR1.A.10"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-5a",
+   "n": 5,
+   "part": "a",
+   "section": "B",
+   "q": "Constitutional morality in the Indian Constitution",
+   "t": [
+    "PSIR1.B.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-5b",
+   "n": 5,
+   "part": "b",
+   "section": "B",
+   "q": "Objective Resolution of the Constituent Assembly",
+   "t": [
+    "PSIR1.B.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-5c",
+   "n": 5,
+   "part": "c",
+   "section": "B",
+   "q": "Legal remedies in Part III of the Constitution of India",
+   "t": [
+    "PSIR1.B.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-5d",
+   "n": 5,
+   "part": "d",
+   "section": "B",
+   "q": "Relevance of the Legislative Council",
+   "t": [
+    "PSIR1.B.06"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-5e",
+   "n": 5,
+   "part": "e",
+   "section": "B",
+   "q": "Women’s role in anti-arrack movement",
+   "t": [
+    "PSIR1.B.13"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-6a",
+   "n": 6,
+   "part": "a",
+   "section": "B",
+   "q": "How far do you agree that the Directive Principles of State Policy are more fundamental than the Fundamental Rights in meeting socio-economic justice as mentioned in the Preamble of the Constitution?",
+   "t": [
+    "PSIR1.B.04"
+   ],
+   "marks": 20,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-6b",
+   "n": 6,
+   "part": "b",
+   "section": "B",
+   "q": "Explain the structure and functions of the National Commission for Women.",
+   "t": [
+    "PSIR1.B.08"
+   ],
+   "marks": 15,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-6c",
+   "n": 6,
+   "part": "c",
+   "section": "B",
+   "q": "The legacy of the Planning Commission still has a bearing on India’s development policies. Discuss.",
+   "t": [
+    "PSIR1.B.10"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-7a",
+   "n": 7,
+   "part": "a",
+   "section": "B",
+   "q": "Discuss the contribution of the Dalit struggle to establish egalitarianism in Indian society during freedom movement.",
+   "t": [
+    "PSIR1.B.02"
+   ],
+   "marks": 20,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-7b",
+   "n": 7,
+   "part": "b",
+   "section": "B",
+   "q": "The blueprint of Gram Swaraj is the key to understand the Gandhian perspective on planning. Discuss.",
+   "t": [
+    "PSIR1.B.10"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-7c",
+   "n": 7,
+   "part": "c",
+   "section": "B",
+   "q": "Critically assess the role of pressure groups in the decision-making process of the government.",
+   "t": [
+    "PSIR1.B.12"
+   ],
+   "marks": 15,
+   "directive": "Critically assess",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-8a",
+   "n": 8,
+   "part": "a",
+   "section": "B",
+   "q": "Discuss the role of environmental movements in shaping the environmental governance in India.",
+   "t": [
+    "PSIR1.B.13"
+   ],
+   "marks": 20,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-8b",
+   "n": 8,
+   "part": "b",
+   "section": "B",
+   "q": "“Relative deprivation is a major source of ethnic conflict.” Elaborate the statement with relevant examples.",
+   "t": [
+    "PSIR1.B.11"
+   ],
+   "marks": 15,
+   "directive": "Elaborate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR1-8c",
+   "n": 8,
+   "part": "c",
+   "section": "B",
+   "q": "Gram Sabha in the Panchayati Raj system is a forum which gives expression to the collective wisdom, aspirations and the will of the people. Comment.",
+   "t": [
+    "PSIR1.B.07"
+   ],
+   "marks": 15,
+   "directive": "Comment",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  }
+ ]
+}

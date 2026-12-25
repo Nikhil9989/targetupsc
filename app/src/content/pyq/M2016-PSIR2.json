@@ -1,0 +1,473 @@
+{
+ "id": "M2016-PSIR2",
+ "stage": "mains",
+ "year": 2016,
+ "paper": "PSIR2",
+ "exam": "Civil Services (Main) Examination, 2016",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-ir-paper-ii-1-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2016-PSIR2-1a",
+   "n": 1,
+   "part": "a",
+   "section": "A",
+   "q": "Critically examine the Marxist aspect of political economy approach to the study of comparative politics.",
+   "t": [
+    "PSIR2.A.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Critically examine",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-1b",
+   "n": 1,
+   "part": "b",
+   "section": "A",
+   "q": "Comment on the decline of political parties and examine whether new social movements shall be alternative strategy for establishing link between government and society.",
+   "t": [
+    "PSIR2.A.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-1c",
+   "n": 1,
+   "part": "c",
+   "section": "A",
+   "q": "Discuss the impact of globalization on the internal functioning of the state.",
+   "t": [
+    "PSIR2.A.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-1d",
+   "n": 1,
+   "part": "d",
+   "section": "A",
+   "q": "Critically examine the functional and system approaches to the study of international relations.",
+   "t": [
+    "PSIR2.A.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Critically examine",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-1e",
+   "n": 1,
+   "part": "e",
+   "section": "A",
+   "q": "“A combination of internal pressures (ethnic and regional forces) and external threats (EU, UN, TNC, global market, etc.) has produced what is commonly referred to as a ‘crisis of the nation-state’.” Elaborate.",
+   "t": [
+    "PSIR2.A.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Elaborate",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-2a",
+   "n": 2,
+   "part": "a",
+   "section": "A",
+   "q": "Why does global human security need to be emphasized along with economic security? Explain with examples.",
+   "t": [
+    "PSIR2.A.13"
+   ],
+   "marks": 20,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-2b",
+   "n": 2,
+   "part": "b",
+   "section": "A",
+   "q": "Do you endorse that the United Nations needs major changes in its structures and functioning? Suggest the changes for efficient improvements.",
+   "t": [
+    "PSIR2.A.11"
+   ],
+   "marks": 15,
+   "directive": "Suggest",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-2c",
+   "n": 2,
+   "part": "c",
+   "section": "A",
+   "q": "Discuss the evolution of non-proliferation of nuclear weapons in the post-Cold War period.",
+   "t": [
+    "PSIR2.A.13"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-3a",
+   "n": 3,
+   "part": "a",
+   "section": "A",
+   "q": "“The IMF, World Bank, G-7, GATT and other structures are designed to serve the interests of TNCs, banks and investment firms in a ‘new imperial age’.” Substantiate with examples of governance of new world order.",
+   "t": [
+    "PSIR2.A.10"
+   ],
+   "marks": 20,
+   "directive": "Substantiate",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-3b",
+   "n": 3,
+   "part": "b",
+   "section": "A",
+   "q": "Examine in brief the rise and fall of the Cold War.",
+   "t": [
+    "PSIR2.A.07"
+   ],
+   "marks": 15,
+   "directive": "Examine",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-3c",
+   "n": 3,
+   "part": "c",
+   "section": "A",
+   "q": "How does the regionalism shape the world politics? Explain with examples.",
+   "t": [
+    "PSIR2.A.12"
+   ],
+   "marks": 15,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-4a",
+   "n": 4,
+   "part": "a",
+   "section": "A",
+   "q": "Explain the instruments and methods devised for the promotion of national interest.",
+   "t": [
+    "PSIR2.A.06"
+   ],
+   "marks": 20,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-4b",
+   "n": 4,
+   "part": "b",
+   "section": "A",
+   "q": "“The notion of balance of power is notoriously full of confusion.” In the light of this quotation, do you think that the concept of balance of power is relevant?",
+   "t": [
+    "PSIR2.A.06"
+   ],
+   "marks": 15,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-4c",
+   "n": 4,
+   "part": "c",
+   "section": "A",
+   "q": "Do interest groups help to promote democracy or to undermine it? Give your opinion.",
+   "t": [
+    "PSIR2.A.03"
+   ],
+   "marks": 15,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-5a",
+   "n": 5,
+   "part": "a",
+   "section": "B",
+   "q": "Which determinant factors play an important role in making India’s foreign policy? Illustrate with examples.",
+   "t": [
+    "PSIR2.B.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Illustrate",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-5b",
+   "n": 5,
+   "part": "b",
+   "section": "B",
+   "q": "Comment on India’s contribution to Non-Alignment Movement and its contemporary relevance.",
+   "t": [
+    "PSIR2.B.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-5c",
+   "n": 5,
+   "part": "c",
+   "section": "B",
+   "q": "Illustrate the main causes of tension between India and China. Suggest the possibilities of improving relationship.",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Suggest",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-5d",
+   "n": 5,
+   "part": "d",
+   "section": "B",
+   "q": "Critically analyze India’s nuclear policy.",
+   "t": [
+    "PSIR2.B.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Critically analyze",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-5e",
+   "n": 5,
+   "part": "e",
+   "section": "B",
+   "q": "“Sometimes we visualize that SAARC’s efforts come to halt because of various impediments to regional cooperation.” Elaborate with reasonable examples of impediments.",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Elaborate",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-6a",
+   "n": 6,
+   "part": "a",
+   "section": "B",
+   "q": "Explain Britain’s ouster from EU and bring out its consequences on world economy in general and India in particular.",
+   "t": [
+    "PSIR2.A.12",
+    "PSIR2.B.05"
+   ],
+   "marks": 20,
+   "directive": "Explain",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-6b",
+   "n": 6,
+   "part": "b",
+   "section": "B",
+   "q": "Comment on India’s growing relationship with USA in the background of constrained relations between India and China.",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 15,
+   "directive": "Comment",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-6c",
+   "n": 6,
+   "part": "c",
+   "section": "B",
+   "q": "Critically analyze China’s role in international politics against India’s demand for permanent seat in UN Security Council.",
+   "t": [
+    "PSIR2.B.06"
+   ],
+   "marks": 15,
+   "directive": "Critically analyze",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-7a",
+   "n": 7,
+   "part": "a",
+   "section": "B",
+   "q": "Examine the main problems and challenges involved in looking after environmental concerns in world politics.",
+   "t": [
+    "PSIR2.A.13"
+   ],
+   "marks": 20,
+   "directive": "Examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-7b",
+   "n": 7,
+   "part": "b",
+   "section": "B",
+   "q": "Explain the concept of the North-South divide and suggest how structural inequalities between the high wage, high investment industrial North and low wage, low investment predominantly rural South can be reduced.",
+   "t": [
+    "PSIR2.A.10",
+    "PSIR2.B.04"
+   ],
+   "marks": 15,
+   "directive": "Explain",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-7c",
+   "n": 7,
+   "part": "c",
+   "section": "B",
+   "q": "Discuss the positive and negative impacts of Soviet Union’s disintegration on developing nations.",
+   "t": [
+    "PSIR2.A.09"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-8a",
+   "n": 8,
+   "part": "a",
+   "section": "B",
+   "q": "Explain the socio-economic impacts of arms race and identify the obstacles in the way of disarmament.",
+   "t": [
+    "PSIR2.A.07"
+   ],
+   "marks": 20,
+   "directive": "Explain",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-8b",
+   "n": 8,
+   "part": "b",
+   "section": "B",
+   "q": "What are the hopes and aspirations of ‘Look East Policy’ of India? Explain.",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 15,
+   "directive": "Explain",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2016-PSIR2-8c",
+   "n": 8,
+   "part": "c",
+   "section": "B",
+   "q": "Discuss the shift of India’s foreign policy towards Pakistan in the light of Pathankot incident.",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  }
+ ]
+}

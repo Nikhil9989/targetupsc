@@ -1,0 +1,318 @@
+{
+ "id": "M2019-GS1",
+ "stage": "mains",
+ "year": 2019,
+ "paper": "GS1",
+ "exam": "Civil Services (Main) Examination, 2019",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-12-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2019-GS1-1",
+   "n": 1,
+   "q": "Highlight the Central Asian and Greco-Bactrian elements in the Gandhara art.",
+   "t": [
+    "GS1.ART.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Highlight",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS1-2",
+   "n": 2,
+   "q": "The 1857 Uprising was the culmination of the recurrent big and small local rebellions that had occurred in the preceding hundred years of British rule. Elucidate.",
+   "t": [
+    "GS1.MOD.04",
+    "GS1.MOD.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Elucidate",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS1-3",
+   "n": 3,
+   "q": "Examine the linkages between the nineteenth century’s ‘Indian Renaissance’ and the emergence of national identity.",
+   "t": [
+    "GS1.MOD.03",
+    "GS1.MOD.06"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Examine",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS1-4",
+   "n": 4,
+   "q": "Assess the impact of global warming on the coral life system with examples.",
+   "t": [
+    "GS1.GEO.15",
+    "GS3.ENV.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Assess",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS1-5",
+   "n": 5,
+   "q": "Discuss the causes of depletion of mangroves and explain their importance in maintaining coastal ecology.",
+   "t": [
+    "GS1.GEO.15",
+    "GS3.ENV.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS1-6",
+   "n": 6,
+   "q": "Can the strategy of regional resource-based manufacturing help in promoting employment in India?",
+   "t": [
+    "GS1.GEO.13",
+    "GS3.ECO.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS1-7",
+   "n": 7,
+   "q": "Discuss the factors for localisation of agro-based food processing industries of North-West India.",
+   "t": [
+    "GS1.GEO.13",
+    "GS3.AGR.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS1-8",
+   "n": 8,
+   "q": "What makes the Indian society unique in sustaining its culture? Discuss.",
+   "t": [
+    "GS1.SOC.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS1-9",
+   "n": 9,
+   "q": "“Empowering women is the key to control population growth.” Discuss.",
+   "t": [
+    "GS1.SOC.03",
+    "GS1.SOC.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS1-10",
+   "n": 10,
+   "q": "What are the challenges to our cultural practices in the name of secularism?",
+   "t": [
+    "GS1.SOC.10"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS1-11",
+   "n": 11,
+   "q": "Many voices had strengthened and enriched the nationalist movement during the Gandhian phase. Elaborate.",
+   "t": [
+    "GS1.MOD.08",
+    "GS1.MOD.11"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Elaborate",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS1-12",
+   "n": 12,
+   "q": "Assess the role of British imperial power in complicating the process of transfer of power during the 1940s.",
+   "t": [
+    "GS1.MOD.12"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Assess",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS1-13",
+   "n": 13,
+   "q": "Explain how the foundations of the modern world were laid by the American and French Revolutions.",
+   "t": [
+    "GS1.WH.02"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS1-14",
+   "n": 14,
+   "q": "What is water stress? How and why does it differ regionally in India?",
+   "t": [
+    "GS1.GEO.15"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS1-15",
+   "n": 15,
+   "q": "How can the mountain ecosystem be restored from the negative impact of development initiatives and tourism?",
+   "t": [
+    "GS1.GEO.15",
+    "GS3.ENV.03"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS1-16",
+   "n": 16,
+   "q": "How is efficient and affordable urban mass transport key to the rapid economic development of India?",
+   "t": [
+    "GS1.SOC.05",
+    "GS3.ECO.11"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS1-17",
+   "n": 17,
+   "q": "How do ocean currents and water masses differ in their impacts on marine life and coastal environment? Give suitable examples.",
+   "t": [
+    "GS1.GEO.06"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS1-18",
+   "n": 18,
+   "q": "Do we have cultural pockets of small India all over the nation? Elaborate with examples.",
+   "t": [
+    "GS1.SOC.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Elaborate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS1-19",
+   "n": 19,
+   "q": "What are the continued challenges for women in India against time and space?",
+   "t": [
+    "GS1.SOC.02"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS1-20",
+   "n": 20,
+   "q": "Are we losing our local identity for the global identity? Discuss.",
+   "t": [
+    "GS1.SOC.06"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

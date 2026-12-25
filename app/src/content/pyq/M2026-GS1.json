@@ -1,0 +1,324 @@
+{
+ "id": "M2026-GS1",
+ "stage": "mains",
+ "year": 2026,
+ "paper": "GS1",
+ "exam": "Civil Services (Main) Examination, 2026",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/09/QP-CSM-26-010926-GENERAL-STUDIES-PAPER-I-2.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2026-GS1-1",
+   "n": 1,
+   "q": "Analyze the importance of Ashokan inscriptions for reconstructing Mauryan history.",
+   "t": [
+    "PRE.AHM.03",
+    "GS1.ART.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Analyze",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS1-2",
+   "n": 2,
+   "q": "Discuss the impact of Macaulay’s Minute on colonial administration and education in India.",
+   "t": [
+    "GS1.MOD.13"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS1-3",
+   "n": 3,
+   "q": "The significance of the Gandhian movements lay in the masses they mobilized. Elucidate.",
+   "t": [
+    "GS1.MOD.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Elucidate",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS1-4",
+   "n": 4,
+   "q": "What is the Fujiwhara effect? Explain its impact on the movement and intensity of tropical cyclones.",
+   "t": [
+    "GS1.GEO.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS1-5",
+   "n": 5,
+   "q": "“Tundra regions are ecologically fragile but economically important.” Examine this statement critically.",
+   "t": [
+    "GS1.GEO.11",
+    "GS1.GEO.15"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Examine",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS1-6",
+   "n": 6,
+   "q": "Discuss the role of aeolian processes in desertification and land degradation.",
+   "t": [
+    "GS1.GEO.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS1-7",
+   "n": 7,
+   "q": "“Water resources are both an asset and a source of conflict in South Asia.” Examine this statement giving examples.",
+   "t": [
+    "GS1.GEO.11",
+    "GS2.IR.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Examine",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS1-8",
+   "n": 8,
+   "q": "Unity in diversity remains the defining feature of Indian society despite the challenges from communalism and regionalism. Comment.",
+   "t": [
+    "GS1.SOC.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS1-9",
+   "n": 9,
+   "q": "How do you understand disability? Substantiate the need for inclusive policy framework in India in this regard.",
+   "t": [
+    "GS1.SOC.07",
+    "GS2.GOV.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Substantiate",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS1-10",
+   "n": 10,
+   "q": "Do you think digital technology promotes social empowerment? Explain with examples.",
+   "t": [
+    "GS1.SOC.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS1-11",
+   "n": 11,
+   "q": "Vijayanagara architecture exemplifies the amalgamation of past traditions with contemporary practices. Elucidate with examples.",
+   "t": [
+    "GS1.ART.04",
+    "PRE.AHM.07"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Elucidate",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS1-12",
+   "n": 12,
+   "q": "Linguistic reorganization of Indian States was driven by popular pressure from below. Comment.",
+   "t": [
+    "GS1.POST.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS1-13",
+   "n": 13,
+   "q": "The model of planned economy was adopted in India to address the regional imbalances left behind by colonial rule. Comment.",
+   "t": [
+    "GS1.POST.02",
+    "GS3.ECO.02"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS1-14",
+   "n": 14,
+   "q": "Compare the Loo, Chinook and Foehn winds with respect to their regions of prevalence, their nature and climatic impacts.",
+   "t": [
+    "GS1.GEO.04"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Compare",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS1-15",
+   "n": 15,
+   "q": "Analyze the role of satellite-based technologies in achieving climate-smart agriculture and food security in India.",
+   "t": [
+    "GS1.GEO.14",
+    "GS3.SCI.04",
+    "GS3.AGR.08"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Analyze",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS1-16",
+   "n": 16,
+   "q": "“The centre of global trade is gradually shifting from the Atlantic region to the Indo-Pacific region.” Examine this statement.",
+   "t": [
+    "GS1.GEO.13",
+    "GS1.GEO.16"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS1-17",
+   "n": 17,
+   "q": "Analyze the major drivers of human-induced land-use changes in India and their geographical consequences.",
+   "t": [
+    "GS1.GEO.15"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Analyze",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS1-18",
+   "n": 18,
+   "q": "Is caste disappearing in urban India? Illustrate your answer with examples.",
+   "t": [
+    "GS1.SOC.11"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Illustrate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS1-19",
+   "n": 19,
+   "q": "Critically examine the challenges of demographic transition in contemporary India.",
+   "t": [
+    "GS1.SOC.03"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Critically examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS1-20",
+   "n": 20,
+   "q": "Evaluate the impact of globalization on Indian youths with reference to social, political, economic and cultural spheres.",
+   "t": [
+    "GS1.SOC.06"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Evaluate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

@@ -62,6 +62,10 @@ export const paperLabel = (p: Pick<PyqPaper, 'stage' | 'paper' | 'year'>) => `${
 export const answerSource = (q: PyqQ) =>
   q.ans?.dropped ? 'UPSC dropped this question' : q.ans?.by === 'official' ? 'Answer from UPSC’s official key' : q.ans?.by === 'claude' ? `Answer worked out by Claude (${q.ans.confidence ?? 'medium'} confidence), not yet checked against UPSC’s key` : '';
 
+export const NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+/** UPSC numbers statements 1, 2, 3 in most papers and I, II, III in others; the closing line and the options say which. */
+export const isRoman = (q: Pick<PyqQ, 'st' | 'tail' | 'o'>) => !!q.st?.length && /\bII?\b/.test([q.tail ?? '', ...(q.o ?? [])].join(' '));
+
 /** Prelims PYQs in the quiz's format. Dropped questions and those without a usable answer are left out. */
 export function prelimsQuestions(): (Question & { by: 'official' | 'claude'; srcNote: string })[] {
   const out: (Question & { by: 'official' | 'claude'; srcNote: string })[] = [];
@@ -77,7 +81,7 @@ export function prelimsQuestions(): (Question & { by: 'official' | 'claude'; src
         q: q.q,
         st: q.st,
         tail: q.tail,
-        roman: q.st?.length && /\bI\b|\bII\b/.test(q.tail ?? '') ? 1 : undefined,
+        roman: isRoman(q) ? 1 : undefined,
         o: q.o,
         a: q.a,
         x: [q.x, answerSource(q)].filter(Boolean).join(' · '),

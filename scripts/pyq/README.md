@@ -11,7 +11,20 @@ the quiz (by year) and each topic page ("Asked by UPSC").
 ```bash
 BASE=https://targetupsc-server.vercel.app APP_KEY=... python3 scripts/pyq/build_pyq.py            # everything
 BASE=... APP_KEY=... python3 scripts/pyq/build_pyq.py P2025 M2025-GS2                               # some papers
+python3 scripts/pyq/build_pyq.py --keys                                                             # only apply keys.json to papers already in the app (no server needed)
 python3 -m unittest scripts/pyq/test_build_pyq.py
 ```
 
 Needs `pdftoppm` (poppler) and `tesseract`. Cached under `.pyq-cache/`, so a re-run only redoes what changed.
+
+## How the current bank was made (25 December 2026)
+
+The papers in the app now were read in a Claude session, not through the server: Tesseract read each scan, Claude corrected
+the text against the page images, tagged the topics and answered the Prelims questions. `ocrMatch` is the share of a
+question's words that Tesseract found on the same page.
+
+- In: Prelims GS I 2016 and 2018–2026 (100 questions each), Mains GS I–IV, Essay and PSIR I–II 2016–2026.
+- Not in: Statistics I–II. Tesseract can't read the formulas, so those papers need to be typed from the page images.
+- The first topic ID on a question is its main one. It decides the subject on the Past papers screen
+  (`app/src/content/pyq-subjects.ts`), so each question counts once.
+- Re-running `build_pyq.py` for a paper replaces its file.

@@ -1,0 +1,138 @@
+{
+ "id": "M2021-ESSAY",
+ "stage": "mains",
+ "year": 2021,
+ "paper": "ESSAY",
+ "exam": "Civil Services (Main) Examination, 2021",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/essay-4-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2021-ESSAY-1",
+   "n": 1,
+   "section": "A",
+   "q": "The process of self-discovery has now been technologically outsourced.",
+   "t": [
+    "ESSAY.TH.06",
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-ESSAY-2",
+   "n": 2,
+   "section": "A",
+   "q": "Your perception of me is a reflection of you; my reaction to you is an awareness of me.",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-ESSAY-3",
+   "n": 3,
+   "section": "A",
+   "q": "Philosophy of wantlessness is Utopian, while materialism is a chimera.",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-ESSAY-4",
+   "n": 4,
+   "section": "A",
+   "q": "The real is rational and the rational is real.",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-ESSAY-5",
+   "n": 5,
+   "section": "B",
+   "q": "Hand that rocks the cradle rules the world.",
+   "t": [
+    "ESSAY.TH.03"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-ESSAY-6",
+   "n": 6,
+   "section": "B",
+   "q": "What is research, but a blind date with knowledge!",
+   "t": [
+    "ESSAY.TH.09",
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-ESSAY-7",
+   "n": 7,
+   "section": "B",
+   "q": "History repeats itself, first as a tragedy, second as a farce.",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-ESSAY-8",
+   "n": 8,
+   "section": "B",
+   "q": "There are better practices to “best practices”.",
+   "t": [
+    "ESSAY.TH.04",
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

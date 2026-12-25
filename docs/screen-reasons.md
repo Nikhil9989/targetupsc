@@ -158,6 +158,13 @@ The app used to carry these notes in a "Why it looks like this" footer on every 
 - **Skills, not just topics**: Elimination, calibration and pace decide Prelims as much as facts do (metacognition).
 - **The plan moves with you**: Weak topics get depth-slot time and evening questions; the weaker Optional gets a little more time, changed only on Mondays (dynamic composition, fresh-start effect).
 
+## Past papers by subject
+
+- **One table, subject by year, most asked first**: What UPSC asks most is read in one look, so study time follows marks (salience, preattentive tint, serial position). The number is in every cell; the tint only repeats it.
+- **One subject per question**: Each year’s counts add up to its paper, so the table can be trusted (certainty).
+- **Subject page: years, topics, then questions**: The breakup before the questions tells you what to look for (advance organiser). Pick a year or a topic and only those stay (chunking, Hick’s law).
+- **Practise 10, new ones first, with a tried bar**: One tap to start and a bar that fills (implementation intention, goal-gradient). Misses come back before ones you got right (testing effect).
+
 ## Revise
 
 - **Recall before you see the answer**: Trying to remember strengthens memory far more than rereading (testing effect).

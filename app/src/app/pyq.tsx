@@ -1,5 +1,7 @@
 /**
- * Past papers: every real UPSC question in the bank, by stage, year and paper.
+ * Past papers: every real UPSC question in the bank, by subject or by year and paper.
+ * By subject opens first: one table shows what each subject gets every year, so effort follows marks
+ * (salience, preattentive tint). Subjects are ordered by how much they are asked.
  * One question open at a time (progressive disclosure); Prelims asks for a pick before revealing the answer
  * (retrieval before feedback); each answer says whose it is, so trust is earned, not assumed.
  */
@@ -8,17 +10,20 @@ import { useMemo, useState } from 'react';
 import { Linking, Pressable, View } from 'react-native';
 
 import { Box, Button, Chip, Row, Screen, Section, T } from '@/components/ui';
-import { allPapers, answerSource, PAPER_NAMES, paperLabel, stats, type PyqPaper, type PyqQ } from '@/content/pyq';
+import { allPapers, answerSource, isRoman, NUMERALS, PAPER_NAMES, paperLabel, stats, type PyqPaper, type PyqQ } from '@/content/pyq';
+import { breakup, type Stage } from '@/content/pyq-subjects';
 import { topic } from '@/content/syllabus';
-import { space, usePalette } from '@/theme/tokens';
+import { fonts, radius, space, usePalette } from '@/theme/tokens';
 
 const LET = ['a', 'b', 'c', 'd'];
+const NAME_W = 92;
 
 export default function Pyq() {
   const p = usePalette();
   const papers = allPapers();
   const st = stats();
-  const [stage, setStage] = useState<'prelims' | 'mains'>('prelims');
+  const [view, setView] = useState<'subject' | 'year'>('subject');
+  const [stage, setStage] = useState<Stage>('prelims');
   const years = useMemo(() => [...new Set(papers.filter((x) => x.stage === stage).map((x) => x.year))].sort((a, b) => b - a), [papers, stage]);
   const [year, setYear] = useState<number | null>(null);
   const y = year && years.includes(year) ? year : years[0];
@@ -42,29 +47,91 @@ export default function Pyq() {
   return (
     <Screen back="Practice" title="Past papers">
       <T v="small" style={{ marginTop: space.md }}>
-        {st.prelimsQuestions} Prelims questions ({st.official} with UPSC’s key), {st.mainsQuestions} Mains questions, from UPSC’s own papers
+        {st.prelimsQuestions.toLocaleString('en-IN')} Prelims and {st.mainsQuestions.toLocaleString('en-IN')} Mains questions from UPSC’s own papers
       </T>
+      <Row style={{ marginTop: space.md }}>
+        <Button small kind={view === 'subject' ? 'primary' : 'quiet'} label="By subject" onPress={() => setView('subject')} />
+        <Button small kind={view === 'year' ? 'primary' : 'quiet'} label="By year" onPress={() => setView('year')} />
+      </Row>
       <Row style={{ marginTop: space.md }}>
         <Chip label="Prelims" selected={stage === 'prelims'} onPress={() => (setStage('prelims'), setPaperId(null))} />
         <Chip label="Mains" selected={stage === 'mains'} onPress={() => (setStage('mains'), setPaperId(null))} />
       </Row>
-      <Row style={{ flexWrap: 'wrap', marginTop: 6 }}>
-        {years.map((yy) => (
-          <Chip key={yy} label={String(yy)} selected={yy === y} onPress={() => (setYear(yy), setPaperId(null))} />
-        ))}
-      </Row>
-      {stage === 'mains' ? (
-        <Row style={{ flexWrap: 'wrap', marginTop: 6 }}>
-          {inYear.map((x) => (
-            <Chip key={x.id} label={PAPER_NAMES[x.paper] ?? x.paper} selected={x.id === paper?.id} onPress={() => setPaperId(x.id)} />
-          ))}
-        </Row>
+      {view === 'subject' ? <SubjectTable key={stage} stage={stage} /> : null}
+      {view === 'year' ? (
+        <>
+          <Row style={{ flexWrap: 'wrap', marginTop: 6 }}>
+            {years.map((yy) => (
+              <Chip key={yy} label={String(yy)} selected={yy === y} onPress={() => (setYear(yy), setPaperId(null))} />
+            ))}
+          </Row>
+          {stage === 'mains' ? (
+            <Row style={{ flexWrap: 'wrap', marginTop: 6 }}>
+              {inYear.map((x) => (
+                <Chip key={x.id} label={PAPER_NAMES[x.paper] ?? x.paper} selected={x.id === paper?.id} onPress={() => setPaperId(x.id)} />
+              ))}
+            </Row>
+          ) : null}
+          {paper ? <PaperView key={paper.id} paper={paper} /> : null}
+        </>
       ) : null}
-      {paper ? <PaperView key={paper.id} paper={paper} /> : null}
       <T v="small" style={{ marginTop: space.lg, color: p.mute }}>
         Text is transcribed from UPSC’s scans. Anything marked ⚑ didn’t match a second reading; tap it to open the original.
       </T>
     </Screen>
+  );
+}
+
+/** Subject by year, a number in every cell; the tint only repeats the number (one hue, light to dark). */
+function SubjectTable({ stage }: { stage: Stage }) {
+  const p = usePalette();
+  const b = useMemo(() => breakup(stage), [stage]);
+  const missing = b.years.length ? Array.from({ length: b.years[b.years.length - 1] - b.years[0] }, (_, i) => b.years[0] + i).filter((y) => !b.years.includes(y)) : [];
+  const years = b.years.map((y) => `’${String(y).slice(2)}`);
+  return (
+    <Section title="Questions by subject and year" hint="Most asked first. Tap a subject for its topics and questions.">
+      <Row gap={2}>
+        <View style={{ width: NAME_W }} />
+        {years.map((y) => (
+          <T key={y} v="label" style={{ flex: 1, textAlign: 'center', fontSize: 12 }}>
+            {y}
+          </T>
+        ))}
+      </Row>
+      {b.rows.map((r) => (
+        <Pressable
+          key={r.subject.id}
+          accessibilityRole="button"
+          accessibilityLabel={`${r.subject.name}, ${r.total} questions`}
+          onPress={() => router.push({ pathname: '/past-subject/[id]', params: { id: r.subject.id, stage } })}
+          style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'stretch', gap: 2, marginTop: 2, minHeight: 44, opacity: pressed ? 0.7 : 1 })}>
+          <View style={{ width: NAME_W, justifyContent: 'center', paddingRight: 4 }}>
+            <T v="label" color={p.band} style={{ fontSize: 14, lineHeight: 17 }}>
+              {r.subject.name}
+            </T>
+            <T v="label" style={{ fontFamily: fonts.body, lineHeight: 16 }}>
+              {r.total}
+            </T>
+          </View>
+          {r.byYear.map((n, k) => {
+            const share = Math.min(1, n / b.max);
+            return (
+              <View key={years[k]} style={{ flex: 1, justifyContent: 'center', borderRadius: radius.sm, overflow: 'hidden', backgroundColor: p.soft }}>
+                <View style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, backgroundColor: p.gs, opacity: n ? 0.08 + 0.42 * share : 0 }} />
+                <T v="label" color={n ? p.ink : p.mute} style={{ textAlign: 'center', fontVariant: ['tabular-nums'] }}>
+                  {n || '–'}
+                </T>
+              </View>
+            );
+          })}
+        </Pressable>
+      ))}
+      {missing.length ? (
+        <T v="small" style={{ marginTop: space.md }}>
+          {missing.join(', ')} is not here: UPSC has taken that paper off its website.
+        </T>
+      ) : null}
+    </Section>
   );
 }
 
@@ -79,10 +146,15 @@ function PaperView({ paper }: { paper: PyqPaper }) {
   );
 }
 
-function QRow({ paper, q, open, onToggle }: { paper: PyqPaper; q: PyqQ; open: boolean; onToggle: () => void }) {
+/** A closed row for “Consider the following statements:” shows the first statement, or every row would read the same. */
+const preview = (q: PyqQ) => (q.st?.length && q.q.length < 60 && q.q.endsWith(':') ? `${q.q} ${q.st[0]}` : q.q);
+
+/** One question. `from` names its paper when the list mixes papers. */
+export function QRow({ paper, q, from, open, onToggle }: { paper: PyqPaper; q: PyqQ; from?: string; open: boolean; onToggle: () => void }) {
   const p = usePalette();
   const [pick, setPick] = useState<number | null>(null);
-  const num = `Q${q.n}${q.part ? ` (${q.part})` : ''}`;
+  const roman = isRoman(q);
+  const num = `${from ? `${from}, ` : ''}Q${q.n}${q.part ? ` (${q.part})` : ''}`;
   return (
     <View style={{ borderBottomWidth: 1, borderColor: p.line, paddingVertical: space.sm }}>
       <Pressable accessibilityRole="button" accessibilityLabel={`${num}: ${q.q.slice(0, 80)}`} onPress={onToggle}>
@@ -92,14 +164,14 @@ function QRow({ paper, q, open, onToggle }: { paper: PyqPaper; q: PyqQ; open: bo
           {q.check ? ', ⚑' : ''}
         </T>
         <T v="body" numberOfLines={open ? undefined : 2}>
-          {q.q}
+          {open ? q.q : preview(q)}
         </T>
       </Pressable>
       {open ? (
         <View style={{ marginTop: space.sm }}>
           {q.st?.map((s, k) => (
             <T key={k} v="body" style={{ marginTop: 4 }}>
-              {k + 1}. {s}
+              {roman ? NUMERALS[k] : k + 1}. {s}
             </T>
           ))}
           {q.tail ? (

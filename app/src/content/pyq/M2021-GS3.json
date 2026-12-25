@@ -1,0 +1,307 @@
+{
+ "id": "M2021-GS3",
+ "stage": "mains",
+ "year": 2021,
+ "paper": "GS3",
+ "exam": "Civil Services (Main) Examination, 2021",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iii-3-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2021-GS3-1",
+   "n": 1,
+   "q": "Explain the difference between computing methodology of India’s Gross Domestic Product (GDP) before the year 2015 and after the year 2015.",
+   "t": [
+    "GS3.ECO.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS3-2",
+   "n": 2,
+   "q": "Distinguish between Capital Budget and Revenue Budget. Explain the components of both these Budgets.",
+   "t": [
+    "GS3.ECO.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS3-3",
+   "n": 3,
+   "q": "How did land reforms in some parts of the country help to improve the socio-economic conditions of marginal and small farmers?",
+   "t": [
+    "GS3.AGR.06"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS3-4",
+   "n": 4,
+   "q": "How and to what extent would micro-irrigation help in solving India’s water crisis?",
+   "t": [
+    "GS3.AGR.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS3-5",
+   "n": 5,
+   "q": "How is S-400 air defence system technically superior to any other system presently available in the world?",
+   "t": [
+    "PRE.SCI.05",
+    "GS3.SCI.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS3-6",
+   "n": 6,
+   "q": "Explain the purpose of the Green Grid Initiative launched at World Leaders Summit of the COP26 UN Climate Change Conference in Glasgow in November, 2021. When was this idea first floated in the International Solar Alliance (ISA)?",
+   "t": [
+    "GS3.ENV.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS3-7",
+   "n": 7,
+   "q": "Describe the key points of the revised Global Air Quality Guidelines (AQGs) recently released by the World Health Organisation (WHO). How are these different from its last update in 2005? What changes in India’s National Clean Air Programme are required to achieve these revised standards?",
+   "t": [
+    "GS3.ENV.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Describe",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS3-8",
+   "n": 8,
+   "q": "Discuss about the vulnerability of India to earthquake related hazards. Give examples including the salient features of major disasters caused by earthquakes in different parts of India during the last three decades.",
+   "t": [
+    "GS3.DM.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS3-9",
+   "n": 9,
+   "q": "Discuss how emerging technologies and globalisation contribute to money laundering. Elaborate measures to tackle the problem of money laundering both at national and international levels.",
+   "t": [
+    "GS3.SEC.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Elaborate",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS3-10",
+   "n": 10,
+   "q": "Keeping in view India’s internal security, analyse the impact of cross-border cyber attacks. Also discuss defensive measures against these sophisticated attacks.",
+   "t": [
+    "GS3.SEC.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS3-11",
+   "n": 11,
+   "q": "Do you agree that the Indian economy has recently experienced V-shaped recovery? Give reasons in support of your answer.",
+   "t": [
+    "GS3.ECO.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS3-12",
+   "n": 12,
+   "q": "“Investment in infrastructure is essential for more rapid and inclusive economic growth.” Discuss in the light of India’s experience.",
+   "t": [
+    "GS3.ECO.11"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS3-13",
+   "n": 13,
+   "q": "What are the salient features of the National Food Security Act, 2013? How has the Food Security Bill helped in eliminating hunger and malnutrition in India?",
+   "t": [
+    "GS3.AGR.04"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS3-14",
+   "n": 14,
+   "q": "What are the present challenges before crop diversification? How do emerging technologies provide an opportunity for crop diversification?",
+   "t": [
+    "GS3.AGR.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS3-15",
+   "n": 15,
+   "q": "What are the research and developmental achievements in applied biotechnology? How will these achievements help to uplift the poorer sections of the society?",
+   "t": [
+    "GS3.SCI.05"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS3-16",
+   "n": 16,
+   "q": "The Nobel Prize in Physics of 2014 was jointly awarded to Akasaki, Amano and Nakamura for the invention of Blue LEDs in 1990s. How has this invention impacted the everyday life of human beings?",
+   "t": [
+    "GS3.SCI.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS3-17",
+   "n": 17,
+   "q": "Describe the major outcomes of the 26th session of the Conference of the Parties (COP) to the United Nations Framework Convention on Climate Change (UNFCCC). What are the commitments made by India in this conference?",
+   "t": [
+    "GS3.ENV.04"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Describe",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS3-18",
+   "n": 18,
+   "q": "Describe the various causes and the effects of landslides. Mention the important components of the National Landslide Risk Management Strategy.",
+   "t": [
+    "GS3.DM.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Describe",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS3-19",
+   "n": 19,
+   "q": "Analyse the multidimensional challenges posed by external state and non-state actors, to the internal security of India. Also discuss measures required to be taken to combat these threats.",
+   "t": [
+    "GS3.SEC.02"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Analyse",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS3-20",
+   "n": 20,
+   "q": "Analyse the complexity and intensity of terrorism, its causes, linkages and obnoxious nexus. Also suggest measures required to be taken to eradicate the menace of terrorism.",
+   "t": [
+    "GS3.SEC.06"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Analyse",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

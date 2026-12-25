@@ -1,0 +1,467 @@
+{
+ "id": "M2025-PSIR1",
+ "stage": "mains",
+ "year": 2025,
+ "paper": "PSIR1",
+ "exam": "Civil Services (Main) Examination, 2025",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-international-relation-paper-i-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2025-PSIR1-1a",
+   "n": 1,
+   "part": "a",
+   "section": "A",
+   "q": "Explain the Philosophical approach to the study of Political theory.",
+   "t": [
+    "PSIR1.A.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR1-1b",
+   "n": 1,
+   "part": "b",
+   "section": "A",
+   "q": "Write a note on the relation between equality and liberty from the multi-cultural perspective.",
+   "t": [
+    "PSIR1.A.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR1-1c",
+   "n": 1,
+   "part": "c",
+   "section": "A",
+   "q": "Explain the Macpherson’s view on power.",
+   "t": [
+    "PSIR1.A.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR1-1d",
+   "n": 1,
+   "part": "d",
+   "section": "A",
+   "q": "Mention the difference between Italian and German brands of facism.",
+   "t": [
+    "PSIR1.A.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR1-1e",
+   "n": 1,
+   "part": "e",
+   "section": "A",
+   "q": "Explain briefly the elite theory of democracy.",
+   "t": [
+    "PSIR1.A.06"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR1-2a",
+   "n": 2,
+   "part": "a",
+   "section": "A",
+   "q": "What is the Marxist and liberal approach towards the state? On what grounds the theoretical differences between them are premised? Explain.",
+   "t": [
+    "PSIR1.A.02"
+   ],
+   "marks": 20,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR1-2b",
+   "n": 2,
+   "part": "b",
+   "section": "A",
+   "q": "Karl Popper presents a defence of the open society against its enemies. Elaborate.",
+   "t": [
+    "PSIR1.A.08"
+   ],
+   "marks": 15,
+   "directive": "Elaborate",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR1-2c",
+   "n": 2,
+   "part": "c",
+   "section": "A",
+   "q": "Explain how Rawls used the liberal and egalitarian perspective to develop his concept of distributive justice.",
+   "t": [
+    "PSIR1.A.03"
+   ],
+   "marks": 15,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR1-3a",
+   "n": 3,
+   "part": "a",
+   "section": "A",
+   "q": "Provide a comparative analysis of behavioural and institutional approach to the study of political theory.",
+   "t": [
+    "PSIR1.A.01"
+   ],
+   "marks": 20,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR1-3b",
+   "n": 3,
+   "part": "b",
+   "section": "A",
+   "q": "“State .......... does the greatest harm to mankind by destroying individuality, which lies at the root of all progress.” — Mahatma Gandhi. Elucidate.",
+   "t": [
+    "PSIR1.A.10"
+   ],
+   "marks": 15,
+   "directive": "Elucidate",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-PSIR1-3c",
+   "n": 3,
+   "part": "c",
+   "section": "A",
+   "q": "Explain how the slogan ‘the personal is political’ addresses the issue of women’s oppression and discrimination?",
+   "t": [
+    "PSIR1.A.08"
+   ],
+   "marks": 15,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR1-4a",
+   "n": 4,
+   "part": "a",
+   "section": "A",
+   "q": "The foundational base of western democracy has been shaped by Locke’s ideas of constitutionalism, freedom and property. Elucidate.",
+   "t": [
+    "PSIR1.A.11"
+   ],
+   "marks": 20,
+   "directive": "Elucidate",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR1-4b",
+   "n": 4,
+   "part": "b",
+   "section": "A",
+   "q": "Hannah Arendt analysed a few categories of vita activa. Explain.",
+   "t": [
+    "PSIR1.A.11"
+   ],
+   "marks": 15,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR1-4c",
+   "n": 4,
+   "part": "c",
+   "section": "A",
+   "q": "Do you think that legitimacy acquired by consent or manufactured by indoctrination is an essential element in maintenance of political rule? Justify your answer with relevant examples.",
+   "t": [
+    "PSIR1.A.07"
+   ],
+   "marks": 15,
+   "directive": "Justify",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 0.94
+  },
+  {
+   "id": "M2025-PSIR1-5a",
+   "n": 5,
+   "part": "a",
+   "section": "B",
+   "q": "Explain briefly the role of Peasant Movements after 1857 and before independence.",
+   "t": [
+    "PSIR1.B.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR1-5b",
+   "n": 5,
+   "part": "b",
+   "section": "B",
+   "q": "Write a note on the Dalit perspective of Indian National Movement.",
+   "t": [
+    "PSIR1.B.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR1-5c",
+   "n": 5,
+   "part": "c",
+   "section": "B",
+   "q": "Land reforms programmes led to some constitutional amendments. Comment.",
+   "t": [
+    "PSIR1.B.10",
+    "PSIR1.B.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR1-5d",
+   "n": 5,
+   "part": "d",
+   "section": "B",
+   "q": "Delineate the key factors that have shaped the evolving political landscape in Jammu and Kashmir post 2019.",
+   "t": [
+    "PSIR1.B.09"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR1-5e",
+   "n": 5,
+   "part": "e",
+   "section": "B",
+   "q": "How far has been the National Human Rights Commission successful in achieving its objectives? Comment.",
+   "t": [
+    "PSIR1.B.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 0.93
+  },
+  {
+   "id": "M2025-PSIR1-6a",
+   "n": 6,
+   "part": "a",
+   "section": "B",
+   "q": "Parliamentary committees are indispensable to the legislative process. It provides for the opportunity for cross-pollination between the two chambers of the Parliament. Discuss.",
+   "t": [
+    "PSIR1.B.05"
+   ],
+   "marks": 20,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR1-6b",
+   "n": 6,
+   "part": "b",
+   "section": "B",
+   "q": "Examine the constitutional provisions and nature of advisory jurisdiction of Supreme Court of India. Evaluate your answer with relevant examples.",
+   "t": [
+    "PSIR1.B.05"
+   ],
+   "marks": 15,
+   "directive": "Evaluate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR1-6c",
+   "n": 6,
+   "part": "c",
+   "section": "B",
+   "q": "The recent developments in Indian Politics has not eroded the true spirit of federalism in India. Critically examine this statement with the help of appropriate examples.",
+   "t": [
+    "PSIR1.B.09"
+   ],
+   "marks": 15,
+   "directive": "Critically examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR1-7a",
+   "n": 7,
+   "part": "a",
+   "section": "B",
+   "q": "Enunciate the impediments to women’s participation in local governance in the process of political decentralisation.",
+   "t": [
+    "PSIR1.B.07"
+   ],
+   "marks": 20,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR1-7b",
+   "n": 7,
+   "part": "b",
+   "section": "B",
+   "q": "Caste remains a vital axis for political mobilisation in India. How would the caste census address the aspirations of people? Discuss.",
+   "t": [
+    "PSIR1.B.11"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR1-7c",
+   "n": 7,
+   "part": "c",
+   "section": "B",
+   "q": "There is a debate on the procedure for appointment of the Chief Election Commissioner and Election Commissioners to the Election Commission of India. Analyse its various aspects.",
+   "t": [
+    "PSIR1.B.08"
+   ],
+   "marks": 15,
+   "directive": "Analyse",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR1-8a",
+   "n": 8,
+   "part": "a",
+   "section": "B",
+   "q": "The decision to conduct Population Census-2027 has reopened the debate on delimitation in India. Discuss its various aspects.",
+   "t": [
+    "PSIR1.B.09"
+   ],
+   "marks": 20,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR1-8b",
+   "n": 8,
+   "part": "b",
+   "section": "B",
+   "q": "With reference to Nehruvian perspective of planning and economic development, examine how the early phase of economic planning in India has laid the foundation of modern India’s economic growth.",
+   "t": [
+    "PSIR1.B.10"
+   ],
+   "marks": 15,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR1-8c",
+   "n": 8,
+   "part": "c",
+   "section": "B",
+   "q": "Illustrate with examples how political parties in India have played a crucial role in drawing the historically disadvantaged groups into the mainstream political system.",
+   "t": [
+    "PSIR1.B.12"
+   ],
+   "marks": 15,
+   "directive": "Illustrate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  }
+ ]
+}

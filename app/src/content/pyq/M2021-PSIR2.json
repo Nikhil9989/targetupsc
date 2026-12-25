@@ -1,0 +1,468 @@
+{
+ "id": "M2021-PSIR2",
+ "stage": "mains",
+ "year": 2021,
+ "paper": "PSIR2",
+ "exam": "Civil Services (Main) Examination, 2021",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-international-relations-paper-ii-1-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2021-PSIR2-1a",
+   "n": 1,
+   "part": "a",
+   "section": "A",
+   "q": "Discuss the political economy approach to the comparative analysis of politics.",
+   "t": [
+    "PSIR2.A.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-1b",
+   "n": 1,
+   "part": "b",
+   "section": "A",
+   "q": "“Political parties and pressure groups are sine qua non of democracy.” Comment.",
+   "t": [
+    "PSIR2.A.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-1c",
+   "n": 1,
+   "part": "c",
+   "section": "A",
+   "q": "“Marxist approach to the study of international relations has lost its relevance in the post-cold war era.” Comment.",
+   "t": [
+    "PSIR2.A.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-1d",
+   "n": 1,
+   "part": "d",
+   "section": "A",
+   "q": "What measures have been undertaken by the United Nations for its reforms?",
+   "t": [
+    "PSIR2.A.11"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-1e",
+   "n": 1,
+   "part": "e",
+   "section": "A",
+   "q": "Discuss the five proposals made by India in the recent COP-26 conference held in Glasgow.",
+   "t": [
+    "PSIR2.A.13"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-2a",
+   "n": 2,
+   "part": "a",
+   "section": "A",
+   "q": "“The post-colonial state was thought of an entity that stood outside and above society as an autonomous agency.” Explain.",
+   "t": [
+    "PSIR2.A.02"
+   ],
+   "marks": 20,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-2b",
+   "n": 2,
+   "part": "b",
+   "section": "A",
+   "q": "Discuss the emergence of neo-realism and its basic tenets.",
+   "t": [
+    "PSIR2.A.05"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-2c",
+   "n": 2,
+   "part": "c",
+   "section": "A",
+   "q": "What is ‘complex interdependence’? Discuss the role of transnational actors in the international system.",
+   "t": [
+    "PSIR2.A.05"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-3a",
+   "n": 3,
+   "part": "a",
+   "section": "A",
+   "q": "Explain the impact of electoral systems and cleavages in shaping party systems with reference to developing countries.",
+   "t": [
+    "PSIR2.A.03"
+   ],
+   "marks": 20,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-3b",
+   "n": 3,
+   "part": "b",
+   "section": "A",
+   "q": "What is globalisation? Why is there an intense debate about globalisation and its consequences?",
+   "t": [
+    "PSIR2.A.04"
+   ],
+   "marks": 15,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-3c",
+   "n": 3,
+   "part": "c",
+   "section": "A",
+   "q": "Critically examine the decline of the United States of America as a hegemon and its implications for the changing international political order.",
+   "t": [
+    "PSIR2.A.09"
+   ],
+   "marks": 15,
+   "directive": "Critically examine",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-4a",
+   "n": 4,
+   "part": "a",
+   "section": "A",
+   "q": "The modernization thesis asserts that affluence breeds stable democracy. How do you explain the success of India being the world’s largest democracy as an exceptional case?",
+   "t": [
+    "PSIR2.A.03",
+    "PSIR2.A.02"
+   ],
+   "marks": 20,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-4b",
+   "n": 4,
+   "part": "b",
+   "section": "A",
+   "q": "Explain the success of ASEAN as a regional organisation.",
+   "t": [
+    "PSIR2.A.12"
+   ],
+   "marks": 15,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-4c",
+   "n": 4,
+   "part": "c",
+   "section": "A",
+   "q": "Explain India’s relations with the European Union in the context of Brexit.",
+   "t": [
+    "PSIR2.B.05",
+    "PSIR2.A.12"
+   ],
+   "marks": 15,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-5a",
+   "n": 5,
+   "part": "a",
+   "section": "B",
+   "q": "Discuss the strategic implications of India’s ‘Look East Policy’ transforming into ‘Act East Policy’.",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-5b",
+   "n": 5,
+   "part": "b",
+   "section": "B",
+   "q": "Explain the philosophical foundations of India’s foreign policy.",
+   "t": [
+    "PSIR2.B.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-5c",
+   "n": 5,
+   "part": "c",
+   "section": "B",
+   "q": "Explain India’s position on the waiver of intellectual property rights on COVID-19 vaccines in WTO.",
+   "t": [
+    "PSIR2.B.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-5d",
+   "n": 5,
+   "part": "d",
+   "section": "B",
+   "q": "Write about the growing significance of QUAD.",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-5e",
+   "n": 5,
+   "part": "e",
+   "section": "B",
+   "q": "How does the recent takeover of Afghanistan by Taliban impact India’s strategic interests?",
+   "t": [
+    "PSIR2.B.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-6a",
+   "n": 6,
+   "part": "a",
+   "section": "B",
+   "q": "“Non-alignment was little more than a rational strategy on the part of a materially weak India to maximise its interests with a bipolar distribution of global power.” Comment.",
+   "t": [
+    "PSIR2.B.02"
+   ],
+   "marks": 20,
+   "directive": "Comment",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-6b",
+   "n": 6,
+   "part": "b",
+   "section": "B",
+   "q": "Examine the Geo-strategic points of contention in the bilateral relationship between India and China.",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 15,
+   "directive": "Examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-6c",
+   "n": 6,
+   "part": "c",
+   "section": "B",
+   "q": "Write a brief analysis of the ethnic conflicts and cross-border migrations along India-Myanmar and India-Bangladesh borders.",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 15,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-7a",
+   "n": 7,
+   "part": "a",
+   "section": "B",
+   "q": "Why South Asia is considered as the world’s politically and economically least integrated region? Explain.",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 20,
+   "directive": "Explain",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-7b",
+   "n": 7,
+   "part": "b",
+   "section": "B",
+   "q": "How do the constituent states influence the foreign policy making process in India?",
+   "t": [
+    "PSIR2.B.01"
+   ],
+   "marks": 15,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-7c",
+   "n": 7,
+   "part": "c",
+   "section": "B",
+   "q": "Examine the evolution of India’s role in the global nuclear order.",
+   "t": [
+    "PSIR2.B.07"
+   ],
+   "marks": 15,
+   "directive": "Examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-8a",
+   "n": 8,
+   "part": "a",
+   "section": "B",
+   "q": "‘Relations between India and Russia are rooted in history, mutual trust and mutually beneficial cooperation.’ Discuss.",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 20,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-8b",
+   "n": 8,
+   "part": "b",
+   "section": "B",
+   "q": "Discuss the ‘Sustainable Development Goals’ as set by the United Nations.",
+   "t": [
+    "PSIR2.A.13"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2021-PSIR2-8c",
+   "n": 8,
+   "part": "c",
+   "section": "B",
+   "q": "Identify the drivers of India’s new interest in Africa.",
+   "t": [
+    "PSIR2.B.04"
+   ],
+   "marks": 15,
+   "directive": "Identify",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  }
+ ]
+}

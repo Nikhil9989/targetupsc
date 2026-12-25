@@ -1,0 +1,461 @@
+{
+ "id": "M2023-PSIR2",
+ "stage": "mains",
+ "year": 2023,
+ "paper": "PSIR2",
+ "exam": "Civil Services (Main) Examination, 2023",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-ir-paper-ii-5.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2023-PSIR2-1a",
+   "n": 1,
+   "part": "a",
+   "section": "A",
+   "q": "What are the crucial functions of empirical political theory in Comparative Politics?",
+   "t": [
+    "PSIR2.A.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-1b",
+   "n": 1,
+   "part": "b",
+   "section": "A",
+   "q": "What are the difficulties faced by a political theorist in comparing the States?",
+   "t": [
+    "PSIR2.A.01",
+    "PSIR2.A.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-1c",
+   "n": 1,
+   "part": "c",
+   "section": "A",
+   "q": "How does democratic politics construct citizenship?",
+   "t": [
+    "PSIR2.A.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-1d",
+   "n": 1,
+   "part": "d",
+   "section": "A",
+   "q": "What is the structure and functions of International Court of Justice?",
+   "t": [
+    "PSIR2.A.11"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-1e",
+   "n": 1,
+   "part": "e",
+   "section": "A",
+   "q": "Discuss the structure and functions of UN Security Council.",
+   "t": [
+    "PSIR2.A.11"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-2a",
+   "n": 2,
+   "part": "a",
+   "section": "A",
+   "q": "Discuss the relevance of the normative ethos of the Non-Aligned Movement in magnifying India’s soft power in pursuit of her national interest.",
+   "t": [
+    "PSIR2.A.08"
+   ],
+   "marks": 20,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-2b",
+   "n": 2,
+   "part": "b",
+   "section": "A",
+   "q": "In what ways does the functionalist approach in International relations help in maintaining peace and order in global politics?",
+   "t": [
+    "PSIR2.A.05"
+   ],
+   "marks": 15,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-2c",
+   "n": 2,
+   "part": "c",
+   "section": "A",
+   "q": "How does the regime change and political crisis in Myanmar threaten regional security and peace?",
+   "t": [
+    "PSIR2.A.13",
+    "PSIR2.B.03"
+   ],
+   "marks": 15,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-3a",
+   "n": 3,
+   "part": "a",
+   "section": "A",
+   "q": "“During the Cold War, the Non-Aligned Movement tried to become a ‘Third force’ in World Politics, but failed because it was too large and unwieldy.” Discuss.",
+   "t": [
+    "PSIR2.A.08"
+   ],
+   "marks": 20,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-3b",
+   "n": 3,
+   "part": "b",
+   "section": "A",
+   "q": "Account for the rise of European Union as a highly influential regional organisation.",
+   "t": [
+    "PSIR2.A.12"
+   ],
+   "marks": 15,
+   "directive": "Account for",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-3c",
+   "n": 3,
+   "part": "c",
+   "section": "A",
+   "q": "Narrate the various ways in which rapid environmental degradation is posing a serious threat to human security. Illustrate your answer with suitable examples.",
+   "t": [
+    "PSIR2.A.13"
+   ],
+   "marks": 15,
+   "directive": "Illustrate",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-4a",
+   "n": 4,
+   "part": "a",
+   "section": "A",
+   "q": "Critically examine the impact of Globalisation on the developing countries of the world.",
+   "t": [
+    "PSIR2.A.04"
+   ],
+   "marks": 20,
+   "directive": "Critically examine",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-4b",
+   "n": 4,
+   "part": "b",
+   "section": "A",
+   "q": "What do you mean by offensive and defensive realism?",
+   "t": [
+    "PSIR2.A.05"
+   ],
+   "marks": 15,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-4c",
+   "n": 4,
+   "part": "c",
+   "section": "A",
+   "q": "Discuss the various constraints on American hegemony today. Which of these are likely to become more prominent in the future?",
+   "t": [
+    "PSIR2.A.09"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-5a",
+   "n": 5,
+   "part": "a",
+   "section": "B",
+   "q": "Explain the major features of India’s Foreign Policy in the 21st century.",
+   "t": [
+    "PSIR2.B.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2023-PSIR2-5b",
+   "n": 5,
+   "part": "b",
+   "section": "B",
+   "q": "What are the reasons for lack of ‘regionness’ in South Asia?",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-5c",
+   "n": 5,
+   "part": "c",
+   "section": "B",
+   "q": "Why is the compromise reached at WTO regarding the Covid-19 vaccine manufacturing not a Trade Related Intellectual Property Rights (TRIPS) waiver?",
+   "t": [
+    "PSIR2.B.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-5d",
+   "n": 5,
+   "part": "d",
+   "section": "B",
+   "q": "Why do ethnic conflicts and insurgencies continue to remain major impediments to regional co-operation in South Asia?",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-5e",
+   "n": 5,
+   "part": "e",
+   "section": "B",
+   "q": "What diplomatic steps has India taken to articulate the interests of the Global South in International Politics?",
+   "t": [
+    "PSIR2.B.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-6a",
+   "n": 6,
+   "part": "a",
+   "section": "B",
+   "q": "Arms trade, economic ties and congruent geo-political interests are no longer the three pillars of India – Russia relationship in the emerging strategic context. Comment.",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 20,
+   "directive": "Comment",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-6b",
+   "n": 6,
+   "part": "b",
+   "section": "B",
+   "q": "Discuss the importance of India’s role in UN peacekeeping operations as a ground for its claim to a permanent seat in the UN Security Council.",
+   "t": [
+    "PSIR2.B.06"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-6c",
+   "n": 6,
+   "part": "c",
+   "section": "B",
+   "q": "Quadrilateral Security Dialogue (QUAD) performs an important role in India’s strategic balancing act to withstand the dominance of China in Asia. Discuss.",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-7a",
+   "n": 7,
+   "part": "a",
+   "section": "B",
+   "q": "“India’s Nuclear policy is deeply influenced by its cultural beliefs and the pragmatic approach of its foreign policy.” Discuss.",
+   "t": [
+    "PSIR2.B.07"
+   ],
+   "marks": 20,
+   "directive": "Discuss",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-7b",
+   "n": 7,
+   "part": "b",
+   "section": "B",
+   "q": "What steps has India taken to regain its foothold in Afghanistan since the Taliban has taken over the country in August 2021?",
+   "t": [
+    "PSIR2.B.08"
+   ],
+   "marks": 15,
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-7c",
+   "n": 7,
+   "part": "c",
+   "section": "B",
+   "q": "What are the challenges and limitations in India – Iran relations?",
+   "t": [
+    "PSIR2.B.08"
+   ],
+   "marks": 15,
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-8a",
+   "n": 8,
+   "part": "a",
+   "section": "B",
+   "q": "What are the external determinants of the Foreign Policy of a State?",
+   "t": [
+    "PSIR2.B.01"
+   ],
+   "marks": 20,
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-8b",
+   "n": 8,
+   "part": "b",
+   "section": "B",
+   "q": "Discuss the significance of “West Asia Quad” in the light of India’s ‘Look West’ policy.",
+   "t": [
+    "PSIR2.B.08"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR2-8c",
+   "n": 8,
+   "part": "c",
+   "section": "B",
+   "q": "Discuss the major drivers of India’s interests in Africa.",
+   "t": [
+    "PSIR2.B.04"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  }
+ ]
+}

@@ -1,0 +1,330 @@
+{
+ "id": "M2019-GS4",
+ "stage": "mains",
+ "year": 2019,
+ "paper": "GS4",
+ "exam": "Civil Services (Main) Examination, 2019",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iv-5-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2019-GS4-1a",
+   "n": 1,
+   "part": "a",
+   "section": "A",
+   "q": "What are the basic principles of public life? Illustrate any three of these with suitable examples.",
+   "t": [
+    "GS4.ETH.10"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Illustrate",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS4-1b",
+   "n": 1,
+   "part": "b",
+   "section": "A",
+   "q": "What do you understand by the term ‘public servant’? Reflect on the expected role of public servant.",
+   "t": [
+    "GS4.ETH.10"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS4-2a",
+   "n": 2,
+   "part": "a",
+   "section": "A",
+   "q": "Effective utilization of public funds is crucial to meet development goals. Critically examine the reasons for under-utilization and mis-utilization of public funds and their implications.",
+   "t": [
+    "GS4.ETH.20"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Critically examine",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS4-2b",
+   "n": 2,
+   "part": "b",
+   "section": "A",
+   "q": "“Non-performance of duty by a public servant is a form of corruption”. Do you agree with this view? Justify your answer.",
+   "t": [
+    "GS4.ETH.20"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Justify",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS4-3a",
+   "n": 3,
+   "part": "a",
+   "section": "A",
+   "q": "What is meant by the term ‘constitutional morality’? How does one uphold constitutional morality?",
+   "t": [
+    "GS4.ETH.12"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS4-3b",
+   "n": 3,
+   "part": "b",
+   "section": "A",
+   "q": "What is meant by ‘crisis of conscience’? How does it manifest itself in the public domain?",
+   "t": [
+    "GS4.ETH.12"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS4-4a",
+   "n": 4,
+   "part": "a",
+   "section": "A",
+   "q": "Explain the basic principles of citizens charter movement and bring out its importance.",
+   "t": [
+    "GS4.ETH.19"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS4-4b",
+   "n": 4,
+   "part": "b",
+   "section": "A",
+   "q": "There is a view that the Official Secrets Act is an obstacle to the implementation of Right to Information Act. Do you agree with the view? Discuss.",
+   "t": [
+    "GS4.ETH.18"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS4-5a",
+   "n": 5,
+   "part": "a",
+   "section": "A",
+   "q": "What do you understand by probity in governance? Based on your understanding of the term, suggest measures for ensuring probity in government.",
+   "t": [
+    "GS4.ETH.17"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS4-5b",
+   "n": 5,
+   "part": "b",
+   "section": "A",
+   "q": "“Emotional Intelligence is the ability to make your emotions work for you instead of against you”. Do you agree with this view? Discuss.",
+   "t": [
+    "GS4.ETH.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS4-6a",
+   "n": 6,
+   "part": "a",
+   "section": "A",
+   "q": "What do each of the following quotations mean to you? “An unexamined life is not worth living”. — Socrates",
+   "t": [
+    "GS4.ETH.09"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS4-6b",
+   "n": 6,
+   "part": "b",
+   "section": "A",
+   "q": "“A man is but a product of his thoughts. What he thinks he becomes.” — M. K. Gandhi",
+   "t": [
+    "GS4.ETH.09"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS4-6c",
+   "n": 6,
+   "part": "c",
+   "section": "A",
+   "q": "“Where there is righteousness in the heart, there is beauty in the character. When there is beauty in the character, there is harmony in the home. When there is harmony in the home, there is order in the nation. When there is order in the nation, there is peace in the world.” — A. P. J. Abdul Kalam",
+   "t": [
+    "GS4.ETH.09"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS4-7",
+   "n": 7,
+   "section": "B",
+   "q": "You are heading the rescue operations in an area affected by severe natural calamity. Thousands of people are rendered homeless and deprived of food, drinking water and other basic amenities. Rescue work has been disrupted by heavy rainfall and damage to supply routes. The local people are seething with anger against the delayed limited rescue operations. When your team reaches the affected area, the people there heckle and even assault some of the team members. One of your team members is even severely injured. Faced with this crisis, some team members plead with you to call off the operations fearing threats to their life. In such trying circumstances, what will be your response? Examine the qualities of a public servant which will be required to manage the situation.",
+   "t": [
+    "GS4.ETH.07",
+    "GS4.ETH.21"
+   ],
+   "marks": 20,
+   "words": 250,
+   "directive": "Examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS4-8",
+   "n": 8,
+   "section": "B",
+   "q": "Honesty and uprightness are the hallmarks of a civil servant. Civil servants possessing these qualities are considered as the backbone of any strong organization. In line of duty, they take various decisions, at times some become bonafide mistakes. As long as such decisions are not taken intentionally and do not benefit personally, the officer cannot be said to be guilty. Though such decisions may, at times, lead to unforeseen adverse consequences in the long-term. In the recent past, a few instances have surfaced wherein civil servants have been implicated for bonafide mistakes. They have often been prosecuted and even imprisoned. These instances have greatly rattled the moral fibre of the civil servants. How does this trend affect the functioning of the civil services? What measures can be taken to ensure that honest civil servants are not implicated for bonafide mistakes on their part? Justify your answer.",
+   "t": [
+    "GS4.ETH.13",
+    "GS4.ETH.21"
+   ],
+   "marks": 20,
+   "words": 250,
+   "directive": "Justify",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS4-9",
+   "n": 9,
+   "section": "B",
+   "q": "An apparel manufacturing company having large number of women employees was losing sales due to various factors. The company hired a reputed marketing executive, who increased the volume of sales within a short span of time. However, some unconfirmed reports came up regarding his indulgence in sexual harassment at the work place. After sometime, a woman employee lodged a formal complaint to the management against the marketing executive about sexually harassing her. Faced with the company’s indifference in not taking cognizance of her grievance, she lodged an FIR with the Police. Realizing the sensitivity and gravity of the situation, the company called the woman employee to negotiate. In that she was offered a hefty sum of money to withdraw the complaint and the FIR and also give in writing that the marketing executive is not involved in the case. Identify the ethical issues involved in this case. What options are available to the woman employee?",
+   "t": [
+    "GS4.ETH.16",
+    "GS4.ETH.21"
+   ],
+   "marks": 20,
+   "words": 250,
+   "directive": "Identify",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS4-10",
+   "n": 10,
+   "section": "B",
+   "q": "In a modern democratic polity, there is the concept of political executive and permanent executive. Elected people’s representatives form the political executive and bureaucracy forms the permanent executive. Ministers frame policy decisions and bureaucrats execute these. In the initial decades after independence, relationship between the permanent executive and the political executive were characterized by mutual understanding, respect and co-operation, without encroaching upon each others domain. However, in the subsequent decades, the situation has changed. There are instances of the political executive insisting upon the permanent executive to follow its agenda. Respect for and appreciation of upright bureaucrats has declined. There is an increasing tendency among the political executive to get involved in routine administrative matters such as transfers, postings etc. Under this scenario, there is a difinitive trend towards ‘politicization of bureaucracy’. The rising materialism and acquisitiveness in social life has also adversely impacted upon the ethical values of both the permanent executive and the political executive. What are the consequences of this ‘politicization of bureaucracy’? Discuss.",
+   "t": [
+    "GS4.ETH.10",
+    "GS4.ETH.21"
+   ],
+   "marks": 20,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    6
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS4-11",
+   "n": 11,
+   "section": "B",
+   "q": "In one of the districts of a frontier state, narcotics menace has been rampant. This has resulted in money laundering, mushrooming of poppy farming, arms smuggling and near stalling of education. The system is on the verge of collapse. The situation has been further worsened by unconfirmed reports that local politicians as well as some senior police officers are providing surreptitious patronage to the drug mafia. At that point of time a woman police officer, known for her skills in handling such situations is appointed as Superintendent of Police to bring the situation to normalcy. If you are the same police officer, identify the various dimensions of the crisis. Based on your understanding, suggest measures to deal with the crisis.",
+   "t": [
+    "GS4.ETH.14",
+    "GS4.ETH.21"
+   ],
+   "marks": 20,
+   "words": 250,
+   "pages": [
+    7
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-GS4-12",
+   "n": 12,
+   "section": "B",
+   "q": "In recent times, there has been an increasing concern in India to develop effective civil service ethics, codes of conduct, transparency measures, ethics and integrity systems and anti-corruption agencies. In view of this, there is a need being felt to focus on three specific areas, which are directly relevant to the problems of internalizing integrity and ethics in the civil services. These are as follows: Anticipating specific threats to ethical standards and integrity in the civil services, Strengthening the ethical competence of civil servants and Developing administrative processes and practices which promote ethical values and integrity in civil services. Suggest institutional measures to address the above three issues.",
+   "t": [
+    "GS4.ETH.14",
+    "GS4.ETH.21"
+   ],
+   "marks": 20,
+   "words": 250,
+   "directive": "Suggest",
+   "pages": [
+    7
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

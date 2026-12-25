@@ -1,0 +1,318 @@
+{
+ "id": "M2021-GS1",
+ "stage": "mains",
+ "year": 2021,
+ "paper": "GS1",
+ "exam": "Civil Services (Main) Examination, 2021",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-8-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2021-GS1-1",
+   "n": 1,
+   "q": "Evaluate the nature of the Bhakti literature and its contribution to Indian culture.",
+   "t": [
+    "GS1.ART.11",
+    "GS1.ART.09"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Evaluate",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS1-2",
+   "n": 2,
+   "q": "Trace the rise and growth of socio-religious reform movements with special reference to Young Bengal and Brahmo Samaj.",
+   "t": [
+    "GS1.MOD.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Trace",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS1-3",
+   "n": 3,
+   "q": "Assess the main administrative issues and socio-cultural problems in the integration process of Indian Princely States.",
+   "t": [
+    "GS1.POST.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Assess",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS1-4",
+   "n": 4,
+   "q": "Differentiate the causes of landslides in the Himalayan region and Western Ghats.",
+   "t": [
+    "GS1.GEO.02",
+    "GS3.DM.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Differentiate",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS1-5",
+   "n": 5,
+   "q": "Despite India being one of the countries of the Gondwanaland, its mining industry contributes much less to its Gross Domestic Product (GDP) in percentage. Discuss.",
+   "t": [
+    "GS1.GEO.12"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS1-6",
+   "n": 6,
+   "q": "What are the environmental implications of the reclamation of water bodies into urban land use? Explain with examples.",
+   "t": [
+    "GS1.SOC.05",
+    "GS1.GEO.15"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS1-7",
+   "n": 7,
+   "q": "Mention the global occurrence of volcanic eruptions in 2021 and their impact on regional environment.",
+   "t": [
+    "GS1.GEO.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS1-8",
+   "n": 8,
+   "q": "Why is India considered as a subcontinent? Elaborate your answer.",
+   "t": [
+    "GS1.GEO.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Elaborate",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS1-9",
+   "n": 9,
+   "q": "Examine the uniqueness of tribal knowledge system when compared with mainstream knowledge and cultural systems.",
+   "t": [
+    "GS1.SOC.13"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Examine",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS1-10",
+   "n": 10,
+   "q": "Examine the role of ‘Gig Economy’ in the process of empowerment of women in India.",
+   "t": [
+    "GS1.SOC.02",
+    "GS3.ECO.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Examine",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS1-11",
+   "n": 11,
+   "q": "To what extent did the role of the Moderates prepare a base for the wider freedom movement? Comment.",
+   "t": [
+    "GS1.MOD.06"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS1-12",
+   "n": 12,
+   "q": "Bring out the constructive programmes of Mahatma Gandhi during Non-Cooperation Movement and Civil Disobedience Movement.",
+   "t": [
+    "GS1.MOD.08"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS1-13",
+   "n": 13,
+   "q": "“There arose a serious challenge to the Democratic State System between the two World Wars.” Evaluate the statement.",
+   "t": [
+    "GS1.WH.05",
+    "GS1.WH.06"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Evaluate",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS1-14",
+   "n": 14,
+   "q": "Briefly mention the alignment of major mountain ranges of the world and explain their impact on local weather conditions, with examples.",
+   "t": [
+    "GS1.GEO.11",
+    "GS1.GEO.04"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS1-15",
+   "n": 15,
+   "q": "How do the melting of the Arctic ice and glaciers of the Antarctic differently affect the weather patterns and human activities on the Earth? Explain.",
+   "t": [
+    "GS1.GEO.15"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Explain",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS1-16",
+   "n": 16,
+   "q": "Discuss the multi-dimensional implications of uneven distribution of mineral oil in the world.",
+   "t": [
+    "GS1.GEO.12"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS1-17",
+   "n": 17,
+   "q": "What are the main socio-economic implications arising out of the development of IT industries in major cities of India?",
+   "t": [
+    "GS1.SOC.05",
+    "GS1.GEO.13"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS1-18",
+   "n": 18,
+   "q": "Discuss the main objectives of Population Education and point out the measures to achieve them in India in detail.",
+   "t": [
+    "GS1.SOC.03"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS1-19",
+   "n": 19,
+   "q": "What is Cryptocurrency? How does it affect global society? Has it been affecting Indian society also?",
+   "t": [
+    "GS1.SOC.06",
+    "GS3.ECO.05"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2021-GS1-20",
+   "n": 20,
+   "q": "How does Indian society maintain continuity in traditional social values? Enumerate the changes taking place in it.",
+   "t": [
+    "GS1.SOC.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Enumerate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

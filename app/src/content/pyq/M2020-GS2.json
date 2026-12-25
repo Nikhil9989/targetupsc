@@ -1,0 +1,313 @@
+{
+ "id": "M2020-GS2",
+ "stage": "mains",
+ "year": 2020,
+ "paper": "GS2",
+ "exam": "Civil Services (Main) Examination, 2020",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-10-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2020-GS2-1",
+   "n": 1,
+   "q": "“There is a need for simplification of procedure for disqualification of persons found guilty of corrupt practices under the Representation of Peoples Act”. Comment.",
+   "t": [
+    "GS2.STR.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS2-2",
+   "n": 2,
+   "q": "“Recent amendments to the Right to Information Act will have profound impact on the autonomy and independence of the Information Commission”. Discuss.",
+   "t": [
+    "GS2.GOV.08",
+    "GS2.STR.10"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS2-3",
+   "n": 3,
+   "q": "How far do you think cooperation, competition and confrontation have shaped the nature of federation in India? Cite some recent examples to validate your answer.",
+   "t": [
+    "GS2.CON.06"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS2-4",
+   "n": 4,
+   "q": "The judicial systems in India and UK seem to be converging as well as diverging in recent times. Highlight the key points of convergence and divergence between the two nations in terms of their judicial practices.",
+   "t": [
+    "GS2.CON.08",
+    "GS2.STR.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Highlight",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS2-5",
+   "n": 5,
+   "q": "‘Once a Speaker, Always a Speaker’! Do you think this practice should be adopted to impart objectivity to the office of the Speaker of Lok Sabha? What could be its implications for the robust functioning of parliamentary business in India?",
+   "t": [
+    "GS2.STR.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS2-6",
+   "n": 6,
+   "q": "In order to enhance the prospects of social development, sound and adequate health care policies are needed particularly in the fields of geriatric and maternal health care. Discuss.",
+   "t": [
+    "GS2.GOV.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS2-7",
+   "n": 7,
+   "q": "“Institutional quality is a crucial driver of economic performance”. In this context suggest reforms in Civil Service for strengthening democracy.",
+   "t": [
+    "GS2.GOV.09"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS2-8",
+   "n": 8,
+   "q": "“The emergence of Fourth Industrial Revolution (Digital Revolution) has initiated e-Governance as an integral part of government”. Discuss.",
+   "t": [
+    "GS2.GOV.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS2-9",
+   "n": 9,
+   "q": "Critically examine the role of WHO in providing global health security during the Covid-19 pandemic.",
+   "t": [
+    "GS2.IR.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Critically examine",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS2-10",
+   "n": 10,
+   "q": "‘Indian diaspora has a decisive role to play in the politics and economy of America and European Countries’. Comment with examples.",
+   "t": [
+    "GS2.IR.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS2-11",
+   "n": 11,
+   "q": "Indian Constitution exhibits centralising tendencies to maintain ‘unity and integrity of the nation’. Elucidate in the perspective of the Epidemic Diseases Act, 1897; The Disaster Management Act, 2005 and recently passed Farm Acts.",
+   "t": [
+    "GS2.CON.06"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Elucidate",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS2-12",
+   "n": 12,
+   "q": "Judicial Legislation is antithetical to the doctrine of separation of powers as envisaged in the Indian Constitution. In this context justify the filing of large number of public interest petitions praying for issuing guidelines to executive authorities.",
+   "t": [
+    "GS2.STR.05",
+    "GS2.STR.06"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS2-13",
+   "n": 13,
+   "q": "The strength and sustenance of local institutions in India has shifted from their formative phase of ‘Functions, Functionaries and Funds’ to the contemporary stage of ‘Functionality’. Highlight the critical challenges faced by local institutions in terms of their functionality in recent times.",
+   "t": [
+    "GS2.STR.07"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Highlight",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS2-14",
+   "n": 14,
+   "q": "Rajya Sabha has been transformed from a ‘useless stepney tyre’ to the most useful supporting organ in past few decades. Highlight the factors as well as the areas in which this transformation could be visible.",
+   "t": [
+    "GS2.STR.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Highlight",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS2-15",
+   "n": 15,
+   "q": "Which steps are required for constitutionalization of a Commission? Do you think imparting constitutionality to the National Commission for Women would ensure greater gender justice and empowerment in India? Give reasons.",
+   "t": [
+    "GS2.STR.09",
+    "GS2.GOV.04"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS2-16",
+   "n": 16,
+   "q": "“The incidence and intensity of poverty are more important in determining poverty based on income alone”. In this context analyse the latest United Nations Multidimensional Poverty Index Report.",
+   "t": [
+    "GS2.GOV.07"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 0.95
+  },
+  {
+   "id": "M2020-GS2-17",
+   "n": 17,
+   "q": "“Micro-Finance as an anti-poverty vaccine, is aimed at asset creation and income security of the rural poor in India”. Evaluate the role of the Self Help Groups in achieving the twin objectives along with empowering women in rural India.",
+   "t": [
+    "GS2.GOV.02"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Evaluate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS2-18",
+   "n": 18,
+   "q": "National Education Policy 2020 is in conformity with the Sustainable Development Goal-4 (2030). It intends to restructure and reorient education system in India. Critically examine the statement.",
+   "t": [
+    "GS2.GOV.06"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Critically examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS2-19",
+   "n": 19,
+   "q": "‘Quadrilateral Security Dialogue (Quad)’ is transforming itself into a trade bloc from a military alliance, in present times — Discuss.",
+   "t": [
+    "GS2.IR.02"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS2-20",
+   "n": 20,
+   "q": "What is the significance of Indo-US defence deals over Indo-Russian defence deals? Discuss with reference to stability in the Indo-Pacific region.",
+   "t": [
+    "GS2.IR.02"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

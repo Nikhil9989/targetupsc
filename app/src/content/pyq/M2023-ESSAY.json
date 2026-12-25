@@ -1,0 +1,136 @@
+{
+ "id": "M2023-ESSAY",
+ "stage": "mains",
+ "year": 2023,
+ "paper": "ESSAY",
+ "exam": "Civil Services (Main) Examination, 2023",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/essay-2-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2023-ESSAY-1",
+   "n": 1,
+   "section": "A",
+   "q": "Thinking is like a game, it does not begin unless there is an opposite team.",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2023-ESSAY-2",
+   "n": 2,
+   "section": "A",
+   "q": "Visionary decision-making happens at the intersection of intuition and logic.",
+   "t": [
+    "ESSAY.TH.02",
+    "ESSAY.TH.04"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2023-ESSAY-3",
+   "n": 3,
+   "section": "A",
+   "q": "Not all who wander are lost.",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2023-ESSAY-4",
+   "n": 4,
+   "section": "A",
+   "q": "Inspiration for creativity springs from the effort to look for the magical in the mundane.",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2023-ESSAY-5",
+   "n": 5,
+   "section": "B",
+   "q": "Girls are weighed down by restrictions, boys with demands — two equally harmful disciplines.",
+   "t": [
+    "ESSAY.TH.03"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2023-ESSAY-6",
+   "n": 6,
+   "section": "B",
+   "q": "Mathematics is the music of reason.",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2023-ESSAY-7",
+   "n": 7,
+   "section": "B",
+   "q": "A society that has more justice is a society that needs less charity.",
+   "t": [
+    "ESSAY.TH.03"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2023-ESSAY-8",
+   "n": 8,
+   "section": "B",
+   "q": "Education is what remains after one has forgotten what one has learned in school.",
+   "t": [
+    "ESSAY.TH.09"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

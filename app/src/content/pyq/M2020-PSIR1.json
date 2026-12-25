@@ -1,0 +1,460 @@
+{
+ "id": "M2020-PSIR1",
+ "stage": "mains",
+ "year": 2020,
+ "paper": "PSIR1",
+ "exam": "Civil Services (Main) Examination, 2020",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-ir-paper-i-2-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2020-PSIR1-1a",
+   "n": 1,
+   "part": "a",
+   "section": "A",
+   "q": "Post colonial theory of the state",
+   "t": [
+    "PSIR1.A.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-1b",
+   "n": 1,
+   "part": "b",
+   "section": "A",
+   "q": "Equality of opportunity",
+   "t": [
+    "PSIR1.A.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-1c",
+   "n": 1,
+   "part": "c",
+   "section": "A",
+   "q": "Liberalism as a revolutionary idea",
+   "t": [
+    "PSIR1.A.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-1d",
+   "n": 1,
+   "part": "d",
+   "section": "A",
+   "q": "Ambedkar’s ideas on constitutionalism",
+   "t": [
+    "PSIR1.A.10"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-1e",
+   "n": 1,
+   "part": "e",
+   "section": "A",
+   "q": "Machiavelli’s secularism",
+   "t": [
+    "PSIR1.A.11"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-2a",
+   "n": 2,
+   "part": "a",
+   "section": "A",
+   "q": "Make a comparative assessment of Greek perspective of Justice with the Rawlsian concept of Justice.",
+   "t": [
+    "PSIR1.A.03"
+   ],
+   "marks": 20,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-2b",
+   "n": 2,
+   "part": "b",
+   "section": "A",
+   "q": "Representative democracy means the people as a body must be able to control the general direction of government policy. (J. S. Mill). Comment.",
+   "t": [
+    "PSIR1.A.06",
+    "PSIR1.A.11"
+   ],
+   "marks": 15,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-2c",
+   "n": 2,
+   "part": "c",
+   "section": "A",
+   "q": "Assess the significance of right to property in political theory.",
+   "t": [
+    "PSIR1.A.05"
+   ],
+   "marks": 15,
+   "directive": "Assess",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-3a",
+   "n": 3,
+   "part": "a",
+   "section": "A",
+   "q": "Explicate the ideological components of Gandhism.",
+   "t": [
+    "PSIR1.A.08",
+    "PSIR1.A.10"
+   ],
+   "marks": 20,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-3b",
+   "n": 3,
+   "part": "b",
+   "section": "A",
+   "q": "Examine the nature and meaning of power.",
+   "t": [
+    "PSIR1.A.07"
+   ],
+   "marks": 15,
+   "directive": "Examine",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-3c",
+   "n": 3,
+   "part": "c",
+   "section": "A",
+   "q": "Explain the sources of ancient Indian political thought.",
+   "t": [
+    "PSIR1.A.09"
+   ],
+   "marks": 15,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-4a",
+   "n": 4,
+   "part": "a",
+   "section": "A",
+   "q": "Trace the evolution of Western Political Thought from ancient to contemporary period.",
+   "t": [
+    "PSIR1.A.11"
+   ],
+   "marks": 20,
+   "directive": "Trace",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-4b",
+   "n": 4,
+   "part": "b",
+   "section": "A",
+   "q": "Discuss the significance of a normative approach to Political theory.",
+   "t": [
+    "PSIR1.A.01"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-4c",
+   "n": 4,
+   "part": "c",
+   "section": "A",
+   "q": "Discuss Karl Marx’s concept of class.",
+   "t": [
+    "PSIR1.A.11"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-5a",
+   "n": 5,
+   "part": "a",
+   "section": "B",
+   "q": "Role of socialists in Indian National Movement",
+   "t": [
+    "PSIR1.B.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-5b",
+   "n": 5,
+   "part": "b",
+   "section": "B",
+   "q": "Indian constitution makers’ concerns on social inequality",
+   "t": [
+    "PSIR1.B.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-5c",
+   "n": 5,
+   "part": "c",
+   "section": "B",
+   "q": "Right to constitutional remedies in India",
+   "t": [
+    "PSIR1.B.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-5d",
+   "n": 5,
+   "part": "d",
+   "section": "B",
+   "q": "Judicial overreach in India",
+   "t": [
+    "PSIR1.B.05",
+    "PSIR1.B.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-5e",
+   "n": 5,
+   "part": "e",
+   "section": "B",
+   "q": "Mechanism for settling inter-state disputes",
+   "t": [
+    "PSIR1.B.09"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-6a",
+   "n": 6,
+   "part": "a",
+   "section": "B",
+   "q": "Examine the role and functioning of the Election Commission of India and the Comptroller and Auditor General in the last two decades.",
+   "t": [
+    "PSIR1.B.08"
+   ],
+   "marks": 20,
+   "directive": "Examine",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-6b",
+   "n": 6,
+   "part": "b",
+   "section": "B",
+   "q": "Trace the role of militant and revolutionary movements in Indian national movement.",
+   "t": [
+    "PSIR1.B.01"
+   ],
+   "marks": 15,
+   "directive": "Trace",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-6c",
+   "n": 6,
+   "part": "c",
+   "section": "B",
+   "q": "To what extent has 73rd and 74th amendments of the Indian Constitution enhanced women’s empowerment?",
+   "t": [
+    "PSIR1.B.07"
+   ],
+   "marks": 15,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-7a",
+   "n": 7,
+   "part": "a",
+   "section": "B",
+   "q": "Does the functioning of the federalism in India tend to make it appear as a unitary state in practice?",
+   "t": [
+    "PSIR1.B.09"
+   ],
+   "marks": 20,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-7b",
+   "n": 7,
+   "part": "b",
+   "section": "B",
+   "q": "Has the thrust of government tilted towards executive in contemporary Indian Politics? Give your arguments.",
+   "t": [
+    "PSIR1.B.05"
+   ],
+   "marks": 15,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-7c",
+   "n": 7,
+   "part": "c",
+   "section": "B",
+   "q": "‘Liberalisation of Indian Economy has not been accompanied with adequate reforms’. Comment.",
+   "t": [
+    "PSIR1.B.10"
+   ],
+   "marks": 15,
+   "directive": "Comment",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-8a",
+   "n": 8,
+   "part": "a",
+   "section": "B",
+   "q": "To what extent has the inadequate intra-party democracy affected the functioning of Indian Democracy?",
+   "t": [
+    "PSIR1.B.12"
+   ],
+   "marks": 20,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-8b",
+   "n": 8,
+   "part": "b",
+   "section": "B",
+   "q": "Examine the role of religion in Indian Electoral Politics in the contemporary times.",
+   "t": [
+    "PSIR1.B.11"
+   ],
+   "marks": 15,
+   "directive": "Examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2020-PSIR1-8c",
+   "n": 8,
+   "part": "c",
+   "section": "B",
+   "q": "Examine the nature of the civil liberty movement in India.",
+   "t": [
+    "PSIR1.B.13"
+   ],
+   "marks": 15,
+   "directive": "Examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  }
+ ]
+}

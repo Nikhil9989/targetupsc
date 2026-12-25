@@ -1,0 +1,308 @@
+{
+ "id": "M2025-GS3",
+ "stage": "mains",
+ "year": 2025,
+ "paper": "GS3",
+ "exam": "Civil Services (Main) Examination, 2025",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iii-9.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2025-GS3-1",
+   "n": 1,
+   "q": "Distinguish between the Human Development Index (HDI) and the Inequality-adjusted Human Development Index (IHDI) with special reference to India. Why is the IHDI considered a better indicator of inclusive growth?",
+   "t": [
+    "GS3.ECO.01",
+    "GS3.ECO.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Distinguish",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS3-2",
+   "n": 2,
+   "q": "What are the challenges before the Indian economy when the world is moving away from free trade and multilateralism to protectionism and bilateralism? How can these challenges be met?",
+   "t": [
+    "GS3.ECO.09"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS3-3",
+   "n": 3,
+   "q": "Explain the factors influencing the decision of the farmers on the selection of high value crops in India.",
+   "t": [
+    "GS3.AGR.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS3-4",
+   "n": 4,
+   "q": "Elaborate the scope and significance of supply chain management of agricultural commodities in India.",
+   "t": [
+    "GS3.AGR.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Elaborate",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS3-5",
+   "n": 5,
+   "q": "The fusion energy programme in India has steadily evolved over the past few decades. Mention India’s contributions to the international fusion energy project — International Thermonuclear Experimental Reactor (ITER). What will be the implications of the success of this project for the future of global energy?",
+   "t": [
+    "GS3.SCI.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS3-6",
+   "n": 6,
+   "q": "How can India achieve energy independence through clean technology by 2047? How can biotechnology can play a crucial role in this endeavour?",
+   "t": [
+    "GS3.ENV.07",
+    "GS3.SCI.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS3-7",
+   "n": 7,
+   "q": "What is Carbon Capture, Utilization and Storage (CCUS)? What is the potential role of CCUS in tackling climate change?",
+   "t": [
+    "GS3.ENV.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS3-8",
+   "n": 8,
+   "q": "Seawater intrusion in the coastal aquifers is a major concern in India. What are the causes of seawater intrusion and the remedial measures to combat this hazard?",
+   "t": [
+    "GS3.ENV.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS3-9",
+   "n": 9,
+   "q": "Terrorism is a global scourge. How has it manifested in India? Elaborate with contemporary examples. What are the counter measures adopted by the State? Explain.",
+   "t": [
+    "GS3.SEC.06"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS3-10",
+   "n": 10,
+   "q": "The Government of India recently stated that Left Wing Extremism (LWE) will be eliminated by 2026. What do you understand by LWE and how are the people affected by it? What measures have been taken by the government to eliminate LWE?",
+   "t": [
+    "GS3.SEC.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS3-11",
+   "n": 11,
+   "q": "Explain how the Fiscal Health Index (FHI) can be used as a tool for assessing the fiscal performance of states in India. In what way would it encourage the states to adopt prudent and sustainable fiscal policies?",
+   "t": [
+    "GS3.ECO.04"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Explain",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS3-12",
+   "n": 12,
+   "q": "Discuss the rationale of the Production Linked Incentive (PLI) scheme. What are its achievements? In what way can the functioning and outcomes of the scheme be improved?",
+   "t": [
+    "GS3.ECO.10"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS3-13",
+   "n": 13,
+   "q": "Examine the factors responsible for depleting groundwater in India. What are the steps taken by the government to mitigate such depletion of groundwater?",
+   "t": [
+    "GS3.AGR.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS3-14",
+   "n": 14,
+   "q": "Examine the scope of the food processing industries in India. Elaborate the measures taken by the government in the food processing industries for generating employment opportunities.",
+   "t": [
+    "GS3.AGR.05"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Elaborate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS3-15",
+   "n": 15,
+   "q": "How does nanotechnology offer significant advancements in the field of agriculture? How can this technology help to uplift the socio-economic status of farmers?",
+   "t": [
+    "GS3.SCI.06"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS3-16",
+   "n": 16,
+   "q": "India aims to become a semiconductor manufacturing hub. What are the challenges faced by the semiconductor industry in India? Mention the salient features of the India Semiconductor Mission.",
+   "t": [
+    "GS3.SCI.03",
+    "GS3.ECO.10"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS3-17",
+   "n": 17,
+   "q": "Mineral resources are fundamental to the country’s economy and these are exploited by mining. Why is mining considered an environmental hazard? Explain the remedial measures required to reduce the environmental hazard due to mining.",
+   "t": [
+    "GS3.ENV.03"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Explain",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS3-18",
+   "n": 18,
+   "q": "Write a review on India’s climate commitments under the Paris Agreement (2015) and mention how these have been further strengthened in COP26 (2021). In this direction, how has the first Nationally Determined Contribution intended by India been updated in 2022?",
+   "t": [
+    "GS3.ENV.04"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS3-19",
+   "n": 19,
+   "q": "What are the major challenges to internal security and peace process in the North-Eastern States? Map the various peace accords and agreements initiated by the government in the past decade.",
+   "t": [
+    "GS3.SEC.02"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS3-20",
+   "n": 20,
+   "q": "Why is maritime security vital to protect India’s sea trade? Discuss maritime and coastal security challenges and the way forward.",
+   "t": [
+    "GS3.SEC.06"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    6
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

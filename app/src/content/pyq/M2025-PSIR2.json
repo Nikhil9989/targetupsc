@@ -1,0 +1,472 @@
+{
+ "id": "M2025-PSIR2",
+ "stage": "mains",
+ "year": 2025,
+ "paper": "PSIR2",
+ "exam": "Civil Services (Main) Examination, 2025",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-international-relation-paper-ii-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2025-PSIR2-1a",
+   "n": 1,
+   "part": "a",
+   "section": "A",
+   "q": "Discuss the psychological approach to the study of comparative politics.",
+   "t": [
+    "PSIR2.A.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-1b",
+   "n": 1,
+   "part": "b",
+   "section": "A",
+   "q": "Neo-liberalism lightened neo-realism’s dark view of international politics. Comment.",
+   "t": [
+    "PSIR2.A.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-1c",
+   "n": 1,
+   "part": "c",
+   "section": "A",
+   "q": "Explain the non-traditional security threats in the context of food and environmental crises.",
+   "t": [
+    "PSIR2.A.13"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-1d",
+   "n": 1,
+   "part": "d",
+   "section": "A",
+   "q": "Discuss the political socialization of open and closed societies.",
+   "t": [
+    "PSIR2.A.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-1e",
+   "n": 1,
+   "part": "e",
+   "section": "A",
+   "q": "Comment on the Red Lipstick Movement in the context of feminist rights.",
+   "t": [
+    "PSIR2.A.13",
+    "PSIR2.A.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-2a",
+   "n": 2,
+   "part": "a",
+   "section": "A",
+   "q": "The world currently has been in the throes of a twin process of ‘democratic backsliding’ and ‘democratic backlash’. How would you explain this paradox?",
+   "t": [
+    "PSIR2.A.03"
+   ],
+   "marks": 20,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-2b",
+   "n": 2,
+   "part": "b",
+   "section": "A",
+   "q": "The withdrawal of the United States of America from the World Health Organization is set to have far-reaching impacts on global health. Reimagining the existing WHO is vital for the global health agenda. Discuss.",
+   "t": [
+    "PSIR2.A.11"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-2c",
+   "n": 2,
+   "part": "c",
+   "section": "A",
+   "q": "Transnational actors have qualitatively transformed the world by the way of their fresh insights and actions. Illustrate your answer with suitable examples.",
+   "t": [
+    "PSIR2.A.05"
+   ],
+   "marks": 15,
+   "directive": "Illustrate",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-3a",
+   "n": 3,
+   "part": "a",
+   "section": "A",
+   "q": "Of late, centrist and centre-left political parties have been facing setbacks while centre-right parties have been in ascendency the world over. Comment.",
+   "t": [
+    "PSIR2.A.03"
+   ],
+   "marks": 20,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-3b",
+   "n": 3,
+   "part": "b",
+   "section": "A",
+   "q": "Collective security and responsibility to protect (R2P) are similar but different in scope, goals and methods. Explain.",
+   "t": [
+    "PSIR2.A.06"
+   ],
+   "marks": 15,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-3c",
+   "n": 3,
+   "part": "c",
+   "section": "A",
+   "q": "Global South-sensitive model of globalization would prevent the danger emanating from overcentralized globalization. Discuss.",
+   "t": [
+    "PSIR2.A.04"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-4a",
+   "n": 4,
+   "part": "a",
+   "section": "A",
+   "q": "Latin America has made moderate success in countering US-led global economic order by forming various organizations emphasizing regional sovereignty, economic integration and alternative development. Discuss.",
+   "t": [
+    "PSIR2.A.12"
+   ],
+   "marks": 20,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-4b",
+   "n": 4,
+   "part": "b",
+   "section": "A",
+   "q": "How successful has the ‘ASEAN Plus Three’ been in addressing regional problems? Support your answer with specific examples.",
+   "t": [
+    "PSIR2.A.12"
+   ],
+   "marks": 15,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-4c",
+   "n": 4,
+   "part": "c",
+   "section": "A",
+   "q": "“Trump’s return to the White House is a jolt to push the European Union to invest in its own defence and economic and technological revival.” Comment.",
+   "t": [
+    "PSIR2.A.12"
+   ],
+   "marks": 15,
+   "directive": "Comment",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-5a",
+   "n": 5,
+   "part": "a",
+   "section": "B",
+   "q": "China’s growing footprint and a tangible shift in power dynamics in Bangladesh has weakened India’s leverage in Dhaka. Comment.",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-5b",
+   "n": 5,
+   "part": "b",
+   "section": "B",
+   "q": "Would you agree with the contention that India’s inclination to lean on a ‘more aggressive hyper-realist posture’ has gained a new momentum in the aftermath of the Pahalgam terrorist strike? Comment.",
+   "t": [
+    "PSIR2.B.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-5c",
+   "n": 5,
+   "part": "c",
+   "section": "B",
+   "q": "For India, a multipolar world order would also mean a multipolar Asia. Comment.",
+   "t": [
+    "PSIR2.B.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-5d",
+   "n": 5,
+   "part": "d",
+   "section": "B",
+   "q": "Does the Non-Aligned Movement have any future in the wake of India’s growing indifference towards it?",
+   "t": [
+    "PSIR2.B.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-5e",
+   "n": 5,
+   "part": "e",
+   "section": "B",
+   "q": "Historical ties between India and Japan grew into a ‘special strategic and global partnership’. Comment.",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-6a",
+   "n": 6,
+   "part": "a",
+   "section": "B",
+   "q": "Critically analyze the different phases of India’s foreign policy since independence. How justified, do you think, is S. Jaishankar’s classification of the current phase as the phase of ‘energetic diplomacy’?",
+   "t": [
+    "PSIR2.B.01"
+   ],
+   "marks": 20,
+   "directive": "Critically analyze",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-6b",
+   "n": 6,
+   "part": "b",
+   "section": "B",
+   "q": "India maintains strong ties with countries that will assure a free and open Indo-Pacific and guarantee greater connectivity with rest of the world. Analyze.",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 15,
+   "directive": "Analyze",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-6c",
+   "n": 6,
+   "part": "c",
+   "section": "B",
+   "q": "The tariff threats have pushed India and the European Union closer. Evaluate the India-EU partnership.",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 15,
+   "directive": "Evaluate",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-7a",
+   "n": 7,
+   "part": "a",
+   "section": "B",
+   "q": "India continues to invoke its time-tested policy of strategic autonomy vis-a-vis both the United States of America and Russia by rejecting US’ offer of mediation on Kashmir issue and by refusing to criticize Russia in its ongoing war against Ukraine. Comment.",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 20,
+   "directive": "Comment",
+   "pages": [
+    6
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-7b",
+   "n": 7,
+   "part": "b",
+   "section": "B",
+   "q": "Trump’s unilateral imposition of reciprocal tariffs on scores of countries poses impending threat to the future of the rule-based multilateral global trading system under the WTO. What options do the WTO members have to salvage the organization?",
+   "t": [
+    "PSIR2.A.10",
+    "PSIR2.B.04"
+   ],
+   "marks": 15,
+   "pages": [
+    6
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-7c",
+   "n": 7,
+   "part": "c",
+   "section": "B",
+   "q": "NonAlignment 2.0 underscores India’s unique aspiration to emerge as a site for an alternative universality. Comment.",
+   "t": [
+    "PSIR2.B.02"
+   ],
+   "marks": 15,
+   "directive": "Comment",
+   "pages": [
+    6
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-8a",
+   "n": 8,
+   "part": "a",
+   "section": "B",
+   "q": "India’s reluctance to perceive any ‘existential threat’ inevitably made the multilateral path to nuclear security a ‘default option’ until it decided to cross the nuclear Rubicon in 1998. Identify and analyze some of the major reasons behind this shift in India’s position on the nuclear question.",
+   "t": [
+    "PSIR2.B.07"
+   ],
+   "marks": 20,
+   "directive": "Identify",
+   "pages": [
+    6
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-8b",
+   "n": 8,
+   "part": "b",
+   "section": "B",
+   "q": "Discuss some of the key drivers of India’s new interests in Africa which might help in developing long-term comparative advantage over China.",
+   "t": [
+    "PSIR2.B.04"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    6
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2025-PSIR2-8c",
+   "n": 8,
+   "part": "c",
+   "section": "B",
+   "q": "Discuss the potential role India can play in initiating a possible phase of trilateral economic engagement among India, China and Nepal.",
+   "t": [
+    "PSIR2.B.03",
+    "PSIR2.B.05"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    7
+   ],
+   "ocrMatch": 1
+  }
+ ]
+}

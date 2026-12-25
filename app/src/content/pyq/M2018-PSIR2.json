@@ -1,0 +1,474 @@
+{
+ "id": "M2018-PSIR2",
+ "stage": "mains",
+ "year": 2018,
+ "paper": "PSIR2",
+ "exam": "Civil Services (Main) Examination, 2018",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-ir-paper-ii-4-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2018-PSIR2-1a",
+   "n": 1,
+   "part": "a",
+   "section": "A",
+   "q": "Describe the changing nature of Comparative Politics. Briefly explain the Political Economy approach to the study of Comparative Politics.",
+   "t": [
+    "PSIR2.A.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Describe",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR2-1b",
+   "n": 1,
+   "part": "b",
+   "section": "A",
+   "q": "Describe the changing nature of the State in the developing societies in the context of inclusive growth in the 21st century.",
+   "t": [
+    "PSIR2.A.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Describe",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-PSIR2-1c",
+   "n": 1,
+   "part": "c",
+   "section": "A",
+   "q": "How big a role does identity play in determining political participation in the developing countries? Discuss your answer with suitable illustrations.",
+   "t": [
+    "PSIR2.A.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR2-1d",
+   "n": 1,
+   "part": "d",
+   "section": "A",
+   "q": "Bring out the major differences between the Classical Realism of Hans Morgenthau and the Neorealism of Kenneth Waltz.",
+   "t": [
+    "PSIR2.A.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR2-1e",
+   "n": 1,
+   "part": "e",
+   "section": "A",
+   "q": "What, according to Joseph Nye, are the major sources of a country’s soft power? Discuss its relevance in the contemporary world politics.",
+   "t": [
+    "PSIR2.A.06"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR2-2a",
+   "n": 2,
+   "part": "a",
+   "section": "A",
+   "q": "Discuss the significance of Non-Aligned Movement as a unique contribution of the Non-Western world to World Politics.",
+   "t": [
+    "PSIR2.A.08"
+   ],
+   "marks": 20,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR2-2b",
+   "n": 2,
+   "part": "b",
+   "section": "A",
+   "q": "Discuss the consequences of Trump’s “America First” and Xi’s “Chinese Dream” on World Politics.",
+   "t": [
+    "PSIR2.A.07",
+    "PSIR2.A.09"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR2-2c",
+   "n": 2,
+   "part": "c",
+   "section": "A",
+   "q": "“Some feel Multinational Corporations (MNCs) are a vital new road to economic growth, whereas others feel they perpetuate underdevelopment.” Discuss.",
+   "t": [
+    "PSIR2.A.10",
+    "PSIR2.A.04"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR2-3a",
+   "n": 3,
+   "part": "a",
+   "section": "A",
+   "q": "Discuss the relevance of UN Security Council Resolution 1325 on the security of women in conflict zones.",
+   "t": [
+    "PSIR2.A.13"
+   ],
+   "marks": 20,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR2-3b",
+   "n": 3,
+   "part": "b",
+   "section": "A",
+   "q": "Would you agree that the on-going debates on international environmental politics continue to be marred by a new North-South ideological divide over historical responsibility and developmental model? Illustrate your answer with suitable examples.",
+   "t": [
+    "PSIR2.A.13"
+   ],
+   "marks": 15,
+   "directive": "Illustrate",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 0.97
+  },
+  {
+   "id": "M2018-PSIR2-3c",
+   "n": 3,
+   "part": "c",
+   "section": "A",
+   "q": "“Since its inception the South Asian Association for Regional Cooperation (SAARC) has failed to deliver on its promises.” What initiatives should be taken to reinvigorate the organization?",
+   "t": [
+    "PSIR2.A.12",
+    "PSIR2.B.03"
+   ],
+   "marks": 15,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR2-4a",
+   "n": 4,
+   "part": "a",
+   "section": "A",
+   "q": "Critically examine the notion of “Asian Values” in the context of the on-going debates on human rights.",
+   "t": [
+    "PSIR2.A.13"
+   ],
+   "marks": 20,
+   "directive": "Critically examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR2-4b",
+   "n": 4,
+   "part": "b",
+   "section": "A",
+   "q": "Discuss the implications of the Trump—Kim Singapore Summit on the prospects of denuclearisation of the Korean Peninsula.",
+   "t": [
+    "PSIR2.A.13",
+    "PSIR2.A.07"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR2-4c",
+   "n": 4,
+   "part": "c",
+   "section": "A",
+   "q": "Critically examine the Functionalist approach to the study of International Relations.",
+   "t": [
+    "PSIR2.A.05"
+   ],
+   "marks": 15,
+   "directive": "Critically examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR2-5a",
+   "n": 5,
+   "part": "a",
+   "section": "B",
+   "q": "Do you agree with the view that the Indian Foreign Policy is increasingly being shaped by the Neoliberal outlook? Elaborate.",
+   "t": [
+    "PSIR2.B.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Elaborate",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR2-5b",
+   "n": 5,
+   "part": "b",
+   "section": "B",
+   "q": "“India is often said to have a rich strategic culture.” Discuss.",
+   "t": [
+    "PSIR2.B.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR2-5c",
+   "n": 5,
+   "part": "c",
+   "section": "B",
+   "q": "Evaluate India’s stand on the recent Rohingya refugee issue.",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Evaluate",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR2-5d",
+   "n": 5,
+   "part": "d",
+   "section": "B",
+   "q": "“India’s current foreign policy marks significant qualitative shifts from that of the previous regimes.” Discuss.",
+   "t": [
+    "PSIR2.B.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR2-5e",
+   "n": 5,
+   "part": "e",
+   "section": "B",
+   "q": "Analyse the significance of India’s Look East Policy in the light of concerns of the indigenous peoples of North-east India.",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Analyse",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR2-6a",
+   "n": 6,
+   "part": "a",
+   "section": "B",
+   "q": "India’s coalitional diplomacy within the WTO has earned it wide appreciation. What accounts for the success of India’s coalitional diplomacy?",
+   "t": [
+    "PSIR2.B.04"
+   ],
+   "marks": 20,
+   "pages": [
+    6
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR2-6b",
+   "n": 6,
+   "part": "b",
+   "section": "B",
+   "q": "“India’s capacity building programmes under the Indian Technical and Economic Cooperation (ITEC) has earned much goodwill for it in Africa.” Discuss.",
+   "t": [
+    "PSIR2.B.04"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    6
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR2-6c",
+   "n": 6,
+   "part": "c",
+   "section": "B",
+   "q": "“India’s Research and Information System for Developing Countries” (RIS) is a major initiative in the area of South-South Cooperation. Discuss.",
+   "t": [
+    "PSIR2.B.04"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    6
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR2-7a",
+   "n": 7,
+   "part": "a",
+   "section": "B",
+   "q": "Discuss the role of the Indian Council for Cultural Relations (ICCR) in promoting India’s soft power abroad.",
+   "t": [
+    "PSIR2.B.01"
+   ],
+   "marks": 20,
+   "directive": "Discuss",
+   "pages": [
+    6
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR2-7b",
+   "n": 7,
+   "part": "b",
+   "section": "B",
+   "q": "Discuss the role of Indian diaspora in promoting Indo-US relations.",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    6
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR2-7c",
+   "n": 7,
+   "part": "c",
+   "section": "B",
+   "q": "Discuss the various impediments in India’s way to a permanent seat in the Security Council.",
+   "t": [
+    "PSIR2.B.06"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    6
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR2-8a",
+   "n": 8,
+   "part": "a",
+   "section": "B",
+   "q": "Do you think that India’s capacity building role in Afghanistan has shrunk the strategic space for Pakistan there? Discuss.",
+   "t": [
+    "PSIR2.B.08"
+   ],
+   "marks": 20,
+   "directive": "Discuss",
+   "pages": [
+    7
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR2-8b",
+   "n": 8,
+   "part": "b",
+   "section": "B",
+   "q": "Critically assess the evolving convergence of India and China in the areas of trade and environment.",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 15,
+   "directive": "Critically assess",
+   "pages": [
+    7
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR2-8c",
+   "n": 8,
+   "part": "c",
+   "section": "B",
+   "q": "Do you agree that the growing assertiveness of China is leading to multilayered Indo—Japan relations? Comment.",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 15,
+   "directive": "Comment",
+   "pages": [
+    7
+   ],
+   "ocrMatch": 1
+  }
+ ]
+}

@@ -1,0 +1,315 @@
+{
+ "id": "M2016-GS2",
+ "stage": "mains",
+ "year": 2016,
+ "paper": "GS2",
+ "exam": "Civil Services (Main) Examination, 2016",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-18-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2016-GS2-1",
+   "n": 1,
+   "q": "Discuss the essentials of the 69th Constitutional Amendment Act and anomalies, if any, that have led to recent reported conflicts between the elected representatives and the institution of the Lieutenant Governor in the administration of Delhi. Do you think that this will give rise to a new trend in the functioning of the Indian federal politics?",
+   "t": [
+    "GS2.CON.06",
+    "GS2.STR.03"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS2-2",
+   "n": 2,
+   "q": "To what extent is Article 370 of the Indian Constitution, bearing marginal note “Temporary provision with respect to the State of Jammu and Kashmir”, temporary? Discuss the future prospects of this provision in the context of Indian polity.",
+   "t": [
+    "GS2.CON.09"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS2-3",
+   "n": 3,
+   "q": "“The Indian party system is passing through a phase of transition which looks to be full of contradictions and paradoxes.” Discuss.",
+   "t": [
+    "GS2.STR.08"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS2-4",
+   "n": 4,
+   "q": "Exercise of CAG’s powers in relation to the accounts of the Union and the States is derived from Article 149 of the Indian Constitution. Discuss whether audit of the Government’s policy implementation could amount to overstepping its own (CAG) jurisdiction.",
+   "t": [
+    "GS2.STR.09"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS2-5",
+   "n": 5,
+   "q": "Discuss each adjective attached to the word ‘Republic’ in the ‘Preamble’. Are they defendable in the present circumstances?",
+   "t": [
+    "GS2.CON.02"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS2-6",
+   "n": 6,
+   "q": "What was held in the Coelho case? In this context, can you say that judicial review is of key importance amongst the basic features of the Constitution?",
+   "t": [
+    "GS2.CON.02",
+    "GS2.STR.05"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS2-7",
+   "n": 7,
+   "q": "Did the Government of India Act, 1935 lay down a federal constitution? Discuss.",
+   "t": [
+    "GS2.CON.01"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS2-8",
+   "n": 8,
+   "q": "What is a quasi-judicial body? Explain with the help of concrete examples.",
+   "t": [
+    "GS2.STR.10"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS2-9",
+   "n": 9,
+   "q": "Professor Amartya Sen has advocated important reforms in the realms of primary education and primary health care. What are your suggestions to improve their status and performance?",
+   "t": [
+    "GS2.GOV.05",
+    "GS2.GOV.06"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS2-10",
+   "n": 10,
+   "q": "“In the Indian governance system, the role of non-state actors has been only marginal.” Critically examine this statement.",
+   "t": [
+    "GS2.GOV.02"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Critically examine",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS2-11",
+   "n": 11,
+   "q": "“Effectiveness of the government system at various levels and people’s participation in the governance system are inter-dependent.” Discuss their relationship in the context of India.",
+   "t": [
+    "GS2.GOV.08",
+    "GS2.STR.07"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS2-12",
+   "n": 12,
+   "q": "In the integrity index of Transparency International, India stands very low. Discuss briefly the legal, political, economic, social and cultural factors that have caused the decline of public morality in India.",
+   "t": [
+    "GS2.GOV.08"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS2-13",
+   "n": 13,
+   "q": "Has the Indian governmental system responded adequately to the demands of Liberalization, Privatization and Globalization started in 1991? What can the government do to be responsive to this important change?",
+   "t": [
+    "GS2.GOV.01"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS2-14",
+   "n": 14,
+   "q": "“Traditional bureaucratic structure and culture have hampered the process of socio-economic development in India.” Comment.",
+   "t": [
+    "GS2.GOV.09"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Comment",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS2-15",
+   "n": 15,
+   "q": "Examine the main provisions of the National Child Policy and throw light on the status of its implementation.",
+   "t": [
+    "GS2.GOV.04"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS2-16",
+   "n": 16,
+   "q": "“Demographic Dividend in India will remain only theoretical unless our manpower becomes more educated, aware, skilled and creative.” What measures have been taken by the government to enhance the capacity of our population to be more productive and employable?",
+   "t": [
+    "GS2.GOV.06"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS2-17",
+   "n": 17,
+   "q": "“The broader aims and objectives of WTO are to manage and promote international trade in the era of globalization. But the Doha round of negotiations seem doomed due to differences between the developed and the developing countries.” Discuss in the Indian perspective.",
+   "t": [
+    "GS2.IR.05"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Discuss",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS2-18",
+   "n": 18,
+   "q": "Evaluate the economic and strategic dimensions of India’s Look East Policy in the context of the post Cold War international scenario.",
+   "t": [
+    "GS2.IR.02"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Evaluate",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS2-19",
+   "n": 19,
+   "q": "“Increasing cross-border terrorist attacks in India and growing interference in the internal affairs of several member-states by Pakistan are not conducive for the future of SAARC (South Asian Association for Regional Cooperation).” Explain with suitable examples.",
+   "t": [
+    "GS2.IR.01",
+    "GS2.IR.02"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Explain",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS2-20",
+   "n": 20,
+   "q": "What are the aims and objectives of the McBride Commission of the UNESCO? What is India’s position on these?",
+   "t": [
+    "GS2.IR.05"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

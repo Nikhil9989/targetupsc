@@ -1,0 +1,2885 @@
+{
+ "id": "P2023-GS1",
+ "stage": "prelims",
+ "year": 2023,
+ "paper": "GS1",
+ "exam": "Civil Services (Preliminary) Examination, 2023",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-6-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "claude",
+ "questions": [
+  {
+   "id": "P2023-GS1-1",
+   "n": 1,
+   "q": "Consider the following statements:",
+   "st": [
+    "Jhelum River passes through Wular Lake.",
+    "Krishna River directly feeds Kolleru Lake.",
+    "Meandering of Gandak River formed Kanwar Lake."
+   ],
+   "tail": "How many of the statements given above are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "claude",
+    "confidence": "medium"
+   },
+   "x": "Kolleru is fed mainly by the Budameru and Tammileru; Kanwar is an oxbow lake left by the Burhi Gandak.",
+   "t": [
+    "GS1.GEO.09"
+   ],
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-2",
+   "n": 2,
+   "q": "Consider the following pairs (Port — Well known as):",
+   "st": [
+    "Kamarajar Port — First major port in India registered as a company",
+    "Mundra Port — Largest privately owned port in India",
+    "Visakhapatnam Port — Largest container port in India"
+   ],
+   "tail": "How many of the above pairs are correctly matched?",
+   "o": [
+    "Only one pair",
+    "Only two pairs",
+    "All three pairs",
+    "None of the pairs"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "The largest container port is Jawaharlal Nehru Port near Mumbai.",
+   "t": [
+    "GS3.ECO.11",
+    "GS1.GEO.16"
+   ],
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-3",
+   "n": 3,
+   "q": "Consider the following trees:",
+   "st": [
+    "Jackfruit (Artocarpus heterophyllus)",
+    "Mahua (Madhuca indica)",
+    "Teak (Tectona grandis)"
+   ],
+   "tail": "How many of the above are deciduous trees?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Jackfruit is evergreen; mahua and teak shed their leaves in the dry season.",
+   "t": [
+    "GS1.GEO.10",
+    "PRE.SCI.04"
+   ],
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-4",
+   "n": 4,
+   "q": "Consider the following statements:",
+   "st": [
+    "India has more arable area than China.",
+    "The proportion of irrigated area is more in India as compared to China.",
+    "The average productivity per hectare in Indian agriculture is higher than that in China."
+   ],
+   "tail": "How many of the above statements are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "India has more arable land, but China irrigates a larger share of its land and gets higher yields.",
+   "t": [
+    "GS1.GEO.14",
+    "GS3.AGR.01"
+   ],
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-5",
+   "n": 5,
+   "q": "Which one of the following is the best example of repeated falls in sea level, giving rise to present-day extensive marshland?",
+   "o": [
+    "Bhitarkanika Mangroves",
+    "Marakkanam Salt Pans",
+    "Naupada Swamp",
+    "Rann of Kutch"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "claude",
+    "confidence": "medium"
+   },
+   "x": "The Rann was once an arm of the sea that was cut off and turned into salt marsh.",
+   "t": [
+    "GS1.GEO.02",
+    "GS1.GEO.08"
+   ],
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-6",
+   "n": 6,
+   "q": "Ilmenite and rutile, abundantly available in certain coastal tracts of India, are rich sources of which one of the following?",
+   "o": [
+    "Aluminium",
+    "Copper",
+    "Iron",
+    "Titanium"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Both are titanium ores found in beach sands.",
+   "t": [
+    "GS1.GEO.12"
+   ],
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-7",
+   "n": 7,
+   "q": "About three-fourths of world’s cobalt, a metal required for the manufacture of batteries for electric motor vehicles, is produced by",
+   "o": [
+    "Argentina",
+    "Botswana",
+    "the Democratic Republic of the Congo",
+    "Kazakhstan"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "The DR Congo dominates world cobalt mining.",
+   "t": [
+    "GS1.GEO.12"
+   ],
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-8",
+   "n": 8,
+   "q": "Which one of the following is a part of the Congo Basin?",
+   "o": [
+    "Cameroon",
+    "Nigeria",
+    "South Sudan",
+    "Uganda"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Cameroon is the only one of these within the Congo Basin group of countries.",
+   "t": [
+    "GS1.GEO.16"
+   ],
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-9",
+   "n": 9,
+   "q": "Consider the following statements:",
+   "st": [
+    "Amarkantak Hills are at the confluence of Vindhya and Sahyadri Ranges.",
+    "Biligirirangan Hills constitute the easternmost part of Satpura Range.",
+    "Seshachalam Hills constitute the southernmost part of Western Ghats."
+   ],
+   "tail": "How many of the statements given above are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Amarkantak is where the Vindhya and Satpura meet; the other two hills belong to the Eastern Ghats side.",
+   "t": [
+    "GS1.GEO.08"
+   ],
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-10",
+   "n": 10,
+   "q": "With reference to India’s projects on connectivity, consider the following statements:",
+   "st": [
+    "East-West Corridor under Golden Quadrilateral Project connects Dibrugarh and Surat.",
+    "Trilateral Highway connects Moreh in Manipur and Chiang Mai in Thailand via Myanmar.",
+    "Bangladesh-China-India-Myanmar Economic Corridor connects Varanasi in Uttar Pradesh with Kunming in China."
+   ],
+   "tail": "How many of the above statements are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "The right ends are Silchar and Porbandar, Moreh and Mae Sot, and Kolkata and Kunming.",
+   "t": [
+    "GS3.ECO.11",
+    "GS2.IR.01"
+   ],
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-11",
+   "n": 11,
+   "q": "Consider the following statements:",
+   "st": [
+    "India, despite having uranium deposits, depends on coal for most of its electricity production.",
+    "Uranium, enriched to the extent of at least 60%, is required for the production of electricity."
+   ],
+   "tail": "Which one of the following is correct in respect of the above statements?",
+   "o": [
+    "Both Statement I and Statement II are correct and Statement II is the correct explanation for Statement I",
+    "Both Statement I and Statement II are correct and Statement II is not the correct explanation for Statement I",
+    "Statement I is correct but Statement II is incorrect",
+    "Statement I is incorrect but Statement II is correct"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Power reactors use uranium enriched to about 3 to 5%, or natural uranium.",
+   "t": [
+    "GS3.SCI.07",
+    "GS3.ECO.11"
+   ],
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-12",
+   "n": 12,
+   "q": "Consider the following statements:",
+   "st": [
+    "Marsupials are not naturally found in India.",
+    "Marsupials can thrive only in montane grasslands with no predators."
+   ],
+   "tail": "Which one of the following is correct in respect of the above statements?",
+   "o": [
+    "Both Statement I and Statement II are correct and Statement II is the correct explanation for Statement I",
+    "Both Statement I and Statement II are correct and Statement II is not the correct explanation for Statement I",
+    "Statement I is correct but Statement II is incorrect",
+    "Statement I is incorrect but Statement II is correct"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Marsupials live in many habitats, including deserts and forests, in Australia and the Americas.",
+   "t": [
+    "PRE.SCI.04",
+    "GS3.ENV.02"
+   ],
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-13",
+   "n": 13,
+   "q": "‘Invasive Species Specialist Group’ (that develops Global Invasive Species Database) belongs to which one of the following organizations?",
+   "o": [
+    "The International Union for Conservation of Nature",
+    "The United Nations Environment Programme",
+    "The United Nations World Commission for Environment and Development",
+    "The World Wide Fund for Nature"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "It is a specialist group of the IUCN Species Survival Commission.",
+   "t": [
+    "PRE.ENV.02",
+    "GS3.ENV.02"
+   ],
+   "pages": [
+    7
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-14",
+   "n": 14,
+   "q": "Consider the following fauna:",
+   "st": [
+    "Lion-tailed Macaque",
+    "Malabar Civet",
+    "Sambar Deer"
+   ],
+   "tail": "How many of the above are generally nocturnal or most active after sunset?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "The lion-tailed macaque is active by day; the civet and the sambar are active mostly at night.",
+   "t": [
+    "PRE.ENV.01"
+   ],
+   "pages": [
+    7
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-15",
+   "n": 15,
+   "q": "Which of the following organisms perform waggle dance for others of their kin to indicate the direction and the distance to a source of their food?",
+   "o": [
+    "Butterflies",
+    "Dragonflies",
+    "Honeybees",
+    "Wasps"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Karl von Frisch showed that honeybees share direction and distance this way.",
+   "t": [
+    "PRE.SCI.04"
+   ],
+   "pages": [
+    7
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-16",
+   "n": 16,
+   "q": "Consider the following statements::",
+   "st": [
+    "Some mushrooms have medicinal properties.",
+    "Some mushrooms have psycho-active properties.",
+    "Some mushrooms have insecticidal properties.",
+    "Some mushrooms have bioluminescent properties."
+   ],
+   "tail": "How many of the above statements are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "Only three",
+    "All four"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "All four kinds of mushrooms are known.",
+   "t": [
+    "PRE.SCI.04"
+   ],
+   "pages": [
+    7
+   ],
+   "ocrMatch": 0.97
+  },
+  {
+   "id": "P2023-GS1-17",
+   "n": 17,
+   "q": "Consider the following statements regarding the Indian squirrels:",
+   "st": [
+    "They build nests by making burrows in the ground.",
+    "They store their food materials like nuts and seeds in the ground.",
+    "They are omnivorous."
+   ],
+   "tail": "How many of the above statements are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "claude",
+    "confidence": "medium"
+   },
+   "x": "Indian squirrels nest in trees but bury nuts, and they also eat eggs and insects.",
+   "t": [
+    "PRE.SCI.04"
+   ],
+   "pages": [
+    7
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-18",
+   "n": 18,
+   "q": "Consider the following statements:",
+   "st": [
+    "Some microorganisms can grow in environments with temperature above the boiling point of water.",
+    "Some microorganisms can grow in environments with temperature below the freezing point of water.",
+    "Some microorganisms can grow in highly acidic environment with a pH below 3."
+   ],
+   "tail": "How many of the above statements are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "These are heat-loving, cold-loving and acid-loving microbes.",
+   "t": [
+    "PRE.SCI.04"
+   ],
+   "pages": [
+    9
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-19",
+   "n": 19,
+   "q": "Which one of the following makes a tool with a stick to scrape insects from a hole in a tree or a log of wood?",
+   "o": [
+    "Fishing cat",
+    "Orangutan",
+    "Otter",
+    "Sloth bear"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Orangutans are known tool users in the wild.",
+   "t": [
+    "PRE.SCI.04"
+   ],
+   "pages": [
+    9
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-20",
+   "n": 20,
+   "q": "Consider the following:",
+   "st": [
+    "Aerosols",
+    "Foam agents",
+    "Fire retardants",
+    "Lubricants"
+   ],
+   "tail": "In the making of how many of the above are hydrofluorocarbons used?",
+   "o": [
+    "Only one",
+    "Only two",
+    "Only three",
+    "All four"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "HFCs are used in all four as well as in cooling.",
+   "t": [
+    "GS3.ENV.03",
+    "PRE.SCI.02"
+   ],
+   "pages": [
+    9
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-21",
+   "n": 21,
+   "q": "Consider the following statements:",
+   "st": [
+    "Interest income from the deposits in Infrastructure Investment Trusts (InvITs) distributed to their investors is exempted from tax, but the dividend is taxable.",
+    "InvITs are recognized as borrowers under the ‘Securitization and Reconstruction of Financial Assets and Enforcement of Security Interest Act, 2002’."
+   ],
+   "tail": "Which one of the following is correct in respect of the above statements?",
+   "o": [
+    "Both Statement I and Statement II are correct and Statement II is the correct explanation for Statement I",
+    "Both Statement I and Statement II are correct and Statement II is not the correct explanation for Statement I",
+    "Statement I is correct but Statement II is incorrect",
+    "Statement I is incorrect but Statement II is correct"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "claude",
+    "confidence": "medium"
+   },
+   "x": "Interest passed on by an InvIT is taxable in the investor’s hands.",
+   "t": [
+    "GS3.ECO.07",
+    "GS3.ECO.12"
+   ],
+   "pages": [
+    9
+   ],
+   "ocrMatch": 0.98
+  },
+  {
+   "id": "P2023-GS1-22",
+   "n": 22,
+   "q": "Consider the following statements:",
+   "st": [
+    "In the post-pandemic recent past, many Central Banks worldwide had carried out interest rate hikes.",
+    "Central Banks generally assume that they have the ability to counteract the rising consumer prices via monetary policy means."
+   ],
+   "tail": "Which one of the following is correct in respect of the above statements?",
+   "o": [
+    "Both Statement I and Statement II are correct and Statement II is the correct explanation for Statement I",
+    "Both Statement I and Statement II are correct and Statement II is not the correct explanation for Statement I",
+    "Statement I is correct but Statement II is incorrect",
+    "Statement I is incorrect but Statement II is correct"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Rate hikes were made because central banks believe monetary policy can bring prices down.",
+   "t": [
+    "GS3.ECO.05",
+    "GS3.ECO.06"
+   ],
+   "pages": [
+    9
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-23",
+   "n": 23,
+   "q": "Consider the following statements:",
+   "st": [
+    "Carbon markets are likely to be one of the most widespread tools in the fight against climate change.",
+    "Carbon markets transfer resources from the private sector to the State."
+   ],
+   "tail": "Which one of the following is correct in respect of the above statements?",
+   "o": [
+    "Both Statement I and Statement II are correct and Statement II is the correct explanation for Statement I",
+    "Both Statement I and Statement II are correct and Statement II is not the correct explanation for Statement I",
+    "Statement I is correct but Statement II is incorrect",
+    "Statement I is incorrect but Statement II is correct"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "medium"
+   },
+   "x": "Carbon markets move money mostly between private parties, not from them to the State.",
+   "t": [
+    "GS3.ENV.04"
+   ],
+   "pages": [
+    11
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-24",
+   "n": 24,
+   "q": "Which one of the following activities of the Reserve Bank of India is considered to be part of ‘sterilization’?",
+   "o": [
+    "Conducting ‘Open Market Operations’",
+    "Oversight of settlement and payment systems",
+    "Debt and cash management for the Central and State Governments",
+    "Regulating the functions of Non-banking Financial Institutions"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Selling or buying bonds offsets the effect of foreign exchange operations on money supply.",
+   "t": [
+    "GS3.ECO.05"
+   ],
+   "pages": [
+    11
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-25",
+   "n": 25,
+   "q": "Consider the following markets:",
+   "st": [
+    "Government Bond Market",
+    "Call Money Market",
+    "Treasury Bill Market",
+    "Stock Market"
+   ],
+   "tail": "How many of the above are included in capital markets?",
+   "o": [
+    "Only one",
+    "Only two",
+    "Only three",
+    "All four"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Call money and Treasury Bills are short-term, so they belong to the money market.",
+   "t": [
+    "GS3.ECO.07"
+   ],
+   "pages": [
+    11
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-26",
+   "n": 26,
+   "q": "Which one of the following best describes the concept of ‘Small Farmer Large Field’?",
+   "o": [
+    "Resettlement of a large number of people, uprooted from their countries due to war, by giving them a large cultivable land which they cultivate collectively and share the produce",
+    "Many marginal farmers in an area organize themselves into groups and synchronize and harmonize selected agricultural operations",
+    "Many marginal farmers in an area together make a contract with a corporate body and surrender their land to the corporate body for a fixed term for which the corporate body makes a payment of agreed amount to the farmers",
+    "A company extends loans, technical knowledge and material inputs to a number of small farmers in an area so that they produce the agricultural commodity required by the company for its manufacturing process and commercial production"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Farmers keep their own land but act together to gain the benefits of scale.",
+   "t": [
+    "GS3.AGR.02",
+    "GS3.AGR.09"
+   ],
+   "pages": [
+    11
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-27",
+   "n": 27,
+   "q": "Consider the following statements:",
+   "st": [
+    "The Government of India provides Minimum Support Price for niger (Guizotia abyssinica) seeds.",
+    "Niger is cultivated as a Kharif crop.",
+    "Some tribal people in India use niger seed oil for cooking."
+   ],
+   "tail": "How many of the above statements are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Niger is a kharif oilseed with an MSP and is used by tribal communities.",
+   "t": [
+    "GS3.AGR.03",
+    "GS3.AGR.01"
+   ],
+   "pages": [
+    11
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-28",
+   "n": 28,
+   "q": "Consider the investments in the following assets:",
+   "st": [
+    "Brand recognition",
+    "Inventory",
+    "Intellectual property",
+    "Mailing list of clients"
+   ],
+   "tail": "How many of the above are considered intangible investments?",
+   "o": [
+    "Only one",
+    "Only two",
+    "Only three",
+    "All four"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Inventory is a physical asset; the other three are intangible.",
+   "t": [
+    "GS3.ECO.01"
+   ],
+   "pages": [
+    13
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-29",
+   "n": 29,
+   "q": "Consider the following:",
+   "st": [
+    "Demographic performance",
+    "Forest and ecology",
+    "Governance reforms",
+    "Stable government",
+    "Tax and fiscal efforts"
+   ],
+   "tail": "For the horizontal tax devolution, the Fifteenth Finance Commission used how many of the above as criteria other than population area and income distance?",
+   "o": [
+    "Only two",
+    "Only three",
+    "Only four",
+    "All five"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "It used demographic performance, forest and ecology, and tax and fiscal effort.",
+   "t": [
+    "GS2.STR.09",
+    "GS2.CON.06"
+   ],
+   "pages": [
+    13
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-30",
+   "n": 30,
+   "q": "Consider the following infrastructure sectors:",
+   "st": [
+    "Affordable housing",
+    "Mass rapid transport",
+    "Health care",
+    "Renewable energy"
+   ],
+   "tail": "On how many of the above does UNOPS Sustainable Investments in Infrastructure and Innovation (S3i) initiative focus for its investments?",
+   "o": [
+    "Only one",
+    "Only two",
+    "Only three",
+    "All four"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "medium"
+   },
+   "x": "The S3i initiative works on affordable housing, health and renewable energy.",
+   "t": [
+    "GS2.IR.05",
+    "GS3.ECO.11"
+   ],
+   "pages": [
+    13
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-31",
+   "n": 31,
+   "q": "In essence, what does ‘Due Process of Law’ mean?",
+   "o": [
+    "The principle of natural justice",
+    "The procedure established by law",
+    "Fair application of law",
+    "Equality before law"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "It asks whether the law and its use are fair, not merely whether a procedure was followed.",
+   "t": [
+    "GS2.CON.03",
+    "GS2.STR.05"
+   ],
+   "pages": [
+    13
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-32",
+   "n": 32,
+   "q": "Consider the following statements:",
+   "st": [
+    "In India, prisons are managed by State Governments with their own rules and regulations for the day-to-day administration of prisons.",
+    "In India, prisons are governed by the Prisons Act, 1894 which expressly kept the subject of prisons in the control of Provincial Governments."
+   ],
+   "tail": "Which one of the following is correct in respect of the above statements?",
+   "o": [
+    "Both Statement I and Statement II are correct and Statement II is the correct explanation for Statement I",
+    "Both Statement I and Statement II are correct and Statement II is not the correct explanation for Statement I",
+    "Statement I is correct but Statement II is incorrect",
+    "Statement I is incorrect but Statement II is correct"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "claude",
+    "confidence": "medium"
+   },
+   "x": "The 1894 Act placed prisons under the provinces, which is why States run them.",
+   "t": [
+    "GS2.STR.05",
+    "GS2.GOV.01"
+   ],
+   "pages": [
+    13
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-33",
+   "n": 33,
+   "q": "Which one of the following statements best reflects the Chief purpose of the ‘Constitution’ of a country?",
+   "o": [
+    "It determines the objective for the making of necessary laws",
+    "It enables the creation of political offices and a government",
+    "It defines and limits the powers of government",
+    "It secures social justice, social equality and social security"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Limiting the powers of government is the central idea of constitutionalism.",
+   "t": [
+    "GS2.CON.02"
+   ],
+   "pages": [
+    13
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-34",
+   "n": 34,
+   "q": "In India, which one of the following Constitutional Amendments was widely believed to be enacted to overcome the judicial interpretations of the Fundamental Rights?",
+   "o": [
+    "1st Amendment",
+    "42nd Amendment",
+    "44th Amendment",
+    "86th Amendment"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "The First Amendment of 1951 answered rulings on free speech, land reform and reservation.",
+   "t": [
+    "GS2.CON.05",
+    "GS2.CON.03"
+   ],
+   "pages": [
+    15
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-35",
+   "n": 35,
+   "q": "Consider the following organizations/bodies in India:",
+   "st": [
+    "The National Commission for Backward Classes",
+    "The National Human Rights Commission",
+    "The National Law Commission",
+    "The National Consumer Disputes Redressal Commission"
+   ],
+   "tail": "How many of the above are constitutional bodies?",
+   "o": [
+    "Only one",
+    "Only two",
+    "Only three",
+    "All four"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Only the National Commission for Backward Classes is constitutional, under Article 338B since 2018.",
+   "t": [
+    "GS2.STR.09",
+    "GS2.STR.10"
+   ],
+   "pages": [
+    15
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-36",
+   "n": 36,
+   "q": "Consider the following statements:",
+   "st": [
+    "If the election of the President of India is declared void by the Supreme Court of India, all acts done by him/her in the performance of duties of his/her office of President before the date of decision become invalid.",
+    "Election for the post of the President of India can be postponed on the ground that some Legislative Assemblies have been dissolved and elections are yet to take place.",
+    "When a Bill is presented to the President of India, the Constitution prescribes time limits within which he/she has to declare his/her assent."
+   ],
+   "tail": "How many of the above statements are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Acts done before the decision stay valid, the poll cannot be delayed for that reason, and no time limit is set for assent.",
+   "t": [
+    "GS2.STR.03"
+   ],
+   "pages": [
+    15
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-37",
+   "n": 37,
+   "q": "With reference to Finance Bill and Money Bill in the Indian Parliament, consider the following statements:",
+   "st": [
+    "When the Lok Sabha transmits Finance Bill to the Rajya Sabha, it can amend or reject the Bill.",
+    "When the Lok Sabha transmits Money Bill to the Rajya Sabha, it cannot amend or reject the Bill, it can only make recommendations.",
+    "In the case of disagreement between the Lok Sabha and the Rajya Sabha, there is no joint sitting for Money Bill, but a joint sitting becomes necessary for Finance Bill."
+   ],
+   "tail": "How many of the above statements are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "claude",
+    "confidence": "medium"
+   },
+   "x": "A joint sitting is possible for a Finance Bill but is not a must.",
+   "t": [
+    "GS2.STR.01"
+   ],
+   "pages": [
+    15
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-38",
+   "n": 38,
+   "q": "Consider the following statements: Once the Central Government notifies an area as a ‘Community Reserve’",
+   "st": [
+    "the Chief Wildlife Warden of the State becomes the governing authority of such forest",
+    "hunting is not allowed in such area",
+    "people of such area are allowed to collect non-timber forest produce",
+    "people of such area are allowed traditional agricultural practices"
+   ],
+   "tail": "How many of the above statements are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "Only three",
+    "All four"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "medium"
+   },
+   "x": "A management committee, not the Chief Wildlife Warden, runs a community reserve.",
+   "t": [
+    "GS3.ENV.02",
+    "GS3.ENV.06"
+   ],
+   "pages": [
+    15
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-39",
+   "n": 39,
+   "q": "With reference to ‘Scheduled Areas’ in India, consider the following statements:",
+   "st": [
+    "Within a State, the notification of an area as Scheduled Area takes place through an Order of the President.",
+    "The largest administrative unit forming the Scheduled Area is the District and the lowest is the cluster of villages in the Block.",
+    "The Chief Ministers of the concerned States are required to submit annual reports to the Union Home Ministry on the administration of Scheduled Areas in the States."
+   ],
+   "tail": "How many of the above statements are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "It is the Governor who reports, and to the President.",
+   "t": [
+    "GS2.CON.09"
+   ],
+   "pages": [
+    17
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-40",
+   "n": 40,
+   "q": "Consider the following statements:",
+   "st": [
+    "The Supreme Court of India has held in some judgements that the reservation policies made under Article 16(4) of the Constitution of India would be limited by Article 335 for maintenance of efficiency of administration.",
+    "Article 335 of the Constitution of India defines the term ‘efficiency of administration’."
+   ],
+   "tail": "Which one of the following is correct in respect of the above statements?",
+   "o": [
+    "Both Statement I and Statement II are correct and Statement II is the correct explanation for Statement I",
+    "Both Statement I and Statement II are correct and Statement II is not the correct explanation for Statement I",
+    "Statement I is correct but Statement II is incorrect",
+    "Statement I is incorrect but Statement II is correct"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Article 335 uses the phrase but does not define it.",
+   "t": [
+    "GS2.CON.04",
+    "GS2.GOV.04"
+   ],
+   "pages": [
+    17
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-41",
+   "n": 41,
+   "q": "In which one of the following regions was Dhanyakataka, which flourished as a prominent Buddhist centre under the Mahasanghikas, located?",
+   "o": [
+    "Andhra",
+    "Gandhara",
+    "Kalinga",
+    "Magadha"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Dhanyakataka is near Amaravati in Andhra.",
+   "t": [
+    "GS1.ART.02",
+    "PRE.AHM.04"
+   ],
+   "pages": [
+    17
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-42",
+   "n": 42,
+   "q": "With reference to ancient India, consider the following statements:",
+   "st": [
+    "The concept of Stupa is Buddhist in origin.",
+    "Stupa was generally a repository of relics.",
+    "Stupa was a votive and commemorative structure in Buddhist tradition."
+   ],
+   "tail": "How many of the statements given above are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Stupas as burial mounds are older than Buddhism.",
+   "t": [
+    "GS1.ART.02"
+   ],
+   "pages": [
+    17
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-43",
+   "n": 43,
+   "q": "With reference to ancient South India, Korkai, Poompuhar and Muchiri were well known as",
+   "o": [
+    "capital cities",
+    "ports",
+    "centres of iron-and-steel making",
+    "shrines of Jain Tirthankaras"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "These were Sangam age ports trading with Rome and others.",
+   "t": [
+    "PRE.AHM.04"
+   ],
+   "pages": [
+    17
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-44",
+   "n": 44,
+   "q": "Which one of the following explains the practice of ‘Vattakirutal’ as mentioned in Sangam poems?",
+   "o": [
+    "Kings employing women bodyguards",
+    "Learned persons assembling in royal courts to discuss religious and philosophical matters",
+    "Young girls keeping watch over agricultural fields and driving away birds and animals",
+    "A king defeated in a battle committing ritual suicide by starving himself to death"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "The defeated king sat facing north and fasted to death.",
+   "t": [
+    "PRE.AHM.04",
+    "GS1.ART.09"
+   ],
+   "pages": [
+    19
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-45",
+   "n": 45,
+   "q": "Consider the following dynasties:",
+   "st": [
+    "Hoysala",
+    "Gahadavala",
+    "Kakatiya",
+    "Yadava"
+   ],
+   "tail": "How many of the above dynasties established their kingdoms in early eighth century AD?",
+   "o": [
+    "Only one",
+    "Only two",
+    "Only three",
+    "None"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "All four dynasties rose between about the tenth and twelfth centuries.",
+   "t": [
+    "PRE.AHM.05"
+   ],
+   "pages": [
+    19
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-46",
+   "n": 46,
+   "q": "With reference to ancient Indian History, consider the following pairs (Literary work — Author):",
+   "st": [
+    "Devichandragupta — Bilhana",
+    "Hammira-Mahakavya — Nayachandra Suri",
+    "Milinda-panha — Nagarjuna",
+    "Nitivakyamrita — Somadeva Suri"
+   ],
+   "tail": "How many of the above pairs are correctly matched?",
+   "o": [
+    "Only one",
+    "Only two",
+    "Only three",
+    "All four"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Devichandragupta is by Vishakhadatta, and Nagarjuna did not write the Milinda-panha.",
+   "t": [
+    "GS1.ART.09"
+   ],
+   "pages": [
+    19
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-47",
+   "n": 47,
+   "q": "“Souls are not only the property of animal and plant life, but also of rocks, running water and many other natural objects not looked on as living by other religious sects.” The above statement reflects one of the core beliefs of which one of the following religious sects of ancient India?",
+   "o": [
+    "Buddhism",
+    "Jainism",
+    "Shaivism",
+    "Vaishnavism"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Jainism holds that even stones and water carry souls.",
+   "t": [
+    "GS1.ART.10"
+   ],
+   "pages": [
+    19
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-48",
+   "n": 48,
+   "q": "Who among the following rulers of Vijayanagara Empire constructed a large dam across Tungabhadra River and a canal-cum-aqueduct several kilometres long from the river to the capital city?",
+   "o": [
+    "Devaraya I",
+    "Mallikarjuna",
+    "Vira Vijaya",
+    "Virupaksha"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Devaraya I built the dam and channel in the early fifteenth century.",
+   "t": [
+    "PRE.AHM.07"
+   ],
+   "pages": [
+    19
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-49",
+   "n": 49,
+   "q": "Who among the following rulers of medieval Gujarat surrendered Diu to Portuguese?",
+   "o": [
+    "Ahmad Shah",
+    "Mahmud Begarha",
+    "Bahadur Shah",
+    "Muhammad Shah"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Bahadur Shah let the Portuguese into Diu in 1535 when threatened by Humayun.",
+   "t": [
+    "PRE.AHM.07",
+    "GS1.MOD.01"
+   ],
+   "pages": [
+    19
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-50",
+   "n": 50,
+   "q": "By which one of the following Acts was the Governor General of Bengal designated as the Governor General of India?",
+   "o": [
+    "The Regulating Act",
+    "The Pitt’s India Act",
+    "The Charter Act of 1793",
+    "The Charter Act of 1833"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "William Bentinck was the first to hold the title.",
+   "t": [
+    "GS1.MOD.09"
+   ],
+   "pages": [
+    19
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-51",
+   "n": 51,
+   "q": "Consider the following statements in relation to Janani Suraksha Yojana:",
+   "st": [
+    "It is a safe motherhood intervention of the State Health Departments.",
+    "Its objective is to reduce maternal and neonatal mortality among poor pregnant women.",
+    "It aims to promote institutional delivery among poor pregnant women.",
+    "Its objective includes providing public health facilities to sick infants up to one year of age."
+   ],
+   "tail": "How many of the statements given above are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "Only three",
+    "All four"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "It is a National Health Mission scheme; care of sick infants up to one year is under another programme.",
+   "t": [
+    "PRE.CUR.01",
+    "GS2.GOV.05"
+   ],
+   "pages": [
+    21
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-52",
+   "n": 52,
+   "q": "Consider the following statements in the context of interventions being undertaken under Anaemia Mukt Bharat Strategy:",
+   "st": [
+    "It provides prophylactic calcium supplementation for pre-school children, adolescents and pregnant women.",
+    "It runs a campaign for delayed cord clamping at the time of childbirth.",
+    "It provides for periodic deworming to children and adolescents.",
+    "It addresses non-nutritional causes of anaemia in endemic pockets with special focus on malaria, hemoglobinopathies and fluorosis."
+   ],
+   "tail": "How many of the statements given above are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "Only three",
+    "All four"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "The strategy gives iron and folic acid, not calcium.",
+   "t": [
+    "PRE.CUR.01",
+    "GS2.GOV.05"
+   ],
+   "pages": [
+    21
+   ],
+   "ocrMatch": 0.98
+  },
+  {
+   "id": "P2023-GS1-53",
+   "n": 53,
+   "q": "Consider the following statements:",
+   "st": [
+    "Carbon fibres are used in the manufacture of components used in automobiles and aircrafts.",
+    "Carbon fibres once used cannot be recycled."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Carbon fibre can be recovered and recycled.",
+   "t": [
+    "PRE.SCI.02",
+    "GS3.SCI.01"
+   ],
+   "pages": [
+    21
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-54",
+   "n": 54,
+   "q": "Consider the following actions:",
+   "st": [
+    "Detection of car crash/collision which results in the deployment of airbags almost instantaneously",
+    "Detection of accidental free fall of a laptop towards the ground which results in the immediate turning off of the hard drive",
+    "Detection of the tilt of the smartphone which results in the rotation of display between portrait and landscape mode"
+   ],
+   "tail": "In how many of the above actions is the function of accelerometer required?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "An accelerometer senses sudden slowing, free fall and tilt.",
+   "t": [
+    "GS3.SCI.01",
+    "PRE.SCI.01"
+   ],
+   "pages": [
+    21
+   ],
+   "ocrMatch": 0.98
+  },
+  {
+   "id": "P2023-GS1-55",
+   "n": 55,
+   "q": "With reference to the role of biofilters in Recirculating Aquaculture System, consider the following statements:",
+   "st": [
+    "Biofilters provide waste treatment by removing uneaten fish feed.",
+    "Biofilters convert ammonia present in fish waste to nitrate.",
+    "Biofilters increase phosphorus as nutrient for fish in water."
+   ],
+   "tail": "How many of the statements given above are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "claude",
+    "confidence": "low"
+   },
+   "x": "The core job is turning ammonia into nitrate; solid feed is removed by mechanical filters.",
+   "t": [
+    "GS3.SCI.05",
+    "GS3.AGR.07"
+   ],
+   "pages": [
+    23
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-56",
+   "n": 56,
+   "q": "Consider the following pairs (Objects in space — Description):",
+   "st": [
+    "Cepheids — Giant clouds of dust and gas in space",
+    "Nebulae — Stars which brighten and dim periodically",
+    "Pulsars — Neutron stars that are formed when massive stars run out of fuel and collapse"
+   ],
+   "tail": "How many of the above pairs are correctly matched?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "The descriptions of Cepheids and nebulae are swapped.",
+   "t": [
+    "GS3.SCI.04"
+   ],
+   "pages": [
+    23
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-57",
+   "n": 57,
+   "q": "Which one of the following countries has its own Satellite Navigation System?",
+   "o": [
+    "Australia",
+    "Canada",
+    "Israel",
+    "Japan"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Japan runs the Quasi-Zenith Satellite System.",
+   "t": [
+    "GS3.SCI.04"
+   ],
+   "pages": [
+    23
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-58",
+   "n": 58,
+   "q": "Consider the following statements:",
+   "st": [
+    "Ballistic missiles are jet-propelled at subsonic speeds throughout their flights, while cruise missiles are rocket-powered only in the initial phase of flight.",
+    "Agni-V is a medium-range supersonic cruise missile, while BrahMos is a solid-fuelled intercontinental ballistic missile."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Agni-V is a ballistic missile and BrahMos is a supersonic cruise missile.",
+   "t": [
+    "PRE.SCI.05"
+   ],
+   "pages": [
+    23
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-59",
+   "n": 59,
+   "q": "Consider the following statements regarding mercury pollution:",
+   "st": [
+    "Gold mining activity is a source of mercury pollution in the world.",
+    "Coal-based thermal power plants cause mercury pollution.",
+    "There is no known safe level of exposure to mercury."
+   ],
+   "tail": "How many of the above statements are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Small-scale gold mining and coal burning are the largest human sources of mercury.",
+   "t": [
+    "GS3.ENV.03"
+   ],
+   "pages": [
+    25
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-60",
+   "n": 60,
+   "q": "With reference to green hydrogen, consider the following statements:",
+   "st": [
+    "It can be used directly as a fuel for internal combustion.",
+    "It can be blended with natural gas and used as fuel for heat or power generation.",
+    "It can be used in the hydrogen fuel cell to run vehicles."
+   ],
+   "tail": "How many of the above statements are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "It can be burnt, blended with gas or used in fuel cells.",
+   "t": [
+    "GS3.ENV.07"
+   ],
+   "pages": [
+    25
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-61",
+   "n": 61,
+   "q": "Consider the following countries:",
+   "st": [
+    "Bulgaria",
+    "Czech Republic",
+    "Hungary",
+    "Latvia",
+    "Lithuania",
+    "Romania"
+   ],
+   "tail": "How many of the above-mentioned countries share a land border with Ukraine?",
+   "o": [
+    "Only two",
+    "Only three",
+    "Only four",
+    "Only five"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Only Hungary and Romania from this list border Ukraine.",
+   "t": [
+    "GS1.GEO.16"
+   ],
+   "pages": [
+    25
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-62",
+   "n": 62,
+   "q": "With reference to the Earth’s atmosphere, which one of the following statements is correct?",
+   "o": [
+    "The total amount of insolation received at the equator is roughly about 10 times of that received at the poles",
+    "Infrared rays constitute roughly two-thirds of insolation",
+    "Infrared waves are largely absorbed by water vapour that is concentrated in the lower atmosphere",
+    "Infrared waves are a part of visible spectrum of electromagnetic waves of solar radiation"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Water vapour near the surface absorbs infrared radiation.",
+   "t": [
+    "GS1.GEO.04"
+   ],
+   "pages": [
+    25
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-63",
+   "n": 63,
+   "q": "Consider the following statements:",
+   "st": [
+    "The soil in tropical rain forests is rich in nutrients.",
+    "The high temperature and moisture of tropical rain forests cause dead organic matter in the soil to decompose quickly."
+   ],
+   "tail": "Which one of the following is correct in respect of the above statements?",
+   "o": [
+    "Both Statement I and Statement II are correct and Statement II is the correct explanation for Statement I",
+    "Both Statement I and Statement II are correct and Statement II is not the correct explanation for Statement I",
+    "Statement I is correct but Statement II is incorrect",
+    "Statement I is incorrect but Statement II is correct"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Quick decay and heavy rain leave these soils poor in nutrients.",
+   "t": [
+    "GS1.GEO.10"
+   ],
+   "pages": [
+    27
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-64",
+   "n": 64,
+   "q": "Consider the following statements:",
+   "st": [
+    "The temperature contrast between continents and oceans is greater during summer than in winter.",
+    "The specific heat of water is more than that of land surface."
+   ],
+   "tail": "Which one of the following is correct in respect of the above statements?",
+   "o": [
+    "Both Statement I and Statement II are correct and Statement II is the correct explanation for Statement I",
+    "Both Statement I and Statement II are correct and Statement II is not the correct explanation for Statement I",
+    "Statement I is correct but Statement II is incorrect",
+    "Statement I is incorrect but Statement II is correct"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Land heats and cools faster than water, which widens the contrast in summer.",
+   "t": [
+    "GS1.GEO.04"
+   ],
+   "pages": [
+    27
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-65",
+   "n": 65,
+   "q": "Consider the following statements:",
+   "st": [
+    "In a seismograph, P waves are recorded earlier than S waves.",
+    "In P waves, the individual particles vibrate to and fro in the direction of wave propagation whereas in S waves, the particles vibrate up and down at right angles to the direction of wave propagation."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "P waves are faster and push and pull; S waves shake at right angles.",
+   "t": [
+    "GS1.GEO.03",
+    "GS1.GEO.01"
+   ],
+   "pages": [
+    27
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-66",
+   "n": 66,
+   "q": "With reference to coal-based thermal power plants in India, consider the following statements:",
+   "st": [
+    "None of them uses seawater.",
+    "None of them is set up in water-stressed district.",
+    "None of them is privately owned."
+   ],
+   "tail": "How many of the above statements are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Plants such as Mundra are private and use seawater, and several stand in water-stressed districts.",
+   "t": [
+    "GS3.ECO.11"
+   ],
+   "pages": [
+    27
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-67",
+   "n": 67,
+   "q": "‘Wolbachia method’ is sometimes talked about with reference to which one of the following?",
+   "o": [
+    "Controlling the viral diseases spread by mosquitoes",
+    "Converting crop residues into packing material",
+    "Producing biodegradable plastics",
+    "Producing biochar from thermo-chemical conversion of biomass"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Mosquitoes carrying this bacterium pass on fewer viruses such as dengue.",
+   "t": [
+    "GS3.SCI.05",
+    "PRE.SCI.03"
+   ],
+   "pages": [
+    27
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-68",
+   "n": 68,
+   "q": "Consider the following activities:",
+   "st": [
+    "Spreading finely ground basalt rock on farmlands extensively.",
+    "Increasing the alkalinity of oceans by adding lime",
+    "Capturing carbon dioxide released by various industries and pumping it into abandoned subterranean mines in the form of carbonated waters"
+   ],
+   "tail": "How many of the above activities are often considered and discussed for carbon capture and sequestration?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "These are enhanced weathering, ocean liming and mineral storage of carbon.",
+   "t": [
+    "GS3.ENV.04"
+   ],
+   "pages": [
+    29
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-69",
+   "n": 69,
+   "q": "‘Aerial metagenomics’ best refers to which one of the following situations?",
+   "o": [
+    "Collecting DNA samples from air in a habitat at one go",
+    "Understanding the genetic makeup of avian species of a habitat",
+    "Using air-borne devices to collect blood samples from moving animals",
+    "Sending drones to inaccessible areas to collect plant and animal samples from land surfaces and water bodies"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "DNA filtered from the air shows which animals live in a place.",
+   "t": [
+    "GS3.SCI.05"
+   ],
+   "pages": [
+    29
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-70",
+   "n": 70,
+   "q": "‘Microsatellite DNA’ is used in the case of which one of the following?",
+   "o": [
+    "Studying the evolutionary relationships among various species of fauna",
+    "Stimulating ‘stem cells’ to transform into diverse functional tissues",
+    "Promoting clonal propagation of horticultural plants",
+    "Assessing the efficacy of drugs by conducting series of drug trials in a population"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "These short repeats vary between individuals and species, so they show how closely they are related.",
+   "t": [
+    "GS3.SCI.05"
+   ],
+   "pages": [
+    29
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-71",
+   "n": 71,
+   "q": "Consider the following statements with reference to India:",
+   "st": [
+    "According to the ‘Micro, Small and Medium Enterprises Development (MSMED) Act, 2006’, the ‘medium enterprises’ are those with investments in plant and machinery between ₹15 crore and ₹25 crore.",
+    "All bank loans to the Micro, Small and Medium Enterprises qualify under the priority sector."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Medium enterprises then meant investment up to ₹50 crore; bank loans to MSMEs count as priority sector.",
+   "t": [
+    "GS3.ECO.10",
+    "GS3.ECO.05"
+   ],
+   "pages": [
+    29
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-72",
+   "n": 72,
+   "q": "With reference to Central Bank digital currencies, consider the following statements:",
+   "st": [
+    "It is possible to make payments in a digital currency without using US dollar or SWIFT system.",
+    "A digital currency can be distributed with a condition programmed into it such as a timeframe for spending it."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Digital currencies can bypass SWIFT and can be programmed with an expiry date.",
+   "t": [
+    "GS3.ECO.05"
+   ],
+   "pages": [
+    29
+   ],
+   "ocrMatch": 0.97
+  },
+  {
+   "id": "P2023-GS1-73",
+   "n": 73,
+   "q": "In the context of finance, the term ‘beta’ refers to",
+   "o": [
+    "the process of simultaneous buying and selling of an asset from different platforms",
+    "an investment strategy of a portfolio manager to balance risk versus reward",
+    "a type of systemic risk that arises where perfect hedging is not possible",
+    "a numeric value that measures the fluctuations of a stock to changes in the overall stock market"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "A beta above 1 means the stock moves more than the market.",
+   "t": [
+    "GS3.ECO.07"
+   ],
+   "pages": [
+    29
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-74",
+   "n": 74,
+   "q": "Consider the following statements:",
+   "st": [
+    "The Self-Help Group (SHG) programme was originally initiated by the State Bank of India by providing microcredit to the financially deprived.",
+    "In an SHG, all members of a group take responsibility for a loan that an individual member takes.",
+    "The Regional Rural Banks and Scheduled Commercial Banks support SHGs."
+   ],
+   "tail": "How many of the above statements are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "The programme was started by NABARD in 1992.",
+   "t": [
+    "GS2.GOV.02",
+    "GS3.ECO.05"
+   ],
+   "pages": [
+    31
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-75",
+   "n": 75,
+   "q": "Consider the following statements:",
+   "st": [
+    "India’s public sector health care system largely focuses on curative care with limited preventive, promotive and rehabilitative care.",
+    "Under India’s decentralized approach to health care delivery, the States are primarily responsible for organizing health services."
+   ],
+   "tail": "Which one of the following is correct in respect of the above statements?",
+   "o": [
+    "Both Statement I and Statement II are correct and Statement II is the correct explanation for Statement I",
+    "Both Statement I and Statement II are correct and Statement II is not the correct explanation for Statement I",
+    "Statement I is correct but Statement II is incorrect",
+    "Statement I is incorrect but Statement II is correct"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Both are true, but State responsibility does not explain the focus on curative care.",
+   "t": [
+    "GS2.GOV.05"
+   ],
+   "pages": [
+    31
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-76",
+   "n": 76,
+   "q": "Consider the following statements:",
+   "st": [
+    "According to the United Nations’ ‘World Water Development Report, 2022’, India extracts more than a quarter of the world’s groundwater withdrawal each year.",
+    "India needs to extract more than a quarter of the world’s groundwater each year to satisfy the drinking water and sanitation needs of almost 18% of world’s population living in its territory."
+   ],
+   "tail": "Which one of the following is correct in respect of the above statements?",
+   "o": [
+    "Both Statement I and Statement II are correct and Statement II is the correct explanation for Statement I",
+    "Both Statement I and Statement II are correct and Statement II is not the correct explanation for Statement I",
+    "Statement I is correct but Statement II is incorrect",
+    "Statement I is incorrect but Statement II is correct"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Most of the groundwater is drawn for irrigation, not for drinking and sanitation.",
+   "t": [
+    "GS1.GEO.15",
+    "GS3.ENV.03"
+   ],
+   "pages": [
+    31
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-77",
+   "n": 77,
+   "q": "Consider the following statements:",
+   "st": [
+    "According to the Constitution of India, the Central Government has a duty to protect States from internal disturbances.",
+    "The Constitution of India exempts the States from providing legal counsel to a person being held for preventive detention.",
+    "According to the Prevention of Terrorism Act, 2002, confession of the accused before the police cannot be used as evidence."
+   ],
+   "tail": "How many of the above statements are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Under that Act a confession to a senior police officer could be used as evidence.",
+   "t": [
+    "GS2.CON.06",
+    "GS2.CON.03"
+   ],
+   "pages": [
+    31
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-78",
+   "n": 78,
+   "q": "Which one of the following countries has been suffering from decades of civil strife and food shortages and was in news in the recent past for its very severe famine?",
+   "o": [
+    "Angola",
+    "Costa Rica",
+    "Ecuador",
+    "Somalia"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Long conflict and failed rains brought Somalia close to famine in 2022.",
+   "t": [
+    "PRE.CUR.03"
+   ],
+   "pages": [
+    33
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-79",
+   "n": 79,
+   "q": "Consider the following statements:",
+   "st": [
+    "In India, the Biodiversity Management Committees are key to the realization of the objectives of the Nagoya Protocol.",
+    "The Biodiversity Management Committees have important functions in determining access and benefit sharing, including the power to levy collection fees on the access of biological resources within its jurisdiction."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Both come from the Biological Diversity Act, 2002.",
+   "t": [
+    "GS3.ENV.06",
+    "GS3.ENV.02"
+   ],
+   "pages": [
+    33
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-80",
+   "n": 80,
+   "q": "Consider the following statements in respect of election to the President of India:",
+   "st": [
+    "The members nominated to either House of the Parliament or the Legislative Assemblies of States are also eligible to be included in the Electoral College.",
+    "Higher the number of elective Assembly seats, higher is the value of vote of each MLA of that State.",
+    "The value of vote of each MLA of Madhya Pradesh is greater than that of Kerala.",
+    "The value of vote of each MLA of Puducherry is higher than that of Arunachal Pradesh because the ratio of total population to total number of elective seats in Puducherry is greater as compared to Arunachal Pradesh."
+   ],
+   "tail": "How many of the above statements are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "Only three",
+    "All four"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Nominated members do not vote, and vote value rises with population per seat.",
+   "t": [
+    "GS2.STR.03",
+    "GS2.STR.08"
+   ],
+   "pages": [
+    33
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-81",
+   "n": 81,
+   "q": "With reference to the Indian History, Alexander Rea, A. H. Longhurst, Robert Sewell, James Burgess and Walter Elliot were associated with",
+   "o": [
+    "archaeological excavations",
+    "establishment of English Press in Colonial India",
+    "establishment of Churches in Princely States",
+    "construction of railways in Colonial India"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "All were surveyors and archaeologists in British India.",
+   "t": [
+    "GS1.ART.01",
+    "GS1.MOD.13"
+   ],
+   "pages": [
+    35
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-82",
+   "n": 82,
+   "q": "Consider the following pairs (Site — Well known for):",
+   "st": [
+    "Besnagar — Shaivite cave shrine",
+    "Bhaja — Buddhist cave shrine",
+    "Sittanavasal — Jain cave shrine"
+   ],
+   "tail": "How many of the above pairs are correctly matched?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Besnagar is known for the Heliodorus pillar, linked with Vaishnavism.",
+   "t": [
+    "GS1.ART.03"
+   ],
+   "pages": [
+    35
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-83",
+   "n": 83,
+   "q": "Consider the following statements:",
+   "st": [
+    "7th August is declared as the National Handloom Day.",
+    "It was in 1905 that the Swadeshi Movement was launched on the same day."
+   ],
+   "tail": "Which one of the following is correct in respect of the above statements?",
+   "o": [
+    "Both Statement I and Statement II are correct and Statement II is the correct explanation for Statement I",
+    "Both Statement I and Statement II are correct and Statement II is not the correct explanation for Statement I",
+    "Statement I is correct but Statement II is incorrect",
+    "Statement I is incorrect but Statement II is correct"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "The day was chosen to mark the launch of Swadeshi on 7 August 1905.",
+   "t": [
+    "GS1.MOD.07",
+    "GS1.ART.12"
+   ],
+   "pages": [
+    35
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-84",
+   "n": 84,
+   "q": "Consider the following statements in respect of the National Flag of India according to the Flag Code of India, 2002:",
+   "st": [
+    "One of the standard sizes of the National Flag of India is 600 mm × 400 mm.",
+    "The ratio of the length to the height (width) of the Flag shall be 3:"
+   ],
+   "tail": "Which one of the following is correct in respect of the above statements?",
+   "o": [
+    "Both Statement I and Statement II are correct and Statement II explains Statement I",
+    "Both Statement I and Statement II are correct but Statement II does not explain Statement I",
+    "Statement I is correct but Statement II is incorrect",
+    "Statement I is incorrect but Statement II is correct"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "600 × 400 mm is not one of the nine standard sizes.",
+   "t": [
+    "GS2.CON.02"
+   ],
+   "pages": [
+    35
+   ],
+   "ocrMatch": 0.94
+  },
+  {
+   "id": "P2023-GS1-85",
+   "n": 85,
+   "q": "Consider the following statements in respect of the Constitution Day:",
+   "st": [
+    "The Constitution Day is celebrated on 26th November every year to promote constitutional values among citizens.",
+    "On 26th November, 1949, the Constituent Assembly of India set up a Drafting Committee under the Chairmanship of Dr. B. R. Ambedkar to prepare a Draft Constitution of India."
+   ],
+   "tail": "Which one of the following is correct in respect of the above statements?",
+   "o": [
+    "Both Statement I and Statement II are correct and Statement II is the correct explanation for Statement I",
+    "Both Statement I and Statement II are correct and Statement II is not the correct explanation for Statement I",
+    "Statement I is correct but Statement II is incorrect",
+    "Statement I is incorrect but Statement II is correct"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "The Drafting Committee was set up on 29 August 1947; the Constitution was adopted on 26 November 1949.",
+   "t": [
+    "GS2.CON.01"
+   ],
+   "pages": [
+    37
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-86",
+   "n": 86,
+   "q": "Consider the following statements:",
+   "st": [
+    "Switzerland is one of the leading exporters of gold in terms of value.",
+    "Switzerland has the second largest gold reserves in the world."
+   ],
+   "tail": "Which one of the following is correct in respect of the above statements?",
+   "o": [
+    "Both Statement I and Statement II are correct and Statement II is the correct explanation for Statement I",
+    "Both Statement I and Statement II are correct and Statement II is not the correct explanation for Statement I",
+    "Statement I is correct but Statement II is incorrect",
+    "Statement I is incorrect but Statement II is correct"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "The United States holds the most gold, followed by Germany.",
+   "t": [
+    "GS3.ECO.09"
+   ],
+   "pages": [
+    37
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-87",
+   "n": 87,
+   "q": "Consider the following statements:",
+   "st": [
+    "Recently, the United States of America (USA) and the European Union (EU) have launched the ‘Trade and Technology Council’.",
+    "The USA and the EU claim that through this they are trying to bring technological progress and physical productivity under their control."
+   ],
+   "tail": "Which one of the following is correct in respect of the above statements?",
+   "o": [
+    "Both Statement I and Statement II are correct and Statement II is the correct explanation for Statement I",
+    "Both Statement I and Statement II are correct and Statement II is not the correct explanation for Statement I",
+    "Statement I is correct but Statement II is incorrect",
+    "Statement I is incorrect but Statement II is correct"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "The Council coordinates policy; it does not claim to control technology and productivity.",
+   "t": [
+    "GS2.IR.02"
+   ],
+   "pages": [
+    37
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-88",
+   "n": 88,
+   "q": "Consider the following statements:",
+   "st": [
+    "India accounts for 3·2% of global export of goods.",
+    "Many local companies and some foreign companies operating in India have taken advantage of India’s ‘Production-linked Incentive’ scheme."
+   ],
+   "tail": "Which one of the following is correct in respect of the above statements?",
+   "o": [
+    "Both Statement I and Statement II are correct and Statement II is the correct explanation for Statement I",
+    "Both Statement I and Statement II are correct and Statement II is not the correct explanation for Statement I",
+    "Statement I is correct but Statement II is incorrect",
+    "Statement I is incorrect but Statement II is correct"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "India’s share of world goods exports is below 2%.",
+   "t": [
+    "GS3.ECO.09",
+    "GS3.ECO.10"
+   ],
+   "pages": [
+    37
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-89",
+   "n": 89,
+   "q": "Consider the following statements: The ‘Stability and Growth Pact’ of the European Union is a treaty that",
+   "st": [
+    "limits the levels of the budgetary deficit of the countries of the European Union",
+    "makes the countries of the European Union to share their infrastructure facilities",
+    "enables the countries of the European Union to share their technologies"
+   ],
+   "tail": "How many of the above statements are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "The pact limits budget deficits to 3% of GDP and says nothing about sharing assets.",
+   "t": [
+    "GS2.IR.02",
+    "GS3.ECO.04"
+   ],
+   "pages": [
+    39
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-90",
+   "n": 90,
+   "q": "Consider the following statements:",
+   "st": [
+    "Recently, all the countries of the United Nations have adopted the first-ever compact for international migration, the ‘Global Compact for Safe, Orderly and Regular Migration (GCM)’.",
+    "The objectives and commitments stated in the GCM are binding on the UN member countries.",
+    "The GCM addresses internal migration or internally displaced people also in its objectives and commitments."
+   ],
+   "tail": "How many of the above statements are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Some countries stayed out, it is not binding, and it covers only international migration.",
+   "t": [
+    "GS2.IR.02",
+    "GS2.IR.05"
+   ],
+   "pages": [
+    39
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-91",
+   "n": 91,
+   "q": "With reference to Home Guards, consider the following statements:",
+   "st": [
+    "Home Guards are raised under the Home Guards Act and Rules of the Central Government.",
+    "The role of the Home Guards is to serve as an auxiliary force to the police in maintenance of internal security.",
+    "To prevent infiltration on the international border/coastal areas, the Border Wing Home Guards Battalions have been raised in some States."
+   ],
+   "tail": "How many of the above statements are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Home Guards are raised under State laws.",
+   "t": [
+    "GS3.SEC.07"
+   ],
+   "pages": [
+    39
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-92",
+   "n": 92,
+   "q": "With reference to India, consider the following pairs (Action — The Act under which it is covered):",
+   "st": [
+    "Unauthorized wearing of police or military uniforms — The Official Secrets Act, 1923",
+    "Knowingly misleading or otherwise interfering with a police officer or military officer when engaged in their duties — The Indian Evidence Act, 1872",
+    "Celebratory gunfire which can endanger the personal safety of others — The Arms (Amendment) Act, 2019"
+   ],
+   "tail": "How many of the above pairs are correctly matched?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "claude",
+    "confidence": "medium"
+   },
+   "x": "Misleading an officer near a prohibited place falls under the Official Secrets Act, not the Evidence Act.",
+   "t": [
+    "GS3.SEC.07",
+    "GS2.GOV.01"
+   ],
+   "pages": [
+    39
+   ],
+   "ocrMatch": 0.94
+  },
+  {
+   "id": "P2023-GS1-93",
+   "n": 93,
+   "q": "Consider the following pairs (Regions often mentioned in news — Reason for being in news):",
+   "st": [
+    "North Kivu and Ituri — War between Armenia and Azerbaijan",
+    "Nagorno-Karabakh — Insurgency in Mozambique",
+    "Kherson and Zaporizhzhia — Dispute between Israel and Lebanon"
+   ],
+   "tail": "How many of the above pairs are correctly matched?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "They lie in the DR Congo, between Armenia and Azerbaijan, and in Ukraine.",
+   "t": [
+    "PRE.CUR.03"
+   ],
+   "pages": [
+    41
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-94",
+   "n": 94,
+   "q": "Consider the following statements:",
+   "st": [
+    "Israel has established diplomatic relations with some Arab States.",
+    "The ‘Arab Peace Initiative’ mediated by Saudi Arabia was signed by Israel and Arab League."
+   ],
+   "tail": "Which one of the following is correct in respect of the above statements?",
+   "o": [
+    "Both Statement I and Statement II are correct and Statement II is the correct explanation for Statement I",
+    "Both Statement I and Statement II are correct and Statement II is not the correct explanation for Statement I",
+    "Statement I is correct but Statement II is incorrect",
+    "Statement I is incorrect but Statement II is correct"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "The Arab Peace Initiative was adopted by the Arab League in 2002; Israel did not sign it.",
+   "t": [
+    "GS2.IR.03"
+   ],
+   "pages": [
+    41
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-95",
+   "n": 95,
+   "q": "Consider the following pairs with regard to sports awards:",
+   "st": [
+    "Major Dhyan Chand Khel Ratna Award — For the most spectacular and outstanding performance by a sportsperson over period of last four years",
+    "Arjuna Award — For the lifetime achievement by a sportsperson",
+    "Dronacharya Award — To honour eminent coaches who have successfully trained sportspersons or teams",
+    "Rashtriya Khel Protsahan Puraskar — To recognize the contribution made by sportspersons even after their retirement"
+   ],
+   "tail": "How many of the above pairs are correctly matched?",
+   "o": [
+    "Only one",
+    "Only two",
+    "Only three",
+    "All four"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Arjuna rewards good performance over four years, and the Protsahan Puraskar goes to bodies that promote sport.",
+   "t": [
+    "PRE.CUR.04"
+   ],
+   "pages": [
+    41
+   ],
+   "ocrMatch": 0.98
+  },
+  {
+   "id": "P2023-GS1-96",
+   "n": 96,
+   "q": "Consider the following statements in respect of the 44th Chess Olympiad, 2022:",
+   "st": [
+    "It was the first time that Chess Olympiad was held in India.",
+    "The official mascot was named ‘Thambi’.",
+    "The trophy for the winning team in the open section is the Vera Menchik Cup.",
+    "The trophy for the winning team in the women’s section is the Hamilton-Russell Cup."
+   ],
+   "tail": "How many of the statements given above are correct?",
+   "o": [
+    "Only one",
+    "Only two",
+    "Only three",
+    "All four"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "The two trophies are swapped.",
+   "t": [
+    "PRE.CUR.04"
+   ],
+   "pages": [
+    41
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-97",
+   "n": 97,
+   "q": "Consider the following pairs (Area of conflict mentioned in news — Country where it is located):",
+   "st": [
+    "Donbas — Syria",
+    "Kachin — Ethiopia",
+    "Tigray — North Yemen"
+   ],
+   "tail": "How many of the above pairs are correctly matched?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "They are in Ukraine, Myanmar and Ethiopia.",
+   "t": [
+    "PRE.CUR.03"
+   ],
+   "pages": [
+    43
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-98",
+   "n": 98,
+   "q": "In the recent years Chad, Guinea, Mali and Sudan caught the international attention for which one of the following reasons common to all of them?",
+   "o": [
+    "Discovery of rich deposits of rare earth elements",
+    "Establishment of Chinese military bases",
+    "Southward expansion of Sahara Desert",
+    "Successful coups"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "All four saw military takeovers in 2020–21.",
+   "t": [
+    "PRE.CUR.03"
+   ],
+   "pages": [
+    43
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-99",
+   "n": 99,
+   "q": "Consider the following heavy industries:",
+   "st": [
+    "Fertilizer plants",
+    "Oil refineries",
+    "Steel plants"
+   ],
+   "tail": "Green hydrogen is expected to play a significant role in decarbonizing how many of the above industries?",
+   "o": [
+    "Only one",
+    "Only two",
+    "All three",
+    "None"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "Hydrogen is an input or a clean fuel in all three.",
+   "t": [
+    "GS3.ENV.07",
+    "GS3.ECO.10"
+   ],
+   "pages": [
+    43
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2023-GS1-100",
+   "n": 100,
+   "q": "Consider the following statements about G-20:",
+   "st": [
+    "The G-20 group was originally established as a platform for the Finance Ministers and Central Bank Governors to discuss the international economic and financial issues.",
+    "Digital public infrastructure is one of India’s G-20 priorities."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "claude",
+    "confidence": "high"
+   },
+   "x": "The G-20 began in 1999 as a meeting of finance ministers and central bank governors.",
+   "t": [
+    "GS2.IR.02"
+   ],
+   "pages": [
+    43
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}
