@@ -1,0 +1,138 @@
+{
+ "id": "M2017-ESSAY",
+ "stage": "mains",
+ "year": 2017,
+ "paper": "ESSAY",
+ "exam": "Civil Services (Main) Examination, 2017",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/essay-8-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2017-ESSAY-1",
+   "n": 1,
+   "section": "A",
+   "q": "Farming has lost the ability to be a source of subsistence for majority of farmers in India.",
+   "t": [
+    "ESSAY.TH.05"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-ESSAY-2",
+   "n": 2,
+   "section": "A",
+   "q": "Impact of the new economic measures on fiscal ties between the union and states in India.",
+   "t": [
+    "ESSAY.TH.04",
+    "ESSAY.TH.05"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-ESSAY-3",
+   "n": 3,
+   "section": "A",
+   "q": "Destiny of a nation is shaped in its classrooms.",
+   "t": [
+    "ESSAY.TH.09"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-ESSAY-4",
+   "n": 4,
+   "section": "A",
+   "q": "Has the Non-Alignment Movement (NAM) lost its relevance in a multipolar world?",
+   "t": [
+    "ESSAY.TH.08"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-ESSAY-5",
+   "n": 5,
+   "section": "B",
+   "q": "Joy is the simplest form of gratitude.",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-ESSAY-6",
+   "n": 6,
+   "section": "B",
+   "q": "Fulfilment of ‘new woman’ in India is a myth.",
+   "t": [
+    "ESSAY.TH.03"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-ESSAY-7",
+   "n": 7,
+   "section": "B",
+   "q": "We may brave human laws but cannot resist natural laws.",
+   "t": [
+    "ESSAY.TH.02",
+    "ESSAY.TH.07"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-ESSAY-8",
+   "n": 8,
+   "section": "B",
+   "q": "‘Social media’ is inherently a selfish medium.",
+   "t": [
+    "ESSAY.TH.06",
+    "ESSAY.TH.03"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

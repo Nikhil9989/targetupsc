@@ -1,0 +1,312 @@
+{
+ "id": "M2017-GS1",
+ "stage": "mains",
+ "year": 2017,
+ "paper": "GS1",
+ "exam": "Civil Services (Main) Examination, 2017",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-17-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2017-GS1-1",
+   "n": 1,
+   "q": "How do you justify the view that the level of excellence of the Gupta numismatic art is not at all noticeable in later times?",
+   "t": [
+    "PRE.AHM.04",
+    "GS1.ART.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-GS1-2",
+   "n": 2,
+   "q": "Clarify how mid-eighteenth century India was beset with the spectre of a fragmented polity.",
+   "t": [
+    "GS1.MOD.01",
+    "PRE.AHM.09"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-GS1-3",
+   "n": 3,
+   "q": "Why did the ‘Moderates’ fail to carry conviction with the nation about their proclaimed ideology and political goals by the end of the nineteenth century?",
+   "t": [
+    "GS1.MOD.06"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-GS1-4",
+   "n": 4,
+   "q": "What problems were germane to the decolonization process in the Malay Peninsula?",
+   "t": [
+    "GS1.WH.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-GS1-5",
+   "n": 5,
+   "q": "How does the Juno Mission of NASA help to understand the origin and evolution of the Earth?",
+   "t": [
+    "GS1.GEO.01",
+    "GS3.SCI.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-GS1-6",
+   "n": 6,
+   "q": "“In spite of adverse environmental impact, coal mining is still inevitable for development.” Discuss.",
+   "t": [
+    "GS1.GEO.12",
+    "GS3.ENV.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-GS1-7",
+   "n": 7,
+   "q": "Mention the advantages of the cultivation of pulses because of which the year 2016 was declared as the International Year of Pulses by the United Nations.",
+   "t": [
+    "GS1.GEO.14",
+    "GS3.AGR.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-GS1-8",
+   "n": 8,
+   "q": "How does the cryosphere affect global climate?",
+   "t": [
+    "GS1.GEO.15",
+    "GS1.GEO.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-GS1-9",
+   "n": 9,
+   "q": "In the context of the diversity of India, can it be said that the regions form cultural units rather than the States? Give reasons with examples for your viewpoint.",
+   "t": [
+    "GS1.SOC.09",
+    "GS1.SOC.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-GS1-10",
+   "n": 10,
+   "q": "What are the two major legal initiatives by the State since Independence, addressing discrimination against Scheduled Tribes (ST's)?",
+   "t": [
+    "GS1.SOC.13",
+    "GS2.GOV.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-GS1-11",
+   "n": 11,
+   "q": "The spirit of tolerance and love is not only an interesting feature of Indian society from very early times, but it is also playing an important part at the present. Elaborate.",
+   "t": [
+    "GS1.SOC.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Elaborate",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-GS1-12",
+   "n": 12,
+   "q": "Examine how the decline of traditional artisanal industry in colonial India crippled the rural economy.",
+   "t": [
+    "GS1.MOD.02"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Examine",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-GS1-13",
+   "n": 13,
+   "q": "Highlight the importance of the new objectives that got added to the vision of Indian independence since the twenties of the last century.",
+   "t": [
+    "GS1.MOD.08"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Highlight",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-GS1-14",
+   "n": 14,
+   "q": "Account for variations in oceanic salinity and discuss its multi-dimensional effects.",
+   "t": [
+    "GS1.GEO.06"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Account for",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-GS1-15",
+   "n": 15,
+   "q": "Petroleum refineries are not necessarily located nearer to crude oil producing areas, particularly in many of the developing countries. Explain its implications.",
+   "t": [
+    "GS1.GEO.13"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Explain",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-GS1-16",
+   "n": 16,
+   "q": "In what way can floods be converted into a sustainable source of irrigation and all-weather inland navigation in India?",
+   "t": [
+    "GS1.GEO.09"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-GS1-17",
+   "n": 17,
+   "q": "What characteristics can be assigned to monsoon climate that succeeds in feeding more than 50 percent of the world population residing in Monsoon Asia?",
+   "t": [
+    "GS1.GEO.07"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-GS1-18",
+   "n": 18,
+   "q": "The women’s questions arose in modern India as a part of the 19th century social reform movement. What were the major issues and debates concerning women in that period?",
+   "t": [
+    "GS1.MOD.03",
+    "GS1.SOC.02"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-GS1-19",
+   "n": 19,
+   "q": "Distinguish between religiousness/religiosity and communalism giving one example of how the former has got transformed into the latter in independent India.",
+   "t": [
+    "GS1.SOC.08"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Distinguish",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2017-GS1-20",
+   "n": 20,
+   "q": "“The growth of cities as I.T. hubs has opened up new avenues of employment, but has also created new problems.” Substantiate this statement with examples.",
+   "t": [
+    "GS1.SOC.05"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Substantiate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

@@ -1,0 +1,464 @@
+{
+ "id": "M2018-PSIR1",
+ "stage": "mains",
+ "year": 2018,
+ "paper": "PSIR1",
+ "exam": "Civil Services (Main) Examination, 2018",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-ir-paper-i-4-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2018-PSIR1-1a",
+   "n": 1,
+   "part": "a",
+   "section": "A",
+   "q": "John Stuart Mill is a ‘reluctant democrat’. — C. L. Wayper",
+   "t": [
+    "PSIR1.A.11",
+    "PSIR1.A.06"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-1b",
+   "n": 1,
+   "part": "b",
+   "section": "A",
+   "q": "Decline of Political Theory",
+   "t": [
+    "PSIR1.A.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-1c",
+   "n": 1,
+   "part": "c",
+   "section": "A",
+   "q": "Distributive Justice",
+   "t": [
+    "PSIR1.A.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-1d",
+   "n": 1,
+   "part": "d",
+   "section": "A",
+   "q": "Substantive Democracy",
+   "t": [
+    "PSIR1.A.06"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-1e",
+   "n": 1,
+   "part": "e",
+   "section": "A",
+   "q": "“Nothing against the State, nothing over it, nothing beyond it.” — Mussolini",
+   "t": [
+    "PSIR1.A.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-2a",
+   "n": 2,
+   "part": "a",
+   "section": "A",
+   "q": "Critically examine the neo-liberal theory of State.",
+   "t": [
+    "PSIR1.A.02"
+   ],
+   "marks": 20,
+   "directive": "Critically examine",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-2b",
+   "n": 2,
+   "part": "b",
+   "section": "A",
+   "q": "Analyse John Rawls justification of discrimination to achieve the goals of Justice.",
+   "t": [
+    "PSIR1.A.03"
+   ],
+   "marks": 15,
+   "directive": "Analyse",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-2c",
+   "n": 2,
+   "part": "c",
+   "section": "A",
+   "q": "Equality means fair treatment rather than equal treatment. Comment.",
+   "t": [
+    "PSIR1.A.04"
+   ],
+   "marks": 15,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-3a",
+   "n": 3,
+   "part": "a",
+   "section": "A",
+   "q": "What do you understand by three generations of Human Rights?",
+   "t": [
+    "PSIR1.A.05"
+   ],
+   "marks": 20,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-3b",
+   "n": 3,
+   "part": "b",
+   "section": "A",
+   "q": "Critically examine Macpherson’s views on Democracy.",
+   "t": [
+    "PSIR1.A.06"
+   ],
+   "marks": 15,
+   "directive": "Critically examine",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-3c",
+   "n": 3,
+   "part": "c",
+   "section": "A",
+   "q": "Explain the relationship between power, authority and legitimacy.",
+   "t": [
+    "PSIR1.A.07"
+   ],
+   "marks": 15,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-4a",
+   "n": 4,
+   "part": "a",
+   "section": "A",
+   "q": "John Locke is the father of liberalism. Explain.",
+   "t": [
+    "PSIR1.A.11"
+   ],
+   "marks": 20,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-4b",
+   "n": 4,
+   "part": "b",
+   "section": "A",
+   "q": "Discuss Ambedkar’s ideas on ‘annihilation of caste’.",
+   "t": [
+    "PSIR1.A.10"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-4c",
+   "n": 4,
+   "part": "c",
+   "section": "A",
+   "q": "Critically examine Machiavelli’s views on religion and politics.",
+   "t": [
+    "PSIR1.A.11"
+   ],
+   "marks": 15,
+   "directive": "Critically examine",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-5a",
+   "n": 5,
+   "part": "a",
+   "section": "B",
+   "q": "Revolt of 1857 is a ‘Sepoy Mutiny’ or ‘First War of Independence’.",
+   "t": [
+    "PSIR1.B.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-5b",
+   "n": 5,
+   "part": "b",
+   "section": "B",
+   "q": "Indian Constitution is a ‘Lawyers’ Paradise’. — Ivor Jennings",
+   "t": [
+    "PSIR1.B.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-5c",
+   "n": 5,
+   "part": "c",
+   "section": "B",
+   "q": "New Panchayat Raj is an effective instrument for women empowerment.",
+   "t": [
+    "PSIR1.B.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-5d",
+   "n": 5,
+   "part": "d",
+   "section": "B",
+   "q": "Implementation of GST and NEET is a major challenge to Indian federalism.",
+   "t": [
+    "PSIR1.B.09"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-5e",
+   "n": 5,
+   "part": "e",
+   "section": "B",
+   "q": "Political personalities are more significant than political parties in India.",
+   "t": [
+    "PSIR1.B.12"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-6a",
+   "n": 6,
+   "part": "a",
+   "section": "B",
+   "q": "Whether judicial activism has undermined or strengthened Parliamentary Democracy in India? Discuss.",
+   "t": [
+    "PSIR1.B.05",
+    "PSIR1.B.04"
+   ],
+   "marks": 20,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-6b",
+   "n": 6,
+   "part": "b",
+   "section": "B",
+   "q": "Do the Lieutenant Governors have more powers than the Governors of the States? Explain.",
+   "t": [
+    "PSIR1.B.06"
+   ],
+   "marks": 15,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-6c",
+   "n": 6,
+   "part": "c",
+   "section": "B",
+   "q": "Critically examine the ethnic conflicts in North-East India.",
+   "t": [
+    "PSIR1.B.11"
+   ],
+   "marks": 15,
+   "directive": "Critically examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-7a",
+   "n": 7,
+   "part": "a",
+   "section": "B",
+   "q": "Examine the provisions of Panchayat Extension Services Act (PESA), 1996.",
+   "t": [
+    "PSIR1.B.07"
+   ],
+   "marks": 20,
+   "directive": "Examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-7b",
+   "n": 7,
+   "part": "b",
+   "section": "B",
+   "q": "Analyse the arguments in favour and against the lateral entry into higher civil services in India.",
+   "t": [
+    "PSIR1.B.05"
+   ],
+   "marks": 15,
+   "directive": "Analyse",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-7c",
+   "n": 7,
+   "part": "c",
+   "section": "B",
+   "q": "Discuss asymmetrical federalism in India.",
+   "t": [
+    "PSIR1.B.09"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-8a",
+   "n": 8,
+   "part": "a",
+   "section": "B",
+   "q": "Examine the various causes of agrarian crisis in India.",
+   "t": [
+    "PSIR1.B.10"
+   ],
+   "marks": 20,
+   "directive": "Examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-8b",
+   "n": 8,
+   "part": "b",
+   "section": "B",
+   "q": "Explain the increasing role of regional political parties in the national politics.",
+   "t": [
+    "PSIR1.B.12"
+   ],
+   "marks": 15,
+   "directive": "Explain",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2018-PSIR1-8c",
+   "n": 8,
+   "part": "c",
+   "section": "B",
+   "q": "Critically analyse the environmentalist movement in Tuticorin, Tamilnadu.",
+   "t": [
+    "PSIR1.B.13"
+   ],
+   "marks": 15,
+   "directive": "Critically analyse",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  }
+ ]
+}

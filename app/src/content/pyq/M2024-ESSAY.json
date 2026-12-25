@@ -1,0 +1,139 @@
+{
+ "id": "M2024-ESSAY",
+ "stage": "mains",
+ "year": 2024,
+ "paper": "ESSAY",
+ "exam": "Civil Services(Main) Examination, 2024",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/essay-1-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2024-ESSAY-1",
+   "n": 1,
+   "section": "A",
+   "q": "Forests precede civilizations and deserts follow them.",
+   "t": [
+    "ESSAY.TH.07"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2024-ESSAY-2",
+   "n": 2,
+   "section": "A",
+   "q": "The empires of the future will be the empires of the mind.",
+   "t": [
+    "ESSAY.TH.06",
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2024-ESSAY-3",
+   "n": 3,
+   "section": "A",
+   "q": "There is no path to happiness; Happiness is the path.",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2024-ESSAY-4",
+   "n": 4,
+   "section": "A",
+   "q": "The doubter is a true man of science.",
+   "t": [
+    "ESSAY.TH.06",
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2024-ESSAY-5",
+   "n": 5,
+   "section": "B",
+   "q": "Social media is triggering ‘Fear of Missing Out’ amongst the youth, precipitating depression and loneliness.",
+   "t": [
+    "ESSAY.TH.06",
+    "ESSAY.TH.09"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2024-ESSAY-6",
+   "n": 6,
+   "section": "B",
+   "q": "Nearly all men can stand adversity, but to test the character, give him power.",
+   "t": [
+    "ESSAY.TH.02",
+    "ESSAY.TH.04"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2024-ESSAY-7",
+   "n": 7,
+   "section": "B",
+   "q": "All ideas having large consequences are always simple.",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2024-ESSAY-8",
+   "n": 8,
+   "section": "B",
+   "q": "The cost of being wrong is less than the cost of doing nothing.",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

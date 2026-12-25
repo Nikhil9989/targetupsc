@@ -1,0 +1,464 @@
+{
+ "id": "M2023-PSIR1",
+ "stage": "mains",
+ "year": 2023,
+ "paper": "PSIR1",
+ "exam": "Civil Services (Main) Examination, 2023",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-ir-paper-i-5.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2023-PSIR1-1a",
+   "n": 1,
+   "part": "a",
+   "section": "A",
+   "q": "Normative approach in Political Science",
+   "t": [
+    "PSIR1.A.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-1b",
+   "n": 1,
+   "part": "b",
+   "section": "A",
+   "q": "Multicultural perspective on rights",
+   "t": [
+    "PSIR1.A.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-1c",
+   "n": 1,
+   "part": "c",
+   "section": "A",
+   "q": "State of Nature as State of War (Hobbes)",
+   "t": [
+    "PSIR1.A.11"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-1d",
+   "n": 1,
+   "part": "d",
+   "section": "A",
+   "q": "Foucault’s concept of power",
+   "t": [
+    "PSIR1.A.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-1e",
+   "n": 1,
+   "part": "e",
+   "section": "A",
+   "q": "Decline of political theory",
+   "t": [
+    "PSIR1.A.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-2a",
+   "n": 2,
+   "part": "a",
+   "section": "A",
+   "q": "Success of contemporary democracies lies in the State limiting its own power. Explain.",
+   "t": [
+    "PSIR1.A.06",
+    "PSIR1.A.02"
+   ],
+   "marks": 20,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-2b",
+   "n": 2,
+   "part": "b",
+   "section": "A",
+   "q": "Rawls’ idea of the ‘liberal self’ is too individualistic. Explain, in this context, the communitarian critique of Rawls’ theory of justice.",
+   "t": [
+    "PSIR1.A.03"
+   ],
+   "marks": 15,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-2c",
+   "n": 2,
+   "part": "c",
+   "section": "A",
+   "q": "‘Credo of Relevance’ in post-behaviouralism advocates the importance of action science. Analyze.",
+   "t": [
+    "PSIR1.A.01"
+   ],
+   "marks": 15,
+   "directive": "Analyze",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-3a",
+   "n": 3,
+   "part": "a",
+   "section": "A",
+   "q": "Fascism displays an ambivalent stance towards parliamentary democracy. Explain.",
+   "t": [
+    "PSIR1.A.08"
+   ],
+   "marks": 20,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-3b",
+   "n": 3,
+   "part": "b",
+   "section": "A",
+   "q": "Affirmative Action Policies draw as much strong criticism as strong support. Analyze this statement in the context of equality.",
+   "t": [
+    "PSIR1.A.04"
+   ],
+   "marks": 15,
+   "directive": "Analyze",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-3c",
+   "n": 3,
+   "part": "c",
+   "section": "A",
+   "q": "Eurocentrism is both the target and the motive force of the post-colonial political theory. Discuss.",
+   "t": [
+    "PSIR1.A.01",
+    "PSIR1.A.02"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-4a",
+   "n": 4,
+   "part": "a",
+   "section": "A",
+   "q": "Buddhist thought on Dhamma facilitates the emancipation of political action. Explain.",
+   "t": [
+    "PSIR1.A.09"
+   ],
+   "marks": 20,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-4b",
+   "n": 4,
+   "part": "b",
+   "section": "A",
+   "q": "“The legal subordination of one sex to another is wrong in itself, and now one of the chief hindrances to human development.” (J. S. Mill). Comment.",
+   "t": [
+    "PSIR1.A.11"
+   ],
+   "marks": 15,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-4c",
+   "n": 4,
+   "part": "c",
+   "section": "A",
+   "q": "Sri Aurobindo’s idea of Swaraj has deep significance in the Indian social, political and cultural history. Analyze.",
+   "t": [
+    "PSIR1.A.10"
+   ],
+   "marks": 15,
+   "directive": "Analyze",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-5a",
+   "n": 5,
+   "part": "a",
+   "section": "B",
+   "q": "Imprint of the British Constitution on the Indian Constitution",
+   "t": [
+    "PSIR1.B.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-5b",
+   "n": 5,
+   "part": "b",
+   "section": "B",
+   "q": "Environmentalism of the poor",
+   "t": [
+    "PSIR1.B.13"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-5c",
+   "n": 5,
+   "part": "c",
+   "section": "B",
+   "q": "Functions of District Planning Committee",
+   "t": [
+    "PSIR1.B.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-5d",
+   "n": 5,
+   "part": "d",
+   "section": "B",
+   "q": "Satyagraha and Indian Nationalism",
+   "t": [
+    "PSIR1.B.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-5e",
+   "n": 5,
+   "part": "e",
+   "section": "B",
+   "q": "National Commission for Minorities",
+   "t": [
+    "PSIR1.B.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-6a",
+   "n": 6,
+   "part": "a",
+   "section": "B",
+   "q": "Discuss the major provisions of the 74th Constitutional Amendment Act. Do you think that the Act remains an ‘unfulfilled dream’? Argue your case.",
+   "t": [
+    "PSIR1.B.07"
+   ],
+   "marks": 20,
+   "directive": "Argue",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-6b",
+   "n": 6,
+   "part": "b",
+   "section": "B",
+   "q": "How does NITI Aayog as a ‘policy think tank with shared vision’ visualize the reorganization of planning in India? Justify your answer.",
+   "t": [
+    "PSIR1.B.10"
+   ],
+   "marks": 15,
+   "directive": "Justify",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-6c",
+   "n": 6,
+   "part": "c",
+   "section": "B",
+   "q": "The Constitution of India is the ‘cornerstone of a nation’. (Granville Austin). Analyze.",
+   "t": [
+    "PSIR1.B.03"
+   ],
+   "marks": 15,
+   "directive": "Analyze",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-7a",
+   "n": 7,
+   "part": "a",
+   "section": "B",
+   "q": "Does the actual working of Indian federalism conform to the centralizing tendencies in Indian polity? Give reasons for your answer.",
+   "t": [
+    "PSIR1.B.09"
+   ],
+   "marks": 20,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-7b",
+   "n": 7,
+   "part": "b",
+   "section": "B",
+   "q": "The main goal of the Fundamental Duties in the Indian Constitution is to generate civic responsibility among the citizens. Explain.",
+   "t": [
+    "PSIR1.B.04"
+   ],
+   "marks": 15,
+   "directive": "Explain",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-7c",
+   "n": 7,
+   "part": "c",
+   "section": "B",
+   "q": "Dr. Ambedkar’s clarion call, “Educate, Agitate and Organize”, strategizes the Dalit movement towards achieving civil liberty. Discuss.",
+   "t": [
+    "PSIR1.B.02"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-8a",
+   "n": 8,
+   "part": "a",
+   "section": "B",
+   "q": "The rise of caste politics is to be attributed to both regional aspirations and electoral manifestations. Comment.",
+   "t": [
+    "PSIR1.B.11"
+   ],
+   "marks": 20,
+   "directive": "Comment",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-8b",
+   "n": 8,
+   "part": "b",
+   "section": "B",
+   "q": "The decade 1989-1999 has created an epochal shift in the Indian party system at the national level. Identify the major national trends in the party system during this era.",
+   "t": [
+    "PSIR1.B.12"
+   ],
+   "marks": 15,
+   "directive": "Identify",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2023-PSIR1-8c",
+   "n": 8,
+   "part": "c",
+   "section": "B",
+   "q": "Do you agree that over the years the Supreme Court has become a forum for policy evolution? Justify your answer.",
+   "t": [
+    "PSIR1.B.05"
+   ],
+   "marks": 15,
+   "directive": "Justify",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "id": "M2020-ESSAY",
+ "stage": "mains",
+ "year": 2020,
+ "paper": "ESSAY",
+ "exam": "Civil Services (Main) Examination, 2020",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/essay-5-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2020-ESSAY-1",
+   "n": 1,
+   "section": "A",
+   "q": "Life is long journey between human being and being humane",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-ESSAY-2",
+   "n": 2,
+   "section": "A",
+   "q": "Mindful manifesto is the catalyst to a tranquil self",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-ESSAY-3",
+   "n": 3,
+   "section": "A",
+   "q": "Ships do not sink because of water around them, ships sink because of water that gets into them",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-ESSAY-4",
+   "n": 4,
+   "section": "A",
+   "q": "Simplicity is the ultimate sophistication",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-ESSAY-5",
+   "n": 5,
+   "section": "B",
+   "q": "Culture is what we are, civilization is what we have",
+   "t": [
+    "ESSAY.TH.02",
+    "ESSAY.TH.03"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-ESSAY-6",
+   "n": 6,
+   "section": "B",
+   "q": "There can be no social justice without economic prosperity but economic prosperity without social justice is meaningless",
+   "t": [
+    "ESSAY.TH.05",
+    "ESSAY.TH.03"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-ESSAY-7",
+   "n": 7,
+   "section": "B",
+   "q": "Patriarchy is the least noticed yet the most significant structure of social inequality",
+   "t": [
+    "ESSAY.TH.03"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-ESSAY-8",
+   "n": 8,
+   "section": "B",
+   "q": "Technology as the silent factor in international relations",
+   "t": [
+    "ESSAY.TH.08",
+    "ESSAY.TH.06"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

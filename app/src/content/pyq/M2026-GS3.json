@@ -1,0 +1,318 @@
+{
+ "id": "M2026-GS3",
+ "stage": "mains",
+ "year": 2026,
+ "paper": "GS3",
+ "exam": "Civil Services (Main) Examination, 2026",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/09/QP-CSM-26-010926-GENERAL-STUDIES-PAPER-III-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2026-GS3-1",
+   "n": 1,
+   "q": "What do you mean by Digital Rupee? In this context, explain the working and progress of India’s Central Bank Digital Currency (CBDC).",
+   "t": [
+    "GS3.ECO.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS3-2",
+   "n": 2,
+   "q": "Examine the view that financial inclusion is an integral part of social and economic inclusion in a country like India. Also throw light on the usefulness of the R.B.I.’s Financial Inclusion Index.",
+   "t": [
+    "GS3.ECO.03",
+    "GS3.ECO.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Examine",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS3-3",
+   "n": 3,
+   "q": "Describe the various Technology Missions initiated in Indian agriculture and examine their role in food security.",
+   "t": [
+    "GS3.AGR.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Describe",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS3-4",
+   "n": 4,
+   "q": "Explain the factors responsible for inefficiency of agri-produce marketing. How e-commerce helps to reduce inefficiency of agri-produce marketing? Explain.",
+   "t": [
+    "GS3.AGR.09",
+    "GS3.AGR.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS3-5",
+   "n": 5,
+   "q": "Explain by giving two examples, how biotechnology has helped the Indian farmers in processing their perishable crops.",
+   "t": [
+    "GS3.SCI.05",
+    "GS3.AGR.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS3-6",
+   "n": 6,
+   "q": "Distinguish between a Fast Breeder Reactor (FBR) and a thermal nuclear reactor. In the context of first indigenously developed prototype FBR at Kalpakkam, explain the term ‘criticality’. What are its implications for clean energy future of our country?",
+   "t": [
+    "GS3.SCI.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Distinguish",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS3-7",
+   "n": 7,
+   "q": "Discuss how the contradiction between ‘rapid infrastructure development’ and ‘disaster-risk reduction’ in ecologically-sensitive areas of India can be managed, with suitable examples.",
+   "t": [
+    "GS3.DM.01",
+    "GS3.ENV.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS3-8",
+   "n": 8,
+   "q": "Discuss the aim and goals of Kunming-Montreal global biodiversity framework. Mention India’s commitments and initiatives to achieve the goals and targets of this framework giving suitable examples.",
+   "t": [
+    "GS3.ENV.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS3-9",
+   "n": 9,
+   "q": "Explain how fake news and disinformation pose threat to Internal Security and Public Order in Indian context? In this regard, discuss salient features of amendments in respect of Information Technology (Intermediatory Guidelines and Digital Media Ethics Code) Rules 2021.",
+   "t": [
+    "GS3.SEC.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS3-10",
+   "n": 10,
+   "q": "Ladakh is strategically located between China and Pakistan. As a measure to win hearts and minds of locals, discuss the Border Area Development Programmes (BADP) by the Central Government and civic actions by the Army. Also discuss demand of promulgation of provision of the Sixth Schedule of constitution for Ladakh.",
+   "t": [
+    "GS3.SEC.06",
+    "GS2.CON.09"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS3-11",
+   "n": 11,
+   "q": "Explain the key challenges for India’s energy security. What measures do you suggest for ensuring energy security along with economic growth and sustainability?",
+   "t": [
+    "GS3.ECO.11"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Explain",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS3-12",
+   "n": 12,
+   "q": "How are startups in India promoting entrepreneurship, innovation and employment? Discuss the global and domestic challenges in their working and suggest suitable measures to overcome these challenges.",
+   "t": [
+    "GS3.ECO.10"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS3-13",
+   "n": 13,
+   "q": "How Indian agriculture has been transformed from food scarcity to food surplus level? Explain the various government policies implemented for diversification of Indian agriculture.",
+   "t": [
+    "GS3.AGR.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Explain",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS3-14",
+   "n": 14,
+   "q": "Discuss the different types of subsidies and supports provided by the Government of India to agricultural sector. Examine the related issues pertaining to Agreement on Agriculture of World Trade Organisation (WTO).",
+   "t": [
+    "GS3.AGR.03"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Examine",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS3-15",
+   "n": 15,
+   "q": "Mention salient features of ‘Mission Drishti’. Discuss the imaging techniques used in the satellite launched on 3rd May 2026. Why it is being considered world’s first satellite of its kind?",
+   "t": [
+    "GS3.SCI.04"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 0.94
+  },
+  {
+   "id": "M2026-GS3-16",
+   "n": 16,
+   "q": "What is agentic Artificial Intelligence (AI)? Explain its working. Describe its applications with suitable examples. Discuss the advantages, risks and challenges associated with agentic AI systems.",
+   "t": [
+    "GS3.SCI.03"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS3-17",
+   "n": 17,
+   "q": "What are the challenges to solid waste management in India? Discuss the governmental policy framework on solid waste management. Discuss the success/ failure cases of Delhi and Indore cities highlighting the salient feature of their solid waste management initiatives.",
+   "t": [
+    "GS3.ENV.03"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    6
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS3-18",
+   "n": 18,
+   "q": "“Community participation is the cornerstone of effective disaster management”. Analyse this statement with suitable examples from India. Also discuss the challenges to community participation and measures to strengthen it.",
+   "t": [
+    "GS3.DM.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Analyse",
+   "pages": [
+    6
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS3-19",
+   "n": 19,
+   "q": "Separatist movements have been one of the major factors contributing to militancy and instability in Jammu & Kashmir (J & K). Bring out actions taken by the Government to bring J&K into national mainstream. Discuss pre and post abrogation status of Articles 370 and 35A. Also bring out positive impacts of abrogation of both articles in mainstreaming the state.",
+   "t": [
+    "GS3.SEC.02"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    6
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2026-GS3-20",
+   "n": 20,
+   "q": "Discuss counterfeit currency and money laundering as major sources of terror funding in India. State the actions being taken at International level to check these menaces. Highlight the role of Financial Action Task Force (FATF) and methods of compliance by its member states in preventing terror funding.",
+   "t": [
+    "GS3.SEC.05"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Highlight",
+   "pages": [
+    7
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

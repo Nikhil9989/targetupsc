@@ -1,0 +1,138 @@
+{
+ "id": "M2022-ESSAY",
+ "stage": "mains",
+ "year": 2022,
+ "paper": "ESSAY",
+ "exam": "Civil Services (Main) Examination, 2022",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/essay-3-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2022-ESSAY-1",
+   "n": 1,
+   "section": "A",
+   "q": "Forests are the best case studies for economic excellence",
+   "t": [
+    "ESSAY.TH.07",
+    "ESSAY.TH.05"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-ESSAY-2",
+   "n": 2,
+   "section": "A",
+   "q": "Poets are the unacknowledged legislators of the world",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-ESSAY-3",
+   "n": 3,
+   "section": "A",
+   "q": "History is a series of victories won by the scientific man over the romantic man",
+   "t": [
+    "ESSAY.TH.06",
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-ESSAY-4",
+   "n": 4,
+   "section": "A",
+   "q": "A ship in harbour is safe, but that is not what ship is for",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-ESSAY-5",
+   "n": 5,
+   "section": "B",
+   "q": "The time to repair the roof is when the sun is shining",
+   "t": [
+    "ESSAY.TH.02",
+    "ESSAY.TH.04"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-ESSAY-6",
+   "n": 6,
+   "section": "B",
+   "q": "You cannot step twice in the same river",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-ESSAY-7",
+   "n": 7,
+   "section": "B",
+   "q": "A smile is the chosen vehicle for all ambiguities",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-ESSAY-8",
+   "n": 8,
+   "section": "B",
+   "q": "Just because you have a choice, it does not mean that any of them has to be right",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

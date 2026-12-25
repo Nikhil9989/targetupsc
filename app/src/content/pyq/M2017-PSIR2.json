@@ -1,0 +1,467 @@
+{
+ "id": "M2017-PSIR2",
+ "stage": "mains",
+ "year": 2017,
+ "paper": "PSIR2",
+ "exam": "Civil Services (Main) Examination, 2017",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-ir-paper-ii-2.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2017-PSIR2-1a",
+   "n": 1,
+   "part": "a",
+   "section": "A",
+   "q": "Explain the Political-Sociological Approach in the field of comparative politics and discuss its limitations.",
+   "t": [
+    "PSIR2.A.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-1b",
+   "n": 1,
+   "part": "b",
+   "section": "A",
+   "q": "Critically examine the Globalisation in the past 25 years from the perspectives of the Western world.",
+   "t": [
+    "PSIR2.A.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Critically examine",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-1c",
+   "n": 1,
+   "part": "c",
+   "section": "A",
+   "q": "Examine the LGBT (Lesbian, Gay, Bisexual and Transgender) movement in developed societies and how it is affecting the political participation in developing societies.",
+   "t": [
+    "PSIR2.A.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Examine",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-1d",
+   "n": 1,
+   "part": "d",
+   "section": "A",
+   "q": "American President Donald Trump’s proposal to withdraw from the ‘NAFTA’ would bring unforeseen consequences to the regionalisation of world politics. Elaborate.",
+   "t": [
+    "PSIR2.A.12"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Elaborate",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-1e",
+   "n": 1,
+   "part": "e",
+   "section": "A",
+   "q": "Give an assessment of the Feminist critique of contemporary global issues.",
+   "t": [
+    "PSIR2.A.13",
+    "PSIR2.A.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-2a",
+   "n": 2,
+   "part": "a",
+   "section": "A",
+   "q": "Is Realist Approach the best method to understand International Relations? Examine this in the context of Classical Realism.",
+   "t": [
+    "PSIR2.A.05"
+   ],
+   "marks": 20,
+   "directive": "Examine",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-2b",
+   "n": 2,
+   "part": "b",
+   "section": "A",
+   "q": "How has the development of Global Capitalism changed the nature of socialist economies and developing societies?",
+   "t": [
+    "PSIR2.A.02",
+    "PSIR2.A.04"
+   ],
+   "marks": 15,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-2c",
+   "n": 2,
+   "part": "c",
+   "section": "A",
+   "q": "Discuss the changing nature of modern state with reference to transnational actors.",
+   "t": [
+    "PSIR2.A.02"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-3a",
+   "n": 3,
+   "part": "a",
+   "section": "A",
+   "q": "“The development of advanced missile technology and nuclear threat by North Korea has challenged the American hegemony in South-East Asia.” Evaluate the above statement in the context of recent developments in the region.",
+   "t": [
+    "PSIR2.A.09",
+    "PSIR2.A.13"
+   ],
+   "marks": 20,
+   "directive": "Evaluate",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-3b",
+   "n": 3,
+   "part": "b",
+   "section": "A",
+   "q": "Do you endorse the view that the end of Bipolarity and the rise of multiple regional organisations has made Non-Aligned Movement (NAM) more or less irrelevant?",
+   "t": [
+    "PSIR2.A.08",
+    "PSIR2.A.09"
+   ],
+   "marks": 15,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-3c",
+   "n": 3,
+   "part": "c",
+   "section": "A",
+   "q": "Do you agree with the view that despite the limitations in the functioning of the UN, it has distinguished and unique achievements to its credit?",
+   "t": [
+    "PSIR2.A.11"
+   ],
+   "marks": 15,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-4a",
+   "n": 4,
+   "part": "a",
+   "section": "A",
+   "q": "The recent move of USA to withdraw from the Paris Climate Agreement is a setback in the consensus achieved on protecting the world environment. In this context, assess the future prospectives on climate control.",
+   "t": [
+    "PSIR2.A.13"
+   ],
+   "marks": 20,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-4b",
+   "n": 4,
+   "part": "b",
+   "section": "A",
+   "q": "How has ‘BREXIT’ affected the regionalisation process initiated by European Union and what could be its likely impacts in the regionalisation process of world politics?",
+   "t": [
+    "PSIR2.A.12"
+   ],
+   "marks": 15,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-4c",
+   "n": 4,
+   "part": "c",
+   "section": "A",
+   "q": "Examine the World Systems Approach as developed by Immanuel Wallerstein.",
+   "t": [
+    "PSIR2.A.05"
+   ],
+   "marks": 15,
+   "directive": "Examine",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-5a",
+   "n": 5,
+   "part": "a",
+   "section": "B",
+   "q": "Examine the Indian National Movement and geographical location of India as determinants of India’s foreign policy.",
+   "t": [
+    "PSIR2.B.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Examine",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-5b",
+   "n": 5,
+   "part": "b",
+   "section": "B",
+   "q": "What are the impediments in the development of South Asian Free Trade Area (SAFTA)?",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-5c",
+   "n": 5,
+   "part": "c",
+   "section": "B",
+   "q": "“The Treaty of Perpetual Peace and Friendship between India and Bhutan needs to be revised with more pragmatic, realistic obligations and responsibilities.” Comment.",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-5d",
+   "n": 5,
+   "part": "d",
+   "section": "B",
+   "q": "“India has been the largest and consistent country contributing to the UN peacekeepers worldwide.” Examine India’s role in this perspective.",
+   "t": [
+    "PSIR2.B.06"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-5e",
+   "n": 5,
+   "part": "e",
+   "section": "B",
+   "q": "Has the recent Indo-Israeli relationships given a new dynamics to India’s stand on Palestinian statehood?",
+   "t": [
+    "PSIR2.B.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-6a",
+   "n": 6,
+   "part": "a",
+   "section": "B",
+   "q": "Suggest measures so that India’s partnership with Africa becomes a true symbol of South-South Cooperation, delivering clear-cut economic and political dividends to both sides of the equation.",
+   "t": [
+    "PSIR2.B.04"
+   ],
+   "marks": 20,
+   "directive": "Suggest",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-6b",
+   "n": 6,
+   "part": "b",
+   "section": "B",
+   "q": "“Despite the differences between India and Pakistan on various issues, Indus Water Treaty has stood the test of times.” In the light of this statement, discuss the recent developments over this issue.",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 15,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-6c",
+   "n": 6,
+   "part": "c",
+   "section": "B",
+   "q": "Analyse the stalled progress of Doha Round of WTO negotiations over the differences between the developed and the developing countries.",
+   "t": [
+    "PSIR2.B.04",
+    "PSIR2.A.10"
+   ],
+   "marks": 15,
+   "directive": "Analyse",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-7a",
+   "n": 7,
+   "part": "a",
+   "section": "B",
+   "q": "How is the ‘Belt and Road Initiative’ of China going to affect India-China relations?",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 20,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-7b",
+   "n": 7,
+   "part": "b",
+   "section": "B",
+   "q": "The recent differences between India and Russia are the result of misconceptions than facts. Elucidate.",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 15,
+   "directive": "Elucidate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-7c",
+   "n": 7,
+   "part": "c",
+   "section": "B",
+   "q": "‘Uniting for Consensus’ also known as ‘Coffee Club’ has opposed the claims of India and other countries over permanent membership of the UN Security Council. Point out their major objections.",
+   "t": [
+    "PSIR2.B.06"
+   ],
+   "marks": 15,
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-8a",
+   "n": 8,
+   "part": "a",
+   "section": "B",
+   "q": "The natural behaviour of India and the United States is likely to serve each other’s interests. Hence, a deliberate strategy of dovetailing their efforts will obviously benefit both. Elaborate.",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 20,
+   "directive": "Elaborate",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-8b",
+   "n": 8,
+   "part": "b",
+   "section": "B",
+   "q": "Do you subscribe to the idea that in the new evolving Asian dynamics, Japan and India have not only moved closer in economic cooperation, but also in strategic partnership?",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 15,
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2017-PSIR2-8c",
+   "n": 8,
+   "part": "c",
+   "section": "B",
+   "q": "The Nuclear Non-Proliferation Treaty (NPT) has failed to achieve the ultimate objective of Global Nuclear Disarmament. Discuss the deficiency in the provision of NPT.",
+   "t": [
+    "PSIR2.B.07",
+    "PSIR2.A.13"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  }
+ ]
+}

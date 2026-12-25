@@ -1,0 +1,312 @@
+{
+ "id": "M2018-GS1",
+ "stage": "mains",
+ "year": 2018,
+ "paper": "GS1",
+ "exam": "Civil Services (Main) Examination, 2018",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-14-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2018-GS1-1",
+   "n": 1,
+   "q": "Safeguarding the Indian art heritage is the need of the moment. Discuss.",
+   "t": [
+    "GS1.ART.12"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS1-2",
+   "n": 2,
+   "q": "Assess the importance of the accounts of the Chinese and Arab travellers in the reconstruction of the history of India.",
+   "t": [
+    "PRE.AHM.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Assess",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS1-3",
+   "n": 3,
+   "q": "Throw light on the significance of the thoughts of Mahatma Gandhi in the present times.",
+   "t": [
+    "GS1.MOD.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS1-4",
+   "n": 4,
+   "q": "Why is Indian Regional Navigational Satellite System (IRNSS) needed? How does it help in navigation?",
+   "t": [
+    "GS3.SCI.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS1-5",
+   "n": 5,
+   "q": "Why is India taking keen interest in resources of Arctic Region?",
+   "t": [
+    "GS1.GEO.11",
+    "GS2.IR.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS1-6",
+   "n": 6,
+   "q": "Define mantle plume and explain its role in plate tectonics.",
+   "t": [
+    "GS1.GEO.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS1-7",
+   "n": 7,
+   "q": "What are the consequences of spreading of ‘Dead Zones’ on marine ecosystem?",
+   "t": [
+    "GS1.GEO.15",
+    "GS3.ENV.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS1-8",
+   "n": 8,
+   "q": "“Caste system is assuming new identities and associational forms. Hence, caste system cannot be eradicated in India.” Comment.",
+   "t": [
+    "GS1.SOC.11"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS1-9",
+   "n": 9,
+   "q": "‘Despite implementation of various programmes for eradication of poverty by the government in India, poverty is still existing.’ Explain by giving reasons.",
+   "t": [
+    "GS1.SOC.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS1-10",
+   "n": 10,
+   "q": "How the Indian concept of secularism is different from the western model of secularism? Discuss.",
+   "t": [
+    "GS1.SOC.10"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS1-11",
+   "n": 11,
+   "q": "The Bhakti movement received a remarkable re-orientation with the advent of Sri Chaitanya Mahaprabhu. Discuss.",
+   "t": [
+    "GS1.ART.11"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS1-12",
+   "n": 12,
+   "q": "Discuss whether formation of new states in recent times is beneficial or not for the economy of India.",
+   "t": [
+    "GS1.POST.01",
+    "GS1.SOC.09"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS1-13",
+   "n": 13,
+   "q": "Why indentured labour was taken by the British from India to other colonies? Have they been able to preserve their cultural identity over there?",
+   "t": [
+    "GS1.MOD.02",
+    "GS2.IR.04"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS1-14",
+   "n": 14,
+   "q": "“The ideal solution of depleting ground water resources in India is water harvesting system.” How can it be made effective in urban areas?",
+   "t": [
+    "GS1.GEO.15",
+    "GS3.ENV.03"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS1-15",
+   "n": 15,
+   "q": "Defining blue revolution, explain the problems and strategies for pisciculture development in India.",
+   "t": [
+    "GS3.AGR.07"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS1-16",
+   "n": 16,
+   "q": "What is the significance of Industrial Corridors in India? Identifying industrial corridors, explain their main characteristics.",
+   "t": [
+    "GS1.GEO.13",
+    "GS3.ECO.11"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS1-17",
+   "n": 17,
+   "q": "Mention core strategies for the transformation of aspirational districts in India and explain the nature of convergence, collaboration and competition for its success.",
+   "t": [
+    "GS1.SOC.04",
+    "GS2.GOV.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS1-18",
+   "n": 18,
+   "q": "“Women’s movement in India has not addressed the issues of women of lower social strata.” Substantiate your view.",
+   "t": [
+    "GS1.SOC.02"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Substantiate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS1-19",
+   "n": 19,
+   "q": "‘Globalization is generally said to promote cultural homogenization but due to this cultural specificities appear to be strengthened in the Indian Society.’ Elucidate.",
+   "t": [
+    "GS1.SOC.06"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Elucidate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS1-20",
+   "n": 20,
+   "q": "‘Communalism arises either due to power struggle or relative deprivation.’ Argue by giving suitable illustrations.",
+   "t": [
+    "GS1.SOC.08"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Argue",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

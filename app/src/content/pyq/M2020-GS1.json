@@ -1,0 +1,326 @@
+{
+ "id": "M2020-GS1",
+ "stage": "mains",
+ "year": 2020,
+ "paper": "GS1",
+ "exam": "Civil Services (Main) Examination, 2020",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-10-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2020-GS1-1",
+   "n": 1,
+   "q": "The rock-cut architecture represents one of the most important sources of our knowledge of early Indian art and history. Discuss.",
+   "t": [
+    "GS1.ART.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS1-2",
+   "n": 2,
+   "q": "Pala period is the most significant phase in the history of Buddhism in India. Enumerate.",
+   "t": [
+    "GS1.ART.10",
+    "GS1.ART.06"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Enumerate",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS1-3",
+   "n": 3,
+   "q": "Evaluate the policies of Lord Curzon and their long term implications on the national movement.",
+   "t": [
+    "GS1.MOD.07",
+    "GS1.MOD.06"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Evaluate",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS1-4",
+   "n": 4,
+   "q": "Discuss the geophysical characteristics of Circum-Pacific Zone.",
+   "t": [
+    "GS1.GEO.03",
+    "GS1.GEO.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 0.83
+  },
+  {
+   "id": "M2020-GS1-5",
+   "n": 5,
+   "q": "The process of desertification does not have climatic boundaries. Justify with examples.",
+   "t": [
+    "GS1.GEO.15",
+    "GS1.GEO.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Justify",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS1-6",
+   "n": 6,
+   "q": "How will the melting of Himalayan glaciers have a far-reaching impact on the water resources of India?",
+   "t": [
+    "GS1.GEO.15",
+    "GS1.GEO.09"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS1-7",
+   "n": 7,
+   "q": "Account for the present location of iron and steel industries away from the source of raw material, by giving examples.",
+   "t": [
+    "GS1.GEO.13"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Account for",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS1-8",
+   "n": 8,
+   "q": "Has caste lost its relevance in understanding the multi-cultural Indian Society? Elaborate your answer with illustrations.",
+   "t": [
+    "GS1.SOC.11"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Elaborate",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS1-9",
+   "n": 9,
+   "q": "COVID-19 pandemic accelerated class inequalities and poverty in India. Comment.",
+   "t": [
+    "GS1.SOC.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS1-10",
+   "n": 10,
+   "q": "Do you agree that regionalism in India appears to be a consequence of rising cultural assertiveness? Argue.",
+   "t": [
+    "GS1.SOC.09"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Argue",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS1-11",
+   "n": 11,
+   "q": "Indian philosophy and tradition played a significant role in conceiving and shaping the monuments and their art in India. Discuss.",
+   "t": [
+    "GS1.ART.10",
+    "GS1.ART.04"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS1-12",
+   "n": 12,
+   "q": "Persian literary sources of medieval India reflect the spirit of the age. Comment.",
+   "t": [
+    "PRE.AHM.06",
+    "GS1.ART.09"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS1-13",
+   "n": 13,
+   "q": "Since the decade of the 1920s, the national movement acquired various ideological strands and thereby expanded its social base. Discuss.",
+   "t": [
+    "GS1.MOD.10",
+    "GS1.MOD.08"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS1-14",
+   "n": 14,
+   "q": "The interlinking of rivers can provide viable solutions to the multi-dimensional inter-related problems of droughts, floods and interrupted navigation. Critically examine.",
+   "t": [
+    "GS1.GEO.09"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Critically examine",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS1-15",
+   "n": 15,
+   "q": "Account for the huge flooding of million cities in India including the smart ones like Hyderabad and Pune. Suggest lasting remedial measures.",
+   "t": [
+    "GS1.SOC.05",
+    "GS3.DM.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Suggest",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS1-16",
+   "n": 16,
+   "q": "India has immense potential of solar energy though there are regional variations in its development. Elaborate.",
+   "t": [
+    "GS1.GEO.12",
+    "GS3.ENV.07"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Elaborate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS1-17",
+   "n": 17,
+   "q": "Examine the status of forest resources of India and its resultant impact on climate change.",
+   "t": [
+    "GS1.GEO.10",
+    "GS3.ENV.04"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS1-18",
+   "n": 18,
+   "q": "Is diversity and pluralism in India under threat due to globalisation? Justify your answer.",
+   "t": [
+    "GS1.SOC.06",
+    "GS1.SOC.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Justify",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS1-19",
+   "n": 19,
+   "q": "Customs and traditions suppress reason leading to obscurantism. Do you agree?",
+   "t": [
+    "GS1.SOC.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS1-20",
+   "n": 20,
+   "q": "How have digital initiatives in India contributed to the functioning of the education system in the country? Elaborate your answer.",
+   "t": [
+    "GS2.GOV.06",
+    "GS1.SOC.06"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Elaborate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

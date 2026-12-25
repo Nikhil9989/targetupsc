@@ -1,0 +1,472 @@
+{
+ "id": "M2024-PSIR2",
+ "stage": "mains",
+ "year": 2024,
+ "paper": "PSIR2",
+ "exam": "Civil Services(Main) Examination, 2024",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-international-relations-paper-ii-2.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2024-PSIR2-1a",
+   "n": 1,
+   "part": "a",
+   "section": "A",
+   "q": "Discuss the interpretive approach to the study of comparative politics.",
+   "t": [
+    "PSIR2.A.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR2-1b",
+   "n": 1,
+   "part": "b",
+   "section": "A",
+   "q": "Explain the central tenets of the World-Systems Theory.",
+   "t": [
+    "PSIR2.A.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR2-1c",
+   "n": 1,
+   "part": "c",
+   "section": "A",
+   "q": "The expansionist tendencies of the current Russian regime indicate its intentions for the realisation of a Greater Russia on the lines of the Soviet era. Comment.",
+   "t": [
+    "PSIR2.A.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR2-1d",
+   "n": 1,
+   "part": "d",
+   "section": "A",
+   "q": "Explain the various facets of the idealist approach to the study of international relations. Comment on its contemporary relevance.",
+   "t": [
+    "PSIR2.A.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR2-1e",
+   "n": 1,
+   "part": "e",
+   "section": "A",
+   "q": "The changing global order and ongoing regional conflicts, with the global powers taking sides, have jeopardised the progress made towards disarmament in the past. Comment.",
+   "t": [
+    "PSIR2.A.13",
+    "PSIR2.A.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR2-2a",
+   "n": 2,
+   "part": "a",
+   "section": "A",
+   "q": "“Deglobalisation is displacing globalisation.” Comment.",
+   "t": [
+    "PSIR2.A.04"
+   ],
+   "marks": 20,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR2-2b",
+   "n": 2,
+   "part": "b",
+   "section": "A",
+   "q": "What are the distinctive features of the post-modern state in the advanced capitalist economies? Analyse.",
+   "t": [
+    "PSIR2.A.02"
+   ],
+   "marks": 15,
+   "directive": "Analyse",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR2-2c",
+   "n": 2,
+   "part": "c",
+   "section": "A",
+   "q": "What were the limitations of NAFTA? How did its replacement by the United States-Mexico-Canada Agreement counter them? Explain.",
+   "t": [
+    "PSIR2.A.12"
+   ],
+   "marks": 15,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR2-3a",
+   "n": 3,
+   "part": "a",
+   "section": "A",
+   "q": "Discuss the major recent social movements related to the physical rights of women in various countries of the world.",
+   "t": [
+    "PSIR2.A.03",
+    "PSIR2.A.13"
+   ],
+   "marks": 20,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR2-3b",
+   "n": 3,
+   "part": "b",
+   "section": "A",
+   "q": "Critically examine the role of political parties in sustaining and stabilising democracies in the developing societies.",
+   "t": [
+    "PSIR2.A.03"
+   ],
+   "marks": 15,
+   "directive": "Critically examine",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR2-3c",
+   "n": 3,
+   "part": "c",
+   "section": "A",
+   "q": "Do you agree with the view that the USA uses NATO as a traditional tool of strategy to perpetuate its hegemony in the world?",
+   "t": [
+    "PSIR2.A.09"
+   ],
+   "marks": 15,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR2-4a",
+   "n": 4,
+   "part": "a",
+   "section": "A",
+   "q": "“The Gramscian theory of hegemony provides many valuable insights into the nature of global power.” Comment.",
+   "t": [
+    "PSIR2.A.05",
+    "PSIR2.A.09"
+   ],
+   "marks": 20,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR2-4b",
+   "n": 4,
+   "part": "b",
+   "section": "A",
+   "q": "The return of trade barriers and economic sanctions has diminished the spirit of GATT. In this context, discuss the factors contributing to the decline of WTO in recent times.",
+   "t": [
+    "PSIR2.A.10"
+   ],
+   "marks": 15,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR2-4c",
+   "n": 4,
+   "part": "c",
+   "section": "A",
+   "q": "Do you agree with the view that the EU has thus far proved to be the most successful experiment in the regional integration processes? Account for its successes and also some of the recent challenges that it is faced with.",
+   "t": [
+    "PSIR2.A.12"
+   ],
+   "marks": 15,
+   "directive": "Account for",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR2-5a",
+   "n": 5,
+   "part": "a",
+   "section": "B",
+   "q": "“India must strive to become a semi-permanent member of the UNSC, rather than a permanent member without the right to veto.” Comment.",
+   "t": [
+    "PSIR2.B.06"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR2-5b",
+   "n": 5,
+   "part": "b",
+   "section": "B",
+   "q": "Bhutan has historically been an ally of India, but the China-Bhutan border related issues have become a security issue for India. Discuss.",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR2-5c",
+   "n": 5,
+   "part": "c",
+   "section": "B",
+   "q": "“Nothing is going to move within the WTO negotiations unless India is on board.” Discuss the main reasons behind India’s increased clout in the WTO.",
+   "t": [
+    "PSIR2.B.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR2-5d",
+   "n": 5,
+   "part": "d",
+   "section": "B",
+   "q": "Discuss the rationale behind replacing the “Asia-Pacific” strategy with the new term “Indo-Pacific” strategy.",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR2-5e",
+   "n": 5,
+   "part": "e",
+   "section": "B",
+   "q": "Despite deep ties, India’s relations with Sri Lanka have seen strains due to China’s growing influence in Sri Lanka through investments and economic dominance. Analyse.",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Analyse",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR2-6a",
+   "n": 6,
+   "part": "a",
+   "section": "B",
+   "q": "Would you concur with the view that of late, India’s foreign policy has been in a transition mode from Nehruvianism to Neoliberalism? Support your answer with the help of suitable examples.",
+   "t": [
+    "PSIR2.B.01"
+   ],
+   "marks": 20,
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR2-6b",
+   "n": 6,
+   "part": "b",
+   "section": "B",
+   "q": "Does the idea of the 21st century as ‘Asian century’ continue to remain feasible given the growing friction between India and China?",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 15,
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2024-PSIR2-6c",
+   "n": 6,
+   "part": "c",
+   "section": "B",
+   "q": "Discuss the potential role that India could play as the leader of the Global South in realising the goal of establishing a new international economic order in the 21st century.",
+   "t": [
+    "PSIR2.B.04"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2024-PSIR2-7a",
+   "n": 7,
+   "part": "a",
+   "section": "B",
+   "q": "Discuss the future of SAARC in the light of India’s increased focus on other regional groupings like ASEAN and BIMSTEC.",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 20,
+   "directive": "Discuss",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR2-7b",
+   "n": 7,
+   "part": "b",
+   "section": "B",
+   "q": "Critically examine India’s persistent refusal to sign the nuclear non-proliferation treaty (NPT) despite being recognized as a de facto nuclear power.",
+   "t": [
+    "PSIR2.B.07"
+   ],
+   "marks": 15,
+   "directive": "Critically examine",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR2-7c",
+   "n": 7,
+   "part": "c",
+   "section": "B",
+   "q": "“India and USA have become such strong strategic partners that they need not become formal allies.” Comment.",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 15,
+   "directive": "Comment",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR2-8a",
+   "n": 8,
+   "part": "a",
+   "section": "B",
+   "q": "Critically examine the continuity and change in India’s Palestine policy in the wake of the ongoing Israel-Hamas War.",
+   "t": [
+    "PSIR2.B.08"
+   ],
+   "marks": 20,
+   "directive": "Critically examine",
+   "pages": [
+    6
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR2-8b",
+   "n": 8,
+   "part": "b",
+   "section": "B",
+   "q": "Discuss the implications of the scrapping of the Free Movement Regime with Myanmar by the Indian Government on the complex ethno-political dynamics of the north-eastern region.",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    6
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2024-PSIR2-8c",
+   "n": 8,
+   "part": "c",
+   "section": "B",
+   "q": "“India has of late, chosen to debunk non-alignment in its pursuit of multi-alignment.” Comment.",
+   "t": [
+    "PSIR2.B.02"
+   ],
+   "marks": 15,
+   "directive": "Comment",
+   "pages": [
+    6
+   ],
+   "ocrMatch": 1
+  }
+ ]
+}

@@ -1,0 +1,316 @@
+{
+ "id": "M2022-GS2",
+ "stage": "mains",
+ "year": 2022,
+ "paper": "GS2",
+ "exam": "Civil Services (Main) Examination, 2022",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-ii-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2022-GS2-1",
+   "n": 1,
+   "q": "“The most significant achievement of modern law in India is the constitutionalization of environmental problems by the Supreme Court.” Discuss this statement with the help of relevant case laws.",
+   "t": [
+    "GS2.STR.05",
+    "GS3.ENV.06"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS2-2",
+   "n": 2,
+   "q": "“Right of movement and residence throughout the territory of India are freely available to the Indian citizens, but these rights are not absolute.” Comment.",
+   "t": [
+    "GS2.CON.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS2-3",
+   "n": 3,
+   "q": "To what extent, in your opinion, has the decentralisation of power in India changed the governance landscape at the grassroots?",
+   "t": [
+    "GS2.STR.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS2-4",
+   "n": 4,
+   "q": "Discuss the role of the Vice-President of India as the Chairman of the Rajya Sabha.",
+   "t": [
+    "GS2.STR.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS2-5",
+   "n": 5,
+   "q": "Discuss the role of the National Commission for Backward Classes in the wake of its transformation from a statutory body to a constitutional body.",
+   "t": [
+    "GS2.STR.09"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS2-6",
+   "n": 6,
+   "q": "The Gati-Shakti Yojana needs meticulous coordination between the government and the private sector to achieve the goal of connectivity. Discuss.",
+   "t": [
+    "GS2.GOV.01",
+    "GS3.ECO.11"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS2-7",
+   "n": 7,
+   "q": "The Rights of Persons with Disabilities Act, 2016 remains only a legal document without intense sensitisation of government functionaries and citizens regarding disability. Comment.",
+   "t": [
+    "GS2.GOV.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS2-8",
+   "n": 8,
+   "q": "Reforming the government delivery system through the Direct Benefit Transfer Scheme is a progressive step, but it has its limitations too. Comment.",
+   "t": [
+    "GS2.GOV.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS2-9",
+   "n": 9,
+   "q": "‘India is an age-old friend of Sri Lanka.’ Discuss India’s role in the recent crisis in Sri Lanka in the light of the preceding statement.",
+   "t": [
+    "GS2.IR.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS2-10",
+   "n": 10,
+   "q": "Do you think that BIMSTEC is a parallel organisation like the SAARC? What are the similarities and dissimilarities between the two? How are Indian foreign policy objectives realized by forming this new organisation?",
+   "t": [
+    "GS2.IR.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS2-11",
+   "n": 11,
+   "q": "Discuss the procedures to decide the disputes arising out of the election of a Member of the Parliament or State Legislature under The Representation of the People Act, 1951. What are the grounds on which the election of any returned candidate may be declared void? What remedy is available to the aggrieved party against the decision? Refer to the case laws.",
+   "t": [
+    "GS2.STR.08"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS2-12",
+   "n": 12,
+   "q": "Discuss the essential conditions for exercise of the legislative powers by the Governor. Discuss the legality of re-promulgation of ordinances by the Governor without placing them before the Legislature.",
+   "t": [
+    "GS2.STR.03"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS2-13",
+   "n": 13,
+   "q": "“While the national political parties in India favour centralisation, the regional parties are in favour of State autonomy.” Comment.",
+   "t": [
+    "GS2.CON.06"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Comment",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS2-14",
+   "n": 14,
+   "q": "Critically examine the procedures through which the Presidents of India and France are elected.",
+   "t": [
+    "GS2.CON.08",
+    "GS2.STR.03"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Critically examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS2-15",
+   "n": 15,
+   "q": "Discuss the role of the Election Commission of India in the light of the evolution of the Model Code of Conduct.",
+   "t": [
+    "GS2.STR.08"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS2-16",
+   "n": 16,
+   "q": "Besides the welfare schemes, India needs deft management of inflation and unemployment to serve the poor and the underprivileged sections of the society. Discuss.",
+   "t": [
+    "GS2.GOV.07"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS2-17",
+   "n": 17,
+   "q": "Do you agree with the view that increasing dependence on donor agencies for development reduces the importance of community participation in the development process? Justify your answer.",
+   "t": [
+    "GS2.GOV.02"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Justify",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS2-18",
+   "n": 18,
+   "q": "The Right of Children to Free and Compulsory Education Act, 2009 remains inadequate in promoting incentive-based system for children’s education without generating awareness about the importance of schooling. Analyse.",
+   "t": [
+    "GS2.GOV.06"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Analyse",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS2-19",
+   "n": 19,
+   "q": "How will I2U2 (India, Israel, UAE and USA) grouping transform India’s position in global politics?",
+   "t": [
+    "GS2.IR.02"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS2-20",
+   "n": 20,
+   "q": "‘Clean energy is the order of the day.’ Describe briefly India’s changing policy towards climate change in various international fora in the context of geopolitics.",
+   "t": [
+    "GS2.IR.02",
+    "GS3.ENV.04"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Describe",
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

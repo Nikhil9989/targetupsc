@@ -197,6 +197,10 @@ def apply_keys(paper: dict, qs: list[dict]) -> int:
         k = keys["answers"].get(str(q["n"]))
         if k is None:
             continue
+        # on a second run, compare the key with Claude's own answer again, not with the last key's
+        before = q.get("ans", {}).get("claudeDisagreed")
+        if before:
+            q["a"] = "abcd".index(before)
         if k == "dropped":
             q["ans"] = {"by": "official", "dropped": True, "source": keys["source"]}
             q.pop("a", None)
@@ -267,7 +271,22 @@ def write_index() -> None:
     (OUT / "papers.ts").write_text("\n".join(ts))
 
 
+def rekey() -> None:
+    """Apply keys.json to the papers already in the app. Needs no server and no APP_KEY."""
+    for f in sorted(OUT.glob("P20*.json")):
+        d = json.loads(f.read_text())
+        n = apply_keys(d, d["questions"])
+        if n:
+            d["answers"] = "official"
+            f.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
+        wrong = [f"{q['n']} {q['ans']['claudeDisagreed']}>{'abcd'[q['a']]}" for q in d["questions"] if q.get("ans", {}).get("claudeDisagreed")]
+        print(f"{d['id']}: {n} from the key; Claude differed on {', '.join(wrong) or 'none'}")
+    write_index()
+
+
 def main() -> None:
+    if "--keys" in sys.argv:
+        return rekey()
     if not KEY:
         sys.exit("Set APP_KEY (and BASE) first.")
     papers = json.loads((HERE / "sources.json").read_text())["papers"]

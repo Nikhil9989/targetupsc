@@ -3,7 +3,7 @@
  * and app-written CSAT items, from the quiz prototype. More PYQs go into practice/quiz.json.
  */
 import data from './practice/quiz.json';
-import { prelimsQuestions } from './pyq';
+import { NUMERALS, prelimsQuestions } from './pyq';
 
 export interface Question {
   id: string;
@@ -88,7 +88,7 @@ export function score(qs: Question[], ans: Record<string, Answer>) {
 const LETTERS = ['a', 'b', 'c', 'd'];
 /** A missed question as a revision card (same id as the prototypes: pyq-<id>). */
 export function questionCard(x: Question, sj: string) {
-  const st = (x.st ?? []).map((s, k) => `${x.roman ? ['I', 'II', 'III', 'IV'][k] : k + 1}. ${s}`);
+  const st = (x.st ?? []).map((s, k) => `${x.roman ? NUMERALS[k] : k + 1}. ${s}`);
   // "Which of the following…" with nothing listed can't be recalled without its options, so the card carries them.
   const opts = !st.length && !x.tbl && /\bfollowing\b/i.test(x.q) && !/\(1\)/.test(x.q) ? x.o.map((o, k) => `(${LETTERS[k]}) ${o}`) : [];
   return { id: 'pyq-' + x.id, q: [x.q, ...st, x.tail ?? '', ...opts].filter(Boolean).join('\n'), a: `(${LETTERS[x.a]}) ${x.o[x.a]}. ${x.x}`.trim(), src: 'quiz' as const, topics: x.t, sj };

@@ -1,0 +1,465 @@
+{
+ "id": "M2019-PSIR2",
+ "stage": "mains",
+ "year": 2019,
+ "paper": "PSIR2",
+ "exam": "Civil Services (Main) Examination, 2019",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-ir-paper-ii-3-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2019-PSIR2-1a",
+   "n": 1,
+   "part": "a",
+   "section": "A",
+   "q": "Discuss the utility of Nuclear Deterrence Theory in the context of the recent standoff between India and Pakistan.",
+   "t": [
+    "PSIR2.A.06",
+    "PSIR2.B.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-1b",
+   "n": 1,
+   "part": "b",
+   "section": "A",
+   "q": "Write a brief note on the 17th NAM Summit in Venezuela.",
+   "t": [
+    "PSIR2.A.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-1c",
+   "n": 1,
+   "part": "c",
+   "section": "A",
+   "q": "In what way does the predominance of the USA in the UN funding affect its decision-making?",
+   "t": [
+    "PSIR2.A.11"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-1d",
+   "n": 1,
+   "part": "d",
+   "section": "A",
+   "q": "Evaluate the role of BIMSTEC in multi-sectoral technical and economic cooperation.",
+   "t": [
+    "PSIR2.A.12"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Evaluate",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-1e",
+   "n": 1,
+   "part": "e",
+   "section": "A",
+   "q": "Do you think that sustainable development goals are really attainable by 2030?",
+   "t": [
+    "PSIR2.A.13"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-2a",
+   "n": 2,
+   "part": "a",
+   "section": "A",
+   "q": "Examine the significance of the comparative method in political analysis. Discuss its limitations.",
+   "t": [
+    "PSIR2.A.01"
+   ],
+   "marks": 20,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-2b",
+   "n": 2,
+   "part": "b",
+   "section": "A",
+   "q": "Explain the reasons for low voter turnout in democratic countries with suitable examples.",
+   "t": [
+    "PSIR2.A.03"
+   ],
+   "marks": 15,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-2c",
+   "n": 2,
+   "part": "c",
+   "section": "A",
+   "q": "Evaluate the role of the International Court of Justice in inter-State disputes.",
+   "t": [
+    "PSIR2.A.11"
+   ],
+   "marks": 15,
+   "directive": "Evaluate",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-3a",
+   "n": 3,
+   "part": "a",
+   "section": "A",
+   "q": "Explain the relevance of the Marxist approach in the context of globalization.",
+   "t": [
+    "PSIR2.A.05",
+    "PSIR2.A.04"
+   ],
+   "marks": 20,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-3b",
+   "n": 3,
+   "part": "b",
+   "section": "A",
+   "q": "Identify the benefits of a multi-polar world.",
+   "t": [
+    "PSIR2.A.07"
+   ],
+   "marks": 15,
+   "directive": "Identify",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-3c",
+   "n": 3,
+   "part": "c",
+   "section": "A",
+   "q": "Discuss the importance of personal data protection in the context of human rights.",
+   "t": [
+    "PSIR2.A.13"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-4a",
+   "n": 4,
+   "part": "a",
+   "section": "A",
+   "q": "How are the rising powers challenging the USA and Western dominance in the IMF and the World Bank?",
+   "t": [
+    "PSIR2.A.10"
+   ],
+   "marks": 20,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-4b",
+   "n": 4,
+   "part": "b",
+   "section": "A",
+   "q": "Write an essay on ‘New Social Movements’ in developing countries.",
+   "t": [
+    "PSIR2.A.03"
+   ],
+   "marks": 15,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-4c",
+   "n": 4,
+   "part": "c",
+   "section": "A",
+   "q": "Is democracy promotion in developing countries a feasible idea?",
+   "t": [
+    "PSIR2.A.13"
+   ],
+   "marks": 15,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-5a",
+   "n": 5,
+   "part": "a",
+   "section": "B",
+   "q": "Examine the role of ‘parliamentary diplomacy’ in India’s foreign policy.",
+   "t": [
+    "PSIR2.B.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Examine",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-5b",
+   "n": 5,
+   "part": "b",
+   "section": "B",
+   "q": "Compare and contrast Non-alignment 1.0 with Non-alignment 2.0.",
+   "t": [
+    "PSIR2.B.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Compare and contrast",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-5c",
+   "n": 5,
+   "part": "c",
+   "section": "B",
+   "q": "How is India pursuing her foreign policy objectives through the IBSA Dialogue Forum (India, Brazil and South Africa)?",
+   "t": [
+    "PSIR2.B.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-5d",
+   "n": 5,
+   "part": "d",
+   "section": "B",
+   "q": "How is India responding to the idea of Indo-Pacific?",
+   "t": [
+    "PSIR2.B.05",
+    "PSIR2.B.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-5e",
+   "n": 5,
+   "part": "e",
+   "section": "B",
+   "q": "“The growing closeness between India and Israel will strengthen the cause of Palestine.” Comment.",
+   "t": [
+    "PSIR2.B.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-6a",
+   "n": 6,
+   "part": "a",
+   "section": "B",
+   "q": "Describe briefly China’s ‘One Belt One Road (OBOR)’ Initiative and analyze India’s major concerns.",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 20,
+   "directive": "Describe",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-6b",
+   "n": 6,
+   "part": "b",
+   "section": "B",
+   "q": "What are the current issues in Brahmaputra River water sharing between India and China?",
+   "t": [
+    "PSIR2.B.05",
+    "PSIR2.B.03"
+   ],
+   "marks": 15,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-6c",
+   "n": 6,
+   "part": "c",
+   "section": "B",
+   "q": "Analyze the recent trends in India’s role in the UN peacekeeping operations.",
+   "t": [
+    "PSIR2.B.06"
+   ],
+   "marks": 15,
+   "directive": "Analyze",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-7a",
+   "n": 7,
+   "part": "a",
+   "section": "B",
+   "q": "Examine the increasing significance of maritime security in India’s foreign policy.",
+   "t": [
+    "PSIR2.B.01"
+   ],
+   "marks": 20,
+   "directive": "Examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-7b",
+   "n": 7,
+   "part": "b",
+   "section": "B",
+   "q": "Write a brief note on India’s interests in West Asia.",
+   "t": [
+    "PSIR2.B.08"
+   ],
+   "marks": 15,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-7c",
+   "n": 7,
+   "part": "c",
+   "section": "B",
+   "q": "How is the current standoff between the USA and Iran affecting India’s energy security?",
+   "t": [
+    "PSIR2.B.08"
+   ],
+   "marks": 15,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-8a",
+   "n": 8,
+   "part": "a",
+   "section": "B",
+   "q": "Evaluate India’s vision of a new world order.",
+   "t": [
+    "PSIR2.B.08"
+   ],
+   "marks": 20,
+   "directive": "Evaluate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-8b",
+   "n": 8,
+   "part": "b",
+   "section": "B",
+   "q": "Critically examine India’s position on South China Sea Dispute.",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 15,
+   "directive": "Critically examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR2-8c",
+   "n": 8,
+   "part": "c",
+   "section": "B",
+   "q": "Given the recent developments in the region, do you think that there is a need to change India’s ‘No First Use (NFU)’ nuclear policy?",
+   "t": [
+    "PSIR2.B.07"
+   ],
+   "marks": 15,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  }
+ ]
+}

@@ -1,0 +1,318 @@
+{
+ "id": "M2016-GS1",
+ "stage": "mains",
+ "year": 2016,
+ "paper": "GS1",
+ "exam": "Civil Services (Main) Examination, 2016",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-18-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2016-GS1-1",
+   "n": 1,
+   "q": "Early Buddhist Stupa-art, while depicting folk motifs and narratives successfully expounds Buddhist ideals. Elucidate.",
+   "t": [
+    "GS1.ART.02"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Elucidate",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS1-2",
+   "n": 2,
+   "q": "Krishnadeva Raya, the King of Vijayanagar, was not only an accomplished scholar himself but was also a great patron of learning and literature. Discuss.",
+   "t": [
+    "PRE.AHM.07",
+    "GS1.ART.09"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS1-3",
+   "n": 3,
+   "q": "Explain how the Uprising of 1857 constitutes an important watershed in the evolution of British policies towards colonial India.",
+   "t": [
+    "GS1.MOD.04"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS1-4",
+   "n": 4,
+   "q": "Discuss the role of women in the freedom struggle especially during the Gandhian phase.",
+   "t": [
+    "GS1.MOD.11"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS1-5",
+   "n": 5,
+   "q": "Highlight the differences in the approach of Subhash Chandra Bose and Mahatma Gandhi in the struggle for freedom.",
+   "t": [
+    "GS1.MOD.10",
+    "GS1.MOD.08"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Highlight",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS1-6",
+   "n": 6,
+   "q": "Has the formation of linguistic States strengthened the cause of Indian Unity?",
+   "t": [
+    "GS1.POST.01"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS1-7",
+   "n": 7,
+   "q": "The anti-colonial struggles in West Africa were led by the new elite of Western-educated Africans. Examine.",
+   "t": [
+    "GS1.WH.04"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Examine",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS1-8",
+   "n": 8,
+   "q": "To what extent globalization has influenced the core of cultural diversity in India? Explain.",
+   "t": [
+    "GS1.SOC.06"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS1-9",
+   "n": 9,
+   "q": "“An essential condition to eradicate poverty is to liberate the poor from the process of deprivation.” Substantiate this statement with suitable examples.",
+   "t": [
+    "GS1.SOC.04"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Substantiate",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 0.93
+  },
+  {
+   "id": "M2016-GS1-10",
+   "n": 10,
+   "q": "Why are the tribals in India referred to as ‘the Scheduled Tribes’? Indicate the major provisions enshrined in the Constitution of India for their upliftment.",
+   "t": [
+    "GS1.SOC.13",
+    "GS2.CON.09"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS1-11",
+   "n": 11,
+   "q": "With a brief background of quality of urban life in India, introduce the objectives and strategy of the ‘Smart City Programme’.",
+   "t": [
+    "GS1.SOC.05"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS1-12",
+   "n": 12,
+   "q": "What is the basis of regionalism? Is it that unequal distribution of benefits of development on regional basis eventually promotes regionalism? Substantiate your answer.",
+   "t": [
+    "GS1.SOC.09"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Substantiate",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS1-13",
+   "n": 13,
+   "q": "Discuss the concept of air mass and explain its role in macro-climatic changes.",
+   "t": [
+    "GS1.GEO.04"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS1-14",
+   "n": 14,
+   "q": "“The Himalayas are highly prone to landslides.” Discuss the causes and suggest suitable measures of mitigation.",
+   "t": [
+    "GS1.GEO.02",
+    "GS3.DM.01"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS1-15",
+   "n": 15,
+   "q": "The effective management of land and water resources will drastically reduce the human miseries. Explain.",
+   "t": [
+    "GS1.GEO.15"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS1-16",
+   "n": 16,
+   "q": "South China Sea has assumed great geopolitical significance in the present context. Comment.",
+   "t": [
+    "GS1.GEO.16",
+    "GS2.IR.03"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS1-17",
+   "n": 17,
+   "q": "Major cities of India are becoming more vulnerable to flood conditions. Discuss.",
+   "t": [
+    "GS1.SOC.05",
+    "GS3.DM.01"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 0.78
+  },
+  {
+   "id": "M2016-GS1-18",
+   "n": 18,
+   "q": "Present an account of the Indus Water Treaty and examine its ecological, economic and political implications in the context of changing bilateral relations.",
+   "t": [
+    "GS1.GEO.09",
+    "GS2.IR.01"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS1-19",
+   "n": 19,
+   "q": "Enumerate the problems and prospects of inland water transport in India.",
+   "t": [
+    "GS3.ECO.11"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "directive": "Enumerate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2016-GS1-20",
+   "n": 20,
+   "q": "In what way micro-watershed development projects help in water conservation in drought-prone and semi-arid regions of India?",
+   "t": [
+    "GS3.AGR.01",
+    "GS1.GEO.09"
+   ],
+   "marks": 12.5,
+   "words": 200,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

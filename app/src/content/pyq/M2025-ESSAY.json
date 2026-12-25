@@ -1,0 +1,138 @@
+{
+ "id": "M2025-ESSAY",
+ "stage": "mains",
+ "year": 2025,
+ "paper": "ESSAY",
+ "exam": "Civil Services (Main) Examination, 2025",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/essay-9.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2025-ESSAY-1",
+   "n": 1,
+   "section": "A",
+   "q": "Truth knows no color.",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-ESSAY-2",
+   "n": 2,
+   "section": "A",
+   "q": "The supreme art of war is to subdue the enemy without fighting.",
+   "t": [
+    "ESSAY.TH.08",
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-ESSAY-3",
+   "n": 3,
+   "section": "A",
+   "q": "Thought finds a world and creates one also.",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-ESSAY-4",
+   "n": 4,
+   "section": "A",
+   "q": "Best lessons are learnt through bitter experiences.",
+   "t": [
+    "ESSAY.TH.02",
+    "ESSAY.TH.09"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-ESSAY-5",
+   "n": 5,
+   "section": "B",
+   "q": "Muddy water is best cleared by leaving it alone.",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-ESSAY-6",
+   "n": 6,
+   "section": "B",
+   "q": "The years teach much which the days never know.",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-ESSAY-7",
+   "n": 7,
+   "section": "B",
+   "q": "It is best to see life as a journey, not as a destination.",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-ESSAY-8",
+   "n": 8,
+   "section": "B",
+   "q": "Contentment is natural wealth; luxury is artificial poverty.",
+   "t": [
+    "ESSAY.TH.02",
+    "ESSAY.TH.07"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

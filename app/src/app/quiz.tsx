@@ -1,3 +1,4 @@
+import { useLocalSearchParams } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
@@ -7,20 +8,24 @@ import { attemptsOf, logAttempts } from '@/core/attempts';
 import { addCard, deckPaperOfTopic } from '@/core/deck';
 import { stepOn, unitSet } from '@/core/book-plan';
 import { shortTitle, today } from '@/core/schedule';
+import { subjectSet } from '@/core/subject-quiz';
 import { dkey, now } from '@/core/time';
 import { BANK, isPyq, MARKING, questionCard, score, themeSet, years, type Answer, type Confidence, type Question } from '@/content/quiz';
+import { subject } from '@/content/pyq-subjects';
 import { topic } from '@/content/syllabus';
 import { load, save, useKV } from '@/data/kv';
 import { fonts, radius, space, usePalette } from '@/theme/tokens';
 
-type Mode = { k: 'theme' } | { k: 'year'; y: string } | { k: 'csat' } | { k: 'mixed' };
+type Mode = { k: 'theme' } | { k: 'year'; y: string } | { k: 'subject'; id: string } | { k: 'csat' } | { k: 'mixed' };
 const LET = ['a', 'b', 'c', 'd'];
 
 /** Quiz and PYQs: Prelims practice with negative marking, confidence, strike-outs, and misses turned into cards. */
 export default function Quiz() {
   const p = usePalette();
   const t = today();
-  const [mode, setMode] = useState<Mode | null>(null);
+  // Past papers opens a subject's set straight away.
+  const { subject: from } = useLocalSearchParams<{ subject?: string }>();
+  const [mode, setMode] = useState<Mode | null>(from && subject(from) ? { k: 'subject', id: from } : null);
   // Today's set: the unit's own questions, then PYQs on its topics. Off the book: today's theme.
   const unit = stepOn()?.unit;
   const set = useMemo(() => (unit ? unitSet(unit) : themeSet(t.anchor.id, t.anchor.topics)), [unit, t.anchor.id, t.anchor.topics]);
@@ -29,6 +34,7 @@ export default function Quiz() {
     if (!mode) return [];
     if (mode.k === 'theme') return set;
     if (mode.k === 'year') return BANK.filter((q) => q.src === mode.y);
+    if (mode.k === 'subject') return subjectSet(mode.id);
     if (mode.k === 'csat') return BANK.filter((q) => q.p === 'CSAT');
     return [...BANK].sort(() => Math.random() - 0.5).slice(0, 10);
   }, [mode, set]);
@@ -80,7 +86,7 @@ export default function Quiz() {
             </T>
           </View>
         </Pressable>
-        <Section title="PYQs by year" hint="Real UPSC questions, checked against the published keys.">
+        <Section title="PYQs by year" hint="Real UPSC questions. Each answer says whether it comes from UPSC’s key.">
           <Row style={{ flexWrap: 'wrap' }}>
             {years().map((y) => (
               <Chip key={y} label={`${y} (${BANK.filter((q) => q.src === y).length})`} onPress={() => reset({ k: 'year', y })} />
@@ -137,7 +143,7 @@ export default function Quiz() {
       weak[id] = { n: w.n + 1, miss: w.miss + (ans[x.id]?.pick === x.a ? 0 : 1) };
     }
     save('quiz-weak', weak);
-    const label = mode.k === 'theme' ? (unit ? 'Unit, ' : 'Theme, ') + setName : mode.k === 'year' ? 'PYQ ' + mode.y : mode.k === 'csat' ? 'CSAT' : 'Mixed';
+    const label = mode.k === 'theme' ? (unit ? 'Unit, ' : 'Theme, ') + setName : mode.k === 'year' ? 'PYQ ' + mode.y : mode.k === 'subject' ? 'PYQ ' + subject(mode.id)?.name : mode.k === 'csat' ? 'CSAT' : 'Mixed';
     save('quiz-history', [...load<unknown[]>('quiz-history', []), { at: now(), mode: label, marks: s.marks, max: s.max }]);
     if (mode.k === 'theme') save('hub-qday-' + dkey(), Math.max(load('hub-qday-' + dkey(), 0), qs.length));
     setDone(true);

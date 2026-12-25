@@ -1,0 +1,138 @@
+{
+ "id": "M2018-ESSAY",
+ "stage": "mains",
+ "year": 2018,
+ "paper": "ESSAY",
+ "exam": "Civil Services (Main) Examination, 2018",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/essay-7-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2018-ESSAY-1",
+   "n": 1,
+   "section": "A",
+   "q": "Alternative technologies for a climate change resilient India",
+   "t": [
+    "ESSAY.TH.07",
+    "ESSAY.TH.06"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-ESSAY-2",
+   "n": 2,
+   "section": "A",
+   "q": "A good life is one inspired by love and guided by knowledge",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-ESSAY-3",
+   "n": 3,
+   "section": "A",
+   "q": "Poverty anywhere is a threat to prosperity everywhere",
+   "t": [
+    "ESSAY.TH.05",
+    "ESSAY.TH.03"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-ESSAY-4",
+   "n": 4,
+   "section": "A",
+   "q": "Management of Indian border disputes—a complex task",
+   "t": [
+    "ESSAY.TH.08"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-ESSAY-5",
+   "n": 5,
+   "section": "B",
+   "q": "Customary morality cannot be a guide to modern life",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-ESSAY-6",
+   "n": 6,
+   "section": "B",
+   "q": "‘The past’ is a permanent dimension of human consciousness and values",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-ESSAY-7",
+   "n": 7,
+   "section": "B",
+   "q": "A people that values its privileges above its principles loses both",
+   "t": [
+    "ESSAY.TH.02",
+    "ESSAY.TH.04"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-ESSAY-8",
+   "n": 8,
+   "section": "B",
+   "q": "Reality does not conform to the ideal, but confirms it",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

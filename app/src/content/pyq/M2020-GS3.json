@@ -1,0 +1,304 @@
+{
+ "id": "M2020-GS3",
+ "stage": "mains",
+ "year": 2020,
+ "paper": "GS3",
+ "exam": "Civil Services (Main) Examination, 2020",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iii-4-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2020-GS3-1",
+   "n": 1,
+   "q": "Explain intra-generational and inter-generational issues of equity from the perspective of inclusive growth and sustainable development.",
+   "t": [
+    "GS3.ECO.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS3-2",
+   "n": 2,
+   "q": "Define potential GDP and explain its determinants. What are the factors that have been inhibiting India from realizing its potential GDP?",
+   "t": [
+    "GS3.ECO.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS3-3",
+   "n": 3,
+   "q": "What are the main constraints in transport and marketing of agricultural produce in India?",
+   "t": [
+    "GS3.AGR.09"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS3-4",
+   "n": 4,
+   "q": "What are the challenges and opportunities of food processing sector in the country? How can income of the farmers be substantially increased by encouraging food processing?",
+   "t": [
+    "GS3.AGR.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS3-5",
+   "n": 5,
+   "q": "What do you understand by nanotechnology and how is it helping in health sector?",
+   "t": [
+    "GS3.SCI.06",
+    "GS3.SCI.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS3-6",
+   "n": 6,
+   "q": "How is science interwoven deeply with our lives? What are the striking changes in agriculture triggered off by the science-based technologies?",
+   "t": [
+    "GS3.SCI.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS3-7",
+   "n": 7,
+   "q": "How does the draft Environment Impact Assessment (EIA) Notification, 2020 differ from the existing EIA Notification, 2006?",
+   "t": [
+    "GS3.ENV.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS3-8",
+   "n": 8,
+   "q": "What are the salient features of the Jal Shakti Abhiyan launched by the Government of India for water conservation and water security?",
+   "t": [
+    "GS3.ENV.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 0.92
+  },
+  {
+   "id": "M2020-GS3-9",
+   "n": 9,
+   "q": "Discuss different types of cyber crimes and measures required to be taken to fight the menace.",
+   "t": [
+    "GS3.SEC.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS3-10",
+   "n": 10,
+   "q": "For effective border area management, discuss the steps required to be taken to deny local support to militants and also suggest ways to manage favourable perception among locals.",
+   "t": [
+    "GS3.SEC.06"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS3-11",
+   "n": 11,
+   "q": "Explain the meaning of investment in an economy in terms of capital formation. Discuss the factors to be considered while designing a concession agreement between a public entity and a private entity.",
+   "t": [
+    "GS3.ECO.12"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 0.95
+  },
+  {
+   "id": "M2020-GS3-12",
+   "n": 12,
+   "q": "Explain the rationale behind the Goods and Services Tax (Compensation to States) Act of 2017. How has COVID-19 impacted the GST compensation fund and created new federal tensions?",
+   "t": [
+    "GS3.ECO.08"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 0.93
+  },
+  {
+   "id": "M2020-GS3-13",
+   "n": 13,
+   "q": "What are the major factors responsible for making rice-wheat system a success? In spite of this success how has this system become bane in India?",
+   "t": [
+    "GS3.AGR.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS3-14",
+   "n": 14,
+   "q": "Suggest measures to improve water storage and irrigation system to make its judicious use under depleting scenario.",
+   "t": [
+    "GS3.AGR.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Suggest",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS3-15",
+   "n": 15,
+   "q": "COVID-19 pandemic has caused unprecedented devastation worldwide. However, technological advancements are being availed readily to win over the crisis. Give an account of how technology was sought to aid management of the pandemic.",
+   "t": [
+    "GS3.SCI.05"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 0.95
+  },
+  {
+   "id": "M2020-GS3-16",
+   "n": 16,
+   "q": "Describe the benefits of deriving electric energy from sunlight in contrast to the conventional energy generation. What are the initiatives offered by our Government for this purpose?",
+   "t": [
+    "GS3.ENV.07"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Describe",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 0.94
+  },
+  {
+   "id": "M2020-GS3-17",
+   "n": 17,
+   "q": "What are the key features of the National Clean Air Programme (NCAP) initiated by the Government of India?",
+   "t": [
+    "GS3.ENV.03"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS3-18",
+   "n": 18,
+   "q": "Discuss the recent measures initiated in disaster management by the Government of India departing from the earlier reactive approach.",
+   "t": [
+    "GS3.DM.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2020-GS3-19",
+   "n": 19,
+   "q": "What are the determinants of left-wing extremism in Eastern part of India? What strategy should Government of India, civil administration and security forces adopt to counter the threat in the affected areas?",
+   "t": [
+    "GS3.SEC.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 0.95
+  },
+  {
+   "id": "M2020-GS3-20",
+   "n": 20,
+   "q": "Analyze internal security threats and transborder crimes along Myanmar, Bangladesh and Pakistan borders including Line of Control (LoC). Also discuss the role played by various security forces in this regard.",
+   "t": [
+    "GS3.SEC.06"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Analyze",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 0.96
+  }
+ ]
+}

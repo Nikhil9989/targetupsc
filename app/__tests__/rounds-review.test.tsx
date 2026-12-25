@@ -80,7 +80,7 @@ test('end-of-day round: questions, a card and an outline, then results that feed
 test('a drill opened from the review runs only that topic', async () => {
   mockParams = { kind: 'drill', topics: 'GS1.GEO.16', label: 'Drill' };
   await render(<RoundScreen />);
-  expect(await screen.findByText('1 of 2')).toBeTruthy();
+  expect(await screen.findByText('1 of 10')).toBeTruthy();
 });
 
 test('review: the biggest Prelims gap first, one tap to a drill and to Teach Me Better', async () => {

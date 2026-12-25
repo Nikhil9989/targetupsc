@@ -1,0 +1,466 @@
+{
+ "id": "M2026-PSIR1",
+ "stage": "mains",
+ "year": 2026,
+ "paper": "PSIR1",
+ "exam": "Civil Services (Main) Examination, 2026",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/09/QP-CSM-26-010926-Optional-POLITICAL-SCIENCE-INTERNATIONAL-RELATIONS-PAPER_I-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2026-PSIR1-1a",
+   "n": 1,
+   "part": "a",
+   "section": "A",
+   "q": "Resurgence of political theory",
+   "t": [
+    "PSIR1.A.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-1b",
+   "n": 1,
+   "part": "b",
+   "section": "A",
+   "q": "Post-colonial theory of State",
+   "t": [
+    "PSIR1.A.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-1c",
+   "n": 1,
+   "part": "c",
+   "section": "A",
+   "q": "The freedom of the pike is death to the minnows.",
+   "t": [
+    "PSIR1.A.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-1d",
+   "n": 1,
+   "part": "d",
+   "section": "A",
+   "q": "Legitimacy is always a ‘social construct’.",
+   "t": [
+    "PSIR1.A.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-1e",
+   "n": 1,
+   "part": "e",
+   "section": "A",
+   "q": "Herbert Marcuse turned Freudianism on its head in his critical theory.",
+   "t": [
+    "PSIR1.A.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-2a",
+   "n": 2,
+   "part": "a",
+   "section": "A",
+   "q": "“Rights of the man are separate and independent of the State.” Critically analyze the perspective of Laski.",
+   "t": [
+    "PSIR1.A.05"
+   ],
+   "marks": 20,
+   "directive": "Critically analyze",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-2b",
+   "n": 2,
+   "part": "b",
+   "section": "A",
+   "q": "“Fortune favours the brave.” In the light of this statement, discuss Machiavelli’s concepts of ‘virtue’ and ‘fortune’.",
+   "t": [
+    "PSIR1.A.11"
+   ],
+   "marks": 15,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-2c",
+   "n": 2,
+   "part": "c",
+   "section": "A",
+   "q": "Discuss B. R. Ambedkar’s views on democracy and State socialism.",
+   "t": [
+    "PSIR1.A.10"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-3a",
+   "n": 3,
+   "part": "a",
+   "section": "A",
+   "q": "Mill’s work was crucial to the development of liberalism, because it straddled the divide between classical and modern theories. Analyze.",
+   "t": [
+    "PSIR1.A.11",
+    "PSIR1.A.08"
+   ],
+   "marks": 20,
+   "directive": "Analyze",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-3b",
+   "n": 3,
+   "part": "b",
+   "section": "A",
+   "q": "Wollstonecraft developed first systematic feminist critique. Discuss her main ideas.",
+   "t": [
+    "PSIR1.A.08"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-3c",
+   "n": 3,
+   "part": "c",
+   "section": "A",
+   "q": "Discuss Gandhi’s approach to property in relation to trusteeship.",
+   "t": [
+    "PSIR1.A.10"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-4a",
+   "n": 4,
+   "part": "a",
+   "section": "A",
+   "q": "“Representative democracy is not an absolute principle, rather a question of time, place and circumstances.” Analyze the statement. Mention the major challenges to representative democracy.",
+   "t": [
+    "PSIR1.A.06"
+   ],
+   "marks": 20,
+   "directive": "Analyze",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-4b",
+   "n": 4,
+   "part": "b",
+   "section": "A",
+   "q": "What is capability approach? Elaborate the distinctive features of the capability theory of equality.",
+   "t": [
+    "PSIR1.A.04"
+   ],
+   "marks": 15,
+   "directive": "Elaborate",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-4c",
+   "n": 4,
+   "part": "c",
+   "section": "A",
+   "q": "Analyze Kautilya’s Saptanga theory. How do you explain its significance in present-day politics?",
+   "t": [
+    "PSIR1.A.09"
+   ],
+   "marks": 15,
+   "directive": "Analyze",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-5a",
+   "n": 5,
+   "part": "a",
+   "section": "B",
+   "q": "How did Swadeshi grow into a demand for Swaraj?",
+   "t": [
+    "PSIR1.B.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-5b",
+   "n": 5,
+   "part": "b",
+   "section": "B",
+   "q": "The Constitution of India was secular even before the word was included in the Preamble. Comment.",
+   "t": [
+    "PSIR1.B.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-5c",
+   "n": 5,
+   "part": "c",
+   "section": "B",
+   "q": "Identity has become an important phenomenon in the modern politics in India. Discuss.",
+   "t": [
+    "PSIR1.B.11"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-5d",
+   "n": 5,
+   "part": "d",
+   "section": "B",
+   "q": "Ending proxy leadership in Panchayati Raj is a necessary step towards true grassroots democracy. Comment.",
+   "t": [
+    "PSIR1.B.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-5e",
+   "n": 5,
+   "part": "e",
+   "section": "B",
+   "q": "Discuss the impact of liberalization on agriculture sector in India.",
+   "t": [
+    "PSIR1.B.10"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-6a",
+   "n": 6,
+   "part": "a",
+   "section": "B",
+   "q": "From passive resistors to armed revolutionaries, the Indian Freedom Struggle has a strong imprint of women freedom fighters. Elucidate.",
+   "t": [
+    "PSIR1.B.01"
+   ],
+   "marks": 20,
+   "directive": "Elucidate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-6b",
+   "n": 6,
+   "part": "b",
+   "section": "B",
+   "q": "When there are multiple stakeholders of power, conversation and consensus become the natural ingredients of governance. Analyze with respect to coalition politics.",
+   "t": [
+    "PSIR1.B.12"
+   ],
+   "marks": 15,
+   "directive": "Analyze",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-6c",
+   "n": 6,
+   "part": "c",
+   "section": "B",
+   "q": "Evaluate the Centre-State relation with reference to Article 293 and analyze its implications for the Indian federal structure.",
+   "t": [
+    "PSIR1.B.09"
+   ],
+   "marks": 15,
+   "directive": "Evaluate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-7a",
+   "n": 7,
+   "part": "a",
+   "section": "B",
+   "q": "Elucidate the prominent trends in voting behaviour in contemporary India, and discuss how astroturfing affects the scenario.",
+   "t": [
+    "PSIR1.B.12"
+   ],
+   "marks": 20,
+   "directive": "Elucidate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-7b",
+   "n": 7,
+   "part": "b",
+   "section": "B",
+   "q": "Highlight any five constitutional provisions that restrain the powers of the executive, and evaluate their effectiveness in current times.",
+   "t": [
+    "PSIR1.B.05"
+   ],
+   "marks": 15,
+   "directive": "Highlight",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-7c",
+   "n": 7,
+   "part": "c",
+   "section": "B",
+   "q": "Map the different types of ethnic conflicts that have emerged in 21st century India.",
+   "t": [
+    "PSIR1.B.11"
+   ],
+   "marks": 15,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-8a",
+   "n": 8,
+   "part": "a",
+   "section": "B",
+   "q": "Discuss the causes and consequences of inter-State water disputes in India.",
+   "t": [
+    "PSIR1.B.09"
+   ],
+   "marks": 20,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-8b",
+   "n": 8,
+   "part": "b",
+   "section": "B",
+   "q": "Critically comment on the shifts in the functioning of the Indian Parliament in the last two decades.",
+   "t": [
+    "PSIR1.B.05"
+   ],
+   "marks": 15,
+   "directive": "Critically comment",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR1-8c",
+   "n": 8,
+   "part": "c",
+   "section": "B",
+   "q": "“The lack of political will in preventing environmental degradation is one of the major challenges that India is experiencing.” Comment.",
+   "t": [
+    "PSIR1.B.13"
+   ],
+   "marks": 15,
+   "directive": "Comment",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  }
+ ]
+}

@@ -1,0 +1,317 @@
+{
+ "id": "M2025-GS1",
+ "stage": "mains",
+ "year": 2025,
+ "paper": "GS1",
+ "exam": "Civil Services (Main) Examination, 2025",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-1-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2025-GS1-1",
+   "n": 1,
+   "q": "Discuss the salient features of the Harappan architecture.",
+   "t": [
+    "GS1.ART.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 0.8
+  },
+  {
+   "id": "M2025-GS1-2",
+   "n": 2,
+   "q": "Examine the main aspects of Akbar’s religious syncretism.",
+   "t": [
+    "PRE.AHM.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Examine",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS1-3",
+   "n": 3,
+   "q": "‘The sculptors filled the Chandella artform with resilient vigor and breadth of life.’ Elucidate.",
+   "t": [
+    "GS1.ART.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Elucidate",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS1-4",
+   "n": 4,
+   "q": "How are climate change and the sea level rise affecting the very existence of many island nations? Discuss with examples.",
+   "t": [
+    "GS1.GEO.15",
+    "GS3.ENV.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS1-5",
+   "n": 5,
+   "q": "What are non-farm primary activities? How are these activities related to physiographic features in India? Discuss with suitable examples.",
+   "t": [
+    "GS1.GEO.13"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS1-6",
+   "n": 6,
+   "q": "Explain briefly the ecological and economic benefits of solar energy generation in India with suitable examples.",
+   "t": [
+    "GS1.GEO.12",
+    "GS3.ENV.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS1-7",
+   "n": 7,
+   "q": "What are Tsunamis? How and where are they formed? What are their consequences? Explain with examples.",
+   "t": [
+    "GS1.GEO.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS1-8",
+   "n": 8,
+   "q": "How does smart city in India, address the issues of urban poverty and distributive justice?",
+   "t": [
+    "GS1.SOC.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS1-9",
+   "n": 9,
+   "q": "The ethos of civil service in India stand for the combination of professionalism with nationalistic consciousness — Elucidate.",
+   "t": [
+    "GS2.GOV.09"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Elucidate",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS1-10",
+   "n": 10,
+   "q": "Do you think that globalization results in only an aggressive consumer culture? Justify your answer.",
+   "t": [
+    "GS1.SOC.06"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Justify",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS1-11",
+   "n": 11,
+   "q": "Mahatma Jotirao Phule’s writings and efforts of social reforms touched issues of almost all subaltern classes. Discuss.",
+   "t": [
+    "GS1.MOD.03"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS1-12",
+   "n": 12,
+   "q": "Trace India’s consolidation process during early phase of independence in terms of polity, economy, education and international relations.",
+   "t": [
+    "GS1.POST.01",
+    "GS1.POST.02"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Trace",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS1-13",
+   "n": 13,
+   "q": "The French Revolution has enduring relevance to the contemporary world. Explain.",
+   "t": [
+    "GS1.WH.02"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS1-14",
+   "n": 14,
+   "q": "Give a geographical explanation of the distribution of off-shore oil reserves of the world. How are they different from the on-shore occurrences of oil reserves?",
+   "t": [
+    "GS1.GEO.12"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS1-15",
+   "n": 15,
+   "q": "How can Artificial Intelligence (AI) and drones be effectively used along with GIS and RS techniques in locational and areal planning?",
+   "t": [
+    "GS1.GEO.17",
+    "GS3.SCI.03"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS1-16",
+   "n": 16,
+   "q": "Discuss how the changes in shape and sizes of continents and ocean basins of the planet take place due to tectonic movements of the crustal masses.",
+   "t": [
+    "GS1.GEO.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS1-17",
+   "n": 17,
+   "q": "Discuss the distribution and density of population in the Ganga River Basin with special reference to land, soil and water resources.",
+   "t": [
+    "GS1.GEO.17",
+    "GS1.GEO.09"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS1-18",
+   "n": 18,
+   "q": "How do you account for the growing fast food industries given that there are increased health concerns in modern society? Illustrate your answer with the Indian experience.",
+   "t": [
+    "GS1.SOC.06"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Illustrate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS1-19",
+   "n": 19,
+   "q": "Achieving sustainable growth with emphasis on environmental protection could come into conflict with poor people’s needs in a country like India - Comment.",
+   "t": [
+    "GS1.SOC.04",
+    "GS3.ENV.03"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Comment",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2025-GS1-20",
+   "n": 20,
+   "q": "Does tribal development in India centre around two axes, those of displacement and of rehabilitation? Give your opinion.",
+   "t": [
+    "GS1.SOC.13"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

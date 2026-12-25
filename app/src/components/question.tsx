@@ -1,4 +1,5 @@
 import { Box, Row, T } from '@/components/ui';
+import { NUMERALS } from '@/content/pyq';
 import type { Question } from '@/content/quiz';
 import { fonts, space } from '@/theme/tokens';
 
@@ -31,7 +32,7 @@ export function QuestionBody({ q }: { q: Question }) {
       ) : null}
       {q.st?.map((s, k) => (
         <T key={k} v="body" style={{ marginTop: 6 }}>
-          {q.roman ? ['I', 'II', 'III', 'IV'][k] : k + 1}. {s}
+          {q.roman ? NUMERALS[k] : k + 1}. {s}
         </T>
       ))}
       {q.tail ? (

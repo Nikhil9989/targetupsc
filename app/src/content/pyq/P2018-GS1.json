@@ -1,0 +1,2820 @@
+{
+ "id": "P2018-GS1",
+ "stage": "prelims",
+ "year": 2018,
+ "paper": "GS1",
+ "exam": "Civil Services (Preliminary) Examination, 2018",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/09/QP-CSP-18-GS-I-C.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "official",
+ "questions": [
+  {
+   "id": "P2018-GS1-1",
+   "n": 1,
+   "q": "Consider the following statements:",
+   "st": [
+    "In the first Lok Sabha, the single largest party in the opposition was the Swatantra Party.",
+    "In the Lok Sabha, a “Leader of the Opposition” was recognised for the first time in 1969.",
+    "In the Lok Sabha, if a party does not have a minimum of 75 members, its leader cannot be recognised as the Leader of the Opposition."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 and 3 only",
+    "2 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "The largest opposition party in the first House was the CPI, and the usual rule is one-tenth of the seats.",
+   "t": [
+    "GS2.STR.01",
+    "GS1.POST.02"
+   ],
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-2",
+   "n": 2,
+   "q": "Which of the following leaf modifications occur(s) in the desert areas to inhibit water loss?",
+   "st": [
+    "Hard and waxy leaves",
+    "Tiny leaves",
+    "Thorns instead of leaves"
+   ],
+   "tail": "Select the correct answer using the code given below:",
+   "o": [
+    "2 and 3 only",
+    "2 only",
+    "3 only",
+    "1, 2 and 3"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "All three reduce the surface from which water escapes.",
+   "t": [
+    "PRE.SCI.04",
+    "GS1.GEO.10"
+   ],
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-3",
+   "n": 3,
+   "q": "As per the NSSO 70th Round “Situation Assessment Survey of Agricultural Households”, consider the following statements:",
+   "st": [
+    "Rajasthan has the highest percentage share of agricultural households among its rural households.",
+    "Out of the total agricultural households in the country, a little over 60 percent belong to OBCs.",
+    "In Kerala, a little over 60 percent of agricultural households reported to have received maximum income from sources other than agricultural activities."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "2 and 3 only",
+    "2 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "OBCs formed about 45% of agricultural households.",
+   "t": [
+    "GS3.AGR.02",
+    "PRE.CUR.02"
+   ],
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-4",
+   "n": 4,
+   "q": "How is the National Green Tribunal (NGT) different from the Central Pollution Control Board (CPCB)?",
+   "st": [
+    "The NGT has been established by an Act whereas the CPCB has been created by an executive order of the Government.",
+    "The NGT provides environmental justice and helps reduce the burden of litigation in the higher courts whereas the CPCB promotes cleanliness of streams and wells, and aims to improve the quality of air in the country."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "The CPCB was set up under the Water Act of 1974, so it too is a statutory body.",
+   "t": [
+    "GS3.ENV.06",
+    "GS3.ENV.03"
+   ],
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-5",
+   "n": 5,
+   "q": "Consider the following statements:",
+   "st": [
+    "The Parliament of India can place a particular law in the Ninth Schedule of the Constitution of India.",
+    "The validity of a law placed in the Ninth Schedule cannot be examined by any court and no judgement can be made on it."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Since the Coelho ruling of 2007, laws added after 24 April 1973 can be tested in court.",
+   "t": [
+    "GS2.CON.05",
+    "GS2.STR.05"
+   ],
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-6",
+   "n": 6,
+   "q": "Which one of the following best describes the term “Merchant Discount Rate” sometimes seen in news?",
+   "o": [
+    "The incentive given by a bank to a merchant for accepting payments through debit cards pertaining to that bank",
+    "The amount paid back by banks to their customers when they use debit cards for financial transactions for purchasing goods or services",
+    "The charge to a merchant by a bank for accepting payments from his customers through the bank’s debit cards",
+    "The incentive given by the Government to merchants for promoting digital payments by their customers through Point of Sale (PoS) machines and debit cards"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "The shop pays this small percentage on each card sale.",
+   "t": [
+    "GS3.ECO.05"
+   ],
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-7",
+   "n": 7,
+   "q": "What is/are the consequence/consequences of a country becoming the member of the ‘Nuclear Suppliers Group’?",
+   "st": [
+    "It will have access to the latest and most efficient nuclear technologies.",
+    "It automatically becomes a member of “The Treaty on the Non-Proliferation of Nuclear Weapons (NPT)”."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Joining the group does not make a country a party to the NPT.",
+   "t": [
+    "GS3.SCI.07",
+    "GS2.IR.02"
+   ],
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-8",
+   "n": 8,
+   "q": "With reference to India’s decision to levy an equalization tax of 6% on online advertisement services offered by non-resident entities, which of the following statements is/are correct?",
+   "st": [
+    "It is introduced as a part of the Income Tax Act.",
+    "Non-resident entities that offer advertisement services in India can claim a tax credit in their home country under the “Double Taxation Avoidance Agreements”."
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "It came through the Finance Act, 2016 as a separate levy, so tax treaties do not apply.",
+   "t": [
+    "GS3.ECO.08"
+   ],
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-9",
+   "n": 9,
+   "q": "Consider the following statements:",
+   "st": [
+    "The Fiscal Responsibility and Budget Management (FRBM) Review Committee Report has recommended a debt to GDP ratio of 60% for the general (combined) government by 2023, comprising 40% for the Central Government and 20% for the State Governments.",
+    "The Central Government has domestic liabilities of 21% of GDP as compared to that of 49% of GDP of the State Governments.",
+    "As per the Constitution of India, it is mandatory for a State to take the Central Government’s consent for raising any loan if the former owes any outstanding liabilities to the latter."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "The Centre’s liabilities are far larger than those of the States; Article 293 covers consent for loans.",
+   "t": [
+    "GS3.ECO.04",
+    "GS2.CON.06"
+   ],
+   "pages": [
+    7
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-10",
+   "n": 10,
+   "q": "Consider the following statements:",
+   "st": [
+    "The quantity of imported edible oils is more than the domestic production of edible oils in the last five years.",
+    "The Government does not impose any customs duty on all the imported edible oils as a special case."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "India does charge import duty on edible oils.",
+   "t": [
+    "GS3.AGR.01",
+    "GS3.ECO.09"
+   ],
+   "pages": [
+    7
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-11",
+   "n": 11,
+   "q": "He wrote biographies of Mazzini, Garibaldi, Shivaji and Shrikrishna; stayed in America for some time; and was also elected to the Central Assembly. He was",
+   "o": [
+    "Aurobindo Ghosh",
+    "Bipin Chandra Pal",
+    "Lala Lajpat Rai",
+    "Motilal Nehru"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Lajpat Rai was in America during the First World War and joined the Central Assembly in the 1920s.",
+   "t": [
+    "GS1.MOD.07",
+    "GS1.MOD.11"
+   ],
+   "pages": [
+    7
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-12",
+   "n": 12,
+   "q": "Consider the following statements:",
+   "st": [
+    "Aadhaar card can be used as a proof of citizenship or domicile.",
+    "Once issued, Aadhaar number cannot be deactivated or omitted by the Issuing Authority."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Aadhaar proves identity, not citizenship, and it can be deactivated.",
+   "t": [
+    "GS2.GOV.08",
+    "GS2.CON.10"
+   ],
+   "pages": [
+    7
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-13",
+   "n": 13,
+   "q": "Which of the following has/have shrunk immensely/dried up in the recent past due to human activities?",
+   "st": [
+    "Aral Sea",
+    "Black Sea",
+    "Lake Baikal"
+   ],
+   "tail": "Select the correct answer using the code given below:",
+   "o": [
+    "1 only",
+    "2 and 3",
+    "2 only",
+    "1 and 3"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Its feeder rivers were diverted to irrigate cotton in Central Asia.",
+   "t": [
+    "GS1.GEO.15"
+   ],
+   "pages": [
+    9
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-14",
+   "n": 14,
+   "q": "“Rule of Law Index” is released by which of the following?",
+   "o": [
+    "Amnesty International",
+    "International Court of Justice",
+    "The Office of UN Commissioner for Human Rights",
+    "World Justice Project"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "The project is an independent body based in Washington.",
+   "t": [
+    "PRE.CUR.02"
+   ],
+   "pages": [
+    9
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-15",
+   "n": 15,
+   "q": "Which one of the following links all the ATMs in India?",
+   "o": [
+    "Indian Banks’ Association",
+    "National Securities Depository Limited",
+    "National Payments Corporation of India",
+    "Reserve Bank of India"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "It runs the National Financial Switch.",
+   "t": [
+    "GS3.ECO.05"
+   ],
+   "pages": [
+    9
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-16",
+   "n": 16,
+   "q": "Consider the following statements:",
+   "st": [
+    "Capital Adequacy Ratio (CAR) is the amount that banks have to maintain in the form of their own funds to offset any loss that banks incur if the account-holders fail to repay dues.",
+    "CAR is decided by each individual bank."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "It is set by the RBI on Basel norms.",
+   "t": [
+    "GS3.ECO.05"
+   ],
+   "pages": [
+    9
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-17",
+   "n": 17,
+   "q": "The identity platform ‘Aadhaar’ provides open “Application Programming Interfaces (APIs)”. What does it imply?",
+   "st": [
+    "It can be integrated into any electronic device.",
+    "Online authentication using iris is possible."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Open APIs let other devices and services plug into the system.",
+   "t": [
+    "GS2.GOV.08",
+    "GS3.SCI.03"
+   ],
+   "pages": [
+    9
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-18",
+   "n": 18,
+   "q": "Very recently, in which of the following countries have lakhs of people either suffered from severe famine/acute malnutrition or died due to starvation caused by war/ethnic conflicts?",
+   "o": [
+    "Angola and Zambia",
+    "Morocco and Tunisia",
+    "Venezuela and Colombia",
+    "Yemen and South Sudan"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Both had civil wars that cut off food supplies.",
+   "t": [
+    "PRE.CUR.03"
+   ],
+   "pages": [
+    11
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-19",
+   "n": 19,
+   "q": "Regarding Wood’s Dispatch, which of the following statements are true?",
+   "st": [
+    "Grants-in-Aid system was introduced.",
+    "Establishment of universities was recommended.",
+    "English as a medium of instruction at all levels of education was recommended."
+   ],
+   "tail": "Select the correct answer using the code given below:",
+   "o": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "It wanted Indian languages in schools and English in higher education.",
+   "t": [
+    "GS1.MOD.13"
+   ],
+   "pages": [
+    11
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-20",
+   "n": 20,
+   "q": "With reference to the Parliament of India, which of the following Parliamentary Committees scrutinizes and reports to the House whether the powers to make regulations, rules, sub-rules, by-laws, etc. conferred by the Constitution or delegated by the Parliament are being properly exercised by the Executive within the scope of such delegation?",
+   "o": [
+    "Committee on Government Assurances",
+    "Committee on Subordinate Legislation",
+    "Rules Committee",
+    "Business Advisory Committee"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Rules made by the executive are called subordinate or delegated legislation.",
+   "t": [
+    "GS2.STR.01"
+   ],
+   "pages": [
+    11
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-21",
+   "n": 21,
+   "q": "Consider the following statements:",
+   "st": [
+    "As per the Right to Education (RTE) Act, to be eligible for appointment as a teacher in a State, a person would be required to possess the minimum qualification laid down by the concerned State Council of Teacher Education.",
+    "As per the RTE Act, for teaching primary classes, a candidate is required to pass a Teacher Eligibility Test conducted in accordance with the National Council of Teacher Education guidelines.",
+    "In India, more than 90% of teacher education institutions are directly under the State Governments."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 and 2",
+    "2 only",
+    "1 and 3",
+    "3 only"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Minimum qualifications are set by a central authority, and most teacher colleges are private.",
+   "t": [
+    "GS2.GOV.06"
+   ],
+   "pages": [
+    11
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-22",
+   "n": 22,
+   "q": "Consider the following pairs (Tradition — State):",
+   "st": [
+    "Chapchar Kut festival — Mizoram",
+    "Khongjom Parba ballad — Manipur",
+    "Thang-Ta dance — Sikkim"
+   ],
+   "tail": "Which of the pairs given above is/are correct?",
+   "o": [
+    "1 only",
+    "1 and 2",
+    "3 only",
+    "2 and 3"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Thang-Ta is a martial art of Manipur.",
+   "t": [
+    "GS1.ART.13",
+    "GS1.ART.07"
+   ],
+   "pages": [
+    11
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-23",
+   "n": 23,
+   "q": "Consider the following statements:",
+   "st": [
+    "The Food Safety and Standards Act, 2006 replaced the Prevention of Food Adulteration Act, 1954.",
+    "The Food Safety and Standards Authority of India (FSSAI) is under the charge of Director General of Health Services in the Union Ministry of Health and Family Welfare."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "FSSAI is an independent statutory body with its own Chairperson.",
+   "t": [
+    "GS3.AGR.05",
+    "GS2.STR.10"
+   ],
+   "pages": [
+    13
+   ],
+   "ocrMatch": 0.97
+  },
+  {
+   "id": "P2018-GS1-24",
+   "n": 24,
+   "q": "The term “two-state solution” is sometimes mentioned in the news in the context of the affairs of",
+   "o": [
+    "China",
+    "Israel",
+    "Iraq",
+    "Yemen"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "It means a separate Palestine next to Israel.",
+   "t": [
+    "GS2.IR.03",
+    "PRE.CUR.03"
+   ],
+   "pages": [
+    13
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-25",
+   "n": 25,
+   "q": "With reference to the provisions made under the National Food Security Act, 2013, consider the following statements:",
+   "st": [
+    "The families coming under the category of ‘below poverty line (BPL)’ only are eligible to receive subsidised food grains.",
+    "The eldest woman in a household, of age 18 years or above, shall be the head of the household for the purpose of issuance of a ration card.",
+    "Pregnant women and lactating mothers are entitled to a ‘take-home ration’ of 1600 calories per day during pregnancy and for six months thereafter."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 and 2",
+    "2 only",
+    "1 and 3",
+    "3 only"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Coverage goes beyond BPL families, and the 600-calorie take-home meal is not 1600.",
+   "t": [
+    "GS3.AGR.04",
+    "GS2.GOV.03"
+   ],
+   "pages": [
+    13
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-26",
+   "n": 26,
+   "q": "India enacted The Geographical Indications of Goods (Registration and Protection) Act, 1999 in order to comply with the obligations to",
+   "o": [
+    "ILO",
+    "IMF",
+    "UNCTAD",
+    "WTO"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "It follows from the WTO’s TRIPS agreement.",
+   "t": [
+    "GS3.SCI.06",
+    "GS1.ART.12"
+   ],
+   "pages": [
+    13
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-27",
+   "n": 27,
+   "q": "Consider the following statements:",
+   "st": [
+    "In India, State Governments do not have the power to auction non-coal mines.",
+    "Andhra Pradesh and Jharkhand do not have gold mines.",
+    "Rajasthan has iron ore mines."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 and 2",
+    "2 only",
+    "1 and 3",
+    "3 only"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "States do auction such mines, and gold is mined in both the States named.",
+   "t": [
+    "GS1.GEO.12"
+   ],
+   "pages": [
+    13
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-28",
+   "n": 28,
+   "q": "With reference to digital payments, consider the following statements:",
+   "st": [
+    "BHIM app allows the user to transfer money to anyone with a UPI-enabled bank account.",
+    "While a chip-pin debit card has four factors of authentication, BHIM app has only two factors of authentication."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "A chip-and-pin card has two factors: the card and the PIN.",
+   "t": [
+    "GS3.ECO.05",
+    "GS2.GOV.08"
+   ],
+   "pages": [
+    15
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-29",
+   "n": 29,
+   "q": "Among the following cities, which one lies on a longitude closest to that of Delhi?",
+   "o": [
+    "Bengaluru",
+    "Hyderabad",
+    "Nagpur",
+    "Pune"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Both are near 77.5° East.",
+   "t": [
+    "GS1.GEO.16"
+   ],
+   "pages": [
+    15
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-30",
+   "n": 30,
+   "q": "International Labour Organization’s Conventions 138 and 182 are related to",
+   "o": [
+    "Child labour",
+    "Adaptation of agricultural practices to global climate change",
+    "Regulation of food prices and food security",
+    "Gender parity at the workplace"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "They cover minimum age and the worst forms of child labour.",
+   "t": [
+    "GS1.SOC.04",
+    "GS2.IR.05"
+   ],
+   "pages": [
+    15
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-31",
+   "n": 31,
+   "q": "Regarding Money Bill, which of the following statements is not correct?",
+   "o": [
+    "A bill shall be deemed to be a Money Bill if it contains only provisions relating to imposition, abolition, remission, alteration or regulation of any tax.",
+    "A Money Bill has provisions for the custody of the Consolidated Fund of India or the Contingency Fund of India.",
+    "A Money Bill is concerned with the appropriation of moneys out of the Contingency Fund of India.",
+    "A Money Bill deals with the regulation of borrowing of money or giving of any guarantee by the Government of India."
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "The Constitution speaks of the Consolidated Fund here, not the Contingency Fund.",
+   "t": [
+    "GS2.STR.01",
+    "GS3.ECO.04"
+   ],
+   "pages": [
+    15
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-32",
+   "n": 32,
+   "q": "With reference to the election of the President of India, consider the following statements:",
+   "st": [
+    "The value of the vote of each MLA varies from State to State.",
+    "The value of the vote of MPs of the Lok Sabha is more than the value of the vote of MPs of the Rajya Sabha."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "All MPs have the same vote value.",
+   "t": [
+    "GS2.STR.03"
+   ],
+   "pages": [
+    15
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-33",
+   "n": 33,
+   "q": "In the Indian context, what is the implication of ratifying the ‘Additional Protocol’ with the ‘International Atomic Energy Agency (IAEA)’?",
+   "o": [
+    "The civilian nuclear reactors come under IAEA safeguards",
+    "The military nuclear installations come under the inspection of IAEA",
+    "The country will have the privilege to buy uranium from the Nuclear Suppliers Group (NSG)",
+    "The country automatically becomes a member of the NSG"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Only reactors that India lists as civilian are opened to inspection.",
+   "t": [
+    "GS3.SCI.07"
+   ],
+   "pages": [
+    17
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-34",
+   "n": 34,
+   "q": "Consider the following countries:",
+   "st": [
+    "Australia",
+    "Canada",
+    "China",
+    "India",
+    "Japan",
+    "USA"
+   ],
+   "tail": "Which of the above are among the ‘free-trade partners’ of ASEAN?",
+   "o": [
+    "1, 2, 4 and 5",
+    "3, 4, 5 and 6",
+    "1, 3, 4 and 5",
+    "2, 3, 4 and 6"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "ASEAN had agreements with Australia, China, India, Japan, New Zealand and South Korea.",
+   "t": [
+    "GS2.IR.02",
+    "GS3.ECO.09"
+   ],
+   "pages": [
+    17
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-35",
+   "n": 35,
+   "q": "With reference to the ‘Global Alliance for Climate-Smart Agriculture (GACSA)’, which of the following statements is/are correct?",
+   "st": [
+    "GACSA is an outcome of the Climate Summit held in Paris in 2015.",
+    "Membership of GACSA does not create any binding obligations.",
+    "India was instrumental in the creation of GACSA."
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 and 3 only",
+    "2 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "It was launched at the UN Climate Summit in New York in 2014.",
+   "t": [
+    "GS3.AGR.08",
+    "GS3.ENV.04"
+   ],
+   "pages": [
+    17
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-36",
+   "n": 36,
+   "q": "Which of the following is/are the aim/aims of “Digital India” Plan of the Government of India?",
+   "st": [
+    "Formation of India’s own Internet companies like China did.",
+    "Establish a policy framework to encourage overseas multinational corporations that collect Big Data to build their large data centres within our national geographical boundaries.",
+    "Connect many of our villages to the Internet and bring Wi-Fi to many of our schools, public places and major tourist centres."
+   ],
+   "tail": "Select the correct answer using the code given below:",
+   "o": [
+    "1 and 2 only",
+    "3 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "The plan is about access, services and digital literacy.",
+   "t": [
+    "GS2.GOV.08",
+    "GS3.SCI.03"
+   ],
+   "pages": [
+    17
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-37",
+   "n": 37,
+   "q": "Consider the following pairs (Towns sometimes mentioned in news — Country):",
+   "st": [
+    "Aleppo — Syria",
+    "Kirkuk — Yemen",
+    "Mosul — Palestine",
+    "Mazar-i-sharif — Afghanistan"
+   ],
+   "tail": "Which of the pairs given above are correctly matched?",
+   "o": [
+    "1 and 2",
+    "1 and 4",
+    "2 and 3",
+    "3 and 4"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Kirkuk and Mosul are in Iraq.",
+   "t": [
+    "PRE.CUR.03"
+   ],
+   "pages": [
+    19
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-38",
+   "n": 38,
+   "q": "In the Federation established by The Government of India Act of 1935, residuary powers were given to the",
+   "o": [
+    "Federal Legislature",
+    "Governor General",
+    "Provincial Legislature",
+    "Provincial Governors"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "The Governor General could decide which legislature would handle such subjects.",
+   "t": [
+    "GS1.MOD.09",
+    "GS2.CON.01"
+   ],
+   "pages": [
+    19
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-39",
+   "n": 39,
+   "q": "Consider the following statements:",
+   "st": [
+    "The Speaker of the Legislative Assembly shall vacate his/her office if he/she ceases to be a member of the Assembly.",
+    "Whenever the Legislative Assembly is dissolved, the Speaker shall vacate his/her office immediately."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "The Speaker stays until just before the first sitting of the new Assembly.",
+   "t": [
+    "GS2.STR.02"
+   ],
+   "pages": [
+    19
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-40",
+   "n": 40,
+   "q": "Which one of the following reflects the most appropriate relationship between law and liberty?",
+   "o": [
+    "If there are more laws, there is less liberty.",
+    "If there are no laws, there is no liberty.",
+    "If there is liberty, laws have to be made by the people.",
+    "If laws are changed too often, liberty is in danger."
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Without laws the strong could take away the freedom of the weak.",
+   "t": [
+    "GS2.CON.02"
+   ],
+   "pages": [
+    19
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-41",
+   "n": 41,
+   "q": "Consider the following statements:",
+   "st": [
+    "No criminal proceedings shall be instituted against the Governor of a State in any court during his term of office.",
+    "The emoluments and allowances of the Governor of a State shall not be diminished during his term of office."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Articles 361 and 158 give these protections.",
+   "t": [
+    "GS2.STR.03"
+   ],
+   "pages": [
+    19
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-42",
+   "n": 42,
+   "q": "The well-known painting “Bani Thani” belongs to the",
+   "o": [
+    "Bundi school",
+    "Jaipur school",
+    "Kangra school",
+    "Kishangarh school"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "It was painted by Nihal Chand in Rajasthan and is called India’s Mona Lisa.",
+   "t": [
+    "GS1.ART.06"
+   ],
+   "pages": [
+    19
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-43",
+   "n": 43,
+   "q": "What is “Terminal High Altitude Area Defense (THAAD)”, sometimes seen in the news?",
+   "o": [
+    "An Israeli radar system",
+    "India’s indigenous anti-missile programme",
+    "An American anti-missile system",
+    "A defence collaboration between Japan and South Korea"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "It shoots down missiles in the last stage of their flight.",
+   "t": [
+    "PRE.SCI.05"
+   ],
+   "pages": [
+    19
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-44",
+   "n": 44,
+   "q": "With reference to cultural history of India, consider the following statements:",
+   "st": [
+    "Most of the Tyagaraja Kritis are devotional songs in praise of Lord Krishna.",
+    "Tyagaraja created several new ragas.",
+    "Annamacharya and Tyagaraja are contemporaries.",
+    "Annamacharya kirtanas are devotional songs in praise of Lord Venkateshwara."
+   ],
+   "tail": "Which of the statements given above are correct?",
+   "o": [
+    "1 and 3 only",
+    "2 and 4 only",
+    "1, 2 and 3",
+    "2, 3 and 4"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Tyagaraja mostly praised Rama, and Annamacharya lived about three centuries earlier.",
+   "t": [
+    "GS1.ART.08",
+    "GS1.ART.11"
+   ],
+   "pages": [
+    21
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-45",
+   "n": 45,
+   "q": "Which of the following are regarded as the main features of the “Rule of Law”?",
+   "st": [
+    "Limitation of powers",
+    "Equality before law",
+    "People’s responsibility to the Government",
+    "Liberty and civil rights"
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 and 3 only",
+    "2 and 4 only",
+    "1, 2 and 4 only",
+    "1, 2, 3 and 4"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Rule of law limits the State; it is not about people’s duties to it.",
+   "t": [
+    "GS2.CON.02"
+   ],
+   "pages": [
+    21
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-46",
+   "n": 46,
+   "q": "Which one of the following statements correctly describes the meaning of legal tender money?",
+   "o": [
+    "The money which is tendered in courts of law to defray the fee of legal cases",
+    "The money which a creditor is under compulsion to accept in settlement of his claims",
+    "The bank money in the form of cheques, drafts, bills of exchange, etc.",
+    "The metallic money in circulation in a country"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Notes and coins must be accepted by law, but cheques need not be.",
+   "t": [
+    "GS3.ECO.05"
+   ],
+   "pages": [
+    21
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-47",
+   "n": 47,
+   "q": "If a commodity is provided free to the public by the Government, then",
+   "o": [
+    "the opportunity cost is zero.",
+    "the opportunity cost is ignored.",
+    "the opportunity cost is transferred from the consumers of the product to the tax-paying public.",
+    "the opportunity cost is transferred from the consumers of the product to the Government."
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "The resources used still have a cost, which taxpayers bear.",
+   "t": [
+    "GS3.ECO.01"
+   ],
+   "pages": [
+    21
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-48",
+   "n": 48,
+   "q": "Increase in absolute and per capita real GNP do not connote a higher level of economic development, if",
+   "o": [
+    "industrial output fails to keep pace with agricultural output.",
+    "agricultural output fails to keep pace with industrial output.",
+    "poverty and unemployment increase.",
+    "imports grow faster than exports."
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Growth without better lives is not development.",
+   "t": [
+    "GS3.ECO.02"
+   ],
+   "pages": [
+    21
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-49",
+   "n": 49,
+   "q": "Consider the following statements: Human capital formation as a concept is better explained in terms of a process which enables",
+   "st": [
+    "individuals of a country to accumulate more capital.",
+    "increasing the knowledge, skill levels and capacities of the people of the country.",
+    "accumulation of tangible wealth.",
+    "accumulation of intangible wealth."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 and 2",
+    "2 only",
+    "2 and 4",
+    "1, 3 and 4"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Skills and health are wealth that cannot be touched.",
+   "t": [
+    "GS3.ECO.02",
+    "GS2.GOV.06"
+   ],
+   "pages": [
+    23
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-50",
+   "n": 50,
+   "q": "Despite being a high saving economy, capital formation may not result in significant increase in output due to",
+   "o": [
+    "weak administrative machinery",
+    "illiteracy",
+    "high population density",
+    "high capital-output ratio"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "A high ratio means that more capital is needed for each unit of output.",
+   "t": [
+    "GS3.ECO.02",
+    "GS3.ECO.01"
+   ],
+   "pages": [
+    23
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-51",
+   "n": 51,
+   "q": "After the Santhal Uprising subsided, what was/were the measure/measures taken by the colonial government?",
+   "st": [
+    "The territories called ‘Santhal Paraganas’ were created.",
+    "It became illegal for a Santhal to transfer land to a non-Santhal."
+   ],
+   "tail": "Select the correct answer using the code given below:",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "The Santhal Parganas were carved out in 1855–56 with special land rules.",
+   "t": [
+    "GS1.MOD.05",
+    "GS1.SOC.13"
+   ],
+   "pages": [
+    23
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-52",
+   "n": 52,
+   "q": "Economically, one of the results of the British rule in India in the 19th century was the",
+   "o": [
+    "increase in the export of Indian handicrafts",
+    "growth in the number of Indian owned factories",
+    "commercialization of Indian agriculture",
+    "rapid increase in the urban population"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Farmers moved to cash crops such as indigo, cotton and opium for the market.",
+   "t": [
+    "GS1.MOD.02"
+   ],
+   "pages": [
+    23
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-53",
+   "n": 53,
+   "q": "If the President of India exercises his power as provided under Article 356 of the Constitution in respect of a particular State, then",
+   "o": [
+    "the Assembly of the State is automatically dissolved.",
+    "the powers of the Legislature of that State shall be exercisable by or under the authority of the Parliament.",
+    "Article 19 is suspended in that State.",
+    "the President can make laws relating to that State."
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "The Assembly may be suspended or dissolved, but this is not automatic.",
+   "t": [
+    "GS2.CON.07"
+   ],
+   "pages": [
+    23
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-54",
+   "n": 54,
+   "q": "Consider the following pairs (Craft — Heritage of):",
+   "st": [
+    "Puthukkuli shawls — Tamil Nadu",
+    "Sujni embroidery — Maharashtra",
+    "Uppada Jamdani saris — Karnataka"
+   ],
+   "tail": "Which of the pairs given above is/are correct?",
+   "o": [
+    "1 only",
+    "1 and 2",
+    "3 only",
+    "2 and 3"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Sujni is from Bihar and Uppada Jamdani is from Andhra Pradesh.",
+   "t": [
+    "GS1.ART.12"
+   ],
+   "pages": [
+    23
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-55",
+   "n": 55,
+   "q": "In which of the following areas can GPS technology be used?",
+   "st": [
+    "Mobile phone operations",
+    "Banking operations",
+    "Controlling the power grids"
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Its exact time signals help networks, banks and grids to stay in step.",
+   "t": [
+    "GS3.SCI.04"
+   ],
+   "pages": [
+    25
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-56",
+   "n": 56,
+   "q": "Consider the following statements:",
+   "st": [
+    "The Reserve Bank of India manages and services Government of India Securities but not any State Government Securities.",
+    "Treasury bills are issued by the Government of India and there are no treasury bills issued by the State Governments.",
+    "Treasury bills offer are issued at a discount from the par value."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 and 2 only",
+    "3 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "The RBI manages State loans as well.",
+   "t": [
+    "GS3.ECO.04",
+    "GS3.ECO.05"
+   ],
+   "pages": [
+    25
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-57",
+   "n": 57,
+   "q": "Consider the following statements:",
+   "st": [
+    "The Earth’s magnetic field has reversed every few hundred thousand years.",
+    "When the Earth was created more than 4000 million years ago, there was 54% oxygen and no carbon dioxide.",
+    "When living organisms originated, they modified the early atmosphere of the Earth."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "The early air had almost no free oxygen and was rich in carbon dioxide.",
+   "t": [
+    "GS1.GEO.01",
+    "GS1.GEO.04"
+   ],
+   "pages": [
+    25
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-58",
+   "n": 58,
+   "q": "The terms ‘WannaCry, Petya and EternalBlue’ sometimes mentioned in the news recently are related to",
+   "o": [
+    "Exoplanets",
+    "Cryptocurrency",
+    "Cyber attacks",
+    "Mini satellites"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "WannaCry and Petya were ransomware that used the EternalBlue flaw.",
+   "t": [
+    "GS3.SEC.04"
+   ],
+   "pages": [
+    25
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-59",
+   "n": 59,
+   "q": "With reference to the circumstances in Indian agriculture, the concept of “Conservation Agriculture” assumes significance. Which of the following fall under the Conservation Agriculture?",
+   "st": [
+    "Avoiding the monoculture practices",
+    "Adopting minimum tillage",
+    "Avoiding the cultivation of plantation crops",
+    "Using crop residues to cover soil surface",
+    "Adopting spatial and temporal crop sequencing/crop rotations"
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1, 3 and 4",
+    "2, 3, 4 and 5",
+    "2, 4 and 5",
+    "1, 2, 3 and 5"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Little ploughing, soil cover and crop rotation are its three pillars.",
+   "t": [
+    "GS3.AGR.01",
+    "PRE.ENV.03"
+   ],
+   "pages": [
+    25
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-60",
+   "n": 60,
+   "q": "The term “sixth mass extinction/sixth extinction” is often mentioned in the news in the context of the discussion of",
+   "o": [
+    "Widespread monoculture practices in agriculture and large-scale commercial farming with indiscriminate use of chemicals in many parts of the world that may result in the loss of good native ecosystems.",
+    "Fears of a possible collision of a meteorite with the Earth in the near future in the manner it happened 65 million years ago that caused the mass extinction of many species including those of dinosaurs.",
+    "Large scale cultivation of genetically modified crops in many parts of the world and promoting their cultivation in other parts of the world which may cause the disappearance of good native crop plants and the loss of food biodiversity.",
+    "Mankind’s over-exploitation/misuse of natural resources, fragmentation/loss of natural habitats, destruction of ecosystems, pollution and global climate change."
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Human activity is the cause this time.",
+   "t": [
+    "GS3.ENV.02"
+   ],
+   "pages": [
+    27
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-61",
+   "n": 61,
+   "q": "With reference to the Indian Regional Navigation Satellite System (IRNSS), consider the following statements:",
+   "st": [
+    "IRNSS has three satellites in geostationary and four satellites in geosynchronous orbits.",
+    "IRNSS covers entire India and about 5500 sq. km beyond its borders.",
+    "India will have its own satellite navigation system with full global coverage by the middle of 2019."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "1 and 2 only",
+    "2 and 3 only",
+    "None"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Coverage extends about 1,500 km beyond the borders, and it is a regional system.",
+   "t": [
+    "GS3.SCI.04"
+   ],
+   "pages": [
+    27
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-62",
+   "n": 62,
+   "q": "Consider the following phenomena:",
+   "st": [
+    "Light is affected by gravity.",
+    "The Universe is constantly expanding.",
+    "Matter warps its surrounding space-time."
+   ],
+   "tail": "Which of the above is/are the prediction/predictions of Albert Einstein’s General Theory of Relativity, often discussed in media?",
+   "o": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "All three follow from the theory of 1915.",
+   "t": [
+    "PRE.SCI.01",
+    "GS3.SCI.04"
+   ],
+   "pages": [
+    27
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-63",
+   "n": 63,
+   "q": "With reference to the Genetically Modified mustard (GM mustard) developed in India, consider the following statements:",
+   "st": [
+    "GM mustard has the genes of a soil bacterium that give the plant the property of pest-resistance to a wide variety of pests.",
+    "GM mustard has the genes that allow the plant cross-pollination and hybridization.",
+    "GM mustard has been developed jointly by the IARI and Punjab Agricultural University."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 and 3 only",
+    "2 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "The bacterial genes help in making hybrids, and Delhi University developed it.",
+   "t": [
+    "GS3.SCI.05",
+    "GS3.AGR.02"
+   ],
+   "pages": [
+    29
+   ],
+   "ocrMatch": 0.98
+  },
+  {
+   "id": "P2018-GS1-64",
+   "n": 64,
+   "q": "Consider the following pairs (Terms sometimes seen in news — Context/Topic):",
+   "st": [
+    "Belle II experiment — Artificial Intelligence",
+    "Blockchain technology — Digital/Cryptocurrency",
+    "CRISPR-Cas9 — Particle Physics"
+   ],
+   "tail": "Which of the pairs given above is/are correctly matched?",
+   "o": [
+    "1 and 3 only",
+    "2 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Belle II is about particle physics and CRISPR is about gene editing.",
+   "t": [
+    "GS3.SCI.03",
+    "PRE.SCI.01"
+   ],
+   "pages": [
+    29
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-65",
+   "n": 65,
+   "q": "Which of the following statements best describes “carbon fertilization”?",
+   "o": [
+    "Increased plant growth due to increased concentration of carbon dioxide in the atmosphere",
+    "Increased temperature of Earth due to increased concentration of carbon dioxide in the atmosphere",
+    "Increased acidity of oceans as a result of increased concentration of carbon dioxide in the atmosphere",
+    "Adaptation of all living beings on Earth to the climate change brought about by the increased concentration of carbon dioxide in the atmosphere"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "More carbon dioxide can speed up photosynthesis.",
+   "t": [
+    "GS3.ENV.04",
+    "PRE.SCI.04"
+   ],
+   "pages": [
+    29
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-66",
+   "n": 66,
+   "q": "When the alarm of your smartphone rings in the morning, you wake up and tap it to stop the alarm which causes your geyser to be switched on automatically. The smart mirror in your bathroom shows the day’s weather and also indicates the level of water in your overhead tank. After you take some groceries from your refrigerator for making breakfast, it recognises the shortage of stock in it and places an order for the supply of fresh grocery items. When you step out of your house and lock the door, all lights, fans, geysers and AC machines get switched off automatically. On your way to office, your car warns you about traffic congestion ahead and suggests an alternative route, and if you are late for a meeting, it sends a message to your office accordingly. In the context of emerging communication technologies, which one of the following terms best applies to the above scenario?",
+   "o": [
+    "Border Gateway Protocol",
+    "Internet of Things",
+    "Internet Protocol",
+    "Virtual Private Network"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Everyday objects are linked and share data.",
+   "t": [
+    "GS3.SCI.03"
+   ],
+   "pages": [
+    29
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-67",
+   "n": 67,
+   "q": "With reference to solar power production in India, consider the following statements:",
+   "st": [
+    "India is the third largest in the world in the manufacture of silicon wafers used in photovoltaic units.",
+    "The solar power tariffs are determined by the Solar Energy Corporation of India."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "India imported its wafers, and tariffs came from auctions and regulators.",
+   "t": [
+    "GS3.ENV.07"
+   ],
+   "pages": [
+    31
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-68",
+   "n": 68,
+   "q": "The staple commodities of export by the English East India Company from Bengal in the middle of the 18th century were",
+   "o": [
+    "Raw cotton, oil-seeds and opium",
+    "Sugar, salt, zinc and lead",
+    "Copper, silver, gold, spices and tea",
+    "Cotton, silk, saltpetre and opium"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Bengal textiles were the chief export.",
+   "t": [
+    "GS1.MOD.02"
+   ],
+   "pages": [
+    31
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-69",
+   "n": 69,
+   "q": "Which one of the following is a very significant aspect of the Champaran Satyagraha?",
+   "o": [
+    "Active all-India participation of lawyers, students and women in the National Movement",
+    "Active involvement of Dalit and Tribal communities of India in the National Movement",
+    "Joining of peasant unrest to India’s National Movement",
+    "Drastic decrease in the cultivation of plantation crops and commercial crops"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "It brought the indigo farmers of Bihar into the national movement in 1917.",
+   "t": [
+    "GS1.MOD.08",
+    "GS1.MOD.05"
+   ],
+   "pages": [
+    31
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-70",
+   "n": 70,
+   "q": "Who among the following were the founders of the “Hind Mazdoor Sabha” established in 1948?",
+   "o": [
+    "B. Krishna Pillai, E.M.S. Namboodiripad and K.C. George",
+    "Jayaprakash Narayan, Deen Dayal Upadhyay and M.N. Roy",
+    "C.P. Ramaswamy Iyer, K. Kamaraj and Veeresalingam Pantulu",
+    "Ashok Mehta, T.S. Ramanujam and G.G. Mehta"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "It was formed by socialists who left the older unions.",
+   "t": [
+    "GS1.MOD.10",
+    "GS1.POST.02"
+   ],
+   "pages": [
+    31
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-71",
+   "n": 71,
+   "q": "With reference to the religious practices in India, the “Sthanakvasi” sect belongs to",
+   "o": [
+    "Buddhism",
+    "Jainism",
+    "Vaishnavism",
+    "Shaivism"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "It is a Shvetambara sect that does not worship images.",
+   "t": [
+    "GS1.ART.10"
+   ],
+   "pages": [
+    31
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-72",
+   "n": 72,
+   "q": "With reference to the cultural history of India, consider the following statements:",
+   "st": [
+    "White marble was used in making Buland Darwaza and Khankah at Fatehpur Sikri.",
+    "Red sandstone and marble were used in making Bara Imambara and Rumi Darwaza at Lucknow."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Buland Darwaza is mainly red sandstone, and the Lucknow buildings are brick and lime plaster.",
+   "t": [
+    "GS1.ART.05"
+   ],
+   "pages": [
+    31
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-73",
+   "n": 73,
+   "q": "Which one of the following foreign travellers elaborately discussed about diamonds and diamond mines of India?",
+   "o": [
+    "Francois Bernier",
+    "Jean-Baptiste Tavernier",
+    "Jean de Thevenot",
+    "Abbe Barthelemy Carre"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Tavernier was a French jewel trader who visited the Golconda mines.",
+   "t": [
+    "PRE.AHM.08",
+    "GS1.GEO.12"
+   ],
+   "pages": [
+    33
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-74",
+   "n": 74,
+   "q": "With reference to Indian history, who among the following is a future Buddha, yet to come to save the world?",
+   "o": [
+    "Avalokiteshvara",
+    "Lokesvara",
+    "Maitreya",
+    "Padmapani"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Buddhist texts expect Maitreya to teach again when the Dharma is forgotten.",
+   "t": [
+    "GS1.ART.10"
+   ],
+   "pages": [
+    33
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-75",
+   "n": 75,
+   "q": "Which one of the following statements does not apply to the system of Subsidiary Alliance introduced by Lord Wellesley?",
+   "o": [
+    "To maintain a large standing army at other’s expense",
+    "To keep India safe from Napoleonic danger",
+    "To secure a fixed income for the Company",
+    "To establish British paramountcy over the Indian States"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "The aim was control and military strength, not a steady income.",
+   "t": [
+    "GS1.MOD.01"
+   ],
+   "pages": [
+    33
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-76",
+   "n": 76,
+   "q": "Which of the following led to the introduction of English Education in India?",
+   "st": [
+    "Charter Act of 1813",
+    "General Committee of Public Instruction, 1823",
+    "Orientalist and Anglicist Controversy"
+   ],
+   "tail": "Select the correct answer using the code given below:",
+   "o": [
+    "1 and 2 only",
+    "2 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Together they led to Macaulay’s Minute of 1835.",
+   "t": [
+    "GS1.MOD.13"
+   ],
+   "pages": [
+    33
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-77",
+   "n": 77,
+   "q": "Which one of the following is an artificial lake?",
+   "o": [
+    "Kodaikanal (Tamil Nadu)",
+    "Kolleru (Andhra Pradesh)",
+    "Nainital (Uttarakhand)",
+    "Renuka (Himachal Pradesh)"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "It was created in 1863 by damming a stream.",
+   "t": [
+    "GS1.GEO.09"
+   ],
+   "pages": [
+    33
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-78",
+   "n": 78,
+   "q": "With reference to Pradhan Mantri Kaushal Vikas Yojana, consider the following statements:",
+   "st": [
+    "It is the flagship scheme of the Ministry of Labour and Employment.",
+    "It, among other things, will also impart training in soft skills, entrepreneurship, financial and digital literacy.",
+    "It aims to align the competencies of the unregulated workforce of the country to the National Skill Qualification Framework."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 and 3 only",
+    "2 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "It is run by the Ministry of Skill Development and Entrepreneurship.",
+   "t": [
+    "GS2.GOV.03",
+    "GS3.ECO.03"
+   ],
+   "pages": [
+    33
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-79",
+   "n": 79,
+   "q": "In 1920, which of the following changed its name to “Swarajya Sabha”?",
+   "o": [
+    "All India Home Rule League",
+    "Hindu Mahasabha",
+    "South Indian Liberal Federation",
+    "The Servants of India Society"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "The change was made when Gandhi became its president.",
+   "t": [
+    "GS1.MOD.08"
+   ],
+   "pages": [
+    35
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-80",
+   "n": 80,
+   "q": "Which among the following events happened earliest?",
+   "o": [
+    "Swami Dayanand established Arya Samaj.",
+    "Dinabandhu Mitra wrote Neeldarpan.",
+    "Bankim Chandra Chattopadhyay wrote Anandmath.",
+    "Satyendranath Tagore became the first Indian to succeed in the Indian Civil Services Examination."
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "The play came out in 1860, before Tagore’s success of 1863.",
+   "t": [
+    "GS1.MOD.03",
+    "GS1.MOD.13"
+   ],
+   "pages": [
+    35
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-81",
+   "n": 81,
+   "q": "Which of the following is/are the possible consequence/s of heavy sand mining in riverbeds?",
+   "st": [
+    "Decreased salinity in the river",
+    "Pollution of groundwater",
+    "Lowering of the water-table"
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Removing sand lets salt water move in, so salinity goes up.",
+   "t": [
+    "GS1.GEO.15",
+    "GS3.ENV.03"
+   ],
+   "pages": [
+    35
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-82",
+   "n": 82,
+   "q": "With reference to agricultural soils, consider the following statements:",
+   "st": [
+    "A high content of organic matter in soil drastically reduces its water holding capacity.",
+    "Soil does not play any role in the sulphur cycle.",
+    "Irrigation over a period of time can contribute to the salinization of some agricultural lands."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 and 2 only",
+    "3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Organic matter helps soil to hold more water.",
+   "t": [
+    "GS1.GEO.10",
+    "GS3.AGR.01"
+   ],
+   "pages": [
+    35
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-83",
+   "n": 83,
+   "q": "The Partnership for Action on Green Economy (PAGE), a UN mechanism to assist countries transition towards greener and more inclusive economies, emerged at",
+   "o": [
+    "The Earth Summit on Sustainable Development 2002, Johannesburg",
+    "The United Nations Conference on Sustainable Development 2012, Rio de Janeiro",
+    "The United Nations Framework Convention on Climate Change 2015, Paris",
+    "The World Sustainable Development Summit 2016, New Delhi"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "It answered the call in the Rio+20 document “The Future We Want”.",
+   "t": [
+    "GS3.ENV.04",
+    "PRE.ENV.02"
+   ],
+   "pages": [
+    35
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-84",
+   "n": 84,
+   "q": "“3D printing” has applications in which of the following?",
+   "st": [
+    "Preparation of confectionery items",
+    "Manufacture of bionic ears",
+    "Automotive industry",
+    "Reconstructive surgeries",
+    "Data processing technologies"
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1, 3 and 4 only",
+    "2, 3 and 5 only",
+    "1 and 4 only",
+    "1, 2, 3, 4 and 5"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Layer by layer printing works with many materials.",
+   "t": [
+    "GS3.SCI.06",
+    "GS3.SCI.01"
+   ],
+   "pages": [
+    37
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-85",
+   "n": 85,
+   "q": "Consider the following statements:",
+   "st": [
+    "The Barren Island volcano is an active volcano located in the Indian territory.",
+    "Barren Island lies about 140 km east of Great Nicobar.",
+    "The last time the Barren Island volcano erupted was in 1991 and it has remained inactive since then."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 and 3",
+    "3 only",
+    "1 and 3"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "It lies about 140 km from Port Blair and has erupted several times since 1991.",
+   "t": [
+    "GS1.GEO.03"
+   ],
+   "pages": [
+    37
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-86",
+   "n": 86,
+   "q": "Why is a plant called Prosopis juliflora often mentioned in news?",
+   "o": [
+    "Its extract is widely used in cosmetics.",
+    "It tends to reduce the biodiversity in the area in which it grows.",
+    "Its extract is used in the synthesis of pesticides.",
+    "None of the above"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "This invasive shrub drives out native plants.",
+   "t": [
+    "GS3.ENV.02"
+   ],
+   "pages": [
+    37
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-87",
+   "n": 87,
+   "q": "Consider the following statements:",
+   "st": [
+    "Most of the world’s coral reefs are in tropical waters.",
+    "More than one-third of the world’s coral reefs are located in the territories of Australia, Indonesia and Philippines.",
+    "Coral reefs host far more number of animal phyla than those hosted by tropical rainforests."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 and 2 only",
+    "3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "The three countries hold much of the world’s reef area.",
+   "t": [
+    "GS3.ENV.02",
+    "GS1.GEO.06"
+   ],
+   "pages": [
+    37
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-88",
+   "n": 88,
+   "q": "“Momentum for Change: Climate Neutral Now” is an initiative launched by",
+   "o": [
+    "The Intergovernmental Panel on Climate Change",
+    "The UNEP Secretariat",
+    "The UNFCCC Secretariat",
+    "The World Meteorological Organization"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "It encourages people and firms to cut and offset emissions.",
+   "t": [
+    "GS3.ENV.04",
+    "PRE.ENV.02"
+   ],
+   "pages": [
+    39
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-89",
+   "n": 89,
+   "q": "With reference to educational institutions during colonial rule in India, consider the following pairs (Institution — Founder):",
+   "st": [
+    "Sanskrit College at Benaras — William Jones",
+    "Calcutta Madarsa — Warren Hastings",
+    "Fort William College — Arthur Wellesley"
+   ],
+   "tail": "Which of the pairs given above is/are correct?",
+   "o": [
+    "1 and 2",
+    "2 only",
+    "1 and 3",
+    "3 only"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Jonathan Duncan started the Sanskrit College, and Lord Wellesley was Richard, not Arthur.",
+   "t": [
+    "GS1.MOD.13"
+   ],
+   "pages": [
+    39
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-90",
+   "n": 90,
+   "q": "Consider the following pairs (Regions sometimes mentioned in news — Country):",
+   "st": [
+    "Catalonia — Spain",
+    "Crimea — Hungary",
+    "Mindanao — Philippines",
+    "Oromia — Nigeria"
+   ],
+   "tail": "Which of the pairs given above are correctly matched?",
+   "o": [
+    "1, 2 and 3",
+    "3 and 4 only",
+    "1 and 3 only",
+    "2 and 4 only"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Crimea is contested between Russia and Ukraine, and Oromia is in Ethiopia.",
+   "t": [
+    "PRE.CUR.03"
+   ],
+   "pages": [
+    39
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-91",
+   "n": 91,
+   "q": "Consider the following events:",
+   "st": [
+    "The first democratically elected communist party government formed in a State in India.",
+    "India’s then largest bank, ‘Imperial Bank of India’, was renamed ‘State Bank of India’.",
+    "Air India was nationalised and became the national carrier.",
+    "Goa became a part of independent India."
+   ],
+   "tail": "Which of the following is the correct chronological sequence of the above events?",
+   "o": [
+    "4-1-2-3",
+    "3-2-1-4",
+    "4-2-1-3",
+    "3-1-2-4"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "The years are 1953, 1955, 1957 and 1961.",
+   "t": [
+    "GS1.POST.02",
+    "GS1.POST.01"
+   ],
+   "pages": [
+    39
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-92",
+   "n": 92,
+   "q": "Right to Privacy is protected as an intrinsic part of Right to Life and Personal Liberty. Which of the following in the Constitution of India correctly and appropriately imply the above statement?",
+   "o": [
+    "Article 14 and the provisions under the 42nd Amendment to the Constitution",
+    "Article 17 and the Directive Principles of State Policy in Part IV",
+    "Article 21 and the freedoms guaranteed in Part III",
+    "Article 24 and the provisions under the 44th Amendment to the Constitution"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "The Puttaswamy judgment of 2017 said this.",
+   "t": [
+    "GS2.CON.03"
+   ],
+   "pages": [
+    39
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-93",
+   "n": 93,
+   "q": "Consider the following:",
+   "st": [
+    "Areca nut",
+    "Barley",
+    "Coffee",
+    "Finger millet",
+    "Groundnut",
+    "Sesamum",
+    "Turmeric"
+   ],
+   "tail": "The Cabinet Committee on Economic Affairs has announced the Minimum Support Price for which of the above?",
+   "o": [
+    "1, 2, 3 and 7 only",
+    "2, 4, 5 and 6 only",
+    "1, 3, 4, 5 and 6 only",
+    "1, 2, 3, 4, 5, 6 and 7"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "The other crops are not on the MSP list.",
+   "t": [
+    "GS3.AGR.03"
+   ],
+   "pages": [
+    41
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-94",
+   "n": 94,
+   "q": "In which one of the following States is Pakhui Wildlife Sanctuary located?",
+   "o": [
+    "Arunachal Pradesh",
+    "Manipur",
+    "Meghalaya",
+    "Nagaland"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "It is also known as Pakke Tiger Reserve.",
+   "t": [
+    "PRE.ENV.01"
+   ],
+   "pages": [
+    41
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-95",
+   "n": 95,
+   "q": "With reference to India’s satellite launch vehicles, consider the following statements:",
+   "st": [
+    "PSLVs launch the satellites useful for Earth resources monitoring whereas GSLVs are designed mainly to launch communication satellites.",
+    "Satellites launched by PSLV appear to remain permanently fixed in the same position in the sky, as viewed from a particular location on Earth.",
+    "GSLV Mk III is a four-staged launch vehicle with the first and third stages using solid rocket motors; and the second and fourth stages using liquid rocket engines."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 and 3",
+    "1 and 2",
+    "3 only"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "PSLV satellites mostly go to low polar orbits, and the Mk III has three stages.",
+   "t": [
+    "GS3.SCI.04"
+   ],
+   "pages": [
+    41
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-96",
+   "n": 96,
+   "q": "With reference to the governance of public sector banking in India, consider the following statements:",
+   "st": [
+    "Capital infusion into public sector banks by the Government of India has steadily increased in the last decade.",
+    "To put the public sector banks in order, the merger of associate banks with the parent State Bank of India has been affected."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Capital infusion went up and down from year to year.",
+   "t": [
+    "GS3.ECO.05"
+   ],
+   "pages": [
+    41
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-97",
+   "n": 97,
+   "q": "Consider the following items:",
+   "st": [
+    "Cereal grains hulled",
+    "Chicken eggs cooked",
+    "Fish processed and canned",
+    "Newspapers containing advertising material"
+   ],
+   "tail": "Which of the above items is/are exempted under GST (Goods and Services Tax)?",
+   "o": [
+    "1 only",
+    "2 and 3 only",
+    "1, 2 and 4 only",
+    "1, 2, 3 and 4"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Processed and canned fish is taxed.",
+   "t": [
+    "GS3.ECO.08"
+   ],
+   "pages": [
+    43
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-98",
+   "n": 98,
+   "q": "Consider the following statements:",
+   "st": [
+    "The definition of “Critical Wildlife Habitat” is incorporated in the Forest Rights Act, 2006.",
+    "For the first time in India, Baigas have been given Habitat Rights.",
+    "Union Ministry of Environment, Forest and Climate Change officially decides and declares Habitat Rights for Primitive and Vulnerable Tribal Groups in any part of India."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "3 only",
+    "1, 2 and 3"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "Habitat rights are settled by the district committee under the tribal affairs law.",
+   "t": [
+    "GS1.SOC.13",
+    "GS3.ENV.06"
+   ],
+   "pages": [
+    43
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-99",
+   "n": 99,
+   "q": "Consider the following:",
+   "st": [
+    "Birds",
+    "Dust blowing",
+    "Rain",
+    "Wind blowing"
+   ],
+   "tail": "Which of the above spread plant diseases?",
+   "o": [
+    "1 and 3 only",
+    "3 and 4 only",
+    "1, 2 and 4 only",
+    "1, 2, 3 and 4"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "All of these can carry spores or germs from plant to plant.",
+   "t": [
+    "GS3.AGR.01",
+    "PRE.SCI.04"
+   ],
+   "pages": [
+    43
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2018-GS1-100",
+   "n": 100,
+   "q": "With reference to organic farming in India, consider the following statements:",
+   "st": [
+    "The National Programme for Organic Production (NPOP) is operated under the guidelines and directions of the Union Ministry of Rural Development.",
+    "The Agricultural and Processed Food Products Export Development Authority (APEDA) functions as the Secretariat for the implementation of NPOP.",
+    "Sikkim has become India’s first fully organic State."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "3 only",
+    "1, 2 and 3"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2018 GS I, Series A"
+   },
+   "x": "It works under the Ministry of Commerce and Industry.",
+   "t": [
+    "PRE.ENV.03",
+    "GS3.AGR.05"
+   ],
+   "pages": [
+    43
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

@@ -1,0 +1,471 @@
+{
+ "id": "M2026-PSIR2",
+ "stage": "mains",
+ "year": 2026,
+ "paper": "PSIR2",
+ "exam": "Civil Services (Main) Examination, 2026",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/09/QP-CSM-26-010926-Optional-POLITICAL-SCIENCE-INTERNATIONAL-RELATIONS-PAPER_II-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2026-PSIR2-1a",
+   "n": 1,
+   "part": "a",
+   "section": "A",
+   "q": "Criticism of the institutional approach in comparative political analysis has come up in successive waves. Comment.",
+   "t": [
+    "PSIR2.A.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-1b",
+   "n": 1,
+   "part": "b",
+   "section": "A",
+   "q": "Extractive capitalism",
+   "t": [
+    "PSIR2.A.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-1c",
+   "n": 1,
+   "part": "c",
+   "section": "A",
+   "q": "Discuss various methods of Balance of Power.",
+   "t": [
+    "PSIR2.A.06"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-1d",
+   "n": 1,
+   "part": "d",
+   "section": "A",
+   "q": "Clientilism",
+   "t": [
+    "PSIR2.A.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-1e",
+   "n": 1,
+   "part": "e",
+   "section": "A",
+   "q": "What role does identity and technology play in the conceptualisation of Defensive realism?",
+   "t": [
+    "PSIR2.A.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-2a",
+   "n": 2,
+   "part": "a",
+   "section": "A",
+   "q": "Discuss the factors responsible for the changing nature of states in contemporary industrial societies and explain its impact.",
+   "t": [
+    "PSIR2.A.02"
+   ],
+   "marks": 20,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-2b",
+   "n": 2,
+   "part": "b",
+   "section": "A",
+   "q": "International Human Rights frameworks are hostage to politics among nations. Comment.",
+   "t": [
+    "PSIR2.A.13"
+   ],
+   "marks": 15,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-2c",
+   "n": 2,
+   "part": "c",
+   "section": "A",
+   "q": "Diplomacy has always rested on two pillars: Institutional memory and individual craft. Elaborate.",
+   "t": [
+    "PSIR2.A.06"
+   ],
+   "marks": 15,
+   "directive": "Elaborate",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-3a",
+   "n": 3,
+   "part": "a",
+   "section": "A",
+   "q": "NATO, the oldest surviving collective security system, is facing challenge of transactional coercion from its own biggest member. What future does NATO have amidst such developments?",
+   "t": [
+    "PSIR2.A.06",
+    "PSIR2.A.09"
+   ],
+   "marks": 20,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-3b",
+   "n": 3,
+   "part": "b",
+   "section": "A",
+   "q": "Theories of international relations which claim objectivity inevitably harbour subjective biases. Elucidate.",
+   "t": [
+    "PSIR2.A.05"
+   ],
+   "marks": 15,
+   "directive": "Elucidate",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-3c",
+   "n": 3,
+   "part": "c",
+   "section": "A",
+   "q": "Does power transition theory reflect the dynamics of US-China relations?",
+   "t": [
+    "PSIR2.A.06",
+    "PSIR2.A.09"
+   ],
+   "marks": 15,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-4a",
+   "n": 4,
+   "part": "a",
+   "section": "A",
+   "q": "QUAD requires more robust architecture than the summit driven mode to tide over the current challenges. Elaborate.",
+   "t": [
+    "PSIR2.A.12",
+    "PSIR2.B.05"
+   ],
+   "marks": 20,
+   "directive": "Elaborate",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-4b",
+   "n": 4,
+   "part": "b",
+   "section": "A",
+   "q": "How did the Council of Mutual Economic Assistance (CMEA) reflect geo-political division of the world during the cold war?",
+   "t": [
+    "PSIR2.A.07"
+   ],
+   "marks": 15,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-4c",
+   "n": 4,
+   "part": "c",
+   "section": "A",
+   "q": "What is UNCLOS? Explain its salient features.",
+   "t": [
+    "PSIR2.A.13",
+    "PSIR2.A.11"
+   ],
+   "marks": 15,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-5a",
+   "n": 5,
+   "part": "a",
+   "section": "B",
+   "q": "Describe India’s objections to agricultural negotiations at the World Trade Organisation.",
+   "t": [
+    "PSIR2.B.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Describe",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-5b",
+   "n": 5,
+   "part": "b",
+   "section": "B",
+   "q": "What strategic options can India exercise as a response to the tensions between Pakistan and Afghanistan?",
+   "t": [
+    "PSIR2.B.08",
+    "PSIR2.B.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-5c",
+   "n": 5,
+   "part": "c",
+   "section": "B",
+   "q": "Discuss the three areas of security co-operation between India and Israel.",
+   "t": [
+    "PSIR2.B.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-5d",
+   "n": 5,
+   "part": "d",
+   "section": "B",
+   "q": "Discuss the main features of the land-boundary agreement between India and Bangladesh.",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-5e",
+   "n": 5,
+   "part": "e",
+   "section": "B",
+   "q": "Analyse the relevance of India-Brazil economic co-operation in strengthening the bilateral relations between the two countries.",
+   "t": [
+    "PSIR2.B.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Analyse",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-6a",
+   "n": 6,
+   "part": "a",
+   "section": "B",
+   "q": "Accelerating of Chinese influence across South Asia is fundamentally reshaping the region’s geopolitical landscape. This is a big foreign policy challenge for India. Analyse.",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 20,
+   "directive": "Analyse",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-6b",
+   "n": 6,
+   "part": "b",
+   "section": "B",
+   "q": "Critically evaluate the important factors of India-Maldives relations on the eve of sixty years of diplomatic ties between the two countries.",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 15,
+   "directive": "Critically evaluate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-6c",
+   "n": 6,
+   "part": "c",
+   "section": "B",
+   "q": "“The mother of all deals” is a transformative milestone in Indo-EU trade relations. Elaborate on the new Security and Defence partnership.",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 15,
+   "directive": "Elaborate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-7a",
+   "n": 7,
+   "part": "a",
+   "section": "B",
+   "q": "How does illegal cross border migration pose challenges to India’s security? Discuss the steps taken by the government in this direction and their effectiveness.",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 20,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-7b",
+   "n": 7,
+   "part": "b",
+   "section": "B",
+   "q": "The island of Kachchatheevu remains an intractable issue in India-Srilanka relations. Comment.",
+   "t": [
+    "PSIR2.B.03"
+   ],
+   "marks": 15,
+   "directive": "Comment",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-7c",
+   "n": 7,
+   "part": "c",
+   "section": "B",
+   "q": "India has adopted multi-alignment to fulfill its core values and interests in International relations. Discuss.",
+   "t": [
+    "PSIR2.B.02"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-8a",
+   "n": 8,
+   "part": "a",
+   "section": "B",
+   "q": "Critically evaluate India-Russia relations in the 21st century. How have both the countries responded to America meddling in their relations in the recent times.",
+   "t": [
+    "PSIR2.B.05"
+   ],
+   "marks": 20,
+   "directive": "Critically evaluate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-8b",
+   "n": 8,
+   "part": "b",
+   "section": "B",
+   "q": "India has recognised that West Asia is not a single contest, but a tangle of rivalries, bargains and anxieties. Comment.",
+   "t": [
+    "PSIR2.B.08"
+   ],
+   "marks": 15,
+   "directive": "Comment",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2026-PSIR2-8c",
+   "n": 8,
+   "part": "c",
+   "section": "B",
+   "q": "Examine India and South-Africa co-operation through bilateral and multi-lateral forums.",
+   "t": [
+    "PSIR2.B.04"
+   ],
+   "marks": 15,
+   "directive": "Examine",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  }
+ ]
+}

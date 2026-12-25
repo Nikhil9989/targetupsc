@@ -49,6 +49,7 @@ const q = (n: number, more = {}) => ({ id: `P2025-GS1-${n}`, n, q: `Which one of
 test('Past papers: a wrong pick becomes one card, a right pick or a dropped question none', async () => {
   setPapers([paper([q(1), q(2), q(3, { ans: { by: 'official', dropped: true } })])]);
   await render(<Pyq />);
+  await fireEvent.press(screen.getByLabelText('By year'));
   await fireEvent.press(screen.getByLabelText(/^Q1:/));
   await fireEvent.press(screen.getByLabelText('Option b'));
   expect(getDeck()).toHaveLength(0);

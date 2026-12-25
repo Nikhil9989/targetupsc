@@ -1,0 +1,2798 @@
+{
+ "id": "P2016-GS1",
+ "stage": "prelims",
+ "year": 2016,
+ "paper": "GS1",
+ "exam": "Civil Services (Preliminary) Examination, 2016",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-19.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "official",
+ "questions": [
+  {
+   "id": "P2016-GS1-1",
+   "n": 1,
+   "q": "Which of the following statements is/are correct?",
+   "st": [
+    "A Bill pending in the Lok Sabha lapses on its prorogation.",
+    "A Bill pending in the Rajya Sabha, which has not been passed by the Lok Sabha, shall not lapse on dissolution of the Lok Sabha."
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Prorogation does not end a pending Bill, and a Bill that only the Rajya Sabha holds survives dissolution.",
+   "t": [
+    "GS2.STR.01"
+   ],
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-2",
+   "n": 2,
+   "q": "Which of the following is/are the indicator/indicators used by IFPRI to compute the Global Hunger Index Report?",
+   "st": [
+    "Undernourishment",
+    "Child stunting",
+    "Child mortality"
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 only",
+    "2 and 3 only",
+    "1, 2 and 3",
+    "1 and 3 only"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "All three are used, along with child wasting.",
+   "t": [
+    "PRE.CUR.02",
+    "GS2.GOV.07"
+   ],
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-3",
+   "n": 3,
+   "q": "There has been a persistent deficit budget year after year. Which action/actions of the following can be taken by the Government to reduce the deficit?",
+   "st": [
+    "Reducing revenue expenditure",
+    "Introducing new welfare schemes",
+    "Rationalizing subsidies",
+    "Reducing import duty"
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2, 3 and 4"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "New schemes raise spending and lower duty cuts revenue, so only 1 and 3 help.",
+   "t": [
+    "GS3.ECO.04"
+   ],
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-4",
+   "n": 4,
+   "q": "The establishment of ‘Payment Banks’ is being allowed in India to promote financial inclusion. Which of the following statements is/are correct in this context?",
+   "st": [
+    "Mobile telephone companies and supermarket chains that are owned and controlled by residents are eligible to be promoters of Payment Banks.",
+    "Payment Banks can issue both credit cards and debit cards.",
+    "Payment Banks cannot undertake lending activities."
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 and 2 only",
+    "1 and 3 only",
+    "2 only",
+    "1, 2 and 3"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Payment banks may issue debit cards but not credit cards, and they cannot lend.",
+   "t": [
+    "GS3.ECO.05",
+    "GS3.ECO.03"
+   ],
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-5",
+   "n": 5,
+   "q": "With reference to ‘LiFi’, recently in the news, which of the following statements is/are correct?",
+   "st": [
+    "It uses light as the medium for high-speed data transmission.",
+    "It is a wireless technology and is several times faster than ‘WiFi’."
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "LiFi sends data through visible light and can be much faster than WiFi.",
+   "t": [
+    "GS3.SCI.03"
+   ],
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-6",
+   "n": 6,
+   "q": "The term ‘Intended Nationally Determined Contributions’ is sometimes seen in the news in the context of",
+   "o": [
+    "pledges made by the European countries to rehabilitate refugees from the war-affected Middle East",
+    "plan of action outlined by the countries of the world to combat climate change",
+    "capital contributed by the member countries in the establishment of Asian Infrastructure Investment Bank",
+    "plan of action outlined by the countries of the world regarding Sustainable Development Goals"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "These were the climate plans countries gave before the Paris meeting of 2015.",
+   "t": [
+    "GS3.ENV.04"
+   ],
+   "pages": [
+    5
+   ],
+   "ocrMatch": 0.98
+  },
+  {
+   "id": "P2016-GS1-7",
+   "n": 7,
+   "q": "Which one of the following is a purpose of ‘UDAY’, a scheme of the Government?",
+   "o": [
+    "Providing technical and financial assistance to start-up entrepreneurs in the field of renewable sources of energy",
+    "Providing electricity to every household in the country by 2018",
+    "Replacing the coal-based power plants with natural gas, nuclear, solar, wind and tidal power plants over a period of time",
+    "Providing for financial turnaround and revival of power distribution companies"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "UDAY stands for Ujwal DISCOM Assurance Yojana.",
+   "t": [
+    "GS3.ECO.11",
+    "PRE.CUR.01"
+   ],
+   "pages": [
+    5
+   ],
+   "ocrMatch": 0.95
+  },
+  {
+   "id": "P2016-GS1-8",
+   "n": 8,
+   "q": "With reference to ‘IFC Masala Bonds’, sometimes seen in the news, which of the statements given below is/are correct?",
+   "st": [
+    "The International Finance Corporation, which offers these bonds, is an arm of the World Bank.",
+    "They are the rupee-denominated bonds and are a source of debt financing for the public and private sector."
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "IFC is part of the World Bank Group, and masala bonds are sold abroad in rupees.",
+   "t": [
+    "GS3.ECO.07",
+    "GS3.ECO.09"
+   ],
+   "pages": [
+    5
+   ],
+   "ocrMatch": 0.98
+  },
+  {
+   "id": "P2016-GS1-9",
+   "n": 9,
+   "q": "Regarding the taxation system of Krishna Deva, the ruler of Vijayanagar, consider the following statements:",
+   "st": [
+    "The tax rate on land was fixed depending on the quality of the land.",
+    "Private owners of workshops paid an industries tax."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Land was graded for tax, and workshops paid a tax on industry.",
+   "t": [
+    "PRE.AHM.07"
+   ],
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-10",
+   "n": 10,
+   "q": "Which one of the following books of ancient India has the love story of the son of the founder of Sunga dynasty?",
+   "o": [
+    "Swapnavasavadatta",
+    "Malavikagnimitra",
+    "Meghadoota",
+    "Ratnavali"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Kalidasa’s play is about Agnimitra, the son of Pushyamitra Sunga.",
+   "t": [
+    "GS1.ART.09",
+    "PRE.AHM.04"
+   ],
+   "pages": [
+    5
+   ],
+   "ocrMatch": 0.86
+  },
+  {
+   "id": "P2016-GS1-11",
+   "n": 11,
+   "q": "In the context of which of the following do you sometimes find the terms ‘amber box, blue box and green box’ in the news?",
+   "o": [
+    "WTO affairs",
+    "SAARC affairs",
+    "UNFCCC affairs",
+    "India-EU negotiations on FTA"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The WTO sorts farm subsidies into these boxes.",
+   "t": [
+    "GS3.AGR.03",
+    "GS3.ECO.09"
+   ],
+   "pages": [
+    5
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-12",
+   "n": 12,
+   "q": "Which of the following is/are included in the capital budget of the Government of India?",
+   "st": [
+    "Expenditure on acquisition of assets like roads, buildings, machinery, etc.",
+    "Loans received from foreign governments",
+    "Loans and advances granted to the States and Union Territories"
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "All three change the Government’s assets or liabilities.",
+   "t": [
+    "GS3.ECO.04"
+   ],
+   "pages": [
+    7
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-13",
+   "n": 13,
+   "q": "What is/are the importance/importances of the ‘United Nations Convention to Combat Desertification’?",
+   "st": [
+    "It aims to promote effective action through innovative national programmes and supportive international partnerships.",
+    "It has a special/particular focus on South Asia and North Africa regions, and its Secretariat facilitates the allocation of major portion of financial resources to these regions.",
+    "It is committed to bottom-up approach, encouraging the participation of local people in combating the desertification."
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The special focus is on Africa, and the Secretariat does not allot the money.",
+   "t": [
+    "PRE.ENV.02",
+    "GS3.ENV.06"
+   ],
+   "pages": [
+    7
+   ],
+   "ocrMatch": 0.98
+  },
+  {
+   "id": "P2016-GS1-14",
+   "n": 14,
+   "q": "Recently, which one of the following currencies has been proposed to be added to the basket of IMF’s SDR?",
+   "o": [
+    "Rouble",
+    "Rand",
+    "Indian Rupee",
+    "Renminbi"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The Chinese renminbi joined the basket on 1 October 2016.",
+   "t": [
+    "GS3.ECO.09",
+    "GS2.IR.05"
+   ],
+   "pages": [
+    7
+   ],
+   "ocrMatch": 0.92
+  },
+  {
+   "id": "P2016-GS1-15",
+   "n": 15,
+   "q": "With reference to the International Monetary and Financial Committee (IMFC), consider the following statements:",
+   "st": [
+    "IMFC discusses matters of concern affecting the global economy, and advises the International Monetary Fund (IMF) on the direction of its work.",
+    "The World Bank participates as observer in IMFC’s meetings."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The IMFC guides the IMF Board, and the World Bank is among its observers.",
+   "t": [
+    "GS2.IR.05",
+    "GS3.ECO.09"
+   ],
+   "pages": [
+    7
+   ],
+   "ocrMatch": 0.97
+  },
+  {
+   "id": "P2016-GS1-16",
+   "n": 16,
+   "q": "‘Rashtriya Garima Abhiyaan’ is a national campaign to",
+   "o": [
+    "rehabilitate the homeless and destitute persons and provide them with suitable sources of livelihood",
+    "release the sex workers from their practice and provide them with alternative sources of livelihood",
+    "eradicate the practice of manual scavenging and rehabilitate the manual scavengers",
+    "release the bonded labourers from their bondage and rehabilitate them"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The campaign helped people leave manual scavenging.",
+   "t": [
+    "GS2.GOV.04",
+    "GS1.SOC.11"
+   ],
+   "pages": [
+    7
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-17",
+   "n": 17,
+   "q": "With reference to the cultural history of medieval India, consider the following statements:",
+   "st": [
+    "Siddhas (Sittars) of Tamil region were monotheistic and condemned idolatry.",
+    "Lingayats of Kannada region questioned the theory of rebirth and rejected the caste hierarchy."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Both groups went against ritual and caste.",
+   "t": [
+    "GS1.ART.11"
+   ],
+   "pages": [
+    9
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-18",
+   "n": 18,
+   "q": "Which of the following best describes the term ‘import cover’, sometimes seen in the news?",
+   "o": [
+    "It is the ratio of value of imports to the Gross Domestic Product of a country",
+    "It is the total value of imports of a country in a year",
+    "It is the ratio between the value of exports and that of imports between two countries",
+    "It is the number of months of imports that could be paid for by a country’s international reserves"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "It shows how long foreign reserves could pay for imports.",
+   "t": [
+    "GS3.ECO.09"
+   ],
+   "pages": [
+    9
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-19",
+   "n": 19,
+   "q": "Consider the following pairs: (Community sometimes mentioned in the news — In the affairs of)",
+   "st": [
+    "Kurd — Bangladesh",
+    "Madhesi — Nepal",
+    "Rohingya — Myanmar"
+   ],
+   "tail": "Which of the pairs given above is/are correctly matched?",
+   "o": [
+    "1 and 2",
+    "2 only",
+    "2 and 3",
+    "3 only"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Kurds live mainly in Turkey, Iraq, Iran and Syria.",
+   "t": [
+    "PRE.CUR.03",
+    "GS2.IR.01"
+   ],
+   "pages": [
+    9
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-20",
+   "n": 20,
+   "q": "With reference to ‘Organization for the Prohibition of Chemical Weapons (OPCW)’, consider the following statements:",
+   "st": [
+    "It is an organization of European Union in working relation with NATO and WHO.",
+    "It monitors chemical industry to prevent new weapons from emerging.",
+    "It provides assistance and protection to States (Parties) against chemical weapons threats."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The OPCW is an independent body set up by the Chemical Weapons Convention.",
+   "t": [
+    "GS2.IR.05"
+   ],
+   "pages": [
+    9
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-21",
+   "n": 21,
+   "q": "With reference to ‘Pradhan Mantri Fasal Bima Yojana’, consider the following statements:",
+   "st": [
+    "Under this scheme, farmers will have to pay a uniform premium of two percent for any crop they cultivate in any season of the year.",
+    "This scheme covers post-harvest losses arising out of cyclones and unseasonal rains."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The premium is 2% for kharif, 1.5% for rabi and 5% for commercial crops.",
+   "t": [
+    "GS3.AGR.02",
+    "PRE.CUR.01"
+   ],
+   "pages": [
+    9
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-22",
+   "n": 22,
+   "q": "In which of the following regions of India are you most likely to come across the ‘Great Indian Hornbill’ in its natural habitat?",
+   "o": [
+    "Sand deserts of northwest India",
+    "Higher Himalayas of Jammu and Kashmir",
+    "Salt marshes of western Gujarat",
+    "Western Ghats"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "It lives in wet evergreen forest, such as in the Western Ghats.",
+   "t": [
+    "PRE.ENV.01",
+    "GS3.ENV.02"
+   ],
+   "pages": [
+    9
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-23",
+   "n": 23,
+   "q": "Which of the following are the key features of ‘National Ganga River Basin Authority (NGRBA)’?",
+   "st": [
+    "River basin is the unit of planning and management.",
+    "It spearheads the river conservation efforts at the national level.",
+    "One of the Chief Ministers of the States through which the Ganga flows becomes the Chairman of NGRBA on rotation basis."
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The Prime Minister was its chairperson. The body was replaced in 2016.",
+   "t": [
+    "GS3.ENV.06",
+    "GS3.ENV.03"
+   ],
+   "pages": [
+    11
+   ],
+   "ocrMatch": 0.98
+  },
+  {
+   "id": "P2016-GS1-24",
+   "n": 24,
+   "q": "Why does the Government of India promote the use of ‘Neem-coated Urea’ in agriculture?",
+   "o": [
+    "Release of Neem oil in the soil increases nitrogen fixation by the soil microorganisms",
+    "Neem coating slows down the rate of dissolution of urea in the soil",
+    "Nitrous oxide, which is a greenhouse gas, is not at all released into atmosphere by crop fields",
+    "It is a combination of a weedicide and a fertilizer for particular crops"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Slower release means that crops take up more of the nitrogen.",
+   "t": [
+    "GS3.AGR.02",
+    "PRE.ENV.03"
+   ],
+   "pages": [
+    11
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-25",
+   "n": 25,
+   "q": "Consider the following statements:",
+   "st": [
+    "The Chief Secretary in a State is appointed by the Governor of that State.",
+    "The Chief Secretary in a State has a fixed tenure."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The Chief Minister chooses the Chief Secretary, and the post has no fixed term.",
+   "t": [
+    "GS2.STR.04",
+    "GS2.GOV.09"
+   ],
+   "pages": [
+    11
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-26",
+   "n": 26,
+   "q": "With reference to ‘Stand Up India Scheme’, which of the following statements is/are correct?",
+   "st": [
+    "Its purpose is to promote entrepreneurship among SC/ST and women entrepreneurs.",
+    "It provides for refinance through SIDBI."
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "It gives bank loans of ₹10 lakh to ₹1 crore, with SIDBI refinance.",
+   "t": [
+    "PRE.CUR.01",
+    "GS3.ECO.03"
+   ],
+   "pages": [
+    11
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-27",
+   "n": 27,
+   "q": "The FAO accords the status of ‘Globally Important Agricultural Heritage System (GIAHS)’ to traditional agricultural systems. What is the overall goal of this initiative?",
+   "st": [
+    "To provide modern technology, training in modern farming methods and financial support to local communities of identified GIAHS so as to greatly enhance their agricultural productivity",
+    "To identify and safeguard eco-friendly traditional farm practices and their associated landscapes, agricultural biodiversity and knowledge systems of the local communities",
+    "To provide Geographical Indication status to all the varieties of agricultural produce in such identified GIAHS"
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 and 3 only",
+    "2 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The aim is to protect traditional systems, not to modernise them.",
+   "t": [
+    "GS3.AGR.01",
+    "PRE.ENV.03"
+   ],
+   "pages": [
+    11
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-28",
+   "n": 28,
+   "q": "Which of the following is/are tributary/tributaries of Brahmaputra?",
+   "st": [
+    "Dibang",
+    "Kameng",
+    "Lohit"
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "All three join the Brahmaputra in the northeast.",
+   "t": [
+    "GS1.GEO.09"
+   ],
+   "pages": [
+    13
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-29",
+   "n": 29,
+   "q": "The term ‘Core Banking Solutions’ is sometimes seen in the news. Which of the following statements best describes/describe this term?",
+   "st": [
+    "It is a networking of a bank’s branches which enables customers to operate their accounts from any branch of the bank on its network regardless of where they open their accounts.",
+    "It is an effort to increase RBI’s control over commercial banks through computerization.",
+    "It is a detailed procedure by which a bank with huge non-performing assets is taken over by another bank."
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Core banking links all of a bank’s branches on one system.",
+   "t": [
+    "GS3.ECO.05"
+   ],
+   "pages": [
+    13
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-30",
+   "n": 30,
+   "q": "Consider the following pairs: (Terms sometimes seen in the news — Their origin)",
+   "st": [
+    "Annex-I Countries — Cartagena Protocol",
+    "Certified Emissions Reductions — Nagoya Protocol",
+    "Clean Development Mechanism — Kyoto Protocol"
+   ],
+   "tail": "Which of the pairs given above is/are correctly matched?",
+   "o": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "3 only",
+    "1, 2 and 3"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "All three terms belong to the UN climate treaties, not to the biodiversity protocols.",
+   "t": [
+    "GS3.ENV.04",
+    "PRE.ENV.02"
+   ],
+   "pages": [
+    13
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-31",
+   "n": 31,
+   "q": "In the context of the developments in Bioinformatics, the term ‘transcriptome’, sometimes seen in the news, refers to",
+   "o": [
+    "a range of enzymes used in genome editing",
+    "the full range of mRNA molecules expressed by an organism",
+    "the description of the mechanism of gene expression",
+    "a mechanism of genetic mutations taking place in cells"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The transcriptome is all the RNA copied from the genes that are switched on.",
+   "t": [
+    "GS3.SCI.05",
+    "PRE.SCI.04"
+   ],
+   "pages": [
+    13
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-32",
+   "n": 32,
+   "q": "‘Mission Indradhanush’ launched by the Government of India pertains to",
+   "o": [
+    "immunization of children and pregnant women",
+    "construction of smart cities across the country",
+    "India’s own search for the Earth-like planets in outer space",
+    "New Educational Policy"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "It began in December 2014 to reach children who had missed vaccines.",
+   "t": [
+    "GS2.GOV.05",
+    "PRE.CUR.01"
+   ],
+   "pages": [
+    13
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-33",
+   "n": 33,
+   "q": "Which of the following best describes/describe the aim of ‘Green India Mission’ of the Government of India?",
+   "st": [
+    "Incorporating environmental benefits and costs into the Union and State Budgets thereby implementing the ‘green accounting’",
+    "Launching the second green revolution to enhance agricultural output so as to ensure food security to one and all in the future",
+    "Restoring and enhancing forest cover and responding to climate change by a combination of adaptation and mitigation measures"
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 only",
+    "2 and 3 only",
+    "3 only",
+    "1, 2 and 3"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "It is one of the missions under the National Action Plan on Climate Change.",
+   "t": [
+    "GS3.ENV.04",
+    "GS3.ENV.06"
+   ],
+   "pages": [
+    15
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-34",
+   "n": 34,
+   "q": "With reference to pre-packaged items in India, it is mandatory to the manufacturer to put which of the following information on the main label, as per the Food Safety and Standards (Packaging and Labelling) Regulations, 2011?",
+   "st": [
+    "List of ingredients including additives",
+    "Nutrition information",
+    "Recommendations, if any, made by the medical profession about the possibility of any allergic reactions",
+    "Vegetarian/non-vegetarian"
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1, 2 and 3",
+    "2, 3 and 4",
+    "1, 2 and 4",
+    "1 and 4 only"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Medical recommendations are not on the required list.",
+   "t": [
+    "GS3.AGR.05",
+    "GS2.STR.10"
+   ],
+   "pages": [
+    15
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-35",
+   "n": 35,
+   "q": "‘Project Loon’, sometimes seen in the news, is related to",
+   "o": [
+    "waste management technology",
+    "wireless communication technology",
+    "solar power production technology",
+    "water conservation technology"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Google used high balloons to give internet access.",
+   "t": [
+    "GS3.SCI.03"
+   ],
+   "pages": [
+    15
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-36",
+   "n": 36,
+   "q": "‘Net metering’ is sometimes seen in the news in the context of promoting the",
+   "o": [
+    "production and use of solar energy by the households/consumers",
+    "use of piped natural gas in the kitchens of households",
+    "installation of CNG kits in motor-cars",
+    "installation of water meters in urban households"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Homes get credit for extra solar power that they send to the grid.",
+   "t": [
+    "GS3.ENV.07",
+    "GS3.ECO.11"
+   ],
+   "pages": [
+    15
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-37",
+   "n": 37,
+   "q": "India’s ranking in the ‘Ease of Doing Business Index’ is sometimes seen in the news. Which of the following has declared that ranking?",
+   "o": [
+    "Organization for Economic Cooperation and Development (OECD)",
+    "World Economic Forum",
+    "World Bank",
+    "World Trade Organization (WTO)"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The World Bank published it, and stopped it in 2021.",
+   "t": [
+    "PRE.CUR.02"
+   ],
+   "pages": [
+    15
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-38",
+   "n": 38,
+   "q": "Banjaras during the medieval period of Indian history were generally",
+   "o": [
+    "agriculturists",
+    "warriors",
+    "weavers",
+    "traders"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "They carried grain and goods in large caravans.",
+   "t": [
+    "PRE.AHM.06",
+    "PRE.AHM.08"
+   ],
+   "pages": [
+    15
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-39",
+   "n": 39,
+   "q": "Who of the following had first deciphered the edicts of Emperor Ashoka?",
+   "o": [
+    "Georg Bühler",
+    "James Prinsep",
+    "Max Müller",
+    "William Jones"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Prinsep read the Brahmi script in 1837.",
+   "t": [
+    "PRE.AHM.03"
+   ],
+   "pages": [
+    15
+   ],
+   "ocrMatch": 0.85
+  },
+  {
+   "id": "P2016-GS1-40",
+   "n": 40,
+   "q": "With reference to the ‘Gram Nyayalaya Act’, which of the following statements is/are correct?",
+   "st": [
+    "As per the Act, Gram Nyayalayas can hear only civil cases and not criminal cases.",
+    "The Act allows local social activists as mediators/reconciliators."
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "These courts hear both civil and criminal cases.",
+   "t": [
+    "GS2.STR.05"
+   ],
+   "pages": [
+    17
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-41",
+   "n": 41,
+   "q": "With reference to the ‘Trans-Pacific Partnership’, consider the following statements:",
+   "st": [
+    "It is an agreement among all the Pacific Rim countries except China and Russia.",
+    "It is a strategic alliance for the purpose of maritime security only."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "It was a trade pact of 12 countries, and many Pacific Rim countries were not in it.",
+   "t": [
+    "GS2.IR.02"
+   ],
+   "pages": [
+    17
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-42",
+   "n": 42,
+   "q": "Consider the following statements: The India-Africa Summit",
+   "st": [
+    "held in 2015 was the third such Summit",
+    "was actually initiated by Jawaharlal Nehru in 1951"
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The first summit was in 2008.",
+   "t": [
+    "GS2.IR.02",
+    "PRE.CUR.04"
+   ],
+   "pages": [
+    17
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-43",
+   "n": 43,
+   "q": "What is/are the purpose/purposes of the ‘Marginal Cost of Funds based Lending Rate (MCLR)’ announced by RBI?",
+   "st": [
+    "These guidelines help improve the transparency in the methodology followed by banks for determining the interest rates on advances.",
+    "These guidelines help ensure availability of bank credit at interest rates which are fair to the borrowers as well as the banks."
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "RBI gave both reasons when it announced the MCLR.",
+   "t": [
+    "GS3.ECO.05"
+   ],
+   "pages": [
+    17
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-44",
+   "n": 44,
+   "q": "What is/are unique about ‘Kharai camel’, a breed found in India?",
+   "st": [
+    "It is capable of swimming up to three kilometres in seawater.",
+    "It survives by grazing on mangroves.",
+    "It lives in the wild and cannot be domesticated."
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 and 2 only",
+    "3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Herders in Kutch keep this breed, so statement 3 is wrong.",
+   "t": [
+    "PRE.ENV.01",
+    "GS3.AGR.07"
+   ],
+   "pages": [
+    17
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-45",
+   "n": 45,
+   "q": "Recently, our scientists have discovered a new and distinct species of banana plant which attains a height of about 11 metres and has orange-coloured fruit pulp. In which part of India has it been discovered?",
+   "o": [
+    "Andaman Islands",
+    "Anaimalai Forests",
+    "Maikala Hills",
+    "Tropical rain forests of northeast"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "It is Musa indandamanensis, from Little Andaman.",
+   "t": [
+    "PRE.ENV.01",
+    "PRE.CUR.03"
+   ],
+   "pages": [
+    17
+   ],
+   "ocrMatch": 0.94
+  },
+  {
+   "id": "P2016-GS1-46",
+   "n": 46,
+   "q": "Which one of the following is the best description of ‘INS Astradharini’, that was in the news recently?",
+   "o": [
+    "Amphibious warfare ship",
+    "Nuclear-powered submarine",
+    "Torpedo launch and recovery vessel",
+    "Nuclear-powered aircraft carrier"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "It was the first such vessel designed in India, and was commissioned in 2015.",
+   "t": [
+    "PRE.SCI.05"
+   ],
+   "pages": [
+    19
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-47",
+   "n": 47,
+   "q": "What is ‘Greased Lightning-10 (GL-10)’, recently in the news?",
+   "o": [
+    "Electric plane tested by NASA",
+    "Solar-powered two-seater aircraft designed by Japan",
+    "Space observatory launched by China",
+    "Reusable rocket designed by ISRO"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "It is a drone with ten electric motors that takes off like a helicopter.",
+   "t": [
+    "PRE.SCI.01",
+    "GS3.SCI.04"
+   ],
+   "pages": [
+    19
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-48",
+   "n": 48,
+   "q": "With reference to ‘Initiative for Nutritional Security through Intensive Millets Promotion’, which of the following statements is/are correct?",
+   "st": [
+    "This initiative aims to demonstrate the improved production and post-harvest technologies, and to demonstrate value addition techniques, in an integrated manner, with cluster approach.",
+    "Poor, small, marginal and tribal farmers have larger stake in this scheme.",
+    "An important objective of the scheme is to encourage farmers of commercial crops to shift to millet cultivation by offering them free kits of critical inputs of nutrients and microirrigation equipment."
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 only",
+    "2 and 3 only",
+    "1 and 2 only",
+    "1, 2 and 3"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The scheme did not aim to move farmers away from commercial crops.",
+   "t": [
+    "GS3.AGR.01",
+    "PRE.CUR.01"
+   ],
+   "pages": [
+    19
+   ],
+   "ocrMatch": 0.99
+  },
+  {
+   "id": "P2016-GS1-49",
+   "n": 49,
+   "q": "The ‘Swadeshi’ and ‘Boycott’ were adopted as methods of struggle for the first time during the",
+   "o": [
+    "agitation against the Partition of Bengal",
+    "Home Rule Movement",
+    "Non-Cooperation Movement",
+    "visit of the Simon Commission to India"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The agitation began in 1905.",
+   "t": [
+    "GS1.MOD.07"
+   ],
+   "pages": [
+    19
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-50",
+   "n": 50,
+   "q": "With reference to the religious history of India, consider the following statements:",
+   "st": [
+    "The concept of Bodhisattva is central to Hinayana sect of Buddhism.",
+    "Bodhisattva is a compassionate one on his way to enlightenment.",
+    "Bodhisattva delays achieving his own salvation to help all sentient beings on their path to it."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 and 3 only",
+    "2 only",
+    "1, 2 and 3"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The idea is central to Mahayana Buddhism.",
+   "t": [
+    "GS1.ART.10"
+   ],
+   "pages": [
+    19
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-51",
+   "n": 51,
+   "q": "‘Doctors Without Borders (Medecins Sans Frontieres)’, often in the news, is",
+   "o": [
+    "a division of World Health Organization",
+    "a non-governmental international organization",
+    "an inter-governmental agency sponsored by European Union",
+    "a specialized agency of the United Nations"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "It was started in France in 1971 and won the Nobel Peace Prize in 1999.",
+   "t": [
+    "PRE.CUR.04",
+    "GS2.GOV.02"
+   ],
+   "pages": [
+    21
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-52",
+   "n": 52,
+   "q": "With reference to an initiative called ‘The Economics of Ecosystems and Biodiversity (TEEB)’, which of the following statements is/are correct?",
+   "st": [
+    "It is an initiative hosted by UNEP, IMF and World Economic Forum.",
+    "It is a global initiative that focuses on drawing attention to the economic benefits of biodiversity.",
+    "It presents an approach that can help decision-makers recognize, demonstrate and capture the value of ecosystems and biodiversity."
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 and 2 only",
+    "3 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "UNEP hosts it, without the IMF or the World Economic Forum.",
+   "t": [
+    "GS3.ENV.02",
+    "PRE.ENV.02"
+   ],
+   "pages": [
+    21
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-53",
+   "n": 53,
+   "q": "With reference to ‘Red Sanders’, sometimes seen in the news, consider the following statements:",
+   "st": [
+    "It is a tree species found in a part of South India.",
+    "It is one of the most important trees in the tropical rain forest areas of South India."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "It grows in the dry deciduous forests of the southern Eastern Ghats.",
+   "t": [
+    "PRE.ENV.01",
+    "GS1.GEO.10"
+   ],
+   "pages": [
+    21
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-54",
+   "n": 54,
+   "q": "Which of the following statements is/are correct? Proper design and effective implementation of UN-REDD+ Programme can significantly contribute to",
+   "st": [
+    "protection of biodiversity",
+    "resilience of forest ecosystems",
+    "poverty reduction"
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 and 2 only",
+    "3 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Paying to keep forests standing can help all three.",
+   "t": [
+    "GS3.ENV.04"
+   ],
+   "pages": [
+    21
+   ],
+   "ocrMatch": 0.97
+  },
+  {
+   "id": "P2016-GS1-55",
+   "n": 55,
+   "q": "What is ‘Greenhouse Gas Protocol’?",
+   "o": [
+    "It is an international accounting tool for government and business leaders to understand, quantify and manage greenhouse gas emissions",
+    "It is an initiative of the United Nations to offer financial incentives to developing countries to reduce greenhouse gas emissions and to adopt eco-friendly technologies",
+    "It is an inter-governmental agreement ratified by all the member countries of the United Nations to reduce greenhouse gas emissions to specified levels by the year 2022",
+    "It is one of the multilateral REDD+ initiatives hosted by the World Bank"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The World Resources Institute and WBCSD developed it.",
+   "t": [
+    "GS3.ENV.04"
+   ],
+   "pages": [
+    21
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-56",
+   "n": 56,
+   "q": "With reference to ‘Financial Stability and Development Council’, consider the following statements:",
+   "st": [
+    "It is an organ of NITI Aayog.",
+    "It is headed by the Union Finance Minister.",
+    "It monitors macroprudential supervision of the economy."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 and 2 only",
+    "3 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "It was set up under the Finance Ministry in 2010.",
+   "t": [
+    "GS3.ECO.07"
+   ],
+   "pages": [
+    21
+   ],
+   "ocrMatch": 0.96
+  },
+  {
+   "id": "P2016-GS1-57",
+   "n": 57,
+   "q": "With reference to ‘Agenda 21’, sometimes seen in the news, consider the following statements:",
+   "st": [
+    "It is a global action plan for sustainable development.",
+    "It originated in the World Summit on Sustainable Development held in Johannesburg in 2002."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "It came from the Rio Earth Summit of 1992.",
+   "t": [
+    "PRE.ENV.02",
+    "GS3.ENV.04"
+   ],
+   "pages": [
+    23
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-58",
+   "n": 58,
+   "q": "Satya Shodhak Samaj organized",
+   "o": [
+    "a movement for upliftment of tribals in Bihar",
+    "a temple-entry movement in Gujarat",
+    "an anti-caste movement in Maharashtra",
+    "a peasant movement in Punjab"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Jyotiba Phule founded it in 1873.",
+   "t": [
+    "GS1.MOD.03",
+    "GS1.SOC.11"
+   ],
+   "pages": [
+    23
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-59",
+   "n": 59,
+   "q": "Which of the following statements is/are correct? Viruses can infect",
+   "st": [
+    "bacteria",
+    "fungi",
+    "plants"
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 and 2 only",
+    "3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Viruses can infect every kind of living thing.",
+   "t": [
+    "PRE.SCI.04"
+   ],
+   "pages": [
+    23
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-60",
+   "n": 60,
+   "q": "The term ‘Base Erosion and Profit Shifting’ is sometimes seen in the news in the context of",
+   "o": [
+    "mining operation by multinational companies in resource-rich but backward areas",
+    "curbing of the tax evasion by multinational companies",
+    "exploitation of genetic resources of a country by multinational companies",
+    "lack of consideration of environmental costs in the planning and implementation of developmental projects"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "It is an OECD and G20 project against moving profits to low-tax places.",
+   "t": [
+    "GS3.ECO.08",
+    "GS3.ECO.09"
+   ],
+   "pages": [
+    23
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-61",
+   "n": 61,
+   "q": "Recently, India’s first ‘National Investment and Manufacturing Zone’ was proposed to be set up in",
+   "o": [
+    "Andhra Pradesh",
+    "Gujarat",
+    "Maharashtra",
+    "Uttar Pradesh"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "It was planned in Prakasam district.",
+   "t": [
+    "GS3.ECO.10",
+    "PRE.CUR.03"
+   ],
+   "pages": [
+    23
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-62",
+   "n": 62,
+   "q": "What is/are the purpose/purposes of ‘District Mineral Foundations’ in India?",
+   "st": [
+    "Promoting mineral exploration activities in mineral-rich districts",
+    "Protecting the interests of the persons affected by mining operations",
+    "Authorizing State Governments to issue licences for mineral exploration"
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 and 2 only",
+    "2 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "They are trusts that work for people and areas affected by mining.",
+   "t": [
+    "GS2.GOV.03",
+    "GS1.GEO.12"
+   ],
+   "pages": [
+    23
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-63",
+   "n": 63,
+   "q": "‘SWAYAM’, an initiative of the Government of India, aims at",
+   "o": [
+    "promoting the Self Help Groups in rural areas",
+    "providing financial and technical assistance to young start-up entrepreneurs",
+    "promoting the education and health of adolescent girls",
+    "providing affordable and quality education to the citizens for free"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "It is a website with free online courses.",
+   "t": [
+    "GS2.GOV.06",
+    "PRE.CUR.01"
+   ],
+   "pages": [
+    25
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-64",
+   "n": 64,
+   "q": "The Montague-Chelmsford Proposals were related to",
+   "o": [
+    "social reforms",
+    "educational reforms",
+    "reforms in police administration",
+    "constitutional reforms"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "They led to the Government of India Act, 1919.",
+   "t": [
+    "GS1.MOD.09"
+   ],
+   "pages": [
+    25
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-65",
+   "n": 65,
+   "q": "What is/are common to the two historical places known as Ajanta and Mahabalipuram?",
+   "st": [
+    "Both were built in the same period.",
+    "Both belong to the same religious denomination.",
+    "Both have rock-cut monuments."
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 and 2 only",
+    "3 only",
+    "1 and 3 only",
+    "None of the statements given above is correct"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Ajanta is Buddhist and mostly earlier, while Mahabalipuram is Hindu.",
+   "t": [
+    "GS1.ART.03",
+    "GS1.ART.04"
+   ],
+   "pages": [
+    25
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-66",
+   "n": 66,
+   "q": "With reference to ‘Bitcoins’, sometimes seen in the news, which of the following statements is/are correct?",
+   "st": [
+    "Bitcoins are tracked by the Central Banks of the countries.",
+    "Anyone with a Bitcoin address can send and receive Bitcoins from anyone else with a Bitcoin address.",
+    "Online payments can be sent without either side knowing the identity of the other."
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "3 only",
+    "1, 2 and 3"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "No central bank runs or tracks Bitcoin.",
+   "t": [
+    "GS3.SCI.03",
+    "GS3.ECO.05"
+   ],
+   "pages": [
+    25
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-67",
+   "n": 67,
+   "q": "Consider the following statements:",
+   "st": [
+    "New Development Bank has been set up by APEC.",
+    "The headquarters of New Development Bank is in Shanghai."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The BRICS countries set it up.",
+   "t": [
+    "GS2.IR.05"
+   ],
+   "pages": [
+    25
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-68",
+   "n": 68,
+   "q": "‘Gadgil Committee Report’ and ‘Kasturirangan Committee Report’, sometimes seen in the news, are related to",
+   "o": [
+    "constitutional reforms",
+    "Ganga Action Plan",
+    "linking of rivers",
+    "protection of Western Ghats"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Both advised which parts of the Western Ghats to protect.",
+   "t": [
+    "GS3.ENV.06",
+    "GS3.ENV.02"
+   ],
+   "pages": [
+    25
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-69",
+   "n": 69,
+   "q": "Consider the following:",
+   "st": [
+    "Calcutta Unitarian Committee",
+    "Tabernacle of New Dispensation",
+    "Indian Reform Association"
+   ],
+   "tail": "Keshab Chandra Sen is associated with the establishment of which of the above?",
+   "o": [
+    "1 and 3 only",
+    "2 and 3 only",
+    "3 only",
+    "1, 2 and 3"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Raja Rammohan Roy was behind the Unitarian Committee of the 1820s.",
+   "t": [
+    "GS1.MOD.03"
+   ],
+   "pages": [
+    25
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-70",
+   "n": 70,
+   "q": "Which of the following is not a member of ‘Gulf Cooperation Council’?",
+   "o": [
+    "Iran",
+    "Saudi Arabia",
+    "Oman",
+    "Kuwait"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The members are Saudi Arabia, UAE, Qatar, Kuwait, Oman and Bahrain.",
+   "t": [
+    "GS2.IR.02"
+   ],
+   "pages": [
+    27
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-71",
+   "n": 71,
+   "q": "What is/are the purpose/purposes of Government’s ‘Sovereign Gold Bond Scheme’ and ‘Gold Monetization Scheme’?",
+   "st": [
+    "To bring the idle gold lying with Indian households into the economy",
+    "To promote FDI in the gold and jewellery sector",
+    "To reduce India’s dependence on gold imports"
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The schemes have nothing to do with FDI.",
+   "t": [
+    "GS3.ECO.09",
+    "PRE.CUR.01"
+   ],
+   "pages": [
+    27
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-72",
+   "n": 72,
+   "q": "‘Belt and Road Initiative’ is sometimes mentioned in the news in the context of the affairs of",
+   "o": [
+    "African Union",
+    "Brazil",
+    "European Union",
+    "China"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "China announced it in 2013.",
+   "t": [
+    "GS2.IR.03"
+   ],
+   "pages": [
+    27
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-73",
+   "n": 73,
+   "q": "Pradhan Mantri MUDRA Yojana is aimed at",
+   "o": [
+    "bringing the small entrepreneurs into formal financial system",
+    "providing loans to poor farmers for cultivating particular crops",
+    "providing pensions to old and destitute persons",
+    "funding the voluntary organizations involved in the promotion of skill development and employment generation"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "It gives loans to very small businesses outside farming.",
+   "t": [
+    "GS3.ECO.03",
+    "PRE.CUR.01"
+   ],
+   "pages": [
+    27
+   ],
+   "ocrMatch": 0.97
+  },
+  {
+   "id": "P2016-GS1-74",
+   "n": 74,
+   "q": "In which of the following regions of India are shale gas resources found?",
+   "st": [
+    "Cambay Basin",
+    "Cauvery Basin",
+    "Krishna-Godavari Basin"
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 and 2 only",
+    "3 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "All three basins hold shale gas.",
+   "t": [
+    "GS1.GEO.12"
+   ],
+   "pages": [
+    27
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-75",
+   "n": 75,
+   "q": "‘Global Financial Stability Report’ is prepared by the",
+   "o": [
+    "European Central Bank",
+    "International Monetary Fund",
+    "International Bank for Reconstruction and Development",
+    "Organization for Economic Cooperation and Development"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The IMF brings it out twice a year.",
+   "t": [
+    "PRE.CUR.02",
+    "GS2.IR.05"
+   ],
+   "pages": [
+    27
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-76",
+   "n": 76,
+   "q": "Regarding ‘Atal Pension Yojana’, which of the following statements is/are correct?",
+   "st": [
+    "It is a minimum guaranteed pension scheme mainly targeted at unorganized sector workers.",
+    "Only one member of a family can join the scheme.",
+    "Same amount of pension is guaranteed for the spouse for life after subscriber’s death."
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "There is no limit of one member for each family.",
+   "t": [
+    "PRE.CUR.01",
+    "GS2.GOV.03"
+   ],
+   "pages": [
+    29
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-77",
+   "n": 77,
+   "q": "The term ‘Regional Comprehensive Economic Partnership’ often appears in the news in the context of the affairs of a group of countries known as",
+   "o": [
+    "G20",
+    "ASEAN",
+    "SCO",
+    "SAARC"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "RCEP is a trade pact between ASEAN and its partners.",
+   "t": [
+    "GS2.IR.02",
+    "GS3.ECO.09"
+   ],
+   "pages": [
+    29
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-78",
+   "n": 78,
+   "q": "On which of the following can you find the Bureau of Energy Efficiency Star Label?",
+   "st": [
+    "Ceiling fans",
+    "Electric geysers",
+    "Tubular fluorescent lamps"
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 and 2 only",
+    "3 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "All three were in the star label programme.",
+   "t": [
+    "GS3.ENV.07",
+    "GS3.SCI.01"
+   ],
+   "pages": [
+    29
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-79",
+   "n": 79,
+   "q": "India is an important member of the ‘International Thermonuclear Experimental Reactor’. If this experiment succeeds, what is the immediate advantage for India?",
+   "o": [
+    "It can use thorium in place of uranium for power generation",
+    "It can attain a global role in satellite navigation",
+    "It can drastically improve the efficiency of its fission reactors in power generation",
+    "It can build fusion reactors for power generation"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "ITER is testing power from nuclear fusion.",
+   "t": [
+    "GS3.SCI.07"
+   ],
+   "pages": [
+    29
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-80",
+   "n": 80,
+   "q": "In the context of the history of India, consider the following pairs: (Term — Description)",
+   "st": [
+    "Eripatti — Land, revenue from which was set apart for the maintenance of the village tank",
+    "Taniyurs — Villages donated to a single Brahmin or a group of Brahmins",
+    "Ghatikas — Colleges generally attached to the temples"
+   ],
+   "tail": "Which of the pairs given above is/are correctly matched?",
+   "o": [
+    "1 and 2",
+    "3 only",
+    "2 and 3",
+    "1 and 3"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Villages given to Brahmins were called brahmadeya. A taniyur was a large separate village.",
+   "t": [
+    "PRE.AHM.05",
+    "PRE.AHM.07"
+   ],
+   "pages": [
+    29
+   ],
+   "ocrMatch": 0.97
+  },
+  {
+   "id": "P2016-GS1-81",
+   "n": 81,
+   "q": "Consider the following statements:",
+   "st": [
+    "The International Solar Alliance was launched at the United Nations Climate Change Conference in 2015.",
+    "The Alliance includes all the member countries of the United Nations."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "In 2015 it was meant for sunny countries between the tropics.",
+   "t": [
+    "GS3.ENV.07",
+    "GS2.IR.05"
+   ],
+   "pages": [
+    31
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-82",
+   "n": 82,
+   "q": "‘European Stability Mechanism’, sometimes seen in the news, is an",
+   "o": [
+    "agency created by EU to deal with the impact of millions of refugees arriving from Middle East",
+    "agency of EU that provides financial assistance to eurozone countries",
+    "agency of EU to deal with all the bilateral and multilateral agreements on trade",
+    "agency of EU to deal with the conflicts arising among the member countries"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "It was set up in 2012 after the eurozone debt crisis.",
+   "t": [
+    "GS2.IR.02",
+    "GS3.ECO.09"
+   ],
+   "pages": [
+    31
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-83",
+   "n": 83,
+   "q": "Which of the following is/are the advantage/advantages of practising drip irrigation?",
+   "st": [
+    "Reduction in weed",
+    "Reduction in soil salinity",
+    "Reduction in soil erosion"
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 and 2 only",
+    "3 only",
+    "1 and 3 only",
+    "None of the above is an advantage of practising drip irrigation"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Salt can build up at the edge of the wet zone, so salinity is not reduced.",
+   "t": [
+    "GS3.AGR.01"
+   ],
+   "pages": [
+    31
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-84",
+   "n": 84,
+   "q": "Regarding ‘DigiLocker’, sometimes seen in the news, which of the following statements is/are correct?",
+   "st": [
+    "It is a digital locker system offered by the Government under Digital India Programme.",
+    "It allows you to access your e-documents irrespective of your physical location."
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Documents are kept online and can be opened anywhere.",
+   "t": [
+    "GS2.GOV.08",
+    "PRE.CUR.01"
+   ],
+   "pages": [
+    31
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-85",
+   "n": 85,
+   "q": "Recently, linking of which of the following rivers was undertaken?",
+   "o": [
+    "Cauvery and Tungabhadra",
+    "Godavari and Krishna",
+    "Mahanadi and Sone",
+    "Narmada and Tapti"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Andhra Pradesh linked them in 2015 through the Pattiseema project.",
+   "t": [
+    "GS1.GEO.09",
+    "GS3.AGR.01"
+   ],
+   "pages": [
+    31
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-86",
+   "n": 86,
+   "q": "In the cities of our country, which among the following atmospheric gases are normally considered in calculating the value of Air Quality Index?",
+   "st": [
+    "Carbon dioxide",
+    "Carbon monoxide",
+    "Nitrogen dioxide",
+    "Sulfur dioxide",
+    "Methane"
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1, 2 and 3 only",
+    "2, 3 and 4 only",
+    "1, 4 and 5 only",
+    "1, 2, 3, 4 and 5"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Carbon dioxide and methane are not among the eight pollutants in the index.",
+   "t": [
+    "GS3.ENV.03"
+   ],
+   "pages": [
+    33
+   ],
+   "ocrMatch": 0.97
+  },
+  {
+   "id": "P2016-GS1-87",
+   "n": 87,
+   "q": "With reference to ‘Astrosat’, the astronomical observatory launched by India, which of the following statements is/are correct?",
+   "st": [
+    "Other than USA and Russia, India is the only country to have launched a similar observatory into space.",
+    "Astrosat is a 2000 kg satellite placed in an orbit at 1650 km above the surface of the Earth."
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Japan and Europe have also launched one, and Astrosat is about 1,515 kg at 650 km.",
+   "t": [
+    "GS3.SCI.04"
+   ],
+   "pages": [
+    33
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-88",
+   "n": 88,
+   "q": "With reference to the economic history of medieval India, the term ‘Araghatta’ refers to",
+   "o": [
+    "bonded labour",
+    "land grants made to military officers",
+    "waterwheel used in the irrigation of land",
+    "wasteland converted to cultivated land"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "It was a wheel with pots that lifted water from a well.",
+   "t": [
+    "PRE.AHM.05",
+    "PRE.AHM.06"
+   ],
+   "pages": [
+    33
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-89",
+   "n": 89,
+   "q": "With reference to the cultural history of India, the memorizing of chronicles, dynastic histories and epic tales was the profession of who of the following?",
+   "o": [
+    "Shramana",
+    "Parivraajaka",
+    "Agrahaarika",
+    "Maagadha"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The Sutas and Magadhas were bards and keepers of chronicles.",
+   "t": [
+    "GS1.ART.09",
+    "PRE.AHM.02"
+   ],
+   "pages": [
+    33
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-90",
+   "n": 90,
+   "q": "Recently, for the first time in our country, which of the following States has declared a particular butterfly as ‘State Butterfly’?",
+   "o": [
+    "Arunachal Pradesh",
+    "Himachal Pradesh",
+    "Karnataka",
+    "Maharashtra"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Maharashtra chose the Blue Mormon in 2015.",
+   "t": [
+    "PRE.ENV.01",
+    "PRE.CUR.03"
+   ],
+   "pages": [
+    33
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-91",
+   "n": 91,
+   "q": "Consider the following statements: The Mangalyaan launched by ISRO",
+   "st": [
+    "is also called the Mars Orbiter Mission",
+    "made India the second country to have a spacecraft orbit the Mars after USA",
+    "made India the only country to be successful in making its spacecraft orbit the Mars in its very first attempt"
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 and 3 only",
+    "1 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The Soviet Union and Europe’s space agency had reached Mars orbit earlier.",
+   "t": [
+    "GS3.SCI.04"
+   ],
+   "pages": [
+    35
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-92",
+   "n": 92,
+   "q": "What was the main reason for the split in the Indian National Congress at Surat in 1907?",
+   "o": [
+    "Introduction of communalism into Indian politics by Lord Minto",
+    "Extremists’ lack of faith in the capacity of the moderates to negotiate with the British Government",
+    "Foundation of Muslim League",
+    "Aurobindo Ghosh’s inability to be elected as the President of the Indian National Congress"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The two sides differed on methods and on how far to trust talks with the British.",
+   "t": [
+    "GS1.MOD.06"
+   ],
+   "pages": [
+    35
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-93",
+   "n": 93,
+   "q": "The plan of Sir Stafford Cripps envisaged that after the Second World War",
+   "o": [
+    "India should be granted complete independence",
+    "India should be partitioned into two before granting independence",
+    "India should be made a republic with the condition that she will join the Commonwealth",
+    "India should be given Dominion status"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The offer of 1942 was Dominion status after the war.",
+   "t": [
+    "GS1.MOD.09",
+    "GS1.MOD.12"
+   ],
+   "pages": [
+    35
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-94",
+   "n": 94,
+   "q": "Consider the following pairs: (Famous place — Region)",
+   "st": [
+    "Bodhgaya — Baghelkhand",
+    "Khajuraho — Bundelkhand",
+    "Shirdi — Vidarbha",
+    "Nasik (Nashik) — Malwa",
+    "Tirupati — Rayalaseema"
+   ],
+   "tail": "Which of the pairs given above are correctly matched?",
+   "o": [
+    "1, 2 and 4",
+    "2, 3, 4 and 5",
+    "2 and 5 only",
+    "1, 3, 4 and 5"
+   ],
+   "a": 2,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "Bodhgaya is in Magadh, and Shirdi and Nashik are in the north and west of Maharashtra.",
+   "t": [
+    "GS1.GEO.16",
+    "GS1.ART.12"
+   ],
+   "pages": [
+    35
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-95",
+   "n": 95,
+   "q": "The Parliament of India acquires the power to legislate on any item in the State List in the national interest if a resolution to that effect is passed by the",
+   "o": [
+    "Lok Sabha by a simple majority of its total membership",
+    "Lok Sabha by a majority of not less than two-thirds of its total membership",
+    "Rajya Sabha by a simple majority of its total membership",
+    "Rajya Sabha by a majority of not less than two-thirds of its members present and voting"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "This is Article 249.",
+   "t": [
+    "GS2.CON.06",
+    "GS2.STR.01"
+   ],
+   "pages": [
+    35
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-96",
+   "n": 96,
+   "q": "Recently, which of the following States has explored the possibility of constructing an artificial inland port to be connected to sea by a long navigational channel?",
+   "o": [
+    "Andhra Pradesh",
+    "Chhattisgarh",
+    "Karnataka",
+    "Rajasthan"
+   ],
+   "a": 3,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The port was planned at Jalore, with a channel from the Gulf of Kutch.",
+   "t": [
+    "GS3.ECO.11",
+    "PRE.CUR.03"
+   ],
+   "pages": [
+    37
+   ],
+   "ocrMatch": 0.95
+  },
+  {
+   "id": "P2016-GS1-97",
+   "n": 97,
+   "q": "With reference to the Agreement at the UNFCCC Meeting in Paris in 2015, which of the following statements is/are correct?",
+   "st": [
+    "The Agreement was signed by all the member countries of the UN and it will go into effect in 2017.",
+    "The Agreement aims to limit the greenhouse gas emissions so that the rise in average global temperature by the end of this century does not exceed 2 °C or even 1.5 °C above pre-industrial levels.",
+    "Developed countries acknowledged their historical responsibility in global warming and committed to donate $ 1000 billion a year from 2020 to help developing countries to cope with climate change."
+   ],
+   "tail": "Select the correct answer using the code given below.",
+   "o": [
+    "1 and 3 only",
+    "2 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The promise was $100 billion a year, and not every UN member had signed.",
+   "t": [
+    "GS3.ENV.04"
+   ],
+   "pages": [
+    37
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-98",
+   "n": 98,
+   "q": "Consider the following statements:",
+   "st": [
+    "The Sustainable Development Goals were first proposed in 1972 by a global think tank called the ‘Club of Rome’.",
+    "The Sustainable Development Goals have to be achieved by 2030."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The goals came out of the Rio+20 meeting of 2012.",
+   "t": [
+    "GS3.ENV.04",
+    "PRE.CUR.04"
+   ],
+   "pages": [
+    37
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-99",
+   "n": 99,
+   "q": "A recent movie titled The Man Who Knew Infinity is based on the biography of",
+   "o": [
+    "S. Ramanujan",
+    "S. Chandrasekhar",
+    "S. N. Bose",
+    "C. V. Raman"
+   ],
+   "a": 0,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The mathematician worked with G. H. Hardy at Cambridge.",
+   "t": [
+    "PRE.CUR.04",
+    "GS3.SCI.02"
+   ],
+   "pages": [
+    37
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "P2016-GS1-100",
+   "n": 100,
+   "q": "Consider the following statements:",
+   "st": [
+    "The minimum age prescribed for any person to be a member of Panchayat is 25 years.",
+    "A Panchayat reconstituted after premature dissolution continues only for the remainder period."
+   ],
+   "tail": "Which of the statements given above is/are correct?",
+   "o": [
+    "1 only",
+    "2 only",
+    "Both 1 and 2",
+    "Neither 1 nor 2"
+   ],
+   "a": 1,
+   "ans": {
+    "by": "official",
+    "source": "UPSC final answer key, CSE Prelims 2016 GS I, Series A"
+   },
+   "x": "The minimum age is 21 years, under Article 243F.",
+   "t": [
+    "GS2.STR.07"
+   ],
+   "pages": [
+    37
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

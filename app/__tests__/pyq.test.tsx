@@ -60,6 +60,7 @@ test('topic lookup and counts', () => {
 
 test('past papers screen: pick first, then the answer and its source', async () => {
   await render(<Pyq />);
+  await fireEvent.press(screen.getByText('By year'));
   await fireEvent.press(screen.getByLabelText(/^Q1:/));
   expect(screen.getByText('Pick one before you see the answer.')).toBeTruthy();
   await fireEvent.press(screen.getByLabelText('Option a'));

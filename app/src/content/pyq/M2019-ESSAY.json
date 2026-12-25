@@ -1,0 +1,139 @@
+{
+ "id": "M2019-ESSAY",
+ "stage": "mains",
+ "year": 2019,
+ "paper": "ESSAY",
+ "exam": "Civil Services (Main) Examination, 2019",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/essay-6-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2019-ESSAY-1",
+   "n": 1,
+   "section": "A",
+   "q": "Wisdom finds truth",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-ESSAY-2",
+   "n": 2,
+   "section": "A",
+   "q": "Values are not what humanity is, but what humanity ought to be",
+   "t": [
+    "ESSAY.TH.02",
+    "ESSAY.TH.09"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-ESSAY-3",
+   "n": 3,
+   "section": "A",
+   "q": "Best for an individual is not necessarily best for the society",
+   "t": [
+    "ESSAY.TH.02",
+    "ESSAY.TH.03"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-ESSAY-4",
+   "n": 4,
+   "section": "A",
+   "q": "Courage to accept and dedication to improve are two keys to success",
+   "t": [
+    "ESSAY.TH.02"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-ESSAY-5",
+   "n": 5,
+   "section": "B",
+   "q": "South Asian societies are woven not around the state, but around their plural cultures and plural identities",
+   "t": [
+    "ESSAY.TH.03"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-ESSAY-6",
+   "n": 6,
+   "section": "B",
+   "q": "Neglect of primary health care and education in India are reasons for its backwardness",
+   "t": [
+    "ESSAY.TH.05",
+    "ESSAY.TH.09"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-ESSAY-7",
+   "n": 7,
+   "section": "B",
+   "q": "Biased media is a real threat to Indian democracy",
+   "t": [
+    "ESSAY.TH.04"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2019-ESSAY-8",
+   "n": 8,
+   "section": "B",
+   "q": "Rise of Artificial Intelligence: the threat of jobless future or better job opportunities through reskilling and upskilling",
+   "t": [
+    "ESSAY.TH.06",
+    "ESSAY.TH.05"
+   ],
+   "marks": 125,
+   "words": 1200,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

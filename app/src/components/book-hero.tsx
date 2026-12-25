@@ -1,12 +1,14 @@
 import { router } from 'expo-router';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { DeckRow } from '@/components/slides';
 import { Button, Row, T } from '@/components/ui';
 import { GROUPS, READ_KEY, sectionsIn, type ReadState } from '@/content/books';
 import { useDecks } from '@/content/decks';
 import { LAST_KEY, nextGroup, nextStep, PATH } from '@/core/book-plan';
+import { minutesOf, PLACE_KEY, startLine, type Place } from '@/core/listen';
 import { useKV } from '@/data/kv';
+import { canListen, isLive, listenTo, useNow } from '@/data/narrator';
 import { radius, space, usePalette } from '@/theme/tokens';
 
 /**
@@ -18,6 +20,8 @@ export function BookHero({ subject, slides = true }: { subject?: string; /** The
   const p = usePalette();
   const [read] = useKV<ReadState>(READ_KEY, {});
   const [last] = useKV<string | null>(LAST_KEY, null);
+  const [heard] = useKV<Place | null>(PLACE_KEY, null);
+  const now = useNow();
   const decks = useDecks();
   const s = nextStep(read, last);
   if (!s || (subject && s.subject.id !== subject)) return null;
@@ -56,7 +60,21 @@ export function BookHero({ subject, slides = true }: { subject?: string; /** The
           label={started ? `Continue: ${GROUPS.find((x) => x.id === g)!.title}` : 'Start this unit'}
           onPress={() => router.push({ pathname: '/unit/[id]', params: { id: u.id, g } })}
         />
-        <T v="note" color={soft} style={{ marginTop: space.md, textAlign: 'center' }}>
+        {canListen() ? (
+          // The same unit for the ears: a commute or a walk still moves the book on. Quiet, so the saffron button stays the one next step.
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => {
+              listenTo(u.id);
+              router.push({ pathname: '/listen', params: { unit: u.id } });
+            }}
+            style={({ pressed }) => ({ minHeight: 48, justifyContent: 'center', marginTop: space.xs, opacity: pressed ? 0.7 : 1 })}>
+            <T v="h3" color={p.onBand} style={{ textAlign: 'center' }}>
+              {isLive(now) && now.unit === u.id ? 'Listening: open the player' : startLine(u.id, heard) ? 'Carry on listening' : `Listen instead, ${minutesOf(u)} min`}
+            </T>
+          </Pressable>
+        ) : null}
+        <T v="note" color={soft} style={{ marginTop: canListen() ? 0 : space.md, textAlign: 'center' }}>
           Unit {PATH.indexOf(s) + 1} of {PATH.length}
         </T>
       </View>

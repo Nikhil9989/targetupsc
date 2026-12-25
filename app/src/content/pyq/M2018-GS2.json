@@ -1,0 +1,312 @@
+{
+ "id": "M2018-GS2",
+ "stage": "mains",
+ "year": 2018,
+ "paper": "GS2",
+ "exam": "Civil Services (Main) Examination, 2018",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-14-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2018-GS2-1",
+   "n": 1,
+   "q": "In the light of recent controversy regarding the use of Electronic Voting Machines (EVM), what are the challenges before the Election Commission of India to ensure the trustworthiness of elections in India?",
+   "t": [
+    "GS2.STR.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS2-2",
+   "n": 2,
+   "q": "Whether National Commission for Scheduled Castes (NCSC) can enforce the implementation of constitutional reservation for the Scheduled Castes in the religious minority institutions? Examine.",
+   "t": [
+    "GS2.STR.09"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Examine",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS2-3",
+   "n": 3,
+   "q": "Under what circumstances can the Financial Emergency be proclaimed by the President of India? What consequences follow when such a declaration remains in force?",
+   "t": [
+    "GS2.CON.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS2-4",
+   "n": 4,
+   "q": "Why do you think the committees are considered to be useful for parliamentary work? Discuss, in this context, the role of the Estimates Committee.",
+   "t": [
+    "GS2.STR.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS2-5",
+   "n": 5,
+   "q": "“The Comptroller and Auditor General (CAG) has a very vital role to play.” Explain how this is reflected in the method and terms of his appointment as well as the range of powers he can exercise.",
+   "t": [
+    "GS2.STR.09"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS2-6",
+   "n": 6,
+   "q": "“Policy contradictions among various competing sectors and stakeholders have resulted in inadequate ‘protection and prevention of degradation’ to environment.” Comment with relevant illustrations.",
+   "t": [
+    "GS2.GOV.01",
+    "GS3.ENV.06"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS2-7",
+   "n": 7,
+   "q": "Appropriate local community-level healthcare intervention is a prerequisite to achieve ‘Health for All’ in India. Explain.",
+   "t": [
+    "GS2.GOV.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS2-8",
+   "n": 8,
+   "q": "E-governance is not only about utilization of the power of new technology, but also much about critical importance of the ‘use value’ of information. Explain.",
+   "t": [
+    "GS2.GOV.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS2-9",
+   "n": 9,
+   "q": "“India’s relations with Israel have, of late, acquired a depth and diversity, which cannot be rolled back.” Discuss.",
+   "t": [
+    "GS2.IR.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS2-10",
+   "n": 10,
+   "q": "A number of outside powers have entrenched themselves in Central Asia, which is a zone of interest to India. Discuss the implications, in this context, of India’s joining the Ashgabat Agreement, 2018.",
+   "t": [
+    "GS2.IR.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS2-11",
+   "n": 11,
+   "q": "Whether the Supreme Court Judgement (July 2018) can settle the political tussle between the Lt. Governor and elected government of Delhi? Examine.",
+   "t": [
+    "GS2.CON.06"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Examine",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS2-12",
+   "n": 12,
+   "q": "How far do you agree with the view that tribunals curtail the jurisdiction of ordinary courts? In view of the above, discuss the constitutional validity and competency of the tribunals in India.",
+   "t": [
+    "GS2.STR.06",
+    "GS2.STR.05"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS2-13",
+   "n": 13,
+   "q": "India and USA are two large democracies. Examine the basic tenets on which the two political systems are based.",
+   "t": [
+    "GS2.CON.08"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Examine",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS2-14",
+   "n": 14,
+   "q": "How is the Finance Commission of India constituted? What do you know about the terms of reference of the recently constituted Finance Commission? Discuss.",
+   "t": [
+    "GS2.STR.09"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS2-15",
+   "n": 15,
+   "q": "Assess the importance of the Panchayat system in India as a part of local government. Apart from government grants, what sources the Panchayats can look out for financing developmental projects?",
+   "t": [
+    "GS2.STR.07"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Assess",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS2-16",
+   "n": 16,
+   "q": "Multiplicity of various commissions for the vulnerable sections of the society leads to problems of overlapping jurisdiction and duplication of functions. Is it better to merge all commissions into an umbrella Human Rights Commission? Argue your case.",
+   "t": [
+    "GS2.STR.10",
+    "GS2.GOV.04"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Argue",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS2-17",
+   "n": 17,
+   "q": "How far do you agree with the view that the focus on lack of availability of food as the main cause of hunger takes the attention away from ineffective human development policies in India?",
+   "t": [
+    "GS2.GOV.07"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS2-18",
+   "n": 18,
+   "q": "The Citizens’ Charter is an ideal instrument of organizational transparency and accountability, but it has its own limitations. Identify the limitations and suggest measures for greater effectiveness of the Citizens’ Charter.",
+   "t": [
+    "GS2.GOV.08"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Identify",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS2-19",
+   "n": 19,
+   "q": "What are the key areas of reform if the WTO has to survive in the present context of ‘Trade War’, especially keeping in mind the interest of India?",
+   "t": [
+    "GS2.IR.05"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS2-20",
+   "n": 20,
+   "q": "In what ways would the ongoing US-Iran Nuclear Pact Controversy affect the national interest of India? How should India respond to this situation?",
+   "t": [
+    "GS2.IR.03"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

@@ -102,7 +102,7 @@ describe('what a round covers', () => {
   test('drills pick by topic or by question type', () => {
     const byTopic = buildDrill({ topics: ['GS1.GEO.16'], label: 'Drill' });
     expect(byTopic.items.every((i) => i.k === 'mcq' && i.q.t.includes('GS1.GEO.16'))).toBe(true);
-    expect(byTopic.items.length).toBe(2);
+    expect(byTopic.items.length).toBe(Math.min(10, BANK.filter((q) => q.t.includes('GS1.GEO.16')).length));
     const byType = buildDrill({ ty: 'data', label: 'Data' });
     expect(byType.items.length).toBeGreaterThan(0);
     expect(byType.items.every((i) => i.k === 'mcq' && qType(i.q) === 'data')).toBe(true);

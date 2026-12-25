@@ -1,0 +1,469 @@
+{
+ "id": "M2019-PSIR1",
+ "stage": "mains",
+ "year": 2019,
+ "paper": "PSIR1",
+ "exam": "Civil Services (Main) Examination, 2019",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/political-science-and-ir-paper-i-3-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2019-PSIR1-1a",
+   "n": 1,
+   "part": "a",
+   "section": "A",
+   "q": "Resurgence of political theory.",
+   "t": [
+    "PSIR1.A.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-1b",
+   "n": 1,
+   "part": "b",
+   "section": "A",
+   "q": "Pluralist theory of the State.",
+   "t": [
+    "PSIR1.A.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-1c",
+   "n": 1,
+   "part": "c",
+   "section": "A",
+   "q": "End of Ideology debate.",
+   "t": [
+    "PSIR1.A.08",
+    "PSIR1.A.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-1d",
+   "n": 1,
+   "part": "d",
+   "section": "A",
+   "q": "Deliberative democracy.",
+   "t": [
+    "PSIR1.A.06"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-1e",
+   "n": 1,
+   "part": "e",
+   "section": "A",
+   "q": "M.K. Gandhi’s concept of Swaraj.",
+   "t": [
+    "PSIR1.A.10"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-2a",
+   "n": 2,
+   "part": "a",
+   "section": "A",
+   "q": "Explain Aristotle’s critique of Plato’s Idealism.",
+   "t": [
+    "PSIR1.A.11"
+   ],
+   "marks": 20,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-2b",
+   "n": 2,
+   "part": "b",
+   "section": "A",
+   "q": "Examine communitarian perspectives on justice.",
+   "t": [
+    "PSIR1.A.03"
+   ],
+   "marks": 15,
+   "directive": "Examine",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-2c",
+   "n": 2,
+   "part": "c",
+   "section": "A",
+   "q": "Compare negative and positive concepts of liberty.",
+   "t": [
+    "PSIR1.A.04"
+   ],
+   "marks": 15,
+   "directive": "Compare",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-3a",
+   "n": 3,
+   "part": "a",
+   "section": "A",
+   "q": "According to Gramsci, ‘hegemony is primarily based on the organisation of consent.’ Comment.",
+   "t": [
+    "PSIR1.A.11",
+    "PSIR1.A.07"
+   ],
+   "marks": 20,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-3b",
+   "n": 3,
+   "part": "b",
+   "section": "A",
+   "q": "Discuss Kautilya’s views on the elements of the State.",
+   "t": [
+    "PSIR1.A.09"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-3c",
+   "n": 3,
+   "part": "c",
+   "section": "A",
+   "q": "Distinguish between liberal feminism and radical feminism.",
+   "t": [
+    "PSIR1.A.08"
+   ],
+   "marks": 15,
+   "directive": "Distinguish",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-4a",
+   "n": 4,
+   "part": "a",
+   "section": "A",
+   "q": "Critically examine Hannah Arendt’s conceptual triad of labour, work and action.",
+   "t": [
+    "PSIR1.A.11"
+   ],
+   "marks": 20,
+   "directive": "Critically examine",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-4b",
+   "n": 4,
+   "part": "b",
+   "section": "A",
+   "q": "Discuss the doctrine of ‘rights as trumps’.",
+   "t": [
+    "PSIR1.A.05"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-4c",
+   "n": 4,
+   "part": "c",
+   "section": "A",
+   "q": "What is the contemporary relevance of Marxism?",
+   "t": [
+    "PSIR1.A.08"
+   ],
+   "marks": 15,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-5a",
+   "n": 5,
+   "part": "a",
+   "section": "B",
+   "q": "Unity and integrity of India was perhaps the single uppermost factor in the minds of the Constitution makers. Comment.",
+   "t": [
+    "PSIR1.B.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-5b",
+   "n": 5,
+   "part": "b",
+   "section": "B",
+   "q": "Dalit perspective on Indian national movement. Discuss.",
+   "t": [
+    "PSIR1.B.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-5c",
+   "n": 5,
+   "part": "c",
+   "section": "B",
+   "q": "Despite constitutional mandate the Inter-State Council has not come of age. Discuss.",
+   "t": [
+    "PSIR1.B.09"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-5d",
+   "n": 5,
+   "part": "d",
+   "section": "B",
+   "q": "Political decentralization has not been matched by administrative decentralization at the grass roots level. Explain",
+   "t": [
+    "PSIR1.B.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-5e",
+   "n": 5,
+   "part": "e",
+   "section": "B",
+   "q": "Write short note on the significance of Chipko Movement.",
+   "t": [
+    "PSIR1.B.13"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-6a",
+   "n": 6,
+   "part": "a",
+   "section": "B",
+   "q": "National movement in India was anti-imperialist and increasingly radical in its socio-economic and political programmes. Discuss.",
+   "t": [
+    "PSIR1.B.01"
+   ],
+   "marks": 20,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-6b",
+   "n": 6,
+   "part": "b",
+   "section": "B",
+   "q": "What has been the political fallout of the Green Revolution in India? Explain.",
+   "t": [
+    "PSIR1.B.10"
+   ],
+   "marks": 15,
+   "directive": "Explain",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-6c",
+   "n": 6,
+   "part": "c",
+   "section": "B",
+   "q": "The changing socio-economic profile of our legislators does not augur well for the health of Indian democracy. Comment.",
+   "t": [
+    "PSIR1.B.12"
+   ],
+   "marks": 15,
+   "directive": "Comment",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-7a",
+   "n": 7,
+   "part": "a",
+   "section": "B",
+   "q": "Development has overshadowed the influence of caste in electoral behaviour in recent elections. Discuss.",
+   "t": [
+    "PSIR1.B.11",
+    "PSIR1.B.12"
+   ],
+   "marks": 20,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-7b",
+   "n": 7,
+   "part": "b",
+   "section": "B",
+   "q": "The Comptroller and Auditor-General of India enhances the accountability of the Government and serves as the watchdog of the finances of the Government. Explain.",
+   "t": [
+    "PSIR1.B.08"
+   ],
+   "marks": 15,
+   "directive": "Explain",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-7c",
+   "n": 7,
+   "part": "c",
+   "section": "B",
+   "q": "Discuss, in brief, the role of the National Commission for women. Do you think it is a toothless organization?",
+   "t": [
+    "PSIR1.B.08"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-8a",
+   "n": 8,
+   "part": "a",
+   "section": "B",
+   "q": "“The basic structure doctrine is implicit in the Indian Constitution; the Supreme Court has only given it an explicit form.” Comment.",
+   "t": [
+    "PSIR1.B.04"
+   ],
+   "marks": 20,
+   "directive": "Comment",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-8b",
+   "n": 8,
+   "part": "b",
+   "section": "B",
+   "q": "Prime Minister’s Office (PMO) has emerged as the most powerful institution in India. Discuss.",
+   "t": [
+    "PSIR1.B.05"
+   ],
+   "marks": 15,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  },
+  {
+   "id": "M2019-PSIR1-8c",
+   "n": 8,
+   "part": "c",
+   "section": "B",
+   "q": "Comment on the relevance of the Directive Principles of State Policy in an era of liberalization and globalization.",
+   "t": [
+    "PSIR1.B.04"
+   ],
+   "marks": 15,
+   "directive": "Comment",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1
+  }
+ ]
+}

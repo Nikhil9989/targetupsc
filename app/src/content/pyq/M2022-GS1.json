@@ -1,0 +1,314 @@
+{
+ "id": "M2022-GS1",
+ "stage": "mains",
+ "year": 2022,
+ "paper": "GS1",
+ "exam": "Civil Services (Main) Examination, 2022",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-i-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2022-GS1-1",
+   "n": 1,
+   "q": "How will you explain that medieval Indian temple sculptures represent the social life of those days?",
+   "t": [
+    "GS1.ART.04"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS1-2",
+   "n": 2,
+   "q": "Why did the armies of the British East India Company — mostly comprising of Indian soldiers — win consistently against the more numerous and better equipped armies of the then Indian rulers? Give reasons.",
+   "t": [
+    "GS1.MOD.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS1-3",
+   "n": 3,
+   "q": "Why was there a sudden spurt in famines in colonial India since the mid-eighteenth century? Give reasons.",
+   "t": [
+    "GS1.MOD.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS1-4",
+   "n": 4,
+   "q": "Describe the characteristics and types of primary rocks.",
+   "t": [
+    "GS1.GEO.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Describe",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS1-5",
+   "n": 5,
+   "q": "Discuss the meaning of colour-coded weather warnings for cyclone prone areas given by India Meteorological Department.",
+   "t": [
+    "GS1.GEO.03",
+    "GS3.DM.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS1-6",
+   "n": 6,
+   "q": "Discuss the natural resource potentials of ‘Deccan Trap’.",
+   "t": [
+    "GS1.GEO.12",
+    "GS1.GEO.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS1-7",
+   "n": 7,
+   "q": "Examine the potential of wind energy in India and explain the reasons for their limited spatial spread.",
+   "t": [
+    "GS1.GEO.12",
+    "GS3.ENV.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Examine",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS1-8",
+   "n": 8,
+   "q": "Explore and evaluate the impact of ‘Work From Home’ on family relationships.",
+   "t": [
+    "GS1.SOC.12"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS1-9",
+   "n": 9,
+   "q": "How is the growth of Tier 2 cities related to the rise of a new middle class with an emphasis on the culture of consumption?",
+   "t": [
+    "GS1.SOC.05",
+    "GS1.SOC.06"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS1-10",
+   "n": 10,
+   "q": "Given the diversities among tribal communities in India, in which specific contexts should they be considered as a single category?",
+   "t": [
+    "GS1.SOC.13"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS1-11",
+   "n": 11,
+   "q": "The political and administrative reorganization of states and territories has been a continuous ongoing process since the mid-nineteenth century. Discuss with examples.",
+   "t": [
+    "GS1.POST.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS1-12",
+   "n": 12,
+   "q": "Discuss the main contributions of Gupta period and Chola period to Indian heritage and culture.",
+   "t": [
+    "GS1.ART.04",
+    "PRE.AHM.04",
+    "PRE.AHM.05"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS1-13",
+   "n": 13,
+   "q": "Discuss the significance of the lion and bull figures in Indian mythology, art and architecture.",
+   "t": [
+    "GS1.ART.02",
+    "GS1.ART.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS1-14",
+   "n": 14,
+   "q": "What are the forces that influence ocean currents? Describe their role in fishing industry of the world.",
+   "t": [
+    "GS1.GEO.06"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Describe",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS1-15",
+   "n": 15,
+   "q": "Describing the distribution of rubber producing countries, indicate the major environmental issues faced by them.",
+   "t": [
+    "GS1.GEO.14"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS1-16",
+   "n": 16,
+   "q": "Mention the significance of straits and isthmus in international trade.",
+   "t": [
+    "GS1.GEO.16"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS1-17",
+   "n": 17,
+   "q": "Troposphere is a very significant atmospheric layer that determines weather processes. How?",
+   "t": [
+    "GS1.GEO.04"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS1-18",
+   "n": 18,
+   "q": "Analyse the salience of ‘sect’ in Indian society vis-a-vis caste, region and religion.",
+   "t": [
+    "GS1.SOC.01",
+    "GS1.SOC.11"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Analyse",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS1-19",
+   "n": 19,
+   "q": "Are tolerance, assimilation and pluralism the key elements in the making of an Indian form of secularism? Justify your answer.",
+   "t": [
+    "GS1.SOC.10"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Justify",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2022-GS1-20",
+   "n": 20,
+   "q": "Elucidate the relationship between globalization and new technology in a world of scarce resources, with special reference to India.",
+   "t": [
+    "GS1.SOC.06"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Elucidate",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

@@ -1,0 +1,308 @@
+{
+ "id": "M2018-GS3",
+ "stage": "mains",
+ "year": 2018,
+ "paper": "GS3",
+ "exam": "Civil Services (Main) Examination, 2018",
+ "source": {
+  "url": "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iii-6-1.pdf",
+  "publisher": "UPSC",
+  "note": "Question text transcribed from the official scan; check the PDF if anything looks off."
+ },
+ "answers": "none",
+ "questions": [
+  {
+   "id": "M2018-GS3-1",
+   "n": 1,
+   "q": "“Access to affordable, reliable, sustainable and modern energy is the sine qua non to achieve Sustainable Development Goals (SDGs).” Comment on the progress made in India in this regard.",
+   "t": [
+    "GS3.ECO.11",
+    "GS3.ENV.07"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS3-2",
+   "n": 2,
+   "q": "Comment on the important changes introduced in respect of the Long-term Capital Gains Tax (LCGT) and Dividend Distribution Tax (DDT) in the Union Budget for 2018-2019.",
+   "t": [
+    "GS3.ECO.08"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Comment",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS3-3",
+   "n": 3,
+   "q": "What do you mean by Minimum Support Price (MSP)? How will MSP rescue the farmers from the low income trap?",
+   "t": [
+    "GS3.AGR.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS3-4",
+   "n": 4,
+   "q": "Examine the role of supermarkets in supply chain management of fruits, vegetables and food items. How do they eliminate number of intermediaries?",
+   "t": [
+    "GS3.AGR.05"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Examine",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS3-5",
+   "n": 5,
+   "q": "Discuss the work of ‘Bose-Einstein Statistics’ done by Prof. Satyendra Nath Bose and show how it revolutionized the field of Physics.",
+   "t": [
+    "GS3.SCI.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Discuss",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS3-6",
+   "n": 6,
+   "q": "What are the impediments in disposing the huge quantities of discarded solid wastes which are continuously being generated? How do we remove safely the toxic wastes that have been accumulating in our habitable environment?",
+   "t": [
+    "GS3.ENV.03"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS3-7",
+   "n": 7,
+   "q": "What is wetland? Explain the Ramsar concept of ‘wise use’ in the context of wetland conservation. Cite two examples of Ramsar sites from India.",
+   "t": [
+    "GS3.ENV.02"
+   ],
+   "marks": 10,
+   "words": 150,
+   "directive": "Explain",
+   "pages": [
+    2
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS3-8",
+   "n": 8,
+   "q": "Sikkim is the first ‘Organic State’ in India. What are the ecological and economical benefits of Organic State?",
+   "t": [
+    "PRE.ENV.03",
+    "GS3.AGR.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS3-9",
+   "n": 9,
+   "q": "The China-Pakistan Economic Corridor (CPEC) is viewed as a cardinal subset of China’s larger ‘One Belt One Road’ initiative. Give a brief description of CPEC and enumerate the reasons why India has distanced itself from the same.",
+   "t": [
+    "GS3.SEC.02",
+    "GS2.IR.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS3-10",
+   "n": 10,
+   "q": "Left Wing Extremism (LWE) is showing a downward trend, but still affects many parts of the country. Briefly explain the Government of India’s approach to counter the challenges posed by LWE.",
+   "t": [
+    "GS3.SEC.01"
+   ],
+   "marks": 10,
+   "words": 150,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS3-11",
+   "n": 11,
+   "q": "How are the principles followed by the NITI Aayog different from those followed by the erstwhile Planning Commission in India?",
+   "t": [
+    "GS3.ECO.02"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS3-12",
+   "n": 12,
+   "q": "How would the recent phenomena of protectionism and currency manipulations in world trade affect macroeconomic stability of India?",
+   "t": [
+    "GS3.ECO.09"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS3-13",
+   "n": 13,
+   "q": "Assess the role of National Horticulture Mission (NHM) in boosting the production, productivity and income of horticulture farms. How far has it succeeded in increasing the income of farmers?",
+   "t": [
+    "GS3.AGR.02"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Assess",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS3-14",
+   "n": 14,
+   "q": "How has the emphasis on certain crops brought about changes in cropping patterns in recent past? Elaborate the emphasis on millets production and consumption.",
+   "t": [
+    "GS3.AGR.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Elaborate",
+   "pages": [
+    3
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS3-15",
+   "n": 15,
+   "q": "Why is there so much activity in the field of biotechnology in our country? How has this activity benefitted the field of biopharma?",
+   "t": [
+    "GS3.SCI.05"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS3-16",
+   "n": 16,
+   "q": "With growing energy needs should India keep on expanding its nuclear energy programme? Discuss the facts and fears associated with nuclear energy.",
+   "t": [
+    "GS3.SCI.07"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Discuss",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 0.94
+  },
+  {
+   "id": "M2018-GS3-17",
+   "n": 17,
+   "q": "How does biodiversity vary in India? How is the Biological Diversity Act, 2002 helpful in conservation of flora and fauna?",
+   "t": [
+    "GS3.ENV.02"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS3-18",
+   "n": 18,
+   "q": "Describe various measures taken in India for Disaster Risk Reduction (DRR) before and after signing ‘Sendai Framework for DRR (2015-2030)’. How is this framework different from ‘Hyogo Framework for Action, 2005’?",
+   "t": [
+    "GS3.DM.01"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Describe",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS3-19",
+   "n": 19,
+   "q": "Data security has assumed significant importance in the digitized world due to rising cyber crimes. The Justice B. N. Srikrishna Committee Report addresses issues related to data security. What, in your view, are the strengths and weaknesses of the Report relating to protection of personal data in cyber space?",
+   "t": [
+    "GS3.SEC.04"
+   ],
+   "marks": 15,
+   "words": 250,
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  },
+  {
+   "id": "M2018-GS3-20",
+   "n": 20,
+   "q": "India’s proximity to two of the world’s biggest illicit opium-growing states has enhanced her internal security concerns. Explain the linkages between drug trafficking and other illicit activities such as gunrunning, money laundering and human trafficking. What counter-measures should be taken to prevent the same?",
+   "t": [
+    "GS3.SEC.06"
+   ],
+   "marks": 15,
+   "words": 250,
+   "directive": "Explain",
+   "pages": [
+    4
+   ],
+   "ocrMatch": 1.0
+  }
+ ]
+}

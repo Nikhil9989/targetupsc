@@ -227,7 +227,10 @@ export function buildRound(w: Window, dn = dayNo()): Round {
     const l = last.get(q.id);
     return (l === undefined ? 2 : l !== 'right' ? 4 : missedEver.has(q.id) ? 2 : 1) * (onUnits.has(q.id) ? 4 : 1);
   };
-  const picked = draw(pool, weightQ, size.mcq, rand);
+  // up to half the round is kept for misses: with a full past-paper bank, weight alone would lose them in the crowd
+  const wrong = pool.filter((q) => last.has(q.id) && last.get(q.id) !== 'right');
+  const picked = draw(wrong, weightQ, Math.ceil(size.mcq / 2), rand);
+  picked.push(...draw(pool.filter((q) => !picked.includes(q)), weightQ, size.mcq - picked.length, rand));
   // short of questions on the window's topics: earlier questions come round again (missed ones most),
   // and a daily round with no history yet tops up with PYQs, so the evening quiz is never empty
   if (picked.length < size.mcq) {
