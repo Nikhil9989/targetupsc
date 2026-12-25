@@ -40,7 +40,7 @@ jobs:
         run: npx expo prebuild --platform android --no-install
       - name: Listen mode's reading service, tested on a simulated Android
         working-directory: app/android
-        run: ./gradlew :narrator:testReleaseUnitTest --no-daemon
+        run: ./gradlew :narrator:testDebugUnitTest --no-daemon
       - name: Build the release APK
         working-directory: app/android
         run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
