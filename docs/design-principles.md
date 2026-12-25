@@ -214,6 +214,10 @@ Cards come from four sources, each with its own colour and shape: **Theme** (car
 | Next 14 days as a bar chart, today in saffron | Planning fallacy, predictability | Seeing the coming load stops surprises and shows the effect of adding cards. |
 | How well cards are held: New, Relearning, Under 3 weeks, 3 weeks+ | Visible progress | The green "3 weeks+" share grows over months, a slow but honest sign that knowledge is sticking. |
 | Stubborn cards (missed 4+ times) in amber, with Rewrite | Generation effect, error framing | A card that keeps failing is usually badly written. Rewriting it in your own words, one fact per card, fixes it. Amber, never red. |
+| Explain and Ask AI inside the card (2026-12-25), under the ratings so those never move; closed until tapped | Cognitive load, split attention, low friction | Leaving the card to look something up ends the session. The question, the answer and the reason stay together. |
+| Before the answer shows, only Ask AI, and it may only hint | Testing effect, generation effect | Being told the answer skips the recall that builds the memory. A hint keeps the effort. |
+| "From your unit" shows at once, Claude's words join below, each labelled | Trust calibration, no waiting | Checked lines and an AI explanation are different kinds of evidence. The first also works with the PC off. |
+| Closed again whenever a card comes back | Testing effect | An open explanation would give the next recall away. |
 | End screen: tick, cards revised, first-try %, due tomorrow | Peak-end rule | Ending on a clear win makes the habit remembered well, and tomorrow's number sets up the next session. |
 | Each source has a shape as well as a colour | Accessibility | Colour is never the only cue. |
 
