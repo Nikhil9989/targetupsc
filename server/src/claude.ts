@@ -20,8 +20,10 @@ export class Declined extends Error {}
 type UserContent = string | Anthropic.Beta.BetaContentBlockParam[];
 
 export async function structured<S extends z.ZodType>(opts: {
-  system: string;
-  user: UserContent;
+  system: string | Anthropic.Beta.BetaTextBlockParam[];
+  /** One question, or a whole conversation in `messages`. */
+  user?: UserContent;
+  messages?: Anthropic.Beta.BetaMessageParam[];
   schema: S;
   effort?: 'low' | 'medium' | 'high';
   maxTokens?: number;
@@ -33,7 +35,7 @@ export async function structured<S extends z.ZodType>(opts: {
     fallbacks: 'default',
     output_config: { effort: opts.effort ?? 'medium', format: betaZodOutputFormat(opts.schema) },
     system: opts.system,
-    messages: [{ role: 'user', content: opts.user }],
+    messages: opts.messages ?? [{ role: 'user', content: opts.user ?? '' }],
   });
   if (res.stop_reason === 'refusal') throw new Declined('Claude declined this request.');
   if (res.parsed_output == null) throw new Error('No structured answer came back (stop reason: ' + res.stop_reason + ').');

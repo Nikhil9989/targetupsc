@@ -64,7 +64,7 @@ export function Screen({
 }) {
   const p = usePalette();
   const body = (
-    <View style={[{ maxWidth: 560, width: '100%', alignSelf: 'center' }, pad && { paddingHorizontal: space.lg }]}>
+    <View style={[{ maxWidth: 560, width: '100%', alignSelf: 'center' }, !scroll && { flex: 1 }, pad && { paddingHorizontal: space.lg }]}>
       {children}
     </View>
   );

@@ -60,6 +60,12 @@ export function BookHero({ subject, slides = true }: { subject?: string; /** The
           label={started ? `Continue: ${GROUPS.find((x) => x.id === g)!.title}` : 'Start this unit'}
           onPress={() => router.push({ pathname: '/unit/[id]', params: { id: u.id, g } })}
         />
+        {/* The same unit as a conversation: easier to begin than a page, because the teacher speaks first. */}
+        <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: '/talk', params: { unit: u.id } })} style={({ pressed }) => ({ minHeight: 48, justifyContent: 'center', marginTop: space.xs, opacity: pressed ? 0.7 : 1 })}>
+          <T v="h3" color={p.onBand} style={{ textAlign: 'center' }}>
+            Talk it through with your teacher
+          </T>
+        </Pressable>
         {canListen() ? (
           // The same unit for the ears: a commute or a walk still moves the book on. Quiet, so the saffron button stays the one next step.
           <Pressable
@@ -68,13 +74,13 @@ export function BookHero({ subject, slides = true }: { subject?: string; /** The
               listenTo(u.id);
               router.push({ pathname: '/listen', params: { unit: u.id } });
             }}
-            style={({ pressed }) => ({ minHeight: 48, justifyContent: 'center', marginTop: space.xs, opacity: pressed ? 0.7 : 1 })}>
+            style={({ pressed }) => ({ minHeight: 48, justifyContent: 'center', opacity: pressed ? 0.7 : 1 })}>
             <T v="h3" color={p.onBand} style={{ textAlign: 'center' }}>
               {isLive(now) && now.unit === u.id ? 'Listening: open the player' : startLine(u.id, heard) ? 'Carry on listening' : `Listen instead, ${minutesOf(u)} min`}
             </T>
           </Pressable>
         ) : null}
-        <T v="note" color={soft} style={{ marginTop: canListen() ? 0 : space.md, textAlign: 'center' }}>
+        <T v="note" color={soft} style={{ textAlign: 'center' }}>
           Unit {PATH.indexOf(s) + 1} of {PATH.length}
         </T>
       </View>

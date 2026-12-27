@@ -507,6 +507,21 @@ Prototype: `prototype/screens/mock-series.html`. Opened from the hub or the Prac
 
 Still no red: wrong answers and slips are amber. Cutoffs and rank curves live in two constants (`CUT`, `RANK_PRE`, `RANK_MAINS`); update `CUT` each year when UPSC publishes the new marks.
 
+## Talk: learning by conversation (2026-12-27)
+
+Nikhil: "Teaching through conversations, not robotic flow but natural, just like how a teacher and student converses." Screen `app/src/components/talk.tsx`, logic `app/src/core/talk.ts`, the teacher's manner `server/src/teach.ts`. Opened from Learn, Today, a unit, a topic and Teach Me Better.
+
+| Rule | Principle | Reasoning |
+| --- | --- | --- |
+| The teacher speaks first, with something small and concrete | Activation energy | Answering one person is easier to begin than opening a page. |
+| Short messages, one thought each, with a pause between them | Cognitive load, conversational norms | A wall of text ends a conversation. |
+| At most one question a turn, and many turns with none | Autonomy | A question after every line is an interrogation, which is what made the old tutor feel robotic. |
+| Stuck twice means the teacher explains | Productive struggle, worked examples | Thinking first helps memory; guessing on and on does not. |
+| No option buttons in the talk; settings and memory sit in a sheet | Immersion | Picking from a menu is not talking. |
+| You can cut in; the unfinished reply is dropped and both messages are answered together | Conversational norms | People interrupt. |
+| A part counts as done only when you showed it in your own words; a mix-up put right becomes a card | Testing effect | Hearing an explanation is not knowing it. |
+| The teacher remembers mix-ups across units, and you can make it forget any of them | Spacing, transparency | Coming back to an old slip is what a real teacher does. |
+
 ## Teach Me Better (personal tutor on any topic)
 
 Prototype: `prototype/screens/teach-me-better.html`, sample topic: how the monsoon works. Full model in `docs/teach-me-better.md`. Opens from the Explain step's gaps, the topic page ("Break it down") and "Why?" on a quiz miss or forgotten card.

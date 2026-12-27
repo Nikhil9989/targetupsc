@@ -17,6 +17,7 @@ import { aiReady, aiSource, detectLogin, envCredential } from './auth.js';
 import { PAIR_HTML } from './pair-page.js';
 import { EthicsInput, ethicsBreakdown } from './ethics.js';
 import { LessonInput, writeLesson } from './lesson.js';
+import { TeachInput, teach } from './teach.js';
 import { PageInput, TagInput, readPage, tagQuestions } from './pyq.js';
 import { GetInput, PutInput, VaultInput, deleteVault, getBackup, listBackups, putBackup } from './backup.js';
 import { AnswerInput, CardsInput, Declined, GradeInput, InterviewInput, MODEL, NewsInput, RoundInput, TutorInput, gradeExplanation, interviewFeedback, makeCards, news, reviewAnswer, roundQuestions, tutor } from './claude.js';
@@ -34,6 +35,7 @@ type Handler = (body: unknown) => Promise<unknown>;
 const routes: Record<string, Handler> = {
   '/v1/explain/grade': (b) => gradeExplanation(GradeInput.parse(b)),
   '/v1/tutor': (b) => tutor(TutorInput.parse(b)),
+  '/v1/teach': (b) => teach(TeachInput.parse(b)),
   '/v1/cards': (b) => makeCards(CardsInput.parse(b)),
   '/v1/answer/review': (b) => reviewAnswer(AnswerInput.parse(b)),
   '/v1/news': (b) => news(NewsInput.parse(b)),
@@ -58,7 +60,7 @@ const backupRoutes: Record<string, Handler> = {
   '/v1/backup/delete': (b) => deleteVault(VaultInput.parse(b)),
 };
 /** Page photos make answer reviews large; backups carry the whole encrypted store. Vercel caps bodies at 4.5 MB. */
-const MAX_BODY: Record<string, number> = { '/v1/answer/review': 4_500_000, '/v1/backup/put': 4_500_000, '/v1/pyq/page': 4_500_000, '/v1/pyq/tag': 1_000_000, '/v1/lesson/write': 1_000_000, '/v1/article/map': 400_000, '/v1/govt/map': 500_000 };
+const MAX_BODY: Record<string, number> = { '/v1/teach': 1_000_000, '/v1/answer/review': 4_500_000, '/v1/backup/put': 4_500_000, '/v1/pyq/page': 4_500_000, '/v1/pyq/tag': 1_000_000, '/v1/lesson/write': 1_000_000, '/v1/article/map': 400_000, '/v1/govt/map': 500_000 };
 
 function send(res: ServerResponse, status: number, data: unknown) {
   res.writeHead(status, {
