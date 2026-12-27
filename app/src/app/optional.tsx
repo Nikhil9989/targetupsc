@@ -141,7 +141,7 @@ export default function OptionalScreen() {
 
           <Section title="Go deeper" hint="When the recall shows a gap.">
             <LinkRow label="Topic page" hint="Reading ladder, past papers, notes" href={{ pathname: '/topic/[id]', params: { id: tp.id } }} />
-            <LinkRow label="Ask the tutor" hint="A breakdown of this topic, at your level" href="/tutor" />
+            <LinkRow label="Talk it through" hint="Learn this topic in conversation" href={{ pathname: '/tutor', params: { topic: tp.id } }} />
             <LinkRow label="Write an answer" hint="Answer writing, Optional questions" href="/answer" />
           </Section>
         </>

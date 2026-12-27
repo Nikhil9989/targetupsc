@@ -76,6 +76,7 @@ function UnitBody({ id, want }: { id: string; want?: string }) {
       </View>
       {/* Everything around the lesson is one tap away, so the lesson itself starts on the first screen (cognitive load). */}
       <Row style={{ marginTop: space.sm, flexWrap: 'wrap' }}>
+        <Button small label="Talk it through" onPress={() => router.push({ pathname: '/talk', params: { unit: u.id } })} />
         {canListen() ? <Button small kind="quiet" label={`Listen, ${minutesOf(u)} min`} onPress={() => (listenTo(u.id), router.push({ pathname: '/listen', params: { unit: u.id } }))} /> : null}
         {decks.length ? <Button small kind="quiet" label="Slides" onPress={() => (decks.length === 1 ? router.push(`/slides/${decks[0].id}`) : show('slides'))} /> : null}
         {u.ring1.length ? <Button small kind="quiet" label={`NCERT first (${u.ring1.length})`} onPress={() => show('ncert')} /> : null}

@@ -72,7 +72,7 @@ export default function TopicPage() {
       </Box>
 
       <Row style={{ marginTop: space.lg, flexWrap: 'wrap' }}>
-        <Button small kind="next" label="Break it down" onPress={() => router.push({ pathname: '/tutor', params: { topic: t.id, from: 'topic' } })} />
+        <Button small kind="next" label="Talk it through" onPress={() => router.push({ pathname: '/tutor', params: { topic: t.id, from: 'topic' } })} />
         {t.anchors[0] ? <Button small kind="ghost" label="Learn its theme" onPress={() => router.push({ pathname: '/theme', params: { anchor: t.anchors[0] } })} /> : null}
       </Row>
 

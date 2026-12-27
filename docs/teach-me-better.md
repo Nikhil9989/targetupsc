@@ -1,5 +1,7 @@
 # Teach Me Better: a personal tutor that learns how you learn
 
+> In the app this is now a conversation (2026-12-27): see "Talk" in [design-principles.md](design-principles.md). The block layout below is the earlier prototype.
+
 Prototype: `prototype/screens/teach-me-better.html` (sample topic: how the monsoon works, GS1.GEO.04–05).
 
 ## 1. What it is

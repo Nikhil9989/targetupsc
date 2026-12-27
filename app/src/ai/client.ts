@@ -121,6 +121,25 @@ export const tutor = (input: {
   message: string;
 }) => call<TutorReply>('/v1/tutor', input);
 
+/** One turn of the teacher's side of a talk (server/src/teach.ts). */
+export interface TeachTurn {
+  say: string[];
+  figure: string;
+  understood: string[];
+  cards: { q: string; a: string }[];
+  remember: string;
+}
+export interface TeachRequest {
+  title: string;
+  notes: string;
+  parts: { id: string; title: string }[];
+  figures: { id: string; title: string }[];
+  student: { name: string; about: string };
+  memory: string[];
+  history: { role: 'user' | 'assistant'; content: string }[];
+}
+export const teach = (input: TeachRequest) => call<TeachTurn>('/v1/teach', input);
+
 export const makeCards = (input: { topic: string; text?: string; count?: number }) => call<{ cards: { q: string; a: string }[] }>('/v1/cards', input);
 
 /** Model breakdown of a UPSC GS IV case study, in the drill's shape (content/ethics.ts EthCase without id, title, text, topics). */
